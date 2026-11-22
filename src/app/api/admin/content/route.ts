@@ -1,0 +1,282 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/admin-auth';
+import { prisma } from '@/lib/prisma';
+
+export const runtime = 'nodejs';
+
+const slugify = (value: string) =>
+  value.normalize('NFKD').trim().toLowerCase()
+    .replace(/[^a-z0-9\u0600-\u06ff]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 90) || `item-${Date.now()}`;
+
+const text = (value: unknown, max = 10000) => String(value ?? '').trim().slice(0, max);
+const optionalId = (value: unknown) => text(value, 100) || null;
+
+async function ensureProductCategory(nameFa: string, nameEn: string) {
+  const labelFa = nameFa || nameEn;
+  if (!labelFa) throw new Error('CATEGORY_REQUIRED');
+  const slug = slugify(nameEn || nameFa);
+  const category = await prisma.productCategory.upsert({
+    where: { slug },
+    update: {},
+    create: { slug, texts: { create: [
+      { locale: 'fa', name: labelFa },
+      { locale: 'en', name: nameEn || labelFa },
+    ] } },
+  });
+  await Promise.all([
+    prisma.productCategoryText.upsert({
+      where: { categoryId_locale: { categoryId: category.id, locale: 'fa' } },
+      create: { categoryId: category.id, locale: 'fa', name: labelFa },
+      update: { name: labelFa },
+    }),
+    prisma.productCategoryText.upsert({
+      where: { categoryId_locale: { categoryId: category.id, locale: 'en' } },
+      create: { categoryId: category.id, locale: 'en', name: nameEn || labelFa },
+      update: { name: nameEn || labelFa },
+    }),
+  ]);
+  return category;
+}
+
+async function ensureArticleCategory(nameFa: string, nameEn: string) {
+  const labelFa = nameFa || nameEn;
+  if (!labelFa) return null;
+  const slug = slugify(nameEn || nameFa);
+  const category = await prisma.articleCategory.upsert({
+    where: { slug },
+    update: {},
+    create: { slug, texts: { create: [
+      { locale: 'fa', name: labelFa },
+      { locale: 'en', name: nameEn || labelFa },
+    ] } },
+  });
+  await Promise.all([
+    prisma.articleCategoryText.upsert({
+      where: { categoryId_locale: { categoryId: category.id, locale: 'fa' } },
+      create: { categoryId: category.id, locale: 'fa', name: labelFa },
+      update: { name: labelFa },
+    }),
+    prisma.articleCategoryText.upsert({
+      where: { categoryId_locale: { categoryId: category.id, locale: 'en' } },
+      create: { categoryId: category.id, locale: 'en', name: nameEn || labelFa },
+      update: { name: nameEn || labelFa },
+    }),
+  ]);
+  return category;
+}
+export async function GET(request: NextRequest) {
+  try {
+    await requireAdmin();
+    const type = request.nextUrl.searchParams.get('type');
+    if (type === 'products') {
+      const [items, categories] = await Promise.all([
+        prisma.product.findMany({
+          orderBy: [{ sortOrder: 'asc' }, { updatedAt: 'desc' }],
+          include: { category: { include: { texts: true } }, texts: true, cover: true, images: { orderBy: { sortOrder: 'asc' }, include: { media: true } } },
+        }),
+        prisma.productCategory.findMany({ orderBy: { sortOrder: 'asc' }, include: { texts: true } }),
+      ]);
+      return NextResponse.json({ items, categories });
+    }
+    if (type === 'articles') {
+      const [items, categories] = await Promise.all([
+        prisma.article.findMany({
+          orderBy: [{ updatedAt: 'desc' }],
+          include: { texts: true, category: { include: { texts: true } }, cover: true, tags: true, seo: true },
+        }),
+        prisma.articleCategory.findMany({ orderBy: { sortOrder: 'asc' }, include: { texts: true } }),
+      ]);
+      return NextResponse.json({ items, categories });
+    }
+    if (type === 'clients') {
+      const items = await prisma.client.findMany({ orderBy: [{ sortOrder: 'asc' }, { updatedAt: 'desc' }], include: { logo: true } });
+      return NextResponse.json({ items });
+    }
+    return NextResponse.json({ error: 'نوع محتوا نامعتبر است.' }, { status: 400 });
+  } catch (error) {
+    if (error instanceof Error && error.message === 'UNAUTHORIZED') return NextResponse.json({ error: 'برای ادامه وارد شوید.' }, { status: 401 });
+    return NextResponse.json({ error: 'دریافت اطلاعات انجام نشد.' }, { status: 500 });
+  }
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const admin = await requireAdmin();
+    if (request.headers.get('origin') !== request.nextUrl.origin) return NextResponse.json({ error: 'درخواست نامعتبر است.' }, { status: 403 });
+    const body = await request.json();
+    const type = text(body.type, 20);
+
+    if (type === 'product') {
+      const titleFa = text(body.titleFa, 180);
+      if (!titleFa) return NextResponse.json({ error: 'عنوان فارسی محصول الزامی است.' }, { status: 400 });
+      const category = await ensureProductCategory(text(body.categoryFa, 100), text(body.categoryEn, 100));
+      const slug = slugify(text(body.slug, 120) || text(body.titleEn, 180) || titleFa);
+      const product = await prisma.product.create({
+        data: {
+          slug, categoryId: category.id, status: body.status === 'PUBLISHED' ? 'PUBLISHED' : 'DRAFT',
+          featured: Boolean(body.featured), coverId: optionalId(body.coverId),
+          texts: { create: [
+            { locale: 'fa', title: titleFa, summary: text(body.summaryFa, 500), description: text(body.descriptionFa, 12000) },
+            ...(text(body.titleEn, 180) ? [{ locale: 'en' as const, title: text(body.titleEn, 180), summary: text(body.summaryEn, 500), description: text(body.descriptionEn, 12000) }] : []),
+          ] },
+          images: { create: Array.isArray(body.imageIds) ? body.imageIds.filter((id: unknown) => typeof id === 'string').slice(0, 20).map((mediaId: string, index: number) => ({ mediaId, sortOrder: index })) : [] },
+          publishedAt: body.status === 'PUBLISHED' ? new Date() : null,
+        },
+        include: { category: { include: { texts: true } }, texts: true, cover: true, images: { include: { media: true } } },
+      });
+      await prisma.auditLog.create({ data: { userId: admin.id, action: 'CREATE', entityType: 'Product', entityId: product.id, summary: `Created product: ${titleFa}` } });
+      return NextResponse.json({ item: product }, { status: 201 });
+    }
+
+    if (type === 'article') {
+      const titleFa = text(body.titleFa, 180);
+      const contentFa = text(body.contentFa, 50000);
+      if (!titleFa || !contentFa) return NextResponse.json({ error: 'عنوان و متن مقاله فارسی الزامی است.' }, { status: 400 });
+      const category = await ensureArticleCategory(text(body.categoryFa, 100), text(body.categoryEn, 100));
+      const slug = slugify(text(body.slug, 120) || text(body.titleEn, 180) || titleFa);
+      const status = body.status === 'PUBLISHED' ? 'PUBLISHED' : 'DRAFT';
+      const article = await prisma.article.create({
+        data: {
+          slug, categoryId: category?.id, authorId: admin.id, coverId: optionalId(body.coverId),
+          status, readingMinutes: Math.max(1, Math.min(180, Number(body.readingMinutes) || 3)),
+          publishedAt: status === 'PUBLISHED' ? new Date() : null,
+          texts: { create: [
+            { locale: 'fa', title: titleFa, excerpt: text(body.excerptFa, 500), content: contentFa, authorName: text(body.authorName, 100) || admin.name },
+            ...(text(body.titleEn, 180) && text(body.contentEn, 50000) ? [{ locale: 'en' as const, title: text(body.titleEn, 180), excerpt: text(body.excerptEn, 500), content: text(body.contentEn, 50000), authorName: text(body.authorName, 100) || admin.name }] : []),
+          ] },
+          tags: { create: Array.isArray(body.tags) ? Array.from(new Set((body.tags as unknown[]).map((tag) => text(tag, 40)).filter((tag) => tag.length > 0))).slice(0, 12).map((name) => ({ name })) : [] },
+          seo: { create: { metaTitleFa: text(body.metaTitleFa, 180), metaTitleEn: text(body.metaTitleEn, 180), metaDescriptionFa: text(body.metaDescriptionFa, 320), metaDescriptionEn: text(body.metaDescriptionEn, 320) } },
+        },
+        include: { texts: true, category: { include: { texts: true } }, cover: true, tags: true, seo: true },
+      });
+      await prisma.auditLog.create({ data: { userId: admin.id, action: 'CREATE', entityType: 'Article', entityId: article.id, summary: `Created article: ${titleFa}` } });
+      return NextResponse.json({ item: article }, { status: 201 });
+    }
+
+    if (type === 'client') {
+      const name = text(body.name, 180);
+      if (!name) return NextResponse.json({ error: 'نام مشتری الزامی است.' }, { status: 400 });
+      const client = await prisma.client.create({
+        data: {
+          name, websiteUrl: text(body.websiteUrl, 500) || null, logoId: optionalId(body.logoId),
+          industryFa: text(body.industryFa, 120), industryEn: text(body.industryEn, 120),
+          descriptionFa: text(body.descriptionFa, 1000), descriptionEn: text(body.descriptionEn, 1000),
+          featured: Boolean(body.featured), active: body.active !== false, sortOrder: Math.max(0, Number(body.sortOrder) || 0),
+        },
+        include: { logo: true },
+      });
+      await prisma.auditLog.create({ data: { userId: admin.id, action: 'CREATE', entityType: 'Client', entityId: client.id, summary: `Created client: ${name}` } });
+      return NextResponse.json({ item: client }, { status: 201 });
+    }
+
+    return NextResponse.json({ error: 'نوع محتوا نامعتبر است.' }, { status: 400 });
+  } catch (error) {
+    if (error instanceof Error && error.message === 'UNAUTHORIZED') return NextResponse.json({ error: 'برای ادامه وارد شوید.' }, { status: 401 });
+    if (error instanceof Error && error.message === 'CATEGORY_REQUIRED') return NextResponse.json({ error: 'دسته‌بندی محصول را وارد کنید.' }, { status: 400 });
+    return NextResponse.json({ error: 'ذخیره اطلاعات انجام نشد. لطفاً مقادیر را بررسی کنید.' }, { status: 500 });
+  }
+}
+
+export async function PATCH(request: NextRequest) {
+  try {
+    const admin = await requireAdmin();
+    if (request.headers.get('origin') !== request.nextUrl.origin) return NextResponse.json({ error: 'درخواست نامعتبر است.' }, { status: 403 });
+    const body = await request.json();
+    const id = text(body.id, 100);
+    const type = text(body.type, 20);
+    if (!id) return NextResponse.json({ error: 'شناسه محتوا الزامی است.' }, { status: 400 });
+
+    if (type === 'product') {
+      const titleFa = text(body.titleFa, 180);
+      if (!titleFa) return NextResponse.json({ error: 'عنوان فارسی الزامی است.' }, { status: 400 });
+      const category = await ensureProductCategory(text(body.categoryFa, 100), text(body.categoryEn, 100));
+      const status = body.status === 'PUBLISHED' ? 'PUBLISHED' : 'DRAFT';
+      const item = await prisma.$transaction(async (tx) => {
+        await tx.product.update({
+          where: { id },
+          data: {
+            slug: slugify(text(body.slug, 120) || text(body.titleEn, 180) || titleFa),
+            categoryId: category.id, status, featured: Boolean(body.featured), coverId: optionalId(body.coverId),
+            publishedAt: status === 'PUBLISHED' ? new Date() : null,
+            texts: { upsert: [
+              { where: { productId_locale: { productId: id, locale: 'fa' } }, create: { locale: 'fa', title: titleFa, summary: text(body.summaryFa, 500), description: text(body.descriptionFa, 12000) }, update: { title: titleFa, summary: text(body.summaryFa, 500), description: text(body.descriptionFa, 12000) } },
+              ...(text(body.titleEn, 180) ? [{ where: { productId_locale: { productId: id, locale: 'en' as const } }, create: { locale: 'en' as const, title: text(body.titleEn, 180), summary: text(body.summaryEn, 500), description: text(body.descriptionEn, 12000) }, update: { title: text(body.titleEn, 180), summary: text(body.summaryEn, 500), description: text(body.descriptionEn, 12000) } }] : []),
+            ] },
+          },
+        });
+        await tx.productImage.deleteMany({ where: { productId: id } });
+        if (Array.isArray(body.imageIds) && body.imageIds.length) {
+          await tx.productImage.createMany({ data: body.imageIds.filter((mediaId: unknown) => typeof mediaId === 'string').slice(0, 20).map((mediaId: string, index: number) => ({ productId: id, mediaId, sortOrder: index })) });
+        }
+        return tx.product.findUnique({ where: { id }, include: { category: { include: { texts: true } }, texts: true, cover: true, images: { include: { media: true } } } });
+      });
+      await prisma.auditLog.create({ data: { userId: admin.id, action: 'UPDATE', entityType: 'Product', entityId: id, summary: `Updated product: ${titleFa}` } });
+      return NextResponse.json({ item });
+    }
+
+    if (type === 'article') {
+      const titleFa = text(body.titleFa, 180);
+      const contentFa = text(body.contentFa, 50000);
+      if (!titleFa || !contentFa) return NextResponse.json({ error: 'عنوان و متن مقاله الزامی است.' }, { status: 400 });
+      const category = await ensureArticleCategory(text(body.categoryFa, 100), text(body.categoryEn, 100));
+      const status = body.status === 'PUBLISHED' ? 'PUBLISHED' : 'DRAFT';
+      const item = await prisma.$transaction(async (tx) => {
+        await tx.article.update({
+          where: { id },
+          data: {
+            slug: slugify(text(body.slug, 120) || text(body.titleEn, 180) || titleFa),
+            categoryId: category?.id ?? null, status, coverId: optionalId(body.coverId),
+            readingMinutes: Math.max(1, Math.min(180, Number(body.readingMinutes) || 3)),
+            publishedAt: status === 'PUBLISHED' ? new Date() : null,
+            texts: { upsert: [
+              { where: { articleId_locale: { articleId: id, locale: 'fa' } }, create: { locale: 'fa', title: titleFa, excerpt: text(body.excerptFa, 500), content: contentFa, authorName: text(body.authorName, 100) || admin.name }, update: { title: titleFa, excerpt: text(body.excerptFa, 500), content: contentFa, authorName: text(body.authorName, 100) || admin.name } },
+              ...(text(body.titleEn, 180) && text(body.contentEn, 50000) ? [{ where: { articleId_locale: { articleId: id, locale: 'en' as const } }, create: { locale: 'en' as const, title: text(body.titleEn, 180), excerpt: text(body.excerptEn, 500), content: text(body.contentEn, 50000), authorName: text(body.authorName, 100) || admin.name }, update: { title: text(body.titleEn, 180), excerpt: text(body.excerptEn, 500), content: text(body.contentEn, 50000), authorName: text(body.authorName, 100) || admin.name } }] : []),
+            ] },
+            tags: { deleteMany: {}, create: Array.isArray(body.tags) ? Array.from(new Set((body.tags as unknown[]).map((tag) => text(tag, 40)).filter((tag) => tag.length > 0))).slice(0, 12).map((name) => ({ name })) : [] },
+            seo: { upsert: { create: { metaTitleFa: text(body.metaTitleFa, 180), metaTitleEn: text(body.metaTitleEn, 180), metaDescriptionFa: text(body.metaDescriptionFa, 320), metaDescriptionEn: text(body.metaDescriptionEn, 320) }, update: { metaTitleFa: text(body.metaTitleFa, 180), metaTitleEn: text(body.metaTitleEn, 180), metaDescriptionFa: text(body.metaDescriptionFa, 320), metaDescriptionEn: text(body.metaDescriptionEn, 320) } } },
+          },
+        });
+        return tx.article.findUnique({ where: { id }, include: { texts: true, category: { include: { texts: true } }, cover: true, tags: true, seo: true } });
+      });
+      await prisma.auditLog.create({ data: { userId: admin.id, action: 'UPDATE', entityType: 'Article', entityId: id, summary: `Updated article: ${titleFa}` } });
+      return NextResponse.json({ item });
+    }
+
+    if (type === 'client') {
+      const name = text(body.name, 180);
+      if (!name) return NextResponse.json({ error: 'نام مشتری الزامی است.' }, { status: 400 });
+      const item = await prisma.client.update({
+        where: { id },
+        data: { name, websiteUrl: text(body.websiteUrl, 500) || null, logoId: optionalId(body.logoId), industryFa: text(body.industryFa, 120), industryEn: text(body.industryEn, 120), descriptionFa: text(body.descriptionFa, 1000), descriptionEn: text(body.descriptionEn, 1000), featured: Boolean(body.featured), active: body.active !== false, sortOrder: Math.max(0, Number(body.sortOrder) || 0) },
+        include: { logo: true },
+      });
+      await prisma.auditLog.create({ data: { userId: admin.id, action: 'UPDATE', entityType: 'Client', entityId: id, summary: `Updated client: ${name}` } });
+      return NextResponse.json({ item });
+    }
+    return NextResponse.json({ error: 'نوع محتوا نامعتبر است.' }, { status: 400 });
+  } catch (error) {
+    if (error instanceof Error && error.message === 'UNAUTHORIZED') return NextResponse.json({ error: 'برای ادامه وارد شوید.' }, { status: 401 });
+    return NextResponse.json({ error: 'ویرایش اطلاعات انجام نشد.' }, { status: 500 });
+  }
+}
+
+export async function DELETE(request: NextRequest) {
+  try {
+    const admin = await requireAdmin();
+    if (request.headers.get('origin') !== request.nextUrl.origin) return NextResponse.json({ error: 'درخواست نامعتبر است.' }, { status: 403 });
+    const { id, type } = await request.json();
+    const entityId = text(id, 100);
+    if (!entityId) return NextResponse.json({ error: 'شناسه نامعتبر است.' }, { status: 400 });
+    if (type === 'product') await prisma.product.delete({ where: { id: entityId } });
+    else if (type === 'article') await prisma.article.delete({ where: { id: entityId } });
+    else if (type === 'client') await prisma.client.delete({ where: { id: entityId } });
+    else return NextResponse.json({ error: 'نوع محتوا نامعتبر است.' }, { status: 400 });
+    await prisma.auditLog.create({ data: { userId: admin.id, action: 'DELETE', entityType: String(type), entityId, summary: `Deleted ${type}: ${entityId}` } });
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    if (error instanceof Error && error.message === 'UNAUTHORIZED') return NextResponse.json({ error: 'برای ادامه وارد شوید.' }, { status: 401 });
+    return NextResponse.json({ error: 'حذف محتوا انجام نشد.' }, { status: 500 });
+  }
+}

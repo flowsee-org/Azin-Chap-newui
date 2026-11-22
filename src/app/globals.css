@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="monochrome"] {
+  --accent: #111214;
+  --accent-hover: #27292d;
+  --accent-soft: #f4f5f6;
+  --accent-ink: #ffffff;
+  --bg-main: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-ash: #f4f5f6;
+  --text-primary: #111214;
+  --text-muted: #6e737b;
+  --border-subtle: #e6e7eb;
+  --bg-footer: #0d0e10;
+}
+
+[data-theme="crimson"] {
+  --accent: #d9232e;
+  --accent-hover: #b81b25;
+  --accent-soft: #fdf2f3;
+  --accent-ink: #ffffff;
+  --bg-main: #f6f7f8;
+  --bg-surface: #ffffff;
+  --bg-ash: #eef0f2;
+  --text-primary: #25272a;
+  --text-muted: #6c7076;
+  --border-subtle: #e3e5e8;
+  --bg-footer: #1c1e22;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+.shell {
+  max-width: 1260px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .shell {
+    padding-inline: 2rem;
+  }
+}
+
+.section-space {
+  padding-block: 5rem;
+}
+
+@media (min-width: 1024px) {
+  .section-space {
+    padding-block: 6.75rem;
+  }
+}
+
+/* Catalog Swatch Fan Hover Spread */
+.swatch-stage {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin-inline: auto;
+  cursor: pointer;
+}
+
+.swatch-card {
+  position: absolute;
+  inset: 16px;
+  border-radius: 26px;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+  will-change: transform;
+}
+
+.swatch-card-1 {
+  transform: rotate(-11deg) translate(-12px, -4px);
+  z-index: 1;
+}
+
+.swatch-card-2 {
+  transform: rotate(-3deg) translate(-2px, -6px);
+  z-index: 2;
+}
+
+.swatch-card-3 {
+  transform: rotate(6deg) translate(10px, 2px);
+  z-index: 3;
+}
+
+.swatch-stage:hover .swatch-card-1,
+.catalog-banner:hover .swatch-card-1 {
+  transform: rotate(-28deg) translate(-46px, -14px);
+}
+
+.swatch-stage:hover .swatch-card-2,
+.catalog-banner:hover .swatch-card-2 {
+  transform: rotate(-10deg) translate(-12px, -22px);
+}
+
+.swatch-stage:hover .swatch-card-3,
+.catalog-banner:hover .swatch-card-3 {
+  transform: rotate(15deg) translate(28px, -10px);
+}
+
+/* Scroll Reveal Animation */
+.reveal-card {
+  opacity: 0;
+  transform: translateY(26px) scale(0.985);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-card.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
