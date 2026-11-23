@@ -30,7 +30,10 @@ async function registerAttempt(ipAddress: string) {
 
 export async function POST(request: NextRequest) {
   const origin = request.headers.get('origin');
-  if (origin !== request.nextUrl.origin) {
+  const forwardedHost = request.headers.get('x-forwarded-host') || request.headers.get('host') || '';
+  const forwardedProto = request.headers.get('x-forwarded-proto') || 'https';
+  const expectedOrigin = `${forwardedProto}://${forwardedHost}`;
+  if (origin && origin !== expectedOrigin) {
     return NextResponse.json({ error: 'درخواست نامعتبر است.' }, { status: 403 });
   }
 
