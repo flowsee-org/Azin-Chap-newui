@@ -16,7 +16,6 @@ import {
   Palette,
   Phone,
   ShieldCheck,
-  Sparkles,
   X
 } from "lucide-react";
 import {
@@ -109,12 +108,11 @@ export default function AzinChapApp() {
       : t.projects.items.filter((item) => item.category === projectFilter);
 
   const activeService = t.services.items[activeServiceIdx] || t.services.items[0];
-  const DirArrow = isRtl ? ArrowUpLeft : ArrowUpRight;
 
   return (
     <div className="min-h-screen flex flex-col">
       {/* 1. HEADER */}
-      <header className="sticky top-0 z-40 bg-[var(--bg-surface)]/5 backdrop-blur-[24px] border-b border-[var(--border-subtle)] transition-colors">
+      <header className="sticky top-0 z-40 bg-[var(--bg-surface)]/2 backdrop-blur-[24px] border-b border-[var(--border-subtle)] transition-colors">
         <div className="shell h-20 flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <a href="#hero" className="flex items-center gap-3 shrink-0 group">
@@ -142,6 +140,16 @@ export default function AzinChapApp() {
                 {item.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setQuoteSubmitted(false);
+                setQuoteModalOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition shadow-sm"
+            >
+              <span>{t.quoteCta}</span>
+            </button>
           </nav>
 
           {/* Pinned Controls (dir="ltr" keeps Language & Design Switcher fixed in the exact same corner) */}
@@ -253,7 +261,7 @@ export default function AzinChapApp() {
                     className="inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition shadow-lg"
                   >
                     <span>{t.hero.primaryCta}</span>
-                    <DirArrow className="w-4 h-4" />
+                    {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
                   </button>
 
                   <a
@@ -314,7 +322,7 @@ export default function AzinChapApp() {
                     >
                       <div className="flex items-center justify-between text-xs font-mono opacity-75 mb-2">
                         <span>{service.code}</span>
-                        <DirArrow className="w-4 h-4" />
+                        {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
                       </div>
                       <div className="text-lg font-extrabold">{service.title}</div>
                       <div
@@ -427,7 +435,7 @@ export default function AzinChapApp() {
                     <p className="text-sm text-[var(--text-muted)] leading-7">{project.summary}</p>
                     <div className="pt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)]">
                       <span>{t.projects.inspectLabel}</span>
-                      <DirArrow className="w-4 h-4" />
+                      {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
                     </div>
                   </div>
                 </article>
@@ -679,7 +687,7 @@ export default function AzinChapApp() {
                       className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition"
                     >
                       <span>{t.contact.submitButton}</span>
-                      <DirArrow className="w-4 h-4" />
+                      {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
                     </button>
                   </form>
                 )}
@@ -735,11 +743,11 @@ export default function AzinChapApp() {
               <p className="text-[var(--text-muted)] leading-8">{t.categories.subtitle}</p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-7">
+            <div className="grid grid-cols-4 gap-4">
               {t.categories.items.map((cat) => (
                 <div
                   key={cat.id}
-                  className="reveal-card rounded-3xl bg-[var(--bg-surface)] p-8 space-y-5 shadow-[0_8px_30px_rgba(0,0,0,0.03)]"
+                  className="reveal-card rounded-3xl bg-[var(--bg-surface)] p-6 space-y-4 shadow-[0_8px_30px_rgba(0,0,0,0.03)]"
                 >
                   <div className="flex justify-end">
                     <span className="px-3.5 py-1.5 rounded-full bg-[var(--bg-ash)] text-xs font-mono text-[var(--text-muted)]">
@@ -775,40 +783,6 @@ export default function AzinChapApp() {
           </div>
         </section>
 
-        {/* 11. BRANDS WE WORKS */}
-        <section id="brands" className="section-space bg-[var(--bg-main)]">
-          <div className="shell">
-            <div className="max-w-2xl mb-12 space-y-3">
-              <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
-                {t.brands.eyebrow}
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight">{t.brands.title}</h2>
-              <p className="text-[var(--text-muted)] leading-8">{t.brands.subtitle}</p>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {t.brands.list.map((brand, i) => (
-                <div
-                  key={i}
-                  className="reveal-card rounded-3xl bg-[var(--bg-ash)] p-4 text-left hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] transition-colors group relative overflow-hidden"
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex-1">
-                      <div className="font-mono font-black text-base tracking-wider group-hover:text-white">{brand.name}</div>
-                      <div className="text-xs text-[var(--text-muted)] group-hover:text-white/80 mt-1">
-                        {brand.sector}
-                      </div>
-                    </div>
-                    <div className="w-12 h-12 rounded-2xl border border-[var(--border-subtle)] bg-white/30 flex items-center justify-center text-xs font-mono text-[var(--text-muted)] group-hover:border-white/50">
-                      LOGO
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* 12. BLOG */}
         <section id="blog" className="section-space bg-[var(--bg-ash)]">
           <div className="shell">
@@ -831,7 +805,7 @@ export default function AzinChapApp() {
                     key={post.id}
                     onClick={() => setSelectedBlog(post)}
                     onMouseEnter={() => setHoveredBlogIdx(idx)}
-                    className={`reveal-card group cursor-pointer rounded-3xl bg-[var(--bg-surface)] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)] transition-all duration-500 ${
+                    className={`reveal-card group cursor-pointer rounded-3xl bg-[var(--bg-surface)] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)] ${
                       isBig ? "lg:col-span-6 flex flex-col" : "lg:col-span-3 flex flex-col"
                     }`}
                   >
@@ -863,7 +837,7 @@ export default function AzinChapApp() {
                         <span className="text-[var(--text-muted)] font-normal">{post.date}</span>
                         <span className="inline-flex items-center gap-1 text-[var(--accent)]">
                           {t.blog.readMore}
-                          <DirArrow className="w-3.5 h-3.5" />
+                          {isRtl ? <ArrowUpLeft className="w-3.5 h-3.5" /> : <ArrowUpRight className="w-3.5 h-3.5" />}
                         </span>
                       </div>
                     </div>
@@ -920,26 +894,9 @@ export default function AzinChapApp() {
                 </div>
                 <h2 className="text-3xl sm:text-4xl font-black tracking-tight">{t.faq.title}</h2>
                 <p className="text-[var(--text-muted)] leading-8">{t.faq.subtitle}</p>
-
-                <div className="reveal-card rounded-3xl bg-[var(--accent)] text-[var(--accent-ink)] p-7 space-y-4">
-                  <Sparkles className="w-6 h-6" />
-                  <h3 className="text-lg font-extrabold">{t.faq.supportTitle}</h3>
-                  <p className="text-sm text-white/85 leading-7">{t.faq.supportText}</p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setQuoteSubmitted(false);
-                      setQuoteModalOpen(true);
-                    }}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-bold bg-white text-neutral-900 hover:bg-neutral-100 transition"
-                  >
-                    <span>{t.faq.supportCta}</span>
-                    <DirArrow className="w-3.5 h-3.5" />
-                  </button>
                 </div>
-              </div>
 
-              <div className="lg:col-span-7 space-y-3.5">
+                <div className="lg:col-span-7 space-y-3.5">
                 {t.faq.items.map((item, idx) => {
                   const isOpen = openFaqIdx === idx;
                   return (
@@ -1086,24 +1043,19 @@ export default function AzinChapApp() {
                 <input
                   required
                   type="text"
-                  placeholder={t.contact.namePlaceholder}
+                  placeholder="نام"
                   className="w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3 text-sm outline-none"
                 />
                 <input
                   required
                   type="text"
-                  placeholder={t.contact.companyPlaceholder}
+                  placeholder="نام خانوادگی"
                   className="w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3 text-sm outline-none"
                 />
                 <input
                   required
                   type="tel"
                   placeholder={t.contact.phonePlaceholder}
-                  className="w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3 text-sm outline-none"
-                />
-                <textarea
-                  rows={3}
-                  placeholder={t.contact.messagePlaceholder}
                   className="w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3 text-sm outline-none"
                 />
                 <button

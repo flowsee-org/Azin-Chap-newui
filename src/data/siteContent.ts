@@ -285,20 +285,6 @@ export const siteContent: Record<Lang, SiteDictionary> = {
             { label: "تکمیل", value: "Seaming + Perforation" },
             { label: "کاربرد", value: "نوشیدنی، لبنیات، آرایشی و بهداشتی" }
           ]
-        },
-        {
-          id: "pouch-making",
-          code: "04",
-          title: "پاکت‌سازی تخصصی (Pouch Making)",
-          subtitle: "انواع پاکت ایستاده، زیپ‌دار، بغل‌گاست و سه‌طرف دوخت",
-          description:
-            "تبدیل رول‌های چاپی به پاکت‌های آماده مصرف با قابلیت نصب زیپ کیپ، سوپاپ خروج گاز قهوه، یوروهول و برش آسان‌بازشو.",
-          specs: [
-            { label: "مدل‌های پاکت", value: "Stand-Up, Flat Bottom, 3-Side Seal" },
-            { label: "آپشن‌ها", value: "Zipper, Valve, Easy-Tear, Euro-Slot" },
-            { label: "دقت دوخت", value: "کنترل فشار و دمای چندمنطقه‌ای" },
-            { label: "بسته‌بندی نهایی", value: "کارتن‌های استاندارد پالت‌بندی‌شده" }
-          ]
         }
       ]
     },
@@ -775,20 +761,6 @@ export const siteContent: Record<Lang, SiteDictionary> = {
             { label: "Shrink Ratio", value: "Up to 78% Transverse Shrinkage" },
             { label: "Finishing", value: "Seaming + Perforation" },
             { label: "Applications", value: "Beverages, Dairy & Personal Care" }
-          ]
-        },
-        {
-          id: "pouch-making",
-          code: "04",
-          title: "Custom Pouch Converting",
-          subtitle: "Stand-up, flat-bottom, side-gusset, and 3-side seal pouches",
-          description:
-            "Converting printed rolls into shelf-ready pouches with resealable zippers, one-way degassing valves, euro-slots, and tear notches.",
-          specs: [
-            { label: "Formats", value: "Stand-Up, Flat Bottom, 3-Side Seal" },
-            { label: "Features", value: "Zipper, Valve, Easy-Tear, Euro-Slot" },
-            { label: "Seal Integrity", value: "Multi-Zone Thermal & Pressure Control" },
-            { label: "Dispatch", value: "Palletized Export-Grade Cartons" }
           ]
         }
       ]
