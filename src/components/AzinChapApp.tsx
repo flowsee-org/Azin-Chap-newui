@@ -114,7 +114,7 @@ export default function AzinChapApp() {
   return (
     <div className="min-h-screen flex flex-col">
       {/* 1. HEADER */}
-      <header className="sticky top-0 z-40 bg-[var(--bg-surface)]/15 backdrop-blur-[24px] border-b border-[var(--border-subtle)] transition-colors">
+      <header className="sticky top-0 z-40 bg-[var(--bg-surface)]/5 backdrop-blur-[24px] border-b border-[var(--border-subtle)] transition-colors">
         <div className="shell h-20 flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <a href="#hero" className="flex items-center gap-3 shrink-0 group">
@@ -235,11 +235,6 @@ export default function AzinChapApp() {
 
             <div className="relative z-10 shell w-full pt-16 pb-10 lg:pt-24 lg:pb-14 flex-1 flex flex-col justify-between gap-12">
               <div className="max-w-3xl space-y-6 text-white">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-xs font-mono tracking-wider text-white/90">
-                  <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
-                  <span>{t.hero.eyebrow}</span>
-                </div>
-
                 <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black leading-[1.2] tracking-tight">
                   {t.hero.title}
                 </h1>
@@ -836,11 +831,6 @@ export default function AzinChapApp() {
                     key={post.id}
                     onClick={() => setSelectedBlog(post)}
                     onMouseEnter={() => setHoveredBlogIdx(idx)}
-                    onMouseLeave={() => {
-                      if (hoveredBlogIdx !== null && hoveredBlogIdx !== 0) {
-                        setHoveredBlogIdx(null);
-                      }
-                    }}
                     className={`reveal-card group cursor-pointer rounded-3xl bg-[var(--bg-surface)] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)] transition-all duration-500 ${
                       isBig ? "lg:col-span-6 flex flex-col" : "lg:col-span-3 flex flex-col"
                     }`}
@@ -965,7 +955,7 @@ export default function AzinChapApp() {
                         <span>{item.q}</span>
                         <ChevronDown
                           className={`w-5 h-5 shrink-0 transition-transform duration-300 ${
-                            isOpen ? "rotate-180 text-[var(--accent)]" : ""
+                            isOpen ? "rotate-180 text-rose-500" : ""
                           }`}
                         />
                       </button>
