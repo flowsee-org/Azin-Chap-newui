@@ -35,6 +35,7 @@ export default function AzinChapApp() {
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [projectFilter, setProjectFilter] = useState<string>("ALL");
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
+  const [hoveredBlogIdx, setHoveredBlogIdx] = useState<number | null>(null);
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
   const [contactSubmitted, setContactSubmitted] = useState(false);
@@ -113,7 +114,7 @@ export default function AzinChapApp() {
   return (
     <div className="min-h-screen flex flex-col">
       {/* 1. HEADER */}
-      <header className="sticky top-0 z-40 bg-[var(--bg-surface)]/92 backdrop-blur-md border-b border-[var(--border-subtle)] transition-colors">
+      <header className="sticky top-0 z-40 bg-[var(--bg-surface)]/15 backdrop-blur-[24px] border-b border-[var(--border-subtle)] transition-colors">
         <div className="shell h-20 flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <a href="#hero" className="flex items-center gap-3 shrink-0 group">
@@ -310,7 +311,7 @@ export default function AzinChapApp() {
                       key={service.id}
                       type="button"
                       onClick={() => setActiveServiceIdx(idx)}
-                      className={`reveal-card w-full text-start p-6 rounded-3xl transition-all ${
+                      className={`w-full text-start p-6 rounded-3xl transition-all ${
                         selected
                           ? "bg-[var(--accent)] text-[var(--accent-ink)] shadow-md"
                           : "bg-[var(--bg-ash)] text-[var(--text-primary)] hover:opacity-90"
@@ -665,7 +666,7 @@ export default function AzinChapApp() {
                         required
                         type="tel"
                         placeholder={t.contact.phonePlaceholder}
-                        className="w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                        className="w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3.5 text-sm text-right outline-none focus:ring-2 focus:ring-[var(--accent)]"
                       />
                       <input
                         type="text"
@@ -794,11 +795,18 @@ export default function AzinChapApp() {
               {t.brands.list.map((brand, i) => (
                 <div
                   key={i}
-                  className="reveal-card rounded-3xl bg-[var(--bg-ash)] p-6 text-center space-y-1.5 hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] transition-colors group"
+                  className="reveal-card rounded-3xl bg-[var(--bg-ash)] p-4 text-left hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] transition-colors group relative overflow-hidden"
                 >
-                  <div className="font-mono font-black text-base tracking-wider">{brand.name}</div>
-                  <div className="text-xs text-[var(--text-muted)] group-hover:text-white/80">
-                    {brand.sector}
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex-1">
+                      <div className="font-mono font-black text-base tracking-wider group-hover:text-white">{brand.name}</div>
+                      <div className="text-xs text-[var(--text-muted)] group-hover:text-white/80 mt-1">
+                        {brand.sector}
+                      </div>
+                    </div>
+                    <div className="w-12 h-12 rounded-2xl border border-[var(--border-subtle)] bg-white/30 flex items-center justify-center text-xs font-mono text-[var(--text-muted)] group-hover:border-white/50">
+                      LOGO
+                    </div>
                   </div>
                 </div>
               ))}
@@ -818,48 +826,60 @@ export default function AzinChapApp() {
             </div>
 
             <div className="grid lg:grid-cols-12 gap-7">
-              {t.blog.items.map((post, idx) => (
-                <article
-                  key={post.id}
-                  onClick={() => setSelectedBlog(post)}
-                  className={`reveal-card group cursor-pointer rounded-3xl bg-[var(--bg-surface)] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)] ${
-                    idx === 0 ? "lg:col-span-6 flex flex-col" : "lg:col-span-3 flex flex-col"
-                  }`}
-                >
-                  <div className={`${idx === 0 ? "h-64" : "h-48"} overflow-hidden`}>
-                    <img
-                      src={post.image}
-                      alt={post.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                  </div>
-                  <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-                        <span className="font-bold text-[var(--accent)]">{post.category}</span>
-                        <span>{post.readTime}</span>
+              {t.blog.items.map((post, idx) => {
+                const isBig =
+                  idx === 0
+                    ? hoveredBlogIdx === null || hoveredBlogIdx === 0
+                    : hoveredBlogIdx === idx;
+                return (
+                  <article
+                    key={post.id}
+                    onClick={() => setSelectedBlog(post)}
+                    onMouseEnter={() => setHoveredBlogIdx(idx)}
+                    onMouseLeave={() => {
+                      if (hoveredBlogIdx !== null && hoveredBlogIdx !== 0) {
+                        setHoveredBlogIdx(null);
+                      }
+                    }}
+                    className={`reveal-card group cursor-pointer rounded-3xl bg-[var(--bg-surface)] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)] transition-all duration-500 ${
+                      isBig ? "lg:col-span-6 flex flex-col" : "lg:col-span-3 flex flex-col"
+                    }`}
+                  >
+                    <div className={`${isBig ? "h-64" : "h-48"} overflow-hidden`}>
+                      <img
+                        src={post.image}
+                        alt={post.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    </div>
+                    <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                      <div className="space-y-2.5">
+                        <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+                          <span className="font-bold text-[var(--accent)]">{post.category}</span>
+                          <span>{post.readTime}</span>
+                        </div>
+                        <h3
+                          className={`${
+                            isBig ? "text-xl" : "text-base"
+                          } font-extrabold leading-snug group-hover:text-[var(--accent)] transition-colors`}
+                        >
+                          {post.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-7">
+                          {post.excerpt}
+                        </p>
                       </div>
-                      <h3
-                        className={`${
-                          idx === 0 ? "text-xl" : "text-base"
-                        } font-extrabold leading-snug group-hover:text-[var(--accent)] transition-colors`}
-                      >
-                        {post.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-7">
-                        {post.excerpt}
-                      </p>
+                      <div className="pt-2 flex items-center justify-between text-xs font-bold">
+                        <span className="text-[var(--text-muted)] font-normal">{post.date}</span>
+                        <span className="inline-flex items-center gap-1 text-[var(--accent)]">
+                          {t.blog.readMore}
+                          <DirArrow className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
                     </div>
-                    <div className="pt-2 flex items-center justify-between text-xs font-bold">
-                      <span className="text-[var(--text-muted)] font-normal">{post.date}</span>
-                      <span className="inline-flex items-center gap-1 text-[var(--accent)]">
-                        {t.blog.readMore}
-                        <DirArrow className="w-3.5 h-3.5" />
-                      </span>
-                    </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>

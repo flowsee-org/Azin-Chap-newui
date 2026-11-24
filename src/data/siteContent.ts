@@ -246,7 +246,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
       items: [
         {
           id: "rotogravure",
-          code: "UNIT // 01",
+          code: "01",
           title: "چاپ روتوگراور ۱۰ رنگ",
           subtitle: "وضوح تصویری بالا و ثبات رنگ در تیراژهای صنعتی",
           description:
@@ -260,7 +260,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
         },
         {
           id: "lamination",
-          code: "UNIT // 02",
+          code: "02",
           title: "لمینت چندلایه (Solventless & Solvent)",
           subtitle: "ایجاد سد نفوذپذیری در برابر رطوبت، اکسیژن و نور",
           description:
@@ -274,7 +274,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
         },
         {
           id: "shrink-sleeve",
-          code: "UNIT // 03",
+          code: "03",
           title: "لیبل‌های شرینک اسلیو و رول",
           subtitle: "پوشش ۳۶۰ درجه بطری‌ها و ظروف با هندسه خاص",
           description:
@@ -288,7 +288,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
         },
         {
           id: "pouch-making",
-          code: "UNIT // 04",
+          code: "04",
           title: "پاکت‌سازی تخصصی (Pouch Making)",
           subtitle: "انواع پاکت ایستاده، زیپ‌دار، بغل‌گاست و سه‌طرف دوخت",
           description:
@@ -737,7 +737,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
       items: [
         {
           id: "rotogravure",
-          code: "UNIT // 01",
+          code: "01",
           title: "10-Color Rotogravure Printing",
           subtitle: "Photographic clarity and color consistency at high volumes",
           description:
@@ -751,7 +751,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
         },
         {
           id: "lamination",
-          code: "UNIT // 02",
+          code: "02",
           title: "Multi-Layer Lamination",
           subtitle: "High-barrier protection against oxygen, moisture, and UV",
           description:
@@ -765,7 +765,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
         },
         {
           id: "shrink-sleeve",
-          code: "UNIT // 03",
+          code: "03",
           title: "Shrink Sleeve & Roll Labels",
           subtitle: "360-degree contour coverage for complex bottle geometries",
           description:
@@ -779,7 +779,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
         },
         {
           id: "pouch-making",
-          code: "UNIT // 04",
+          code: "04",
           title: "Custom Pouch Converting",
           subtitle: "Stand-up, flat-bottom, side-gusset, and 3-side seal pouches",
           description:
