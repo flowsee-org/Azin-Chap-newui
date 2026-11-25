@@ -885,21 +885,20 @@ export default function AzinChapApp() {
                 </div>
                 <h2 className="text-3xl sm:text-4xl font-black tracking-tight">{t.faq.title}</h2>
                 <p className="text-[var(--text-muted)] leading-8">{t.faq.subtitle}</p>
-                </div>
-
                 <button
                   type="button"
                   onClick={() => {
                     setQuoteSubmitted(false);
                     setQuoteModalOpen(true);
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition shadow-sm"
                 >
                   <span>{t.quoteCta}</span>
                   {isRtl ? <ArrowUpLeft className="w-3.5 h-3.5" /> : <ArrowUpRight className="w-3.5 h-3.5" />}
                 </button>
+              </div>
 
-                <div className="lg:col-span-7 space-y-3.5">
+              <div className="lg:col-span-7 space-y-3.5">
                 {t.faq.items.map((item, idx) => {
                   const isOpen = openFaqIdx === idx;
                   return (
