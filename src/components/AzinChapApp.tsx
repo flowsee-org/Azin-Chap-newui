@@ -32,6 +32,7 @@ export default function AzinChapApp() {
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [projectFilter, setProjectFilter] = useState<string>("ALL");
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
+  const [hoveredBlogIdx, setHoveredBlogIdx] = useState<number | null>(null);
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
   const [contactSubmitted, setContactSubmitted] = useState(false);
@@ -639,7 +640,7 @@ export default function AzinChapApp() {
                       e.preventDefault();
                       setContactSubmitted(true);
                     }}
-                    className="space-y-4 h-full flex flex-col"
+                    className="flex h-full flex-col justify-between gap-6"
                   >
                     <div className="grid sm:grid-cols-2 gap-4">
                       <input
@@ -669,13 +670,13 @@ export default function AzinChapApp() {
                       />
                     </div>
                     <textarea
-                      rows={4}
+                      rows={5}
                       placeholder={t.contact.messagePlaceholder}
                       className="w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]"
                     />
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2 px-8 py-4 mt-auto me-auto rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition"
+                      className={`inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition ${isRtl ? "ms-auto" : "me-auto"}`}
                     >
                       <span>{t.contact.submitButton}</span>
                       {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
@@ -732,18 +733,20 @@ export default function AzinChapApp() {
               <p className="text-[var(--text-muted)] leading-8">{t.blog.subtitle}</p>
             </div>
 
-            <div className="grid lg:grid-cols-12 gap-7">
+            <div className="flex flex-col lg:flex-row gap-7">
               {t.blog.items.map((post, idx) => {
-                const isBig = idx === 0;
+                const isBig = hoveredBlogIdx === null ? idx === 0 : hoveredBlogIdx === idx;
                 return (
                   <article
                     key={post.id}
                     onClick={() => setSelectedBlog(post)}
-                    className={`group relative flex flex-col cursor-pointer rounded-3xl bg-[var(--bg-surface)] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)] transition-[transform,box-shadow] duration-[750ms] ease-out hover:z-10 hover:scale-[1.03] hover:shadow-[0_20px_50px_rgba(0,0,0,0.12)] ${
-                      isBig ? "lg:col-span-6" : "lg:col-span-3"
+                    onMouseEnter={() => setHoveredBlogIdx(idx)}
+                    onMouseLeave={() => setHoveredBlogIdx(null)}
+                    className={`group relative flex min-w-0 flex-col cursor-pointer rounded-3xl bg-[var(--bg-surface)] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)] transition-[flex-grow,box-shadow] duration-[750ms] ease-out hover:z-10 hover:shadow-[0_20px_50px_rgba(0,0,0,0.12)] lg:basis-0 ${
+                      isBig ? "lg:grow-[2]" : "lg:grow"
                     }`}
                   >
-                    <div className="h-64 overflow-hidden">
+                    <div className={`${isBig ? "h-64" : "h-48"} overflow-hidden transition-[height] duration-[750ms] ease-out`}>
                       <img
                         src={post.image}
                         alt={post.title}
