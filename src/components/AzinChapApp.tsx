@@ -15,7 +15,6 @@ import {
   Menu,
   Palette,
   Phone,
-  ShieldCheck,
   X
 } from "lucide-react";
 import {
@@ -25,7 +24,6 @@ import {
   ThemeMode,
   siteContent
 } from "@/data/siteContent";
-import { PackagingArtwork } from "./PackagingArtwork";
 
 export default function AzinChapApp() {
   const [lang, setLang] = useState<Lang>("fa");
@@ -34,7 +32,6 @@ export default function AzinChapApp() {
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [projectFilter, setProjectFilter] = useState<string>("ALL");
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
-  const [hoveredBlogIdx, setHoveredBlogIdx] = useState<number | null>(null);
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
   const [contactSubmitted, setContactSubmitted] = useState(false);
@@ -231,9 +228,9 @@ export default function AzinChapApp() {
               alt={t.brandName}
               className="absolute inset-0 w-full h-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/35" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
 
-            <div className="relative z-10 shell w-full pt-16 pb-10 lg:pt-24 lg:pb-14 flex-1 flex flex-col justify-between gap-12">
+            <div className="relative z-10 shell w-full pt-16 pb-10 lg:pt-24 lg:pb-14 flex-1 flex flex-col justify-start">
               <div className="max-w-3xl space-y-6 text-white">
                 <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black leading-[1.2] tracking-tight">
                   {t.hero.title}
@@ -264,24 +261,26 @@ export default function AzinChapApp() {
                   </a>
                 </div>
               </div>
-
-              {/* Bottom Hero Metrics Strip */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-6 border-t border-white/15">
-                {t.hero.metrics.map((metric, i) => (
-                  <div
-                    key={i}
-                    className="rounded-2xl bg-white/10 backdrop-blur-md px-5 py-4 text-white"
-                  >
-                    <div className="text-xl sm:text-2xl font-black tracking-tight">
-                      {metric.value}
-                    </div>
-                    <div className="text-xs sm:text-sm text-white/80 mt-1">{metric.label}</div>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </section>
+
+        {/* Bottom Hero Metrics Strip — moved directly below the hero */}
+        <div className="shell mt-[10px]">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {t.hero.metrics.map((metric, i) => (
+              <div
+                key={i}
+                className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-5 py-4 shadow-[0_10px_30px_rgba(0,0,0,0.03)]"
+              >
+                <div className="text-xl sm:text-2xl font-black tracking-tight text-[var(--text-primary)]">
+                  {metric.value}
+                </div>
+                <div className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">{metric.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
 
         {/* 3. SERVICES */}
         <section id="services" className="section-space bg-[var(--bg-main)]">
@@ -296,9 +295,9 @@ export default function AzinChapApp() {
               <p className="text-[var(--text-muted)] leading-8">{t.services.subtitle}</p>
             </div>
 
-            <div className="grid lg:grid-cols-12 gap-8 items-start">
+            <div className="grid lg:grid-cols-12 gap-8 items-stretch">
               {/* Selector List */}
-              <div className="lg:col-span-5 space-y-3">
+              <div className="lg:col-span-5 space-y-3 lg:space-y-0 lg:h-full lg:flex lg:flex-col lg:justify-between">
                 {t.services.items.map((service, idx) => {
                   const selected = idx === activeServiceIdx;
                   return (
@@ -357,7 +356,7 @@ export default function AzinChapApp() {
         {/* 4. PROJECT (Portfolio) */}
         <section id="projects" className="section-space bg-[var(--bg-ash)]">
           <div className="shell">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <div className="space-y-6 mb-12">
               <div className="max-w-2xl space-y-3">
                 <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
                   {t.projects.eyebrow}
@@ -582,8 +581,8 @@ export default function AzinChapApp() {
         {/* 8. CONTACT US */}
         <section id="contact" className="section-space bg-[var(--bg-ash)]">
           <div className="shell">
-            <div className="grid lg:grid-cols-12 gap-10 items-start">
-              <div className="lg:col-span-5 space-y-6">
+            <div className="grid lg:grid-cols-12 gap-10 items-stretch">
+              <div className="lg:col-span-5 space-y-6 flex flex-col">
                 <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
                   {t.contact.eyebrow}
                 </div>
@@ -592,7 +591,7 @@ export default function AzinChapApp() {
                 </h2>
                 <p className="text-[var(--text-muted)] leading-8">{t.contact.subtitle}</p>
 
-                <div className="space-y-4 pt-2">
+                <div className="flex-1 flex flex-col justify-between space-y-4 pt-2">
                   <div className="reveal-card rounded-2xl bg-[var(--bg-surface)] p-5 flex items-start gap-4">
                     <MapPin className="w-5 h-5 text-[var(--accent)] shrink-0 mt-1" />
                     <div>
@@ -627,7 +626,7 @@ export default function AzinChapApp() {
                 </div>
               </div>
 
-              <div className="lg:col-span-7 reveal-card rounded-3xl bg-[var(--bg-surface)] p-8 sm:p-10 shadow-[0_12px_35px_rgba(0,0,0,0.03)]">
+              <div className="lg:col-span-7 reveal-card h-full flex flex-col rounded-3xl bg-[var(--bg-surface)] p-8 sm:p-10 shadow-[0_12px_35px_rgba(0,0,0,0.03)]">
                 <h3 className="text-xl font-extrabold mb-6">{t.contact.formTitle}</h3>
                 {contactSubmitted ? (
                   <div className="rounded-2xl bg-[var(--bg-ash)] p-8 text-center space-y-3">
@@ -640,7 +639,7 @@ export default function AzinChapApp() {
                       e.preventDefault();
                       setContactSubmitted(true);
                     }}
-                    className="space-y-4"
+                    className="space-y-4 h-full flex flex-col"
                   >
                     <div className="grid sm:grid-cols-2 gap-4">
                       <input
@@ -676,7 +675,7 @@ export default function AzinChapApp() {
                     />
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition"
+                      className="inline-flex items-center gap-2 px-8 py-4 mt-auto me-auto rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition"
                     >
                       <span>{t.contact.submitButton}</span>
                       {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
@@ -722,59 +721,6 @@ export default function AzinChapApp() {
           </div>
         </section>
 
-        {/* 10. PRODUCT CATEGORY */}
-        <section id="categories" className="section-space bg-[var(--bg-ash)]">
-          <div className="shell">
-            <div className="max-w-2xl mb-12 space-y-3">
-              <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
-                {t.categories.eyebrow}
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
-                {t.categories.title}
-              </h2>
-              <p className="text-[var(--text-muted)] leading-8">{t.categories.subtitle}</p>
-            </div>
-
-            <div className="grid grid-cols-4 gap-4">
-              {t.categories.items.map((cat) => (
-                <div
-                  key={cat.id}
-                  className="reveal-card rounded-3xl bg-[var(--bg-surface)] p-6 space-y-4 shadow-[0_8px_30px_rgba(0,0,0,0.03)]"
-                >
-                  <div className="flex justify-end">
-                    <span className="px-3.5 py-1.5 rounded-full bg-[var(--bg-ash)] text-xs font-mono text-[var(--text-muted)]">
-                      {cat.specCode}
-                    </span>
-                  </div>
-
-                  <div className="rounded-2xl bg-[var(--bg-ash)]/60 py-6">
-                    <PackagingArtwork type={cat.type} />
-                  </div>
-
-                  <div className="space-y-2">
-                    <h3 className="text-xl font-extrabold">{cat.title}</h3>
-                    <div className="text-xs font-semibold text-[var(--accent)]">{cat.subtitle}</div>
-                    <p className="text-sm text-[var(--text-muted)] leading-7 pt-1">
-                      {cat.description}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {cat.films.map((film) => (
-                      <span
-                        key={film}
-                        className="px-3 py-1 rounded-full bg-[var(--bg-ash)] text-[11px] font-mono font-semibold"
-                      >
-                        {film}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* 12. BLOG */}
         <section id="blog" className="section-space bg-[var(--bg-ash)]">
           <div className="shell">
@@ -788,25 +734,20 @@ export default function AzinChapApp() {
 
             <div className="grid lg:grid-cols-12 gap-7">
               {t.blog.items.map((post, idx) => {
-                const isBig =
-                  idx === 0
-                    ? hoveredBlogIdx === null || hoveredBlogIdx === 0
-                    : hoveredBlogIdx === idx;
+                const isBig = idx === 0;
                 return (
                   <article
                     key={post.id}
                     onClick={() => setSelectedBlog(post)}
-                    onMouseEnter={() => setHoveredBlogIdx(idx)}
-                    onMouseLeave={() => setHoveredBlogIdx(null)}
-                    className={`group cursor-pointer rounded-3xl bg-[var(--bg-surface)] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)] ${
-                      isBig ? "lg:col-span-6 flex flex-col" : "lg:col-span-3 flex flex-col"
+                    className={`group relative flex flex-col cursor-pointer rounded-3xl bg-[var(--bg-surface)] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)] transition-[transform,box-shadow] duration-[750ms] ease-out hover:z-10 hover:scale-[1.03] hover:shadow-[0_20px_50px_rgba(0,0,0,0.12)] ${
+                      isBig ? "lg:col-span-6" : "lg:col-span-3"
                     }`}
                   >
-                    <div className={`${isBig ? "h-64" : "h-48"} overflow-hidden`}>
+                    <div className="h-64 overflow-hidden">
                       <img
                         src={post.image}
                         alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        className="w-full h-full object-cover transition-transform duration-[750ms] ease-out group-hover:scale-110"
                       />
                     </div>
                     <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
@@ -818,7 +759,7 @@ export default function AzinChapApp() {
                         <h3
                           className={`${
                             isBig ? "text-xl" : "text-base"
-                          } font-extrabold leading-snug group-hover:text-[var(--accent)] transition-colors`}
+                          } font-extrabold leading-snug group-hover:text-[var(--accent)] transition-colors duration-[750ms]`}
                         >
                           {post.title}
                         </h3>
@@ -860,12 +801,6 @@ export default function AzinChapApp() {
                   key={idx}
                   className="reveal-card rounded-3xl bg-[var(--bg-ash)] p-7 space-y-4"
                 >
-                  <div className="flex items-center justify-between">
-                    <ShieldCheck className="w-7 h-7 text-[var(--accent)]" />
-                    <span className="px-3 py-1 rounded-full bg-[var(--bg-surface)] text-[11px] font-bold">
-                      {cert.status}
-                    </span>
-                  </div>
                   <div className="font-mono font-black text-xl">{cert.code}</div>
                   <div className="font-extrabold text-base">{cert.title}</div>
                   <p className="text-xs text-[var(--text-muted)] leading-6">{cert.issuer}</p>
@@ -915,16 +850,22 @@ export default function AzinChapApp() {
                       >
                         <span>{item.q}</span>
                         <ChevronDown
-                          className={`w-5 h-5 shrink-0 transition-transform duration-300 ${
-                            isOpen ? "rotate-180 text-rose-500" : ""
+                          className={`w-5 h-5 shrink-0 transition-transform duration-[750ms] ${
+                            isOpen ? "rotate-180 text-[#AB052D]" : ""
                           }`}
                         />
                       </button>
-                      {isOpen && (
-                        <div className="px-7 pb-6 text-sm text-[var(--text-muted)] leading-8">
-                          {item.a}
+                      <div
+                        className={`grid transition-[grid-template-rows] duration-[750ms] ease-out ${
+                          isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="px-7 pb-6 text-sm text-[var(--text-muted)] leading-8">
+                            {item.a}
+                          </div>
                         </div>
-                      )}
+                      </div>
                     </div>
                   );
                 })}
@@ -935,8 +876,12 @@ export default function AzinChapApp() {
       </main>
 
       {/* 15. FOOTER */}
-      <footer className="bg-[var(--bg-footer)] text-white pt-16 pb-10 overflow-hidden">
-        <div className="shell">
+      <footer className="relative bg-[var(--bg-footer)] text-white pt-16 pb-10 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="honeycomb-texture pointer-events-none absolute inset-0 opacity-[0.09]"
+        />
+        <div className="shell relative z-10">
           <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
             <div className="lg:col-span-5 space-y-4">
               <div className="flex items-center gap-3">
@@ -970,7 +915,7 @@ export default function AzinChapApp() {
               <ul className="space-y-2.5 text-sm text-white/80">
                 {t.categories.items.map((c) => (
                   <li key={c.id}>
-                    <a href="#categories" className="hover:text-white transition-colors">
+                    <a href="#projects" className="hover:text-white transition-colors">
                       {c.title.split("(")[0]}
                     </a>
                   </li>

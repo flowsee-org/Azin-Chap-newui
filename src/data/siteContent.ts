@@ -217,7 +217,6 @@ export const siteContent: Record<Lang, SiteDictionary> = {
       { id: "hero", label: "صفحه اصلی" },
       { id: "services", label: "خدمات" },
       { id: "projects", label: "نمونه‌کارها" },
-      { id: "categories", label: "دسته‌بندی محصولات" },
       { id: "timeline", label: "فرآیند اجرا" },
       { id: "blog", label: "مقالات" },
       { id: "contact", label: "تماس با ما" }
@@ -233,7 +232,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
         "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=85",
       metrics: [
         { value: "+۱۸ سال", label: "تجربه تخصصی در صنعت چاپ و بسته‌بندی" },
-        { value: "۱۰ رنگ", label: "خطوط چاپ روتوگراور و فلکسو تمام‌اتوماتیک" },
+        { value: "۸ رنگ", label: "خطوط چاپ روتوگراور و فلکسو تمام‌اتوماتیک" },
         { value: "ISO 22000", label: "استاندارد ایمنی و بهداشت بسته‌بندی غذایی" },
         { value: "+۲۴۰ برند", label: "همکاری فعال با صنایع غذایی، دارویی و شوینده" }
       ]
@@ -306,7 +305,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
           image:
             "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=1000&q=80",
           summary:
-            "چاپ روتوگراور ۹ رنگ با لاک مات موضعی و مقاومت بالا در برابر نفوذ نور و اکسیژن برای حفظ تردی محصول.",
+            "چاپ روتوگراور ۹ رنگ با لاک مات موضعی و مقاومت بالا در برابر نفوذ نور و اکسیژن برای حفظ تردی محصول. این ساختار سه لایه متالایز با سد نفوذپذیری تقویت‌شده، علاوه بر حفظ عطر و طعم محصول، ثبات رنگ و چسبندگی لمینت را در تیراژهای بالا و خطوط بستهبندی پرسرعت تضمین میکند و عملکردی پایدار را در طول دوره نگهداری و در قفسه فروشگاه فراهم میآورد.",
           featured: true
         },
         {
@@ -694,7 +693,6 @@ export const siteContent: Record<Lang, SiteDictionary> = {
       { id: "hero", label: "Home" },
       { id: "services", label: "Services" },
       { id: "projects", label: "Projects" },
-      { id: "categories", label: "Products" },
       { id: "timeline", label: "Timeline" },
       { id: "blog", label: "Blog" },
       { id: "contact", label: "Contact" }
@@ -710,7 +708,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
         "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=85",
       metrics: [
         { value: "18+ Yrs", label: "Industrial Packaging & Print Expertise" },
-        { value: "10-Color", label: "Automated Rotogravure & Flexo Lines" },
+        { value: "8-Color", label: "Automated Rotogravure & Flexo Lines" },
         { value: "ISO 22000", label: "Certified Food-Safe Packaging Hygiene" },
         { value: "240+ Brands", label: "Trusted Across Food, Dairy & Home Care" }
       ]
@@ -783,7 +781,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
           image:
             "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=1000&q=80",
           summary:
-            "9-color rotogravure print with selective matte varnish and high oxygen/light barrier to preserve crispness.",
+            "9-color rotogravure print with selective matte varnish and a high oxygen/light barrier to preserve crispness. The three-layer metallized structure adds reinforced barrier performance, locking in aroma and flavour while keeping colour consistency and laminate bond strength stable through high-volume runs and high-speed packaging lines, so the pack performs reliably throughout its shelf life and stands out on the retail shelf.",
           featured: true
         },
         {
