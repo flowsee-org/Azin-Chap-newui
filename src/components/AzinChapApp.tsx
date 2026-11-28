@@ -116,9 +116,9 @@ export default function AzinChapApp() {
         <div className="shell h-20 flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <a href="#hero" className="flex items-center gap-3 shrink-0 group">
-            <img
-              src="/images/logo-aca.pdf"
-              alt={t.brandName}
+            <object
+              data="/images/logo-aca.pdf"
+              type="application/pdf"
               className="w-10 h-10 rounded-2xl object-contain group-hover:scale-105 transition-transform"
             />
             <div>
@@ -1077,7 +1077,7 @@ export default function AzinChapApp() {
       {/* PROJECT / BLOG DETAIL MODAL */}
       {(selectedProject || selectedBlog) && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[var(--bg-surface)] text-[var(--text-primary)] rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative">
+          <div className="bg-[var(--bg-surface)] text-[var(--text-primary)] rounded-3xl max-w-5xl w-full overflow-hidden shadow-2xl relative">
             <button
               type="button"
               onClick={() => {
@@ -1095,7 +1095,7 @@ export default function AzinChapApp() {
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.title}
-                  className="w-full h-64 object-cover"
+                  className="w-full h-80 object-cover"
                 />
                 <div className="p-7 sm:p-8 space-y-4">
                   <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
@@ -1120,7 +1120,7 @@ export default function AzinChapApp() {
                 <img
                   src={selectedBlog.image}
                   alt={selectedBlog.title}
-                  className="w-full h-64 object-cover"
+                  className="w-full h-80 object-cover"
                 />
                 <div className="p-7 sm:p-8 space-y-4">
                   <div className="flex items-center gap-3 text-xs text-[var(--text-muted)]">
