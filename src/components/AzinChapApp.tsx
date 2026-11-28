@@ -116,9 +116,11 @@ export default function AzinChapApp() {
         <div className="shell h-20 flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <a href="#hero" className="flex items-center gap-3 shrink-0 group">
-            <div className="w-10 h-10 rounded-2xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center font-black text-lg tracking-tighter transition-transform group-hover:scale-105">
-              AC
-            </div>
+            <img
+              src="/images/logo-aca.pdf"
+              alt={t.brandName}
+              className="w-10 h-10 rounded-2xl object-contain group-hover:scale-105 transition-transform"
+            />
             <div>
               <div className="font-extrabold text-base md:text-lg tracking-tight leading-tight">
                 {t.brandName}
