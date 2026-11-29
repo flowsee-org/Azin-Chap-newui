@@ -1,0 +1,45 @@
+export interface PartnerLogoItem {
+  id: string;
+  file: string;
+  nameFa: string;
+  nameEn: string;
+}
+
+export const PARTNER_LOGOS: PartnerLogoItem[] = [
+  { id: '01', file: '/images/logos/01_yek-o-yek.png', nameFa: 'یک و یک', nameEn: 'Yek o Yek' },
+  { id: '02', file: '/images/logos/02_abbas.png', nameFa: 'عباس', nameEn: 'Abbas' },
+  { id: '03', file: '/images/logos/03_apada.png', nameFa: 'آپادا', nameEn: 'Apada' },
+  { id: '04', file: '/images/logos/04_bidestan.png', nameFa: 'بیدستان', nameEn: 'Bidestan' },
+  { id: '05', file: '/images/logos/05_binalood.png', nameFa: 'بینالود', nameEn: 'Binalood' },
+  { id: '06', file: '/images/logos/06_damash.png', nameFa: 'داماش', nameEn: 'Damash' },
+  { id: '07', file: '/images/logos/07_daity.png', nameFa: 'دیتی', nameEn: 'Daity' },
+  { id: '08', file: '/images/logos/08_delpazir.png', nameFa: 'دلپذیر', nameEn: 'Delpazir' },
+  { id: '09', file: '/images/logos/09_delveseh.png', nameFa: 'دلوسه', nameEn: 'Delveseh' },
+  { id: '10', file: '/images/logos/10_darya.png', nameFa: 'دریا', nameEn: 'Darya' },
+  { id: '11', file: '/images/logos/11_domino.png', nameFa: 'دومینو', nameEn: 'Domino' },
+  { id: '12', file: '/images/logos/12_ghoncheh.png', nameFa: 'غنچه', nameEn: 'Ghoncheh' },
+  { id: '13', file: '/images/logos/13_golbanoo.png', nameFa: 'گلبانو', nameEn: 'Golbanoo' },
+  { id: '14', file: '/images/logos/14_haraz.png', nameFa: 'هراز', nameEn: 'Haraz' },
+  { id: '15', file: '/images/logos/15_kalleh.png', nameFa: 'کاله', nameEn: 'Kalleh' },
+  { id: '16', file: '/images/logos/16_latifeh.png', nameFa: 'لطیفه', nameEn: 'Latifeh' },
+  { id: '17', file: '/images/logos/17_majid.png', nameFa: 'مجید', nameEn: 'Majid' },
+  { id: '18', file: '/images/logos/18_mihan.png', nameFa: 'میهن', nameEn: 'Mihan' },
+  { id: '19', file: '/images/logos/19_khoshnoosh.png', nameFa: 'خوش‌نوش', nameEn: 'Khoshnoosh' },
+  { id: '20', file: '/images/logos/20_mojezeh.png', nameFa: 'معجزه', nameEn: 'Mojezeh' },
+  { id: '21', file: '/images/logos/21_nazgol.png', nameFa: 'نازگل', nameEn: 'Nazgol' },
+  { id: '22', file: '/images/logos/22_paknam.png', nameFa: 'پاک‌نام', nameEn: 'Paknam' },
+  { id: '23', file: '/images/logos/23_pakrokh.png', nameFa: 'پاک‌رخ', nameEn: 'Pakrokh' },
+  { id: '24', file: '/images/logos/24_pardis.png', nameFa: 'پردیس', nameEn: 'Pardis' },
+  { id: '25', file: '/images/logos/25_pegah.png', nameFa: 'پگاه', nameEn: 'Pegah' },
+  { id: '26', file: '/images/logos/26_pershin.png', nameFa: 'پرشین', nameEn: 'Pershin' },
+  { id: '27', file: '/images/logos/27_rana.png', nameFa: 'رعنا', nameEn: 'Rana' },
+  { id: '28', file: '/images/logos/28_saleh.png', nameFa: 'صالح', nameEn: 'Saleh' },
+  { id: '29', file: '/images/logos/29_shadnoosh.png', nameFa: 'شادنوش', nameEn: 'Shadnoosh' },
+  { id: '30', file: '/images/logos/30_somayeh.png', nameFa: 'سمیه', nameEn: 'Somayeh' },
+  { id: '31', file: '/images/logos/31_vagol.png', nameFa: 'واگل', nameEn: 'Vagol' },
+  { id: '32', file: '/images/logos/32_varamin.png', nameFa: 'ورامین', nameEn: 'Varamin' },
+  { id: '33', file: '/images/logos/33_zamzam.png', nameFa: 'زمزم', nameEn: 'Zamzam' },
+  { id: '34', file: '/images/logos/34_zar-macaron.png', nameFa: 'زر ماکارون', nameEn: 'Zar Macaron' },
+  { id: '35', file: '/images/logos/35_sobhan.png', nameFa: 'سبحان', nameEn: 'Sobhan' },
+  { id: '36', file: '/images/logos/36_vitana.png', nameFa: 'ویتانا', nameEn: 'Vitana' },
+];

@@ -1,0 +1,2049 @@
+﻿import type { LangMode } from '@/context/SiteContext';
+
+export interface ServiceItem {
+  id: string;
+  code: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  specs: { label: string; value: string }[];
+}
+
+export interface ProjectItem {
+  id: string;
+  title: string;
+  category: string;
+  client: string;
+  material: string;
+  image: string;
+  summary: string;
+  featured?: boolean;
+}
+
+export interface WhyUsItem {
+  num: string;
+  title: string;
+  description: string;
+}
+
+export interface TimelineStep {
+  step: string;
+  title: string;
+  duration: string;
+  description: string;
+}
+
+export interface TestimonialItem {
+  id: string;
+  name: string;
+  role: string;
+  company: string;
+  quote: string;
+}
+
+export interface ProductCategoryItem {
+  id: 'pouch' | 'sleeve' | 'roll' | 'laminate';
+  specCode: string;
+  title: string;
+  shortLabel: string;
+  subtitle: string;
+  description: string;
+  films: string[];
+}
+
+export interface ProductDetailItem {
+  slug: string;
+  category: 'pouch' | 'sleeve' | 'roll' | 'laminate';
+  categoryLabel: string;
+  specCode: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  image: string;
+  layerStructure: string;
+  thickness: string;
+  barrierSpec: string;
+  minOrder: string;
+  applications: string[];
+  specs: { label: string; value: string }[];
+}
+
+export interface BlogItem {
+  id: string;
+  category: string;
+  date: string;
+  readTime: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  image: string;
+  featured?: boolean;
+}
+
+export interface CertificateItem {
+  code: string;
+  title: string;
+  issuer: string;
+  status: string;
+  scope: string;
+}
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export interface MachineryLine {
+  id: string;
+  code: string;
+  category: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  specs: { label: string; value: string }[];
+}
+
+export interface QcTestItem {
+  code: string;
+  title: string;
+  standard: string;
+  description: string;
+}
+
+export interface SiteDataDictionary {
+  brandName: string;
+  brandSub: string;
+  quoteCta: string;
+  hero: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    primaryCta: string;
+    secondaryCta: string;
+    image: string;
+    metrics: { value: string; label: string }[];
+  };
+  services: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: ServiceItem[];
+  };
+  projects: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    filterAll: string;
+    filters: string[];
+    inspectLabel: string;
+    clientLabel: string;
+    materialLabel: string;
+    items: ProjectItem[];
+  };
+  whyUs: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: WhyUsItem[];
+  };
+  catalog: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    button: string;
+    downloadPdfLabel: string;
+    fileMeta: string;
+  };
+  timeline: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    steps: TimelineStep[];
+  };
+  contact: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    addressLabel: string;
+    addressValue: string;
+    phoneLabel: string;
+    phoneValue: string;
+    emailLabel: string;
+    emailValue: string;
+    hoursLabel: string;
+    hoursValue: string;
+    formTitle: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    companyLabel: string;
+    companyPlaceholder: string;
+    phoneInputLabel: string;
+    phonePlaceholder: string;
+    emailInputLabel: string;
+    emailPlaceholder: string;
+    productLabel: string;
+    productPlaceholder: string;
+    quantityLabel: string;
+    quantityPlaceholder: string;
+    messageLabel: string;
+    messagePlaceholder: string;
+    submitButton: string;
+    successMessage: string;
+    errors: {
+      name: string;
+      company: string;
+      phone: string;
+      email: string;
+    };
+  };
+  testimonials: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: TestimonialItem[];
+  };
+  categories: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    allLabel: string;
+    items: ProductCategoryItem[];
+  };
+  products: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    viewDetailLabel: string;
+    requestQuoteLabel: string;
+    backToCatalogLabel: string;
+    structureLabel: string;
+    thicknessLabel: string;
+    barrierLabel: string;
+    minOrderLabel: string;
+    applicationsLabel: string;
+    items: ProductDetailItem[];
+  };
+  brands: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    list: { name: string; sector: string }[];
+  };
+  blog: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    readMore: string;
+    allCategoriesLabel: string;
+    searchPlaceholder: string;
+    emptySearch: string;
+    items: BlogItem[];
+  };
+  certificates: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    note: string;
+    items: CertificateItem[];
+    auditEyebrow: string;
+    auditTitle: string;
+    auditItems: { title: string; detail: string }[];
+    milestonesEyebrow: string;
+    milestonesTitle: string;
+    milestones: { year: string; title: string; desc: string }[];
+  };
+  faq: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    supportTitle: string;
+    supportText: string;
+    supportCta: string;
+    items: FaqItem[];
+  };
+  about: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    storyEyebrow: string;
+    storyTitle: string;
+    storyParagraphs: string[];
+    facilityImage: string;
+    stats: { value: string; label: string }[];
+    missionEyebrow: string;
+    missionTitle: string;
+    missionCards: { title: string; description: string }[];
+    valuesEyebrow: string;
+    valuesTitle: string;
+    values: { num: string; title: string; description: string }[];
+  };
+  capabilities: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    allLinesLabel: string;
+    lines: MachineryLine[];
+    qcEyebrow: string;
+    qcTitle: string;
+    qcSubtitle: string;
+    qcTests: QcTestItem[];
+  };
+  modal: {
+    close: string;
+  };
+}
+
+export const PRODUCT_SLUGS = [
+  'stand-up-zipper-pouch',
+  'three-side-seal-vacuum-pouch',
+  'shrink-sleeve-pvc-360',
+  'shrink-sleeve-petg-high-contour',
+  'ffs-snack-metallized-roll',
+  'ffs-pearlized-cold-seal-roll',
+  'high-barrier-alu-laminate',
+  'high-barrier-detergent-laminate',
+] as const;
+
+export const siteData: Record<LangMode, SiteDataDictionary> = {
+  fa: {
+    brandName: 'آذین چاپ البرز',
+    brandSub: 'صنایع چاپ و بسته‌بندی انعطاف‌پذیر',
+    quoteCta: 'استعلام قیمت',
+    hero: {
+      eyebrow: 'AZIN CHAP ALBORZ // CASPIAN INDUSTRIAL PARK',
+      title: 'مهندسی چاپ و بسته‌بندی انعطاف‌پذیر برای برندهای پیشرو',
+      subtitle:
+        'تولید تخصصی لفاف‌های چندلایه، تولید فیلم PVC شرینک ۱۰۵۰ میلی‌متر، چاپ روتوگراور ۷ و ۸ رنگ، لیبل‌های اسلیو شرینک ۷۰ درصد شرینک و لفاف‌های چندلایه با بالاترین استانداردهای بهداشتی و صنعتی.',
+      primaryCta: 'درخواست استعلام قیمت',
+      secondaryCta: 'مشاهده نمونه‌کارها',
+      image: '/images/hero.jpg',
+      metrics: [
+        { value: 'تاسیس ۱۳۸۳', label: 'بیش از ۲۲ سال تجربه تخصصی در صنعت چاپ و بسته‌بندی' },
+        { value: '۱۰۵۰ mm', label: 'تنها تولیدکننده فیلم PVC شرینک با عرض ۱۰۵۰ میلی‌متر در ایران' },
+        { value: '۷ و ۸ رنگ', label: 'خطوط چاپ روتوگراور تمام‌اتوماتیک و خط کامل سیلندرسازی' },
+        { value: 'تندیس زرین', label: 'برترین چاپخانه منتخب جشنواره‌های صنعت چاپ ایران' },
+      ],
+    },
+    services: {
+      eyebrow: 'SERVICES // واحدهای تولیدی',
+      title: 'خدمات یکپارچه چاپ و تبدیل فیلم‌های پلیمری',
+      subtitle:
+        'تمامی مراحل پیش‌ازچاپ، چاپ، لمینت حلالی و بدون حلال، برش و پاکت‌سازی در مجموعه آذین چاپ البرز زیر نظر کنترل کیفیت دقیق انجام می‌شود.',
+      items: [
+        {
+          id: 'rotogravure',
+          code: '۰۱',
+          title: 'چاپ روتوگراور ۷ و ۸ رنگ',
+          subtitle: 'وضوح تصویری بالا و ثبات رنگ در تیراژهای صنعتی',
+          description:
+            'مجهز به سیستم رجیستر اتوماتیک و خشک‌کن‌های کنترل‌شده جهت چاپ روی انواع فیلم‌های BOPP، PET، PVC و فویل آلومینیوم با دقت میکرونی.',
+          specs: [
+            { label: 'تعداد رنگ', value: '۷ و ۸ رنگ هم‌زمان + لاک مات/براق' },
+            { label: 'عرض چاپ', value: 'تا ۱۳۰۰ میلی‌متر' },
+            { label: 'سیستم کنترل', value: 'Auto-Register & Web Video' },
+            { label: 'کاربرد اصلی', value: 'صنایع غذایی، قهوه، لبنیات و شوینده' },
+          ],
+        },
+        {
+          id: 'lamination',
+          code: '۰۲',
+          title: 'لمینت چندلایه (Solventless & Solvent)',
+          subtitle: 'ایجاد سد نفوذپذیری در برابر رطوبت، اکسیژن و نور',
+          description:
+            'ترکیب ساختارهای ۲ تا ۴ لایه برای افزایش ماندگاری محصول، حفظ عطر و طعم و استحکام مکانیکی بالا در خطوط بسته‌بندی پرسرعت.',
+          specs: [
+            { label: 'تکنولوژی', value: 'لمینت بدون حلال و حلالی' },
+            { label: 'ساختار فیلم', value: 'BOPP / MET-PET / PE / AL' },
+            { label: 'استاندارد بهداشتی', value: 'مورد تایید تماس مستقیم با مواد غذایی' },
+            { label: 'استحکام باند', value: 'تست کشش و پخت در اتاق کیورینگ' },
+          ],
+        },
+        {
+          id: 'shrink-sleeve',
+          code: '۰۳',
+          title: 'لیبل‌های شرینک اسلیو و رول',
+          subtitle: 'پوشش ۷۰ درصد شرینک بطری‌ها و ظروف با هندسه خاص',
+          description:
+            'تولید لیبل‌های PVC و PETG با ضریب جمع‌شوندگی کنترل‌شده، درزگیری لیزری و پرفراژ دقیق برای خطوط لیبل‌زنی اتوماتیک.',
+          specs: [
+            { label: 'جنس فیلم', value: 'PVC / PET / OPP / CPP' },
+            { label: 'نرخ شرینک', value: 'تا ۷۸٪ در جهت عرضی' },
+            { label: 'تکمیل', value: 'Seaming + Perforation' },
+            { label: 'کاربرد', value: 'نوشیدنی، لبنیات، آرایشی و بهداشتی' },
+          ],
+        },
+      ],
+    },
+    projects: {
+      eyebrow: 'PORTFOLIO // نمونه‌کارهای منتخب',
+      title: 'پروژه‌های اجرا شده برای صنایع مختلف',
+      subtitle:
+        'نمونه‌هایی از تولیدات چاپی و بسته‌بندی انعطاف‌پذیر اجرا شده با تمرکز بر دقت رنگ، کیفیت لمینت و عملکرد در قفسه فروشگاه.',
+      filterAll: 'همه پروژه‌ها',
+      filters: ['بسته‌بندی غذایی', 'شرینک اسلیو', 'پاکت قهوه و خشکبار', 'شوینده و بهداشتی'],
+      inspectLabel: 'مشاهده مشخصات فنی',
+      clientLabel: 'کارفرما',
+      materialLabel: 'ساختار فیلم',
+      items: [
+        {
+          id: 'proj-1',
+          title: 'لفاف سه‌لایه متالایز اسنک و چیپس',
+          category: 'بسته‌بندی غذایی',
+          client: 'صنایع غذایی ستاره کاسپین',
+          material: 'BOPP 20μ + MET-BOPP 20μ + PE',
+          image: '/images/rolls-front.png',
+          summary:
+            'چاپ روتوگراور ۹ رنگ با لاک مات موضعی و مقاومت بالا در برابر نفوذ نور و اکسیژن برای حفظ تردی محصول. این ساختار سه‌لایه متالایز با سد نفوذپذیری تقویت‌شده، ثبات رنگ و چسبندگی لمینت را در خطوط بسته‌بندی پرسرعت تضمین می‌کند.',
+          featured: true,
+        },
+        {
+          id: 'proj-2',
+          title: 'لیبل شرینک اسلیو شرینک ۷۰ درصد شرینک بطری نوشیدنی',
+          category: 'شرینک اسلیو',
+          client: 'گروه نوشیدنی البرز',
+          material: 'PVC Shrink Film 45μ',
+          image: '/images/product-pvc.png',
+          summary:
+            'چاپ معکوس با جوهرهای مقاوم در برابر سایش و رطوبت سردخانه به همراه پرفراژ درب بطری و درزگیری دقیق.',
+        },
+        {
+          id: 'proj-3',
+          title: 'چاپ لفاف چندلایه پلی‌استر و آلومینیوم',
+          category: 'پاکت قهوه و خشکبار',
+          client: 'رستری آروما',
+          material: 'Matte BOPP + Aluminum Foil + LLDPE',
+          image: '/images/bottles-front.png',
+          summary:
+            'ساختار چهارلایه با سوپاپ یک‌طرفه خروج گاز و حس لمس مخملی (Soft-Touch Matte) جهت حفظ عطر دانه قهوه.',
+        },
+        {
+          id: 'proj-4',
+          title: 'لفاف بسته‌بندی پودر شوینده و کپسول لباسشویی',
+          category: 'شوینده و بهداشتی',
+          client: 'پاک‌شوما شیمی',
+          material: 'PET 12μ + High-Barrier PE 90μ',
+          image: '/images/bottles-front.png',
+          summary:
+            'مقاومت شیمیایی بالا در برابر مواد قلیایی و دوخت حرارتی تقویت‌شده برای اوزان بالا و خطوط پرکن اتوماتیک.',
+        },
+        {
+          id: 'proj-5',
+          title: 'لفاف بسته‌بندی بستنی و لبنیات سردخانه‌ای',
+          category: 'بسته‌بندی غذایی',
+          client: 'لبنیات سپید',
+          material: 'Pearlized BOPP 35μ + Cold-Seal',
+          image: '/images/product-opp.png',
+          summary:
+            'مجهز به چسب سرد (Cold Seal) جهت بسته‌بندی بدون حرارت و حفظ بافت محصولات منجمد در زنجیره سرد.',
+        },
+      ],
+    },
+    whyUs: {
+      eyebrow: 'WHY US // مزیت‌های رقابتی',
+      title: 'چرا برندهای صنعتی آذین چاپ البرز را انتخاب می‌کنند؟',
+      subtitle:
+        'ترکیب ماشین‌آلات روز اروپا و آسیا، آزمایشگاه کنترل کیفیت و تعهد دقیق به زمان‌بندی تحویل سفارش‌ها.',
+      items: [
+        {
+          num: '۰۱',
+          title: 'خط کامل سیلندرسازی اروپایی (۲۰٪ صرفه‌جویی)',
+          description:
+            'به دلیل مجهز بودن به خط ساخت و حکاکی سیلندر، حداقل ۲۰ درصد قیمت تمام‌شده سیلندر نسبت به سایر شرکت‌ها برای مشتریان کاهش می‌یابد.',
+        },
+        {
+          num: '۰۲',
+          title: 'تنها تولیدکننده فیلم PVC شرینک ۱۰۵۰ میلی‌متر در ایران',
+          description:
+            'خودکفایی در تولید فیلم خام PVC شرینک تک‌لایه و دولایه با ۱۰۰٪ مواد اولیه مناسب و شرینک‌پذیری تا ۵۸٪ برای لیبل و کپ‌سیل.',
+        },
+        {
+          num: '۰۳',
+          title: 'چاپ روتوگراور ۷ و ۸ رنگ و لمینیت چندلایه',
+          description:
+            'چاپ و لمینیت انواع فیلم‌های BOPP، CPP، PET، PE، PP، PVC، کاغذ و فویل آلومینیوم برای صنایع غذایی، لبنی، دارویی و شوینده.',
+        },
+        {
+          num: '۰۴',
+          title: 'واحد طراحی و گرافیک تخصصی بسته‌بندی',
+          description:
+            'طراحی و ویرایش تخصصی طرح‌های ارسالی مشتریان توسط گرافیست‌های آشنا به استانداردهای چاپ روتوگراور و شرینک اسلیو.',
+        },
+        {
+          num: '۰۵',
+          title: 'بسته‌بندی و تحویل در ۳ حالت درخواستی',
+          description:
+            'امکان تحویل سفارشات مطابق نوع محصول و درخواست کارفرما به سه صورت پالت، کیسه پالت و کارتن.',
+        },
+        {
+          num: '۰۶',
+          title: 'اعتماد برندهای برتر غذایی و بهداشتی کشور',
+          description:
+            'تأمین‌کننده اصلی برندهای تبرک، کاله، میهن، پگاه، اویلا، فامیلا، کشت و صنعت کوروش، زر ماکارون، بیدستان، پرژک، معجزه و...',
+        },
+      ],
+    },
+    catalog: {
+      eyebrow: 'TECHNICAL SPEC BOOK // 2026',
+      title: 'کاتالوگ فنی ساختارهای فیلم و خدمات چاپ آذین چاپ',
+      subtitle:
+        'مشخصات کامل ضخامت فیلم‌ها، ساختارهای لمینت، ابعاد پاکت‌های استاندارد و راهنمای آماده‌سازی فایل‌های پیش‌ازچاپ را دریافت کنید.',
+      button: 'دانلود کاتالوگ فنی (PDF)',
+      downloadPdfLabel: 'مشاهده فایل PDF',
+      fileMeta: 'PDF / 4.2 MB — نسخه به‌روزرسانی ۱۴۰۵',
+    },
+    timeline: {
+      eyebrow: 'WORKFLOW // مراحل اجرای سفارش',
+      title: 'از فایل طراحی تا تحویل رول و پاکت نهایی',
+      subtitle:
+        'فرآیند شفاف و مرحله‌به‌مرحله برای تضمین کیفیت چاپ و تحویل به‌موقع محموله به خط تولید شما.',
+      steps: [
+        {
+          step: 'گام ۰۱',
+          title: 'مشاوره فنی و انتخاب ساختار فیلم',
+          duration: '۱ تا ۲ روز کاری',
+          description:
+            'بررسی نوع محصول، شرایط نگهداری، سرعت دستگاه بسته‌بندی و پیشنهاد ترکیب بهینه لایه‌ها.',
+        },
+        {
+          step: 'گام ۰۲',
+          title: 'لیتوگرافی، پروف رنگ و ساخت سیلندر',
+          duration: '۴ تا ۶ روز کاری',
+          description:
+            'تفکیک رنگ تخصصی، تهیه نمونه‌رنگ تاییدیه (Color Proof) و حکاکی دقیق سیلندرهای روتوگراور.',
+        },
+        {
+          step: 'گام ۰۳',
+          title: 'چاپ، لمینت و پخت در اتاق کیورینگ',
+          duration: '۵ تا ۸ روز کاری',
+          description:
+            'اجرای چاپ چندرنگ، لمینت چندلایه و نگهداری رول‌ها در دمای کنترل‌شده جهت تثبیت چسبندگی.',
+        },
+        {
+          step: 'گام ۰۴',
+          title: 'برش، پاکت‌سازی، QC و ارسال',
+          duration: '۲ تا ۴ روز کاری',
+          description:
+            'اسلیت دقیق مطابق عرض بوبین، پاکت‌سازی، کنترل کیفیت نهایی و ارسال پالت‌بندی‌شده.',
+        },
+      ],
+    },
+    contact: {
+      eyebrow: 'CONTACT US // ارتباط مستقیم',
+      title: 'ثبت درخواست استعلام قیمت و مشاوره فنی',
+      subtitle:
+        'کارشناسان فنی و فروش آذین چاپ البرز آماده بررسی مشخصات بسته‌بندی شما و ارائه پیش‌فاکتور دقیق هستند.',
+      addressLabel: 'آدرس کارخانه',
+      addressValue: 'قزوین، شهرک صنعتی کاسپین ۱ — صندوق پستی: ۳۴۱۸۵-۳۱۴۱',
+      phoneLabel: 'تلفن کارخانه و دفتر تهران',
+      phoneValue: 'کارخانه: ۰۲۸-۳۲۸۴۸۱۶۴-۷ (فاکس: ۳۲۸۴۸۱۶۷)  |  دفتر تهران: ۰۲۱-۶۶۰۱۶۹۴۴ / ۶۶۰۴۶۸۵۰',
+      emailLabel: 'پست الکترونیک',
+      emailValue: 'info@azinchap.ir',
+      hoursLabel: 'ساعات پاسخگویی',
+      hoursValue: 'شنبه تا چهارشنبه ۸:۰۰ الی ۱۷:۰۰  |  پنجشنبه ۸:۰۰ الی ۱۳:۰۰',
+      formTitle: 'فرم ثبت استعلام تخصصی',
+      nameLabel: 'نام و نام خانوادگی *',
+      namePlaceholder: 'مثلاً: علی رضایی',
+      companyLabel: 'نام شرکت یا برند *',
+      companyPlaceholder: 'مثلاً: صنایع غذایی سپید',
+      phoneInputLabel: 'شماره تماس مستقیم *',
+      phonePlaceholder: '۰۹۱۲۷۸۰۱۲۴۱',
+      emailInputLabel: 'پست الکترونیک',
+      emailPlaceholder: 'name@company.com',
+      productLabel: 'نوع محصول یا ساختار فیلم',
+      productPlaceholder: 'مثلاً: تولید فیلم PVC شرینک، چاپ لیبل OPP / BOPP، پلی‌استر ۷۰٪ شرینک...',
+      quantityLabel: 'تیراژ یا وزن تقریبی',
+      quantityPlaceholder: 'مثلاً: ۵۰۰ کیلوگرم یا ۵۰,۰۰۰ عدد',
+      messageLabel: 'توضیحات فنی و ابعاد',
+      messagePlaceholder: 'ابعاد تقریبی، نوع دستگاه بسته‌بندی یا توضیحات فنی مورد نظر...',
+      submitButton: 'ارسال درخواست استعلام',
+      successMessage:
+        'درخواست شما با موفقیت ثبت شد. کارشناسان فنی آذین چاپ به‌زودی با شما تماس می‌گیرند.',
+      errors: {
+        name: 'لطفاً نام و نام خانوادگی خود را وارد کنید (حداقل ۲ کاراکتر).',
+        company: 'لطفاً نام شرکت یا برند را وارد کنید.',
+        phone: 'شماره تماس معتبر وارد کنید (حداقل ۷ رقم).',
+        email: 'فرمت پست الکترونیک صحیح نیست.',
+      },
+    },
+    testimonials: {
+      eyebrow: 'TESTIMONIALS // دیدگاه مشتریان',
+      title: 'اعتماد مدیران تولید و خرید صنایع کشور',
+      subtitle:
+        'تجربه همکاری برندهای غذایی، لبنی و بهداشتی با واحدهای چاپ و کنترل کیفیت آذین چاپ البرز.',
+      items: [
+        {
+          id: 't-1',
+          name: 'مهندس فرهاد رضایی',
+          role: 'مدیر زنجیره تأمین',
+          company: 'گروه صنایع غذایی کاسپین',
+          quote:
+            'ثبات رنگ در پارت‌های مختلف و دقت عرض برش رول‌ها باعث شد سرعت خطوط بسته‌بندی افقی ما بدون توقف و ضایعات حفظ شود.',
+        },
+        {
+          id: 't-2',
+          name: 'سارا محمدی',
+          role: 'مدیر توسعه محصول و برند',
+          company: 'شرکت نوشیدنی‌های طبیعی البرز',
+          quote:
+            'کیفیت چاپ و جمع‌شوندگی لیبل‌های شرینک اسلیو روی بطری‌های با انحنای زیاد کاملاً بی‌نقص و مطابق نمونه تایید شده بود.',
+        },
+        {
+          id: 't-3',
+          name: 'مهندس امیرحسین کریمی',
+          role: 'مدیر کارخانه',
+          company: 'مجتمع تولیدی پاک‌شیمی',
+          quote:
+            'پشتیبانی فنی پیش از چاپ و پایبندی دقیق به زمان تحویل قراردادها، آذین چاپ را به شریک مطمئن بسته‌بندی ما تبدیل کرده است.',
+        },
+      ],
+    },
+    categories: {
+      eyebrow: 'PRODUCT CATEGORIES // دسته‌بندی محصولات',
+      title: 'راهکارهای تخصصی برای هر نوع بسته‌بندی',
+      subtitle:
+        'طراحی ساختار فیلم بر اساس ویژگی‌های فیزیکی، شیمیایی و شرایط ماندگاری محصول شما.',
+      allLabel: 'همه محصولات',
+      items: [
+        {
+          id: 'pouch',
+          specCode: 'SPEC // 01',
+          title: 'چاپ و لمینیت پلی‌استر (PET) و CPP چندلایه',
+          shortLabel: 'پلی‌استر (PET) و CPP',
+          subtitle: 'مناسب قهوه، خشکبار، ادویه، چای و غذای حیوانات خانگی',
+          description:
+            'ایستایی عالی در قفسه فروشگاه با قابلیت نصب زیپ کیپ، سوپاپ یک‌طرفه و پنجره شفاف.',
+          films: ['MATTE BOPP', 'MET-PET', 'LLDPE'],
+        },
+        {
+          id: 'sleeve',
+          specCode: 'SPEC // 02',
+          title: 'لیبل‌های شرینک اسلیو (70% Shrink Sleeve)',
+          shortLabel: 'لیبل شرینک اسلیو',
+          subtitle: 'مناسب بطری‌های لبنیات، آبمیوه، نوشابه و ظروف شوینده',
+          description:
+            'پوشش کامل بدنه و درب بطری با مقاومت بالا در برابر رطوبت و ضربه در زنجیره سرد.',
+          films: ['PVC 30-50μ', 'PETG 45μ'],
+        },
+        {
+          id: 'roll',
+          specCode: 'SPEC // 03',
+          title: 'رول‌های بسته‌بندی اتوماتیک (Form-Fill-Seal Rolls)',
+          shortLabel: 'رول‌های FFS',
+          subtitle: 'مناسب خطوط بسته‌بندی عمودی و افقی پرسرعت',
+          description:
+            'تولید شده با ضریب اصطکاک کنترل‌شده (COF) جهت حرکت روان روی یقه دستگاه‌های بسته‌بندی.',
+          films: ['BOPP', 'CPP', 'PEARL BOPP'],
+        },
+        {
+          id: 'laminate',
+          specCode: 'SPEC // 04',
+          title: 'لفاف‌های با مانعیت بالا (High-Barrier Laminates)',
+          shortLabel: 'لفاف‌های با مانعیت بالا',
+          subtitle: 'مناسب محصولات حساس به اکسیژن، رطوبت و اشعه UV',
+          description:
+            'ساختارهای چندلایه دارای فویل آلومینیوم یا فیلم‌های متالایز برای حداکثر ماندگاری.',
+          films: ['PET / AL / PE', 'BOPP / MET-PET / PE'],
+        },
+      ],
+    },
+    products: {
+      eyebrow: 'PRODUCT CATALOG // کاتالوگ محصولات',
+      title: 'محصولات و ساختارهای مهندسی بسته‌بندی',
+      subtitle:
+        'انتخاب و بررسی مشخصات فنی پاکت‌ها، لیبل‌های شرینک اسلیو، رول‌های FFS و لفاف‌های چندلایه با مانعیت بالا.',
+      viewDetailLabel: 'بررسی مشخصات و ساختار',
+      requestQuoteLabel: 'استعلام این محصول',
+      backToCatalogLabel: 'بازگشت به کاتالوگ محصولات',
+      structureLabel: 'ساختار لایه‌ها',
+      thicknessLabel: 'ضخامت کل',
+      barrierLabel: 'شاخص مانعیت (Barrier)',
+      minOrderLabel: 'حداقل تیراژ سفارش',
+      applicationsLabel: 'کاربردهای صنعتی',
+      items: [
+        {
+          slug: 'stand-up-zipper-pouch',
+          category: 'pouch',
+          categoryLabel: 'پلی‌استر (PET) و CPP',
+          specCode: 'P-01',
+          title: 'چاپ لفاف چندلایه پلی‌استر (PET) و آلومینیوم (۳۰ و ۳۵ میکرون)',
+          subtitle: 'چهارلایه یا سه‌لایه با قابلیت نصب زیپ کیپ، پرفراژ Easy-Tear و سوپاپ خروج گاز',
+          summary:
+            'طراحی‌شده برای حفظ حداکثری عطر و تردی محصول در قفسه فروشگاه با ایستایی دقیق کف کاست‌دار و چاپ روتوگراور ۷ و ۸ رنگ.',
+          image: '/images/bottles-front.png',
+          layerStructure: 'Matte BOPP 20μ + AL 7μ / MET-PET 12μ + LLDPE 80μ',
+          thickness: '۱۰۰ الی ۱۳۵ میکرون (μ)',
+          barrierSpec: 'OTR < 1.0 cc/m²·day | WVTR < 0.8 g/m²·day',
+          minOrder: '۱۰,۰۰۰ عدد پاکت اختصاصی',
+          applications: ['دانه و پودر قهوه تخصصی', 'آجیل و خشکبار صادراتی', 'چای و دمنوش‌های گیاهی', 'غذای حیوانات خانگی'],
+          specs: [
+            { label: 'نوع چاپ', value: 'روتوگراور ۸ رنگ + لاک مات مخملی یا موضعی' },
+            { label: 'نوع دوخت', value: 'کاست ایستاده (Doypack) + زیپ فشاری' },
+            { label: 'تجهیزات جانبی', value: 'سوپاپ یک‌طرفه، اسلات آویز، گوشه گرد' },
+            { label: 'استاندارد تماس غذایی', value: 'چسب Solventless گرید غذایی ISO 22000' },
+          ],
+        },
+        {
+          slug: 'three-side-seal-vacuum-pouch',
+          category: 'pouch',
+          categoryLabel: 'پلی‌استر (PET) و CPP',
+          specCode: 'P-02',
+          title: 'پاکت سه‌طرف دوخت وکیوم و پاستوریزه',
+          subtitle: 'مقاوم در برابر خلأ، انجماد و دمای پاستوریزاسیون تا ۹۵ درجه سانتی‌گراد',
+          summary:
+            'ساختار PA/PE و PET/PA/PE با شفافیت یا چاپ معکوس جهت بسته‌بندی فرآورده‌های پروتئینی، ترشیجات و مواد غذایی آماده.',
+          image: '/images/rolls-front.png',
+          layerStructure: 'PET 12μ + Nylon (BOPA) 15μ + Cast PP / LLDPE 70μ',
+          thickness: '۹۰ الی ۱۲۰ میکرون (μ)',
+          barrierSpec: 'OTR < 18 cc/m²·day | مقاومت حرارتی تا ۱۲۱°C (در مدل ریتورت)',
+          minOrder: '۱۵,۰۰۰ عدد یا ۳۰۰ کیلوگرم',
+          applications: ['فرآورده‌های پروتئینی و سوسیس', 'زیتون و ترشیجات صنعتی', 'پنیر و لبنیات وکیوم', 'سبزیجات منجمد'],
+          specs: [
+            { label: 'مقاومت سوراخ‌شدگی', value: 'تقویت‌شده با لایه پلی‌آمید (BOPA)' },
+            { label: 'استحکام دوخت', value: 'بیش از ۴۵ نیوتن بر ۱۵ میلی‌متر' },
+            { label: 'شفافیت', value: 'امکان تولید تمام شفاف یا چاپ معکوس' },
+            { label: 'کنترل کیفیت', value: 'تست نشتی در محفظه خلأ' },
+          ],
+        },
+        {
+          slug: 'shrink-sleeve-pvc-360',
+          category: 'sleeve',
+          categoryLabel: 'لیبل شرینک اسلیو',
+          specCode: 'S-01',
+          title: 'لیبل شرینک اسلیو PVC ۷۰ درصد شرینک',
+          subtitle: 'پوشش کامل بدنه و درب بطری با پرفراژ آسان‌بازشو (Tamper-Evident)',
+          summary:
+            'چاپ معکوس روتوگراور با مرکب‌های مقاوم در برابر رطوبت و سایش، درزگیری لیزری یکنواخت و جمع‌شوندگی عرضی ۵۲ تا ۶۰ درصد.',
+          image: '/images/product-pvc.png',
+          layerStructure: 'PVC Cast Shrink Film (TD Shrink 55-60%)',
+          thickness: '۳۰، ۳۵ الی ۵۰ میکرون (μ)',
+          barrierSpec: 'مقاومت کامل در برابر بخار آب و زنجیره سرد ۴°C',
+          minOrder: '۳۰۰ کیلوگرم رول یا ۵۰,۰۰۰ عدد شیت/برش',
+          applications: ['بطری‌های دوغ، شیر و آبمیوه', 'نوشابه‌های گازدار و انرژی‌زا', 'بطری‌های سس و سرکه', 'پلمپ درب ظروف دارویی'],
+          specs: [
+            { label: 'ضریب جمع‌شوندگی', value: '۵۵٪ تا ۶۰٪ در جهت عرضی (TD)' },
+            { label: 'پرفراژ', value: 'پرفراژ عمودی و افقی درب بطری' },
+            { label: 'جبران اعوجاج', value: 'Pre-Distortion مهندسی پیش‌ازچاپ' },
+            { label: 'نوع تحویل', value: 'رول پیوسته برای اسلیور اتوماتیک' },
+          ],
+        },
+        {
+          slug: 'shrink-sleeve-petg-high-contour',
+          category: 'sleeve',
+          categoryLabel: 'لیبل شرینک اسلیو',
+          specCode: 'S-02',
+          title: 'لیبل شرینک اسلیو PETG با انحنای بالا',
+          subtitle: 'جمع‌شوندگی تا ۷۸٪ برای بطری‌های با فرم‌های خاص و کمر باریک',
+          summary:
+            'فیلم PETG دوستدار محیط زیست و قابل بازیافت با شفافیت کریستالی و تطابق کامل روی ظروف آرایشی، بهداشتی و نوشیدنی‌های لوکس.',
+          image: '/images/product-opp.png',
+          layerStructure: 'High-Shrink PETG Film (TD Shrink up to 78%)',
+          thickness: '۴۵ الی ۵۰ میکرون (μ)',
+          barrierSpec: 'مقاومت شیمیایی بالا در برابر الکل و مواد شوینده',
+          minOrder: '۴۰۰ کیلوگرم',
+          applications: ['بطری‌های شامپو و آرایشی', 'ظروف شوینده با دسته و انحنا', 'بطری‌های شیشه‌ای نوشیدنی'],
+          specs: [
+            { label: 'نرخ شرینک', value: 'تا ۷۸٪ عرضی با حداقل جمع‌شدگی طولی' },
+            { label: 'براقیت سطح', value: 'شفافیت بالا + قابلیت متالیک سرد' },
+            { label: 'درزگیری', value: 'حلالی دقیق بدون موج یا بازشدگی در تونل بخار' },
+            { label: 'قابلیت بازیافت', value: 'سازگار با گرید بازیافت بطری PET' },
+          ],
+        },
+        {
+          slug: 'ffs-snack-metallized-roll',
+          category: 'roll',
+          categoryLabel: 'رول‌های FFS',
+          specCode: 'R-01',
+          title: 'رول بسته‌بندی اتوماتیک اسنک و چیپس (FFS)',
+          subtitle: 'حرکت روان روی یقه دستگاه‌های VFFS با ضریب اصطکاک کنترل‌شده',
+          summary:
+            'لفاف دولایه یا سه‌لایه متالایز مخصوص خطوط پرسرعت چیپس، پفک، بیسکویت و غلات صبحانه با دوخت حرارتی سریع.',
+          image: '/images/rolls-front.png',
+          layerStructure: 'BOPP 20μ + MET-BOPP 20μ / MET-PET 12μ + CPP 25μ',
+          thickness: '۴۰ الی ۶۵ میکرون (μ)',
+          barrierSpec: 'OTR < 1.5 cc/m²·day | ممانعت ۹۹.۸٪ از نور UV',
+          minOrder: '۴۰۰ کیلوگرم',
+          applications: ['چیپس سیب‌زمینی و اسنک‌های حجیم', 'بیسکویت، ویفر و کیک', 'ماکارونی و حبوبات'],
+          specs: [
+            { label: 'ضریب اصطکاک (COF)', value: '۰.۱۸ الی ۰.۲۵ کالیبره‌شده' },
+            { label: 'سرعت خط سازگار', value: 'تا ۱۲۰ بسته در دقیقه' },
+            { label: 'قطر بوبین', value: '۷۶ میلی‌متر یا ۱۵۲ میلی‌متر' },
+            { label: 'کنترل فوتوسل', value: 'چاپ علامت چشمی با کنتراست دقیق' },
+          ],
+        },
+        {
+          slug: 'ffs-pearlized-cold-seal-roll',
+          category: 'roll',
+          categoryLabel: 'رول‌های FFS',
+          specCode: 'R-02',
+          title: 'رول صدفی چسب‌سرد (Cold-Seal) بستنی و شکلات',
+          subtitle: 'بسته‌بندی بدون نیاز به حرارت جهت جلوگیری از ذوب شدن محصول',
+          summary:
+            'تولیدشده روی فیلم BOPP صدفی حباب‌دار با پوشش رجیستر چسب سرد لاتکس/آکریلیک و لاک رهایی‌دهنده (Release Lacquer).',
+          image: '/images/product-opp.png',
+          layerStructure: 'Pearlized BOPP 35μ + Pattern Cold-Seal Coating',
+          thickness: '۳۵ الی ۴۵ میکرون (μ)',
+          barrierSpec: 'چسبندگی آنی در دمای محیط و پایداری در ۱۸- درجه سانتی‌گراد',
+          minOrder: '۵۰۰ کیلوگرم',
+          applications: ['بستنی‌های چوبی و لیوانی', 'شکلات و تافی‌های حساس به حرارت', 'ویفرهای روکش‌دار'],
+          specs: [
+            { label: 'دمای دوخت', value: 'فشاری در دمای محیط (بدون المنت حرارتی)' },
+            { label: 'سرعت خط', value: 'تا ۳۰۰ بسته در دقیقه (Flow-Pack)' },
+            { label: 'رجیستر چسب', value: 'اعمال موضعی دقیق روی نواحی دوخت' },
+            { label: 'بهداشت', value: 'عاری از بوی نامطبوع و ایمن برای مواد غذایی' },
+          ],
+        },
+        {
+          slug: 'high-barrier-alu-laminate',
+          category: 'laminate',
+          categoryLabel: 'لفاف‌های با مانعیت بالا',
+          specCode: 'L-01',
+          title: 'لفاف چهارلایه فویل آلومینیوم (High-Barrier Foil)',
+          subtitle: 'حداکثر سد نفوذپذیری اکسیژن و رطوبت برای صنایع دارویی و پودرها',
+          summary:
+            'ترکیب فویل آلومینیوم خالص با لایه‌های پلی‌استر و پلی‌اتیلن جهت بسته‌بندی ساشه‌های دارویی، پودرهای فوری و مکمل‌های ورزشی.',
+          image: '/images/bottles-front.png',
+          layerStructure: 'PET 12μ + PE 15μ + AL Foil 9μ + LLDPE 50μ',
+          thickness: '۸۵ الی ۱۱۵ میکرون (μ)',
+          barrierSpec: 'OTR ≈ 0.00 cc/m²·day | WVTR ≈ 0.00 g/m²·day',
+          minOrder: '۴۰۰ کیلوگرم',
+          applications: ['ساشه‌های دارویی و مکمل‌ها', 'پودر کاپوچینو و نسکافه ۳ در ۱', 'ادویه‌جات و عصاره‌های غذایی'],
+          specs: [
+            { label: 'ضخامت فویل', value: '۷ تا ۹ میکرون بدون پین‌هول' },
+            { label: 'کیورینگ', value: '۴۸ ساعت پخت در اتاق کنترل دما' },
+            { label: 'مقاومت اسیدی', value: 'قابل ارائه با لایه EAA یا Surlyn' },
+            { label: 'تاییدیه', value: 'منطبق با GMP و ISO 22000' },
+          ],
+        },
+        {
+          slug: 'high-barrier-detergent-laminate',
+          category: 'laminate',
+          categoryLabel: 'لفاف‌های با مانعیت بالا',
+          specCode: 'L-02',
+          title: 'لفاف مقاوم شیمیایی شوینده و کپسول لباسشویی',
+          subtitle: 'مقاومت بالا در برابر مواد قلیایی، اسانس‌ها و فشار سقوط',
+          summary:
+            'ساختار تقویت‌شده PET/PE و BOPP/PE با ضخامت دوخت بالا برای بسته‌بندی پودرهای ماشین لباسشویی و محصولات بهداشتی سنگین.',
+          image: '/images/bottles-front.png',
+          layerStructure: 'PET 12μ + High-Tensile Co-Ex PE 90μ',
+          thickness: '۱۰۰ الی ۱۳۰ میکرون (μ)',
+          barrierSpec: 'مقاوم در برابر مهاجرت اسانس و پارگی در حمل‌ونقل',
+          minOrder: '۵۰۰ کیلوگرم',
+          applications: ['پودر و ژل ماشین لباسشویی', 'قرص ماشین ظرفشویی', 'کود و سموم کشاورزی گرانوله'],
+          specs: [
+            { label: 'استحکام کششی', value: 'تحمل بار تا ۵ کیلوگرم در سقوط آزمایشگاهی' },
+            { label: 'مقاومت مرکب', value: 'چاپ معکوس محافظت‌شده بین دو لایه فیلم' },
+            { label: 'ضد الکتریسیته ساکن', value: 'آنتی‌استاتیک برای جلوگیری از چسبیدن پودر به دوخت' },
+            { label: 'عرض رول', value: 'تا ۱۳۰۰ میلی‌متر با دقت برش ۰.۵± میلی‌متر' },
+          ],
+        },
+      ],
+    },
+    brands: {
+      eyebrow: 'TRUSTED BY // همکاران صنعتی',
+      title: 'برندهایی که به کیفیت چاپ ما اعتماد کرده‌اند',
+      subtitle:
+        'همکاری مستمر با بیش از ۲۴۰ واحد تولیدی در حوزه‌های صنایع غذایی، نوشیدنی، لبنیات، دارویی و شوینده.',
+      list: [
+        { name: 'CASPIAN FOODS', sector: 'صنایع غذایی و اسنک' },
+        { name: 'ALBORZ DAIRY', sector: 'فرآورده‌های لبنی' },
+        { name: 'AROMA ROASTERY', sector: 'قهوه و نوشیدنی گرم' },
+        { name: 'PAKSHIMI', sector: 'شوینده و بهداشتی' },
+        { name: 'SEPID ICE', sector: 'بستنی و منجمدات' },
+        { name: 'KAVIR SNACK', sector: 'خشکبار و غلات' },
+        { name: 'NOVIN PHARMA', sector: 'مکمل و دارویی' },
+        { name: 'ZAGROS BEVERAGE', sector: 'نوشیدنی‌های سرد' },
+      ],
+    },
+    blog: {
+      eyebrow: 'JOURNAL // دانشنامه چاپ و بسته‌بندی',
+      title: 'مقالات تخصصی مهندسی چاپ و فیلم‌های پلیمری',
+      subtitle:
+        'بررسی فنی تکنولوژی‌های چاپ، انتخاب ساختار فیلم و استانداردهای روز صنعت بسته‌بندی انعطاف‌پذیر.',
+      readMore: 'مطالعه مقاله کامل',
+      allCategoriesLabel: 'همه مقالات',
+      searchPlaceholder: 'جستجو در مقالات (مثلاً: روتوگراور، لمینت، شرینک)...',
+      emptySearch: 'مقاله‌ای با این عبارت یافت نشد. لطفاً عبارت دیگری جستجو کنید یا فیلتر را بازنشانی نمایید.',
+      items: [
+        {
+          id: 'blog-1',
+          category: 'مهندسی مواد و لمینت',
+          date: '۱۸ آبان ۱۴۰۵',
+          readTime: '۶ دقیقه مطالعه',
+          title: 'مقایسه لمینت بدون حلال (Solventless) و حلالی در بسته‌بندی مواد غذایی',
+          excerpt:
+            'بررسی تفاوت‌های ساختاری، ایمنی بهداشتی، سرعت کیورینگ و کاربرد هر روش در تولید لفاف‌های چندلایه غذایی.',
+          content:
+            'در صنعت بسته‌بندی انعطاف‌پذیر مدرن، انتخاب سیستم لمینت مناسب نقش تعیین‌کننده‌ای در ایمنی محصول و هزینه تمام‌شده دارد. لمینت بدون حلال (Solventless) به دلیل حذف کامل ترکیبات آلی فرار (VOC)، ایمنی بسیار بالایی برای تماس غیرمستقیم با مواد غذایی فراهم می‌کند و مصرف انرژی خشک‌کن را به صفر می‌رساند. در مقابل، برای ساختارهای بسیار حساس نظیر بسته‌بندی‌های استریل یا محصولات اسیدی با فویل آلومینیوم، لمینت حلالی همچنان بالاترین مقاومت شیمیایی و حرارتی را ارائه می‌دهد.',
+          image: '/images/blog-solventless.jpg',
+          featured: true,
+        },
+        {
+          id: 'blog-2',
+          category: 'تکنولوژی چاپ',
+          date: '۰۴ آبان ۱۴۰۵',
+          readTime: '۴ دقیقه مطالعه',
+          title: 'چرا چاپ روتوگراور انتخاب اول تیراژهای بالا در صنعت بسته‌بندی است؟',
+          excerpt:
+            'تحلیل دوام سیلندرهای حکاکی‌شده، یکنواختی انتقال مرکب و دقت بازتولید ترام‌های ظریف در چاپ گراور.',
+          content:
+            'چاپ روتوگراور به دلیل انتقال مستقیم مرکب از سلول‌های حکاکی‌شده روی سیلندر فولادی به سطح فیلم، قادر است تراکم رنگ یکنواختی را از اولین متر تا آخرین متر یک سفارش چندصدهزار متری حفظ کند. علاوه بر این، امکان استفاده هم‌زمان از رنگ‌های پنتون، لاک‌های مات موضعی و مرکب‌های متالیک، این روش را به استاندارد طلایی برندهای بزرگ تبدیل کرده است.',
+          image: '/images/blog-rotogravure.jpg',
+        },
+        {
+          id: 'blog-3',
+          category: 'شرینک اسلیو',
+          date: '۲۲ مهر ۱۴۰۵',
+          readTime: '۵ دقیقه مطالعه',
+          title: 'نکات کلیدی طراحی گرافیک برای لیبل‌های شرینک اسلیو بدون اعوجاج',
+          excerpt:
+            'چگونه میزان جمع‌شوندگی فیلم PVC و PETG را پیش از چاپ در طراحی قالب بطری محاسبه کنیم؟',
+          content:
+            'هنگامی که یک لیبل شرینک اسلیو وارد تونل بخار یا هوای گرم می‌شود، در نقاط دارای انحنای بیشتر بطری جمع‌شوندگی بیشتری رخ می‌دهد. جبران‌سازی (Pre-distortion) گرافیک در مرحله پیش‌ازچاپ تضمین می‌کند که لوگو، بارکد و تایپوگرافی پس از شرینک کاملاً متناسب و بدون کشیدگی دیده شوند.',
+          image: '/images/blog-shrink.jpg',
+        },
+        {
+          id: 'blog-4',
+          category: 'مهندسی مواد و لمینت',
+          date: '۱۰ مهر ۱۴۰۵',
+          readTime: '۵ دقیقه مطالعه',
+          title: 'نقش ضریب اصطکاک (COF) در افزایش راندمان دستگاه‌های بسته‌بندی پرسرعت',
+          excerpt:
+            'چگونه تنظیم نادرست COF باعث چروک شدن فیلم یا گیر کردن رول روی یقه دستگاه‌های VFFS می‌شود؟',
+          content:
+            'ضریب اصطکاک بین سطح داخلی لفاف و یقه فلزی دستگاه بسته‌بندی باید در بازه ۰.۱۸ تا ۰.۲۵ کالیبره شود. در آزمایشگاه کنترل کیفیت آذین چاپ البرز، تمام رول‌های تولیدی پیش از ارسال تحت تست COF دینامیک و استاتیک قرار می‌گیرند تا خطوط بسته‌بندی مشتری بدون توقف کار کنند.',
+          image: '/images/rolls-front.png',
+        },
+      ],
+    },
+    certificates: {
+      eyebrow: 'CERTIFICATIONS // گواهینامه‌ها و استانداردها',
+      title: 'تضمین کیفیت و انطباق با استانداردهای بین‌المللی',
+      subtitle:
+        'نظام مدیریت کیفیت و ایمنی بهداشتی در تمامی مراحل تأمین مواد اولیه، چاپ، لمینت و انبارش.',
+      note: '* اطلاعات گواهینامه‌ها جهت نمایش ساختار طراحی درج شده و نسخه‌های معتبر در بازدید کارخانه قابل ارائه است.',
+      items: [
+        {
+          code: 'ISO 9001:2015',
+          title: 'سیستم مدیریت کیفیت',
+          issuer: 'کنترل فرآیندهای تولید و رضایت مشتری',
+          status: 'گواهی معتبر',
+          scope: 'شامل پیش‌ازچاپ، چاپ روتوگراور، لمینت و برش رول‌های پلیمری',
+        },
+        {
+          code: 'ISO 22000:2018',
+          title: 'مدیریت ایمنی مواد غذایی',
+          issuer: 'استاندارد بهداشتی بسته‌بندی صنایع غذایی',
+          status: 'گواهی معتبر',
+          scope: 'رعایت زنجیره بهداشتی مواد اولیه، مرکب و چسب‌های تماس غذایی',
+        },
+        {
+          code: 'HACCP',
+          title: 'تحلیل خطر و نقاط کنترل بحرانی',
+          issuer: 'پایش بهداشتی خطوط چاپ و لمینت',
+          status: 'انطباق کامل',
+          scope: 'پایش مداوم حلال باقیمانده، دما و رطوبت سالن‌های تولید',
+        },
+        {
+          code: 'GMP',
+          title: 'اصول بهینه‌سازی تولید',
+          issuer: 'استاندارد محیطی و نظافت سالن‌های تولید',
+          status: 'انطباق کامل',
+          scope: 'فشار مثبت سالن، کنترل حشرات، ردیابی بچ تولید (Traceability)',
+        },
+      ],
+      auditEyebrow: 'AUDIT SCOPE // دامنه ممیزی و انطباق',
+      auditTitle: 'پروتکل‌های کنترل و ممیزی سالانه کارخانه',
+      auditItems: [
+        {
+          title: 'ردیابی کامل بچ‌های مواد اولیه (Full Lot Traceability)',
+          detail: 'تمامی رول‌های فیلم، مرکب و چسب با کد بچ منحصربه‌فرد از زمان ورود تا تحویل پاکت یا رول نهایی ثبت می‌شوند.',
+        },
+        {
+          title: 'تست آزمایشگاهی حلال باقیمانده (Residual Solvent GC Test)',
+          detail: 'پایش منظم میزان حلال باقیمانده در ساختارهای لمینت حلالی مطابق با حدود مجاز استانداردهای غذایی اروپا و ایران.',
+        },
+        {
+          title: 'کالیبراسیون سالانه اسپکتروفتومتر و تجهیزات تست',
+          detail: 'تطبیق دلتا-ای (ΔE < 1.5) رنگ‌ها و کالیبراسیون دوره‌ای دستگاه‌های تست کشش، دوخت و ضخامت‌سنج.',
+        },
+      ],
+      milestonesEyebrow: 'MILESTONES // افتخارات و دستاوردها',
+      milestonesTitle: 'مسیر رشد و استانداردسازی آذین چاپ البرز',
+      milestones: [
+        { year: '۱۳۸۳', title: 'تأسیس شرکت صنایع بسته‌بندی آذین چاپ البرز', desc: 'تأسیس کامل‌ترین مجموعه تخصصی تولید فیلم PVC شرینک با عرض ۱۰۵۰ میلی‌متر (به‌عنوان تنها تولیدکننده در ایران).' },
+        { year: '۱۳۹۰', title: 'راه‌اندازی خط کامل سیلندرسازی اروپایی', desc: 'تجهیز کارخانه به ماشین‌آلات حکاکی سیلندر و کاهش حداقل ۲۰٪ هزینه تمام‌شده سیلندر برای مشتریان.' },
+        { year: '۱۳۹۷', title: 'توسعه خطوط چاپ روتوگراور ۷ و ۸ رنگ و لمینیت', desc: 'گسترش چاپ و لمینیت چندلایه فیلم‌های BOPP، CPP، PET، PE، کاغذ و فویل آلومینیوم.' },
+        { year: '۱۴۰۵', title: 'برنده تندیس‌های زرین و شریک برندهای پیشرو', desc: 'انتخاب به‌عنوان برترین چاپخانه در جشنواره‌های صنعت چاپ ایران و همکاری با برندهای تبرک، کاله، پگاه، اویلا، فامیلا و...' },
+      ],
+    },
+    faq: {
+      eyebrow: 'FAQ // پرسش‌های متداول',
+      title: 'پاسخ به سوالات رایج مشتریان و مدیران خرید',
+      subtitle:
+        'اطلاعات کاربردی درباره حداقل تیراژ سفارش، ساخت سیلندر، زمان تحویل و نحوه ارسال فایل‌های طراحی.',
+      supportTitle: 'سوال فنی دیگری دارید؟',
+      supportText:
+        'تیم پیش‌ازچاپ و مهندسی فروش ما آماده بررسی فایل طراحی یا نمونه بسته‌بندی فعلی شما هستند.',
+      supportCta: 'گفت‌وگو با کارشناس فنی',
+      items: [
+        {
+          q: 'حداقل تیراژ سفارش برای چاپ روتوگراور و پاکت‌سازی چقدر است؟',
+          a: 'حداقل تیراژ بسته به عرض رول، تعداد رنگ و ساختار فیلم معمولاً از ۳۰۰ تا ۵۰۰ کیلوگرم برای رول‌های چاپی و حدود ۱۰,۰۰۰ عدد برای پاکت‌های اختصاصی آغاز می‌شود.',
+        },
+        {
+          q: 'آیا امکان ارسال نمونه فیزیکی ساختار فیلم قبل از تولید انبوه وجود دارد؟',
+          a: 'بله، پکیج نمونه فیلم‌ها، پاکت‌های لمینت شده و لیبل‌های شرینک تولیدی کارخانه جهت تست روی دستگاه بسته‌بندی شما ارسال می‌گردد.',
+        },
+        {
+          q: 'مدت زمان ساخت سیلندرهای روتوگراور و تحویل اولین پارت چقدر است؟',
+          a: 'پس از تایید نهایی طرح و پروف رنگ، ساخت سیلندرها حدود ۵ روز کاری و فرآیند چاپ، لمینت، کیورینگ و برش بین ۷ تا ۱۰ روز کاری زمان می‌برد.',
+        },
+        {
+          q: 'فایل‌های طراحی گرافیک را با چه فرمتی باید ارسال کنیم؟',
+          a: 'فایل‌های لایه‌باز برداری (Adobe Illustrator یا PDF/X-4) همراه با فونت‌های Convert شده، کدهای رنگ Pantone یا CMYK و نقشه دقیق فوتوسل و برش.',
+        },
+      ],
+    },
+    about: {
+      eyebrow: 'ABOUT COMPANY // درباره شرکت',
+      title: 'درباره مجتمع چاپ و بسته‌بندی آذین چاپ البرز',
+      subtitle:
+        'بیش از ۱۸ سال تجربه تخصصی در مهندسی چاپ و تولید لفاف‌های بسته‌بندی انعطاف‌پذیر در شهرک صنعتی کاسپین قزوین.',
+      storyEyebrow: 'OUR STORY // پیشینه و زیرساخت صنعتی',
+      storyTitle: 'پیشینه و افتخارات شرکت صنایع بسته‌بندی آذین چاپ البرز (تأسیس ۱۳۸۳)',
+      storyParagraphs: [
+        'شرکت صنایع بسته‌بندی آذین چاپ البرز در سال ۱۳۸۳ با هدف برآورده نمودن نیاز کشور به فیلم PVC شرینک، لیبل‌های PVC و PET شرینک (اسلیو)، لیبل‌های رول BOPP، درپوش انواع ظروف (کپ‌سیل) و چاپ انواع فیلم‌های BOPP، PET، PE، PP، PVC و فویل آلومینیوم تأسیس گردید.',
+        'این مجموعه به‌عنوان تنها تولیدکننده فیلم خام PVC شرینک با عرض ۱۰۵۰ میلی‌متر در ایران و با بهره‌مندی از ماشین‌آلات چاپ روتوگراور ۷ و ۸ رنگ، خط کامل سیلندرسازی اروپایی و واحد گرافیک تخصصی، توانسته در جشنواره‌های صنعت چاپ ایران به‌عنوان برترین چاپخانه انتخاب و برنده تندیس‌های زرین شود. برندهای معتبری همچون تبرک، کاله، میهن، پگاه، زرین غزال (دایتی)، کشت و صنعت کوروش، اویلا، فامیلا، سمیرا، بینالود، بیدستان، می‌ماس، اتکا، مجید، پرژک و معجزه از مشتریان این مجموعه هستند.',
+      ],
+      facilityImage: '/images/facility-drupa.jpg',
+      stats: [
+        { value: 'تاسیس ۱۳۸۳', label: 'بیش از ۲۲ سال سابقه تخصصی چاپ و بسته‌بندی' },
+        { value: '۱۰۵۰ mm', label: 'تنها تولیدکننده فیلم PVC شرینک ۱۰۵۰ میلی‌متر در ایران' },
+        { value: '۲۰٪ کاهش', label: 'صرفه‌جویی در هزینه سیلندرسازی اختصاصی' },
+        { value: 'تندیس زرین', label: 'برترین چاپخانه جشنواره صنعت چاپ ایران' },
+      ],
+      missionEyebrow: 'MISSION & VISION // ماموریت و چشم‌انداز',
+      missionTitle: 'تعهد به کیفیت، ماندگاری و بهره‌وری خطوط بسته‌بندی',
+      missionCards: [
+        {
+          title: 'ماموریت سازمانی (Mission)',
+          description:
+            'ارائه راهکارهای مهندسی‌شده چاپ و بسته‌بندی انعطاف‌پذیر که علاوه بر حفاظت حداکثری از کیفیت محصول، زیبایی بصری برند را در قفسه فروشگاه متمایز کند.',
+        },
+        {
+          title: 'چشم‌انداز (Vision)',
+          description:
+            'تبدیل شدن به مرجع نخست تولید لفاف‌های چندلایه با مانعیت بالا و پاکت‌های صادراتی در منطقه با تکیه بر فناوری‌های سبز و لمینت بدون حلال.',
+        },
+      ],
+      valuesEyebrow: 'CORE VALUES // ارزش‌های محوری',
+      valuesTitle: 'اصول حرفه‌ای در همکاری با برندها',
+      values: [
+        {
+          num: '۰۱',
+          title: 'دقت مهندسی و ثبات رنگ',
+          description: 'حفظ یکنواختی رنگ در تمامی تیراژها و سفارش‌های تکراری با اسپکتروفتومتر دیجیتال.',
+        },
+        {
+          num: '۰۲',
+          title: 'ایمنی و بهداشت بی‌قیدوشرط',
+          description: 'استفاده انحصاری از مرکب‌ها، چسب‌ها و فیلم‌های گرید غذایی دارای تاییدیه معتبر.',
+        },
+        {
+          num: '۰۳',
+          title: 'پشتیبانی فنی پیش از تولید',
+          description: 'مشاوره رایگان مهندسی ساختار فیلم برای کاهش ضایعات و بهینه‌سازی هزینه بسته‌بندی.',
+        },
+      ],
+    },
+    capabilities: {
+      eyebrow: 'CAPABILITIES & MACHINERY // توانمندی‌ها و ماشین‌آلات',
+      title: 'توانمندی‌های تولیدی و ناوگان ماشین‌آلات',
+      subtitle:
+        'آشنایی با خطوط چاپ روتوگراور ۷ و ۸ رنگ و خط کامل سیلندرسازی، واحد لمینت بدون حلال و حلالی، تولید شرینک اسلیو، برش و پاکت‌سازی و آزمایشگاه کنترل کیفیت.',
+      allLinesLabel: 'همه خطوط تولید',
+      lines: [
+        {
+          id: 'roto-10',
+          code: 'LINE // 01',
+          category: 'چاپ',
+          title: 'خط چاپ روتوگراور ۷ و ۸ رنگ تمام‌اتوماتیک',
+          subtitle: 'دقت رجیستر اتوماتیک و دوربین بازرسی آنلاین (Web Video)',
+          description:
+            'مناسب چاپ روی فیلم‌های BOPP، PET، PVC، سلفون و فویل آلومینیوم با سرعت بالا و خشک‌کن‌های دوگانه کنترل‌شده.',
+          specs: [
+            { label: 'حداکثر عرض چاپ', value: '۱۳۰۰ میلی‌متر' },
+            { label: 'سرعت خط تولید', value: 'تا ۳۰۰ متر بر دقیقه' },
+            { label: 'ایستگاه رنگ', value: '۷ و ۸ رنگ + چاپ پشت و رو هم‌زمان' },
+            { label: 'تست رنگ', value: 'اسپکتروفتومتر X-Rite (ΔE < 1.5)' },
+          ],
+        },
+        {
+          id: 'flexo-8',
+          code: 'LINE // 02',
+          category: 'چاپ',
+          title: 'چاپ روتوگراور ۸ رنگ ویژه فیلم‌های رول',
+          subtitle: 'ایده‌آل برای فیلم‌های کشسان پلی‌اتیلن و تیراژهای چابک',
+          description:
+            'چاپ باکیفیت روی فیلم‌های LDPE، LLDPE و شرینک با ثبات ابعادی بالا و هزینه پیش‌ازچاپ اقتصادی.',
+          specs: [
+            { label: 'تعداد رنگ', value: '۸ رنگ مرکزی' },
+            { label: 'عرض کار', value: '۱۲۰۰ میلی‌متر' },
+            { label: 'گستره فیلم', value: '۲۰ تا ۱۵۰ میکرون PE / BOPP' },
+            { label: 'تکرار چاپ', value: '۳۵۰ تا ۹۰۰ میلی‌متر' },
+          ],
+        },
+        {
+          id: 'lam-solventless',
+          code: 'LINE // 03',
+          category: 'لمینت',
+          title: 'واحد لمینت بدون حلال (Solventless) و حلالی',
+          subtitle: 'ترکیب ۲ تا ۴ لایه فیلم با اتاق کیورینگ کنترل‌شده',
+          description:
+            'چسبندگی یکنواخت بدون حباب و حذف ترکیبات آلی فرار (VOC) در خطوط لمینت بدون حلال جهت ایمنی کامل مواد غذایی.',
+          specs: [
+            { label: 'عرض لمینت', value: 'تا ۱۳۰۰ میلی‌متر' },
+            { label: 'انواع لایه‌ها', value: 'BOPP / PET / AL / MET-PET / PE / CPP' },
+            { label: 'کیورینگ', value: 'اتاق پخت ۴۸ ساعته با پایش دما' },
+            { label: 'چسب', value: 'دو جزئی پلی‌اورتان گرید غذایی' },
+          ],
+        },
+        {
+          id: 'sleeve-unit',
+          code: 'LINE // 04',
+          category: 'شرینک اسلیو',
+          title: 'خط درزگیری لیزری و پرفراژ شرینک اسلیو',
+          subtitle: 'تبدیل رول چاپی PVC و PETG به لیبل اسلیو آماده نصب',
+          description:
+            'مجهز به سنسور کنترل درز و پرفراژ عمودی و افقی با دقت زیر ۰.۳ میلی‌متر برای دستگاه‌های اسلیور پرسرعت.',
+          specs: [
+            { label: 'محدوده لی‌فلت (Layflat)', value: '۳۰ تا ۲۸۰ میلی‌متر' },
+            { label: 'سرعت درزگیری', value: 'تا ۴۰۰ متر بر دقیقه' },
+            { label: 'پرفراژ', value: 'آسان‌بازشو درب بطری + تمام‌طول' },
+            { label: 'تست کنترل', value: 'تونل بخار آزمایشگاهی برای هر بچ' },
+          ],
+        },
+        {
+          id: 'slit-pouch',
+          code: 'LINE // 05',
+          category: 'برش و پاکت‌سازی',
+          title: 'واحد اسلیتر پرسرعت و پاکت‌سازی چندکاره',
+          subtitle: 'چاپ و لمینیت لفاف‌های ۳۰ و ۳۵ میکرون و برش رول‌های اتوماتیک',
+          description:
+            'برش دقیق رول‌های مادر به بوبین‌های آماده بسته‌بندی و تبدیل مستقیم به انواع پاکت‌های فروشگاهی و صنعتی.',
+          specs: [
+            { label: 'دقت عرض برش', value: '۰.۵± میلی‌متر با کنترل تنش دیجیتال' },
+            { label: 'انواع پاکت', value: 'Doypack / Box Pouch / 3-Side / Center Seal' },
+            { label: 'آپشن‌ها', value: 'زیپ، اسلایدر، سوپاپ قهوه، پانچ یورو' },
+            { label: 'تست نهایی', value: 'تست فشار و نشتی پاکت' },
+          ],
+        },
+      ],
+      qcEyebrow: 'QC LABORATORY // آزمایشگاه کنترل کیفیت',
+      qcTitle: 'پایش آزمایشگاهی در تمامی مراحل تولید',
+      qcSubtitle:
+        'هیچ محموله‌ای بدون تایید برگه آنالیز آزمایشگاهی (COA) شامل تست‌های مکانیکی و بهداشتی از کارخانه خارج نمی‌شود.',
+      qcTests: [
+        {
+          code: 'COF-01',
+          title: 'تست ضریب اصطکاک (COF)',
+          standard: 'ASTM D1894',
+          description: 'اندازه‌گیری اصطکاک استاتیک و دینامیک سطح داخلی فیلم جهت عملکرد بی‌وقفه روی دستگاه‌های FFS.',
+        },
+        {
+          code: 'SEAL-02',
+          title: 'تست استحکام دوخت و لمینت (Seal & Bond Strength)',
+          standard: 'ASTM F88 / F904',
+          description: 'تست جداشدگی لایه‌ها (Delamination) و استحکام خط دوخت حرارتی در بارهای مختلف.',
+        },
+        {
+          code: 'TENS-03',
+          title: 'تست مقاومت کششی و پارگی (Tensile)',
+          standard: 'ASTM D882',
+          description: 'سنجش مقاومت طولی و عرضی فیلم در برابر کشش خطوط پرسرعت و ضربه سقوط.',
+        },
+        {
+          code: 'COLOR-04',
+          title: 'اسپکتروفتومتر و تطبیق رنگ دیجیتال',
+          standard: 'CIELAB ΔE < 1.5',
+          description: 'کنترل دقیق شید رنگ پنتون و CMYK در ابتدای چاپ، میانه تولید و سفارش‌های تکراری.',
+        },
+      ],
+    },
+    modal: {
+      close: 'بستن پنجره',
+    },
+  },
+  en: {
+    brandName: 'Azin Chap Alborz',
+    brandSub: 'Flexible Packaging & Rotogravure Printing',
+    quoteCta: 'Quick Quote',
+    hero: {
+      eyebrow: 'AZIN CHAP ALBORZ // CASPIAN INDUSTRIAL PARK',
+      title: 'Precision Flexible Packaging & Commercial Printing for Leading Brands',
+      subtitle:
+        '1050mm PVC shrink film production, 7 & 8 color rotogravure printing, 70% shrink sleeve labels, and multi-layer OPP/PET/CPP laminates engineered to food-grade standards.',
+      primaryCta: 'Request a Quote',
+      secondaryCta: 'Explore Projects',
+      image: '/images/hero.jpg',
+      metrics: [
+        { value: 'Est. 2004', label: '22+ Years of Industrial Print & Packaging Expertise' },
+        { value: '1050 mm', label: 'Iran’s Sole Producer of 1050mm PVC Shrink Film' },
+        { value: '7 & 8 Color', label: 'Automated Rotogravure & In-House Cylinder Line' },
+        { value: 'Gold Trophy', label: 'Top Printing House at Iran Print Industry Festival' },
+      ],
+    },
+    services: {
+      eyebrow: 'SERVICES // PRODUCTION UNITS',
+      title: 'End-to-End Polymer Printing & Converting',
+      subtitle:
+        'Pre-press, multi-color printing, solventless & solvent lamination, slitting, and pouch converting performed under strict in-house QC.',
+      items: [
+        {
+          id: 'rotogravure',
+          code: '01',
+          title: '7 & 8 Color Rotogravure Printing',
+          subtitle: 'Photographic clarity and color consistency at high volumes',
+          description:
+            'Equipped with automatic registration control and precision drying tunnels for BOPP, PET, PVC, and aluminum foil substrates.',
+          specs: [
+            { label: 'Color Stations', value: '7 & 8 Colors + Matte/Gloss Lacquer' },
+            { label: 'Print Width', value: 'Up to 1300 mm' },
+            { label: 'Control System', value: 'Auto-Register & Web Video Inspection' },
+            { label: 'Applications', value: 'Food, Coffee, Dairy & Home Care' },
+          ],
+        },
+        {
+          id: 'lamination',
+          code: '02',
+          title: 'Multi-Layer Lamination (Solventless & Solvent)',
+          subtitle: 'High-barrier protection against moisture, oxygen, and UV light',
+          description:
+            '2-to-4 ply film structures engineered to extend shelf life, preserve aroma, and withstand high-speed FFS lines.',
+          specs: [
+            { label: 'Technology', value: 'Solventless & Solvent-Based Lamination' },
+            { label: 'Substrates', value: 'BOPP / MET-PET / PE / Aluminum Foil' },
+            { label: 'Food Safety', value: 'Approved for direct food-contact packaging' },
+            { label: 'Bond Strength', value: 'Tensile tested in temperature-controlled curing rooms' },
+          ],
+        },
+        {
+          id: 'shrink-sleeve',
+          code: '03',
+          title: '70% Shrink Sleeve & Roll Labels',
+          subtitle: 'Full-body wrapping for contoured bottles and containers',
+          description:
+            'Precision PVC and PETG sleeves with calibrated shrinkage ratios, laser seaming, and tamper-evident perforation.',
+          specs: [
+            { label: 'Film Grade', value: 'PVC / PET / OPP / CPP' },
+            { label: 'Shrinkage Rate', value: 'Up to 78% Transverse Direction' },
+            { label: 'Finishing', value: 'Precision Seaming + Perforation' },
+            { label: 'Sectors', value: 'Beverage, Dairy, Cosmetics & Detergents' },
+          ],
+        },
+      ],
+    },
+    projects: {
+      eyebrow: 'PORTFOLIO // SELECTED CASE STUDIES',
+      title: 'Industrial Packaging Delivered Across Key Sectors',
+      subtitle:
+        'A selection of flexible packaging and print runs focused on color accuracy, lamination bond strength, and shelf impact.',
+      filterAll: 'All Projects',
+      filters: ['Food Packaging', 'Shrink Sleeve', 'Coffee & Nuts', 'Home & Personal Care'],
+      inspectLabel: 'Inspect Technical Specs',
+      clientLabel: 'Client',
+      materialLabel: 'Film Structure',
+      items: [
+        {
+          id: 'proj-1',
+          title: '3-Layer Metallized Snack & Chips Film',
+          category: 'Food Packaging',
+          client: 'Caspian Star Foods',
+          material: 'BOPP 20μ + MET-BOPP 20μ + PE',
+          image: '/images/rolls-front.png',
+          summary:
+            '9-color rotogravure print with spot matte varnish and high oxygen/UV barrier to preserve crunch and shelf freshness on high-speed VFFS lines.',
+          featured: true,
+        },
+        {
+          id: 'proj-2',
+          title: '70% Shrink Beverage Bottle Sleeve',
+          category: 'Shrink Sleeve',
+          client: 'Alborz Beverage Group',
+          material: 'PVC Shrink Film 45μ',
+          image: '/images/product-pvc.png',
+          summary:
+            'Reverse-printed scuff-resistant inks engineered for chilled supply chains with tamper-evident cap perforation.',
+        },
+        {
+          id: 'proj-3',
+          title: 'Zippered & Valved Specialty Coffee Pouch',
+          category: 'Coffee & Nuts',
+          client: 'Aroma Roastery',
+          material: 'Matte BOPP + Aluminum Foil + LLDPE',
+          image: '/images/bottles-front.png',
+          summary:
+            '4-ply structure with one-way degassing valve and soft-touch matte finish for specialty roasted coffee.',
+        },
+        {
+          id: 'proj-4',
+          title: 'Heavy-Duty Detergent & Pod Laminate',
+          category: 'Home & Personal Care',
+          client: 'Pakshoma Chemical',
+          material: 'PET 12μ + High-Barrier PE 90μ',
+          image: '/images/bottles-front.png',
+          summary:
+            'High chemical resistance against alkaline powders with reinforced heat-seal strength for heavy retail packs.',
+        },
+        {
+          id: 'proj-5',
+          title: 'Cold-Seal Ice Cream & Frozen Dairy Wrap',
+          category: 'Food Packaging',
+          client: 'Sepid Dairy',
+          material: 'Pearlized BOPP 35μ + Cold-Seal',
+          image: '/images/product-opp.png',
+          summary:
+            'Pattern-applied cold-seal adhesive enabling heat-free flow-pack sealing for frozen dairy products.',
+        },
+      ],
+    },
+    whyUs: {
+      eyebrow: 'WHY US // COMPETITIVE EDGE',
+      title: 'Why Leading Manufacturers Partner with Azin Chap Alborz',
+      subtitle:
+        'Combining European and Asian converting machinery, an in-house QC lab, and strict delivery commitments.',
+      items: [
+        {
+          num: '01',
+          title: 'Pinpoint Registration & Color Consistency',
+          description:
+            'Digital spectrophotometers and online auto-register cameras ensure identical color density across every roll.',
+        },
+        {
+          num: '02',
+          title: 'Certified Food-Grade Raw Materials',
+          description:
+            'Films, adhesives, and inks sourced exclusively from certified food-contact compliant suppliers.',
+        },
+        {
+          num: '03',
+          title: 'In-House Quality Control Laboratory',
+          description:
+            'Every batch undergoes seal strength, COF, tensile, and barrier verification prior to dispatch.',
+        },
+        {
+          num: '04',
+          title: 'Film Structure Engineering Consulting',
+          description:
+            'Tailored ply combinations matched to your FFS machinery to minimize waste and optimize unit cost.',
+        },
+        {
+          num: '05',
+          title: 'Reliable Lead Times & Scheduling',
+          description:
+            'Transparent production timelines from cylinder engraving through curing, slitting, and palletized delivery.',
+        },
+        {
+          num: '06',
+          title: 'Strategic Logistics Hub in Qazvin',
+          description:
+            'Located in Caspian Industrial Park with direct highway access to Tehran, northern, and western corridors.',
+        },
+      ],
+    },
+    catalog: {
+      eyebrow: 'TECHNICAL SPEC BOOK // 2026',
+      title: 'Azin Chap Technical Film & Packaging Specification Book',
+      subtitle:
+        'Download full film thickness charts, laminate structures, standard pouch dimensions, and pre-press artwork guidelines.',
+      button: 'Download Technical Catalog (PDF)',
+      downloadPdfLabel: 'Open PDF File',
+      fileMeta: 'PDF / 4.2 MB — 2026 Edition',
+    },
+    timeline: {
+      eyebrow: 'WORKFLOW // ORDER EXECUTION',
+      title: 'From Artwork File to Finished Roll & Pouch Delivery',
+      subtitle:
+        'A transparent 4-stage production workflow ensuring print fidelity and on-time arrival at your plant.',
+      steps: [
+        {
+          step: 'STEP 01',
+          title: 'Technical Consultation & Film Spec',
+          duration: '1–2 Business Days',
+          description:
+            'Reviewing product chemistry, shelf-life targets, and packaging machine speed to specify optimal plies.',
+        },
+        {
+          step: 'STEP 02',
+          title: 'Pre-Press, Color Proof & Cylinders',
+          duration: '4–6 Business Days',
+          description:
+            'Color separation, wet/digital proofing, and precision engraving of rotogravure cylinders.',
+        },
+        {
+          step: 'STEP 03',
+          title: 'Printing, Lamination & Curing',
+          duration: '5–8 Business Days',
+          description:
+            'Multi-color printing, multi-ply lamination, and controlled curing room bonding.',
+        },
+        {
+          step: 'STEP 04',
+          title: 'Slitting, Pouching, QC & Dispatch',
+          duration: '2–4 Business Days',
+          description:
+            'Precision slitting to reel width, pouch converting, final QC release, and palletized shipping.',
+        },
+      ],
+    },
+    contact: {
+      eyebrow: 'CONTACT US // DIRECT INQUIRY',
+      title: 'Request a Packaging Quotation & Technical Consultation',
+      subtitle:
+        'Our technical sales engineers at Azin Chap Alborz are ready to review your packaging specs and issue a detailed quote.',
+      addressLabel: 'Factory Address',
+      addressValue: 'Caspian Industrial City 1, Qazvin, Iran — P.O.Box: 34451-8156',
+      phoneLabel: 'Factory & Tehran Office',
+      phoneValue: 'Factory: +98 28 3284 8164-7 (Fax: 32848167)  |  Tehran: +98 21 6601 6944',
+      emailLabel: 'Email Address',
+      emailValue: 'info@azinchap.ir',
+      hoursLabel: 'Working Hours',
+      hoursValue: 'Sat–Wed 08:00–17:00  |  Thu 08:00–13:00 (IRST)',
+      formTitle: 'Technical Inquiry Form',
+      nameLabel: 'Full Name *',
+      namePlaceholder: 'e.g. Ali Rezaei',
+      companyLabel: 'Company / Brand *',
+      companyPlaceholder: 'e.g. Sepid Food Industries',
+      phoneInputLabel: 'Direct Phone *',
+      phonePlaceholder: '+98 912 780 1241',
+      emailInputLabel: 'Email Address',
+      emailPlaceholder: 'name@company.com',
+      productLabel: 'Product / Film Structure',
+      productPlaceholder: 'e.g. PVC Shrink Film, OPP Roll Label, PET 70% Shrink...',
+      quantityLabel: 'Estimated Volume / Weight',
+      quantityPlaceholder: 'e.g. 500 kg or 50,000 pouches',
+      messageLabel: 'Technical Notes & Dimensions',
+      messagePlaceholder: 'Approximate dimensions, machine type, or technical requirements...',
+      submitButton: 'Submit Inquiry',
+      successMessage:
+        'Your inquiry has been received successfully. Our technical specialists will contact you shortly.',
+      errors: {
+        name: 'Please enter your full name (at least 2 characters).',
+        company: 'Please enter your company or brand name.',
+        phone: 'Please enter a valid phone number (at least 7 digits).',
+        email: 'Please enter a valid email address.',
+      },
+    },
+    testimonials: {
+      eyebrow: 'TESTIMONIALS // CLIENT FEEDBACK',
+      title: 'Trusted by Production & Procurement Leaders',
+      subtitle:
+        'How food, dairy, and home-care brands rate Azin Chap Alborz print quality and delivery.',
+      items: [
+        {
+          id: 't-1',
+          name: 'Eng. Farhad Rezaei',
+          role: 'Supply Chain Director',
+          company: 'Caspian Food Group',
+          quote:
+            'Consistent color across batches and exact reel slitting tolerances kept our horizontal FFS lines running with zero downtime.',
+        },
+        {
+          id: 't-2',
+          name: 'Sara Mohammadi',
+          role: 'Brand & Product Manager',
+          company: 'Alborz Natural Beverages',
+          quote:
+            'Print sharpness and shrink sleeve conformance on our high-contour bottles matched our approved proof 100%.',
+        },
+        {
+          id: 't-3',
+          name: 'Eng. Amirhossein Karimi',
+          role: 'Plant Manager',
+          company: 'Pakshimi Manufacturing',
+          quote:
+            'Responsive pre-press engineering and strict adherence to contract schedules make Azin Chap our reliable packaging partner.',
+        },
+      ],
+    },
+    categories: {
+      eyebrow: 'PRODUCT CATEGORIES // PACKAGING SOLUTIONS',
+      title: 'Engineered Structures for Every Product Type',
+      subtitle:
+        'Custom multi-layer film combinations tailored to your product chemistry and shelf-life goals.',
+      allLabel: 'All Products',
+      items: [
+        {
+          id: 'pouch',
+          specCode: 'SPEC // 01',
+          title: 'PET & CPP Multi-Layer Laminates',
+          shortLabel: 'Pouches',
+          subtitle: 'Ideal for coffee, nuts, spices, tea, and pet food',
+          description:
+            'Superior shelf presence with optional press-to-close zippers, degassing valves, and clear windows.',
+          films: ['MATTE BOPP', 'MET-PET', 'LLDPE'],
+        },
+        {
+          id: 'sleeve',
+          specCode: 'SPEC // 02',
+          title: '70% Shrink Sleeve Labels',
+          shortLabel: 'Shrink Sleeves',
+          subtitle: 'Ideal for dairy, juice, beverage, and detergent bottles',
+          description:
+            'Full-body & cap coverage engineered for moisture resistance in chilled supply chains.',
+          films: ['PVC 30-50μ', 'PETG 45μ'],
+        },
+        {
+          id: 'roll',
+          specCode: 'SPEC // 03',
+          title: 'Form-Fill-Seal (FFS) Rolls',
+          shortLabel: 'FFS Rolls',
+          subtitle: 'Ideal for high-speed vertical and horizontal lines',
+          description:
+            'Calibrated coefficient of friction (COF) for smooth tracking over forming collars.',
+          films: ['BOPP', 'CPP', 'PEARL BOPP'],
+        },
+        {
+          id: 'laminate',
+          specCode: 'SPEC // 04',
+          title: 'High-Barrier Foil Laminates',
+          shortLabel: 'High-Barrier',
+          subtitle: 'Ideal for oxygen-, moisture-, and UV-sensitive goods',
+          description:
+            'Multi-ply aluminum foil and metallized laminates for maximum shelf stability.',
+          films: ['PET / AL / PE', 'BOPP / MET-PET / PE'],
+        },
+      ],
+    },
+    products: {
+      eyebrow: 'PRODUCT CATALOG // ENGINEERED PACKAGING',
+      title: 'Flexible Packaging Products & Film Structures',
+      subtitle:
+        'Explore technical specifications for custom pouches, 70% shrink sleeves, FFS rolls, and high-barrier foil laminates.',
+      viewDetailLabel: 'View Specifications',
+      requestQuoteLabel: 'Request Quote for This Product',
+      backToCatalogLabel: 'Back to Product Catalog',
+      structureLabel: 'Layer Structure',
+      thicknessLabel: 'Total Thickness',
+      barrierLabel: 'Barrier Performance',
+      minOrderLabel: 'Minimum Order Quantity',
+      applicationsLabel: 'Industrial Applications',
+      items: [
+        {
+          slug: 'stand-up-zipper-pouch',
+          category: 'pouch',
+          categoryLabel: 'Pouches',
+          specCode: 'P-01',
+          title: 'PET & Aluminum Multi-Layer Laminate (30μ / 35μ)',
+          subtitle: '3- or 4-ply structure with press-to-close zipper, tear notch, and degassing valve',
+          summary:
+            'Engineered for maximum aroma retention and upright retail display with bottom gusset stability and up to 8-color rotogravure print.',
+          image: '/images/bottles-front.png',
+          layerStructure: 'Matte BOPP 20μ + AL 7μ / MET-PET 12μ + LLDPE 80μ',
+          thickness: '100 – 135 μm',
+          barrierSpec: 'OTR < 1.0 cc/m²·day | WVTR < 0.8 g/m²·day',
+          minOrder: '10,000 custom pouches',
+          applications: ['Specialty Coffee Beans & Ground', 'Export Nuts & Dried Fruit', 'Loose-Leaf Tea & Herbs', 'Pet Treats'],
+          specs: [
+            { label: 'Print Method', value: '8-Color Rotogravure + Soft-Touch Matte' },
+            { label: 'Pouch Format', value: 'Doypack Stand-Up + Press Zipper' },
+            { label: 'Add-Ons', value: 'One-way valve, Euro-slot, Rounded corners' },
+            { label: 'Food Compliance', value: 'Solventless food-grade adhesive (ISO 22000)' },
+          ],
+        },
+        {
+          slug: 'three-side-seal-vacuum-pouch',
+          category: 'pouch',
+          categoryLabel: 'Pouches',
+          specCode: 'P-02',
+          title: '3-Side Seal Vacuum & Pasteurizable Pouch',
+          subtitle: 'High puncture resistance for vacuum-packed and chilled food up to 95°C',
+          summary:
+            'PA/PE and PET/PA/PE high-clarity or reverse-printed pouches built for processed meats, olives, cheeses, and frozen foods.',
+          image: '/images/rolls-front.png',
+          layerStructure: 'PET 12μ + Nylon (BOPA) 15μ + Cast PP / LLDPE 70μ',
+          thickness: '90 – 120 μm',
+          barrierSpec: 'OTR < 18 cc/m²·day | Thermal stability up to 121°C (retort grade)',
+          minOrder: '15,000 pouches or 300 kg',
+          applications: ['Processed Meats & Sausages', 'Pickles & Olives', 'Vacuum Dairy & Cheese', 'Frozen Vegetables'],
+          specs: [
+            { label: 'Puncture Resistance', value: 'Reinforced BOPA polyamide core layer' },
+            { label: 'Seal Strength', value: '> 45 N / 15 mm' },
+            { label: 'Clarity', value: 'Available in crystal clear or reverse print' },
+            { label: 'Quality Check', value: 'Vacuum chamber leak testing per batch' },
+          ],
+        },
+        {
+          slug: 'shrink-sleeve-pvc-360',
+          category: 'sleeve',
+          categoryLabel: 'Shrink Sleeves',
+          specCode: 'S-01',
+          title: '70% Shrink PVC Sleeve Label',
+          subtitle: 'Full-body & cap wrapping with tamper-evident perforation',
+          summary:
+            'Reverse rotogravure printed with scuff- and moisture-resistant inks, precision laser seaming, and 55–60% transverse shrinkage.',
+          image: '/images/product-pvc.png',
+          layerStructure: 'PVC Cast Shrink Film (TD Shrink 55-60%)',
+          thickness: '40 – 50 μm',
+          barrierSpec: 'Full resistance to steam condensation & 4°C cold chain',
+          minOrder: '300 kg reels or 50,000 cut sleeves',
+          applications: ['Dairy & Juice Bottles', 'Carbonated & Energy Drinks', 'Sauces & Condiments', 'Tamper-Evident Cap Bands'],
+          specs: [
+            { label: 'Shrink Ratio', value: '55% – 60% Transverse Direction (TD)' },
+            { label: 'Perforation', value: 'Vertical & horizontal cap-seal lines' },
+            { label: 'Pre-Distortion', value: '3D pre-press contour compensation' },
+            { label: 'Delivery Format', value: 'Continuous reels for automatic applicators' },
+          ],
+        },
+        {
+          slug: 'shrink-sleeve-petg-high-contour',
+          category: 'sleeve',
+          categoryLabel: 'Shrink Sleeves',
+          specCode: 'S-02',
+          title: 'High-Contour PETG Shrink Sleeve',
+          subtitle: 'Up to 78% shrinkage for complex asymmetric bottle geometries',
+          summary:
+            'Recyclable crystal-clear PETG sleeve engineered for waisted cosmetic, personal care, and premium glass beverage bottles.',
+          image: '/images/product-opp.png',
+          layerStructure: 'High-Shrink PETG Film (TD Shrink up to 78%)',
+          thickness: '45 – 50 μm',
+          barrierSpec: 'High chemical resistance to alcohols and surfactants',
+          minOrder: '400 kg',
+          applications: ['Shampoo & Cosmetic Bottles', 'Handled Detergent Containers', 'Premium Glass Beverage Bottles'],
+          specs: [
+            { label: 'Shrink Rate', value: 'Up to 78% TD with minimal MD distortion' },
+            { label: 'Surface Gloss', value: 'High clarity + optional cold-foil metallic' },
+            { label: 'Seam Integrity', value: 'Zero seam opening inside steam tunnels' },
+            { label: 'Sustainability', value: 'Compatible with PET bottle recycling streams' },
+          ],
+        },
+        {
+          slug: 'ffs-snack-metallized-roll',
+          category: 'roll',
+          categoryLabel: 'FFS Rolls',
+          specCode: 'R-01',
+          title: 'High-Speed Metallized Snack FFS Roll',
+          subtitle: 'Calibrated COF for smooth tracking on vertical & horizontal baggers',
+          summary:
+            '2- or 3-layer metallized laminate for potato chips, extruded snacks, biscuits, and pasta with rapid heat-seal initiation.',
+          image: '/images/rolls-front.png',
+          layerStructure: 'BOPP 20μ + MET-BOPP 20μ / MET-PET 12μ + CPP 25μ',
+          thickness: '40 – 65 μm',
+          barrierSpec: 'OTR < 1.5 cc/m²·day | 99.8% UV light block',
+          minOrder: '400 kg',
+          applications: ['Potato Chips & Extruded Snacks', 'Biscuits, Wafers & Cakes', 'Pasta & Dry Grains'],
+          specs: [
+            { label: 'COF Range', value: '0.18 – 0.25 calibrated dynamic friction' },
+            { label: 'Line Speed', value: 'Up to 120 packs/minute' },
+            { label: 'Core ID', value: '76 mm or 152 mm industrial cores' },
+            { label: 'Eye-Mark', value: 'High-contrast photocell registration mark' },
+          ],
+        },
+        {
+          slug: 'ffs-pearlized-cold-seal-roll',
+          category: 'roll',
+          categoryLabel: 'FFS Rolls',
+          specCode: 'R-02',
+          title: 'Pearlized BOPP Cold-Seal Ice Cream Roll',
+          subtitle: 'Heat-free pressure sealing for frozen & heat-sensitive confections',
+          summary:
+            'Cavitated pearlized BOPP coated with pattern-registered food-grade cold-seal adhesive and outer release lacquer.',
+          image: '/images/product-opp.png',
+          layerStructure: 'Pearlized BOPP 35μ + Pattern Cold-Seal Coating',
+          thickness: '35 – 45 μm',
+          barrierSpec: 'Instant ambient pressure seal stable at -18°C',
+          minOrder: '500 kg',
+          applications: ['Ice Cream Bars & Cones', 'Chocolate Bars & Toffees', 'Coated Wafers'],
+          specs: [
+            { label: 'Sealing Temp', value: 'Ambient pressure (zero heat jaws required)' },
+            { label: 'Line Speed', value: 'Up to 300 packs/min (Flow-Pack)' },
+            { label: 'Adhesive Register', value: 'Exact pattern-coated seal zones' },
+            { label: 'Hygiene', value: 'Low-odor food-safe formulation' },
+          ],
+        },
+        {
+          slug: 'high-barrier-alu-laminate',
+          category: 'laminate',
+          categoryLabel: 'High-Barrier',
+          specCode: 'L-01',
+          title: '4-Ply Aluminum Foil High-Barrier Laminate',
+          subtitle: 'Near-zero oxygen & moisture transmission for pharma and instant powders',
+          summary:
+            'Pinhole-free aluminum foil laminated with PET and LLDPE for pharmaceutical sachets, 3-in-1 coffee sticks, and sports nutrition.',
+          image: '/images/bottles-front.png',
+          layerStructure: 'PET 12μ + PE 15μ + AL Foil 9μ + LLDPE 50μ',
+          thickness: '85 – 115 μm',
+          barrierSpec: 'OTR ≈ 0.00 cc/m²·day | WVTR ≈ 0.00 g/m²·day',
+          minOrder: '400 kg',
+          applications: ['Pharma Sachets & Supplements', 'Instant Coffee & Drink Mixes', 'Spices & Flavor Extracts'],
+          specs: [
+            { label: 'Foil Gauge', value: '7–9 μm pinhole-free aluminum' },
+            { label: 'Curing', value: '48h controlled-temp curing cycle' },
+            { label: 'Acid Resistance', value: 'Optional EAA or Surlyn sealant layer' },
+            { label: 'Compliance', value: 'GMP & ISO 22000 certified' },
+          ],
+        },
+        {
+          slug: 'high-barrier-detergent-laminate',
+          category: 'laminate',
+          categoryLabel: 'High-Barrier',
+          specCode: 'L-02',
+          title: 'Chemical-Resistant Detergent & Pod Laminate',
+          subtitle: 'Engineered against alkaline powders, fragrances, and drop impact',
+          summary:
+            'Heavy-gauge PET/PE laminate with anti-static sealant for laundry powder, dishwasher tablets, and granular home-care packs.',
+          image: '/images/bottles-front.png',
+          layerStructure: 'PET 12μ + High-Tensile Co-Ex PE 90μ',
+          thickness: '100 – 130 μm',
+          barrierSpec: 'Prevents fragrance migration & seam bursting',
+          minOrder: '500 kg',
+          applications: ['Laundry Powder & Gel Packs', 'Dishwasher Tablets', 'Granular Agrochemicals'],
+          specs: [
+            { label: 'Drop Strength', value: 'Lab drop-tested up to 5 kg pack weight' },
+            { label: 'Ink Protection', value: 'Reverse-printed & sandwiched between plies' },
+            { label: 'Anti-Static', value: 'Prevents powder contamination in seal area' },
+            { label: 'Slit Width', value: 'Up to 1300 mm (±0.5 mm tolerance)' },
+          ],
+        },
+      ],
+    },
+    brands: {
+      eyebrow: 'TRUSTED BY // INDUSTRIAL PARTNERS',
+      title: 'Brands That Rely on Our Print Quality',
+      subtitle:
+        'Ongoing partnerships with over 240 manufacturers across food, beverage, dairy, pharma, and home care.',
+      list: [
+        { name: 'CASPIAN FOODS', sector: 'Snacks & Confectionery' },
+        { name: 'ALBORZ DAIRY', sector: 'Dairy Products' },
+        { name: 'AROMA ROASTERY', sector: 'Specialty Coffee' },
+        { name: 'PAKSHIMI', sector: 'Home & Personal Care' },
+        { name: 'SEPID ICE', sector: 'Frozen & Ice Cream' },
+        { name: 'KAVIR SNACK', sector: 'Nuts & Grains' },
+        { name: 'NOVIN PHARMA', sector: 'Pharma & Supplements' },
+        { name: 'ZAGROS BEVERAGE', sector: 'Cold Beverages' },
+      ],
+    },
+    blog: {
+      eyebrow: 'JOURNAL // PACKAGING INSIGHTS',
+      title: 'Technical Articles on Printing & Polymer Engineering',
+      subtitle:
+        'Deep dives into rotogravure printing, laminate selection, and modern flexible packaging standards.',
+      readMore: 'Read Full Article',
+      allCategoriesLabel: 'All Articles',
+      searchPlaceholder: 'Search articles (e.g., rotogravure, solventless, shrink)...',
+      emptySearch: 'No articles matched your search. Try another term or reset the category filter.',
+      items: [
+        {
+          id: 'blog-1',
+          category: 'Materials & Lamination',
+          date: 'Nov 08, 2026',
+          readTime: '6 min read',
+          title: 'Solventless vs. Solvent-Based Lamination in Food Packaging',
+          excerpt:
+            'Comparing structural bond strength, food-safety compliance, curing speed, and cost efficiency across multi-layer films.',
+          content:
+            'Selecting the right lamination chemistry is critical to both food safety and line economics. Solventless lamination eliminates volatile organic compounds (VOCs) entirely, offering superior food-contact safety and zero dryer energy consumption. Conversely, for aggressive acidic products or retort pouches containing aluminum foil, solvent-based polyurethane adhesives continue to deliver unmatched thermal and chemical resistance.',
+          image: '/images/blog-solventless.jpg',
+          featured: true,
+        },
+        {
+          id: 'blog-2',
+          category: 'Print Technology',
+          date: 'Oct 25, 2026',
+          readTime: '4 min read',
+          title: 'Why Rotogravure Remains the Gold Standard for High-Volume Packaging',
+          excerpt:
+            'Analyzing engraved cylinder longevity, ink laydown uniformity, and fine vignette reproduction.',
+          content:
+            'Because rotogravure transfers ink directly from laser- or electro-mechanically engraved steel cells onto the polymer web, it maintains identical ink density from the first meter to the five-hundred-thousandth meter. Combined with spot matte lacquers and metallic inks, it remains unmatched for flagship FMCG brands.',
+          image: '/images/blog-rotogravure.jpg',
+        },
+        {
+          id: 'blog-3',
+          category: 'Shrink Sleeve',
+          date: 'Oct 14, 2026',
+          readTime: '5 min read',
+          title: 'Pre-Distortion Artwork Guidelines for Zero-Warping Shrink Sleeves',
+          excerpt:
+            'How to calculate PVC and PETG hoop shrinkage ratios around contoured bottles before cylinder engraving.',
+          content:
+            'As a shrink sleeve passes through a steam or hot-air tunnel, areas of the bottle with smaller diameters shrink significantly more than wider shoulders. Digital pre-distortion in pre-press compensates for these ratios so logos, barcodes, and nutrition tables appear crisp and proportional after shrinking.',
+          image: '/images/blog-shrink.jpg',
+        },
+        {
+          id: 'blog-4',
+          category: 'Materials & Lamination',
+          date: 'Oct 02, 2026',
+          readTime: '5 min read',
+          title: 'Controlling Coefficient of Friction (COF) on High-Speed FFS Lines',
+          excerpt:
+            'Preventing film tracking drift and collar jamming through calibrated dynamic friction testing.',
+          content:
+            'Maintaining a dynamic COF between 0.18 and 0.25 on the inner sealant web is essential for high-speed vertical baggers. Every roll produced at Azin Chap Alborz is tested in our QC lab under ASTM D1894 prior to dispatch.',
+          image: '/images/rolls-front.png',
+        },
+      ],
+    },
+    certificates: {
+      eyebrow: 'CERTIFICATIONS // QUALITY & STANDARDS',
+      title: 'Quality Assurance & International Compliance',
+      subtitle:
+        'Certified quality management and food-safety hygiene across raw material sourcing, printing, lamination, and storage.',
+      note: '* Certification overview is displayed for structural reference; official valid copies are available during plant audits.',
+      items: [
+        {
+          code: 'ISO 9001:2015',
+          title: 'Quality Management System',
+          issuer: 'Process control & customer satisfaction',
+          status: 'Certified',
+          scope: 'Covers pre-press, rotogravure printing, lamination & slitting',
+        },
+        {
+          code: 'ISO 22000:2018',
+          title: 'Food Safety Management',
+          issuer: 'Hygienic food-contact packaging standard',
+          status: 'Certified',
+          scope: 'Full food-contact compliance for inks, films & adhesives',
+        },
+        {
+          code: 'HACCP',
+          title: 'Hazard Analysis & Critical Control Points',
+          issuer: 'Hygiene monitoring across print & lamination lines',
+          status: 'Full Compliance',
+          scope: 'Continuous monitoring of residual solvents, temp & humidity',
+        },
+        {
+          code: 'GMP',
+          title: 'Good Manufacturing Practice',
+          issuer: 'Cleanroom & production hall hygiene standards',
+          status: 'Full Compliance',
+          scope: 'Positive hall pressure, pest control & full lot traceability',
+        },
+      ],
+      auditEyebrow: 'AUDIT SCOPE // ANNUAL COMPLIANCE',
+      auditTitle: 'Plant Audit & Quality Verification Protocols',
+      auditItems: [
+        {
+          title: 'Full Raw Material Lot Traceability',
+          detail: 'Every incoming film, ink, and adhesive batch is tracked by unique lot ID through slitting and dispatch.',
+        },
+        {
+          title: 'Residual Solvent GC Verification',
+          detail: 'Gas chromatography monitoring on solvent-laminated structures to verify compliance with EU & national food limits.',
+        },
+        {
+          title: 'Annual Spectrophotometer & Lab Calibration',
+          detail: 'Delta-E (ΔE < 1.5) color calibration and periodic certification of tensile, seal, and thickness gauges.',
+        },
+      ],
+      milestonesEyebrow: 'MILESTONES // COMPANY HERITAGE',
+      milestonesTitle: 'Growth & Standardization Timeline',
+      milestones: [
+        { year: '2004', title: 'Founding of Azin Chap Alborz (1383 SH)', desc: 'Established Iran’s sole 1050mm PVC shrink film production & flexible printing complex.' },
+        { year: '2011', title: 'European Cylinder Engraving Line', desc: 'Launched in-house cylinder manufacturing, cutting customer cylinder costs by 20%.' },
+        { year: '2018', title: '7 & 8 Color Rotogravure & Multi-Layer Lamination', desc: 'Expanded converting across BOPP, CPP, PET, PE, PP, paper, and aluminum foil.' },
+        { year: '2026', title: 'Golden Statuettes & Leading National Brands', desc: 'Awarded Best Printing House and serving Tabarok, Kalleh, Pegah, Oila, Famila & more.' },
+      ],
+    },
+    faq: {
+      eyebrow: 'FAQ // FREQUENTLY ASKED QUESTIONS',
+      title: 'Common Questions from Procurement & Brand Teams',
+      subtitle:
+        'Key details on minimum order quantities, cylinder engraving, lead times, and artwork submission.',
+      supportTitle: 'Have a Specific Technical Question?',
+      supportText:
+        'Our pre-press and sales engineering specialists are ready to inspect your artwork or current packaging sample.',
+      supportCta: 'Speak with an Engineer',
+      items: [
+        {
+          q: 'What is the minimum order quantity (MOQ) for rotogravure printing and pouches?',
+          a: 'Depending on web width, color count, and film structure, MOQs typically start at 300–500 kg for printed rollstock and around 10,000 units for custom pouches.',
+        },
+        {
+          q: 'Can we request physical film or pouch samples before mass production?',
+          a: 'Yes. We ship sample packs of laminated films, stand-up pouches, and shrink sleeves for trial runs on your packaging machinery.',
+        },
+        {
+          q: 'What is the lead time for cylinder engraving and first batch delivery?',
+          a: 'Following final artwork and color proof approval, cylinder engraving takes ~5 business days, and printing, lamination, curing, and slitting take 7–10 business days.',
+        },
+        {
+          q: 'Which artwork file formats are required for pre-press?',
+          a: 'Editable vector files (Adobe Illustrator or PDF/X-4) with outlined fonts, Pantone/CMYK callouts, and exact photocell/cut-line layers.',
+        },
+      ],
+    },
+    about: {
+      eyebrow: 'ABOUT COMPANY // AZIN CHAP ALBORZ',
+      title: 'About Azin Chap Alborz Flexible Packaging',
+      subtitle:
+        'Over 18 years of industrial printing and multi-layer flexible packaging engineering in Caspian Industrial Park, Qazvin.',
+      storyEyebrow: 'OUR STORY // INDUSTRIAL INFRASTRUCTURE',
+      storyTitle: 'History & Achievements of Azin Chap Alborz (Est. 2004)',
+      storyParagraphs: [
+        'Founded in 2004 (1383 SH), Azin Chap Alborz Packaging Industry Co. was established to meet national demand for PVC shrink film, PVC & PET shrink sleeve labels, BOPP roll labels, cap seals, and multi-layer flexible printing across BOPP, PET, PE, PP, PVC, and aluminum foil.',
+        'As Iran’s sole producer of 1050mm raw PVC shrink film—equipped with 7 & 8 color rotogravure presses, an in-house European cylinder engraving line (reducing cylinder cost by 20%), and a dedicated packaging graphics unit—Azin Chap Alborz has won Golden Statuettes at Iran Print Industry Festivals and supplies top brands including Tabarok, Kalleh, Mihan, Pegah, Zarrin Ghazal (Daity), Kourosh, Oila, Famila, Binalood, Bidestan, Etka, and Porzhak.',
+      ],
+      facilityImage: '/images/facility-drupa.jpg',
+      stats: [
+        { value: 'Est. 2004', label: '22+ Years of Specialized Experience' },
+        { value: '1050 mm', label: 'Sole Iranian Producer of 1050mm PVC Shrink Film' },
+        { value: '20% Saving', label: 'Lower Cylinder Cost via In-House Engraving' },
+        { value: 'Gold Trophy', label: 'Iran Print Industry Festival Winner' },
+      ],
+      missionEyebrow: 'MISSION & VISION // STRATEGIC DIRECTION',
+      missionTitle: 'Committed to Shelf Impact, Barrier Integrity & Line Efficiency',
+      missionCards: [
+        {
+          title: 'Our Mission',
+          description:
+            'To engineer high-barrier flexible packaging and precision printing that protects product freshness while elevating brand presence on retail shelves.',
+        },
+        {
+          title: 'Our Vision',
+          description:
+            'To be the regional benchmark for sustainable, solventless multi-layer laminates and export-grade flexible packaging.',
+        },
+      ],
+      valuesEyebrow: 'CORE VALUES // OPERATING PRINCIPLES',
+      valuesTitle: 'How We Work with Industrial Brands',
+      values: [
+        {
+          num: '01',
+          title: 'Engineering Precision',
+          description: 'Spectrophotometer-verified color consistency across every batch and repeat order.',
+        },
+        {
+          num: '02',
+          title: 'Uncompromising Food Safety',
+          description: 'Exclusive use of certified food-contact films, inks, and solventless adhesives.',
+        },
+        {
+          num: '03',
+          title: 'Proactive Pre-Press Support',
+          description: 'Complimentary film-structure optimization to cut waste and lower total packaging cost.',
+        },
+      ],
+    },
+    capabilities: {
+      eyebrow: 'CAPABILITIES & MACHINERY // PLANT FLEET',
+      title: 'Production Lines, Machinery & QC Laboratory',
+      subtitle:
+        'Explore our 8-color rotogravure, CI flexo, solventless lamination, shrink sleeve seaming, slitting, and QC testing capabilities.',
+      allLinesLabel: 'All Production Lines',
+      lines: [
+        {
+          id: 'roto-10',
+          code: 'LINE // 01',
+          category: 'Printing',
+          title: '10-Color Automated Rotogravure Press',
+          subtitle: 'Auto-register control and online web-video inspection',
+          description:
+            'High-speed printing on BOPP, PET, PVC, and aluminum foil with dual-zone controlled drying tunnels.',
+          specs: [
+            { label: 'Max Print Width', value: '1300 mm' },
+            { label: 'Line Speed', value: 'Up to 300 m/min' },
+            { label: 'Stations', value: '10 Colors + Reverse/Surface Lacquer' },
+            { label: 'Color QC', value: 'X-Rite Spectrophotometer (ΔE < 1.5)' },
+          ],
+        },
+        {
+          id: 'flexo-8',
+          code: 'LINE // 02',
+          category: 'Printing',
+          title: '8-Color Central Impression (CI) Flexo Press',
+          subtitle: 'Ideal for extensible PE films and agile production runs',
+          description:
+            'Tight registration on LDPE, LLDPE, and shrink films with cost-effective plate pre-press.',
+          specs: [
+            { label: 'Color Stations', value: '8 Central Drum Colors' },
+            { label: 'Web Width', value: '1200 mm' },
+            { label: 'Substrate Range', value: '20 – 150 μm PE / BOPP' },
+            { label: 'Repeat Length', value: '350 – 900 mm' },
+          ],
+        },
+        {
+          id: 'lam-solventless',
+          code: 'LINE // 03',
+          category: 'Lamination',
+          title: 'Solventless & Solvent-Based Lamination Lines',
+          subtitle: '2-to-4 ply bonding with temperature-controlled curing rooms',
+          description:
+            'Bubble-free lamination and complete VOC elimination on solventless food-grade structures.',
+          specs: [
+            { label: 'Max Width', value: '1300 mm' },
+            { label: 'Structures', value: 'BOPP / PET / AL / MET-PET / PE / CPP' },
+            { label: 'Curing', value: '48-hour temperature-monitored curing room' },
+            { label: 'Adhesives', value: '2-component food-grade polyurethane' },
+          ],
+        },
+        {
+          id: 'sleeve-unit',
+          code: 'LINE // 04',
+          category: 'Shrink Sleeve',
+          title: 'Laser Seaming & Perforation Shrink Sleeve Line',
+          subtitle: 'Converting printed PVC & PETG reels into applicator-ready sleeves',
+          description:
+            'Equipped with seam-width sensors and vertical/horizontal cap perforation accurate to ±0.3 mm.',
+          specs: [
+            { label: 'Layflat Range', value: '30 – 280 mm' },
+            { label: 'Seaming Speed', value: 'Up to 400 m/min' },
+            { label: 'Perforation', value: 'Tamper-evident cap & full-length' },
+            { label: 'Verification', value: 'In-lab steam tunnel test per batch' },
+          ],
+        },
+        {
+          id: 'slit-pouch',
+          code: 'LINE // 05',
+          category: 'Slitting & Pouching',
+          title: 'High-Speed Slitters & Multi-Format Pouch Converters',
+          subtitle: 'Stand-up zippered, 3-side seal, box pouch, and valve insertion',
+          description:
+            'Precision slitting of jumbo reels and direct converting into retail-ready pouches.',
+          specs: [
+            { label: 'Slit Tolerance', value: '±0.5 mm with digital tension control' },
+            { label: 'Pouch Styles', value: 'Doypack / Box Pouch / 3-Side / Center Seal' },
+            { label: 'Features', value: 'Zipper, Slider, Coffee Valve, Euro-Slot' },
+            { label: 'Final QC', value: 'Burst & vacuum leak testing' },
+          ],
+        },
+      ],
+      qcEyebrow: 'QC LABORATORY // QUALITY VERIFICATION',
+      qcTitle: 'In-House Laboratory Testing at Every Stage',
+      qcSubtitle:
+        'No shipment leaves our Qazvin plant without a verified Certificate of Analysis (COA).',
+      qcTests: [
+        {
+          code: 'COF-01',
+          title: 'Coefficient of Friction (COF)',
+          standard: 'ASTM D1894',
+          description: 'Measuring static and dynamic friction to ensure jam-free tracking on FFS baggers.',
+        },
+        {
+          code: 'SEAL-02',
+          title: 'Seal & Lamination Bond Strength',
+          standard: 'ASTM F88 / F904',
+          description: 'Delamination and heat-seal peel testing under calibrated load cells.',
+        },
+        {
+          code: 'TENS-03',
+          title: 'Tensile & Elongation Strength',
+          standard: 'ASTM D882',
+          description: 'Evaluating MD/TD web strength against high-speed tension and drop impact.',
+        },
+        {
+          code: 'COLOR-04',
+          title: 'Digital Spectrophotometer Color Match',
+          standard: 'CIELAB ΔE < 1.5',
+          description: 'Verifying Pantone and CMYK targets from press startup through repeat runs.',
+        },
+      ],
+    },
+    modal: {
+      close: 'Close Modal',
+    },
+  },
+};
+
+
+

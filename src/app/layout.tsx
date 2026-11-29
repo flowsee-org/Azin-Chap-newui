@@ -1,37 +1,35 @@
-import type { Metadata } from "next";
-import { Vazirmatn, Plus_Jakarta_Sans } from "next/font/google";
-import "./globals.css";
-
-const vazirmatn = Vazirmatn({
-  subsets: ["arabic"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  variable: "--font-vazirmatn",
-  display: "swap"
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-jakarta",
-  display: "swap"
-});
+﻿import type { Metadata } from 'next';
+import '@/styles/globals.css';
+import { SiteProvider } from '@/context/SiteContext';
+import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
+import { QuoteModal } from '@/components/layout/QuoteModal';
+import { RevealObserver } from '@/components/shared/RevealObserver';
 
 export const metadata: Metadata = {
-  title: "آذین چاپ البرز | چاپ و بسته‌بندی انعطاف‌پذیر، روتوگراور، فلکسو و لیبل",
+  title: 'آذین چاپ البرز | چاپ و بسته‌بندی انعطاف‌پذیر، روتوگراور و لیبل شرینک',
   description:
-    "مجتمع تخصصی چاپ و بسته‌بندی آذین چاپ البرز — ارائه راهکارهای چاپ روتوگراور، فلکسو، لمینت چندلایه، لیبل‌های شرینک اسلیو و رول در شهرک صنعتی کاسپین قزوین."
+    'مجتمع تخصصی چاپ و بسته‌بندی آذین چاپ البرز — ارائه راهکارهای چاپ روتوگراور ۷ و ۸ رنگ، سیلندرسازی، لمینت چندلایه، لیبل‌های شرینک اسلیو و رول در شهرک صنعتی کاسپین قزوین.',
+  icons: {
+    icon: '/favicon.ico',
+  },
 };
 
-export default function RootLayout({
-  children
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fa" dir="rtl" data-theme="monochrome" className={`${vazirmatn.variable} ${jakarta.variable}`}>
-      <body className="font-fa antialiased selection:bg-neutral-900 selection:text-white">
-        {children}
+    <html lang="fa" dir="rtl" suppressHydrationWarning>
+      <body className="font-fa antialiased bg-[var(--bg-main)] text-[var(--text-primary)] selection:bg-[#AB052D] selection:text-white">
+        <SiteProvider>
+          <RevealObserver />
+          <div className="min-h-screen flex flex-col">
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
+          <QuoteModal />
+        </SiteProvider>
       </body>
     </html>
   );
 }
+

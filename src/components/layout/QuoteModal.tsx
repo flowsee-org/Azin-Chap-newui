@@ -1,0 +1,323 @@
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import { CircleCheck, X } from 'lucide-react';
+import { type LangMode, useSite } from '@/context/SiteContext';
+
+type FieldErrors = {
+  firstName?: string;
+  lastName?: string;
+  phone?: string;
+  email?: string;
+};
+
+const MODAL_COPY = {
+  fa: {
+    title: 'استعلام قیمت و سفارش تولید',
+    subtitle:
+      'مشخصات تماس و ساختار فیلم یا محصول مورد نظر خود را ثبت کنید تا کارشناسان فنی آذین چاپ البرز با شما تماس بگیرند.',
+    close: 'بستن',
+    firstNameLabel: 'نام *',
+    firstNamePlaceholder: 'مثلاً: علی',
+    lastNameLabel: 'نام خانوادگی *',
+    lastNamePlaceholder: 'مثلاً: محمدی',
+    phoneLabel: 'شماره تماس مستقیم *',
+    phonePlaceholder: '۰۹۱۲۳۴۵۶۷۸۹ یا ۰۲۸۳۲۸۴۸۱۶۴',
+    emailLabel: 'پست الکترونیک (اختیاری)',
+    emailPlaceholder: 'name@company.com',
+    productLabel: 'نوع محصول یا ساختار فیلم',
+    productPlaceholder: 'مثلاً: لفاف سه‌لایه متالایز / پاکت ایستاده زیپ‌دار',
+    submit: 'ارسال درخواست استعلام',
+    successMessage:
+      'درخواست استعلام شما با موفقیت ثبت شد. کارشناسان فروش در اولین زمان کاری با شما تماس می‌گیرند.',
+    errors: {
+      requiredFirstName: 'لطفاً نام خود را وارد کنید.',
+      requiredLastName: 'لطفاً نام خانوادگی خود را وارد کنید.',
+      invalidPhone: 'شماره تماس معتبر وارد کنید (حداقل ۷ رقم).',
+      invalidEmail: 'فرمت پست الکترونیک صحیح نیست.',
+    },
+  },
+  en: {
+    title: 'Request Quotation & Production Inquiry',
+    subtitle:
+      'Enter your contact details and target film structure so our technical sales team at Azin Chap Alborz can respond promptly.',
+    close: 'Close',
+    firstNameLabel: 'First Name *',
+    firstNamePlaceholder: 'e.g. Ali',
+    lastNameLabel: 'Last Name *',
+    lastNamePlaceholder: 'e.g. Mohammadi',
+    phoneLabel: 'Direct Phone Number *',
+    phonePlaceholder: '+98 912 345 6789',
+    emailLabel: 'Email Address (Optional)',
+    emailPlaceholder: 'name@company.com',
+    productLabel: 'Product / Film Structure',
+    productPlaceholder: 'e.g. 3-Layer Metallized Laminate / Stand-Up Pouch',
+    submit: 'Submit Quotation Request',
+    successMessage:
+      'Your quotation request has been submitted successfully. Our sales engineers will contact you shortly.',
+    errors: {
+      requiredFirstName: 'Please enter your first name.',
+      requiredLastName: 'Please enter your last name.',
+      invalidPhone: 'Enter a valid phone number (at least 7 digits).',
+      invalidEmail: 'Please enter a valid email address.',
+    },
+  },
+} as const;
+
+function normalizeDigits(input: string): string {
+  return input
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+}
+
+interface QuoteModalDialogProps {
+  closeQuote: () => void;
+  preselectedProduct: string;
+  lang: LangMode;
+}
+
+export function QuoteModal() {
+  const { quoteOpen, closeQuote, preselectedProduct, lang } = useSite();
+
+  if (!quoteOpen) return null;
+
+  return (
+    <QuoteModalDialog
+      key={preselectedProduct}
+      closeQuote={closeQuote}
+      preselectedProduct={preselectedProduct}
+      lang={lang}
+    />
+  );
+}
+
+function QuoteModalDialog({
+  closeQuote,
+  preselectedProduct,
+  lang,
+}: QuoteModalDialogProps) {
+  const t = MODAL_COPY[lang];
+
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [product, setProduct] = useState(() => preselectedProduct || '');
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        closeQuote();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [closeQuote]);
+
+  const validate = (): FieldErrors => {
+    const next: FieldErrors = {};
+    if (firstName.trim().length < 2) {
+      next.firstName = t.errors.requiredFirstName;
+    }
+    if (lastName.trim().length < 2) {
+      next.lastName = t.errors.requiredLastName;
+    }
+    const normalizedPhone = normalizeDigits(phone).trim();
+    const digitCount = (normalizedPhone.match(/\d/g) ?? []).length;
+    if (!/^[0-9+\-\s()]{7,20}$/.test(normalizedPhone) || digitCount < 7) {
+      next.phone = t.errors.invalidPhone;
+    }
+    const trimmedEmail = email.trim();
+    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      next.email = t.errors.invalidEmail;
+    }
+    return next;
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const nextErrors = validate();
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+    setErrors({});
+    setSubmitted(true);
+  };
+
+  const inputBase =
+    'w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)] transition';
+
+  return (
+    <div
+      onClick={(e) => {
+        if (e.target === e.currentTarget) closeQuote();
+      }}
+      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="quote-modal-title"
+        className="bg-[var(--bg-surface)] text-[var(--text-primary)] rounded-3xl max-w-lg w-full p-7 sm:p-9 shadow-2xl space-y-5 relative max-h-[90vh] overflow-y-auto"
+      >
+        <button
+          type="button"
+          onClick={closeQuote}
+          aria-label={t.close}
+          className="p-2 rounded-full bg-[var(--bg-ash)] hover:opacity-80 transition absolute top-5 end-5"
+        >
+          <X className="w-4 h-4" />
+        </button>
+
+        <div className="space-y-1.5 pe-8">
+          <h3 id="quote-modal-title" className="text-xl font-black">
+            {t.title}
+          </h3>
+          <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-6">{t.subtitle}</p>
+        </div>
+
+        {submitted ? (
+          <div className="rounded-2xl bg-[var(--bg-ash)] p-6 text-center space-y-3" role="status">
+            <CircleCheck className="w-9 h-9 text-[var(--accent)] mx-auto" />
+            <p className="text-sm font-bold">{t.successMessage}</p>
+            {product && <p className="text-xs font-mono text-[var(--text-muted)]">{product}</p>}
+            <button
+              type="button"
+              onClick={closeQuote}
+              className="mt-2 px-6 py-2 rounded-full text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition"
+            >
+              {t.close}
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="space-y-1.5">
+                <label htmlFor="quote-first-name" className="block text-xs font-semibold">
+                  {t.firstNameLabel}
+                </label>
+                <input
+                  id="quote-first-name"
+                  name="firstName"
+                  type="text"
+                  value={firstName}
+                  onChange={(e) => {
+                    setFirstName(e.target.value);
+                    if (errors.firstName) setErrors((p) => ({ ...p, firstName: undefined }));
+                  }}
+                  placeholder={t.firstNamePlaceholder}
+                  aria-invalid={Boolean(errors.firstName)}
+                  className={`${inputBase} ${errors.firstName ? 'ring-1 ring-[#AB052D]' : ''}`}
+                />
+                {errors.firstName && (
+                  <p role="alert" className="text-xs text-[#AB052D] font-medium">
+                    {errors.firstName}
+                  </p>
+                )}
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="quote-last-name" className="block text-xs font-semibold">
+                  {t.lastNameLabel}
+                </label>
+                <input
+                  id="quote-last-name"
+                  name="lastName"
+                  type="text"
+                  value={lastName}
+                  onChange={(e) => {
+                    setLastName(e.target.value);
+                    if (errors.lastName) setErrors((p) => ({ ...p, lastName: undefined }));
+                  }}
+                  placeholder={t.lastNamePlaceholder}
+                  aria-invalid={Boolean(errors.lastName)}
+                  className={`${inputBase} ${errors.lastName ? 'ring-1 ring-[#AB052D]' : ''}`}
+                />
+                {errors.lastName && (
+                  <p role="alert" className="text-xs text-[#AB052D] font-medium">
+                    {errors.lastName}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label htmlFor="quote-phone" className="block text-xs font-semibold">
+                {t.phoneLabel}
+              </label>
+              <input
+                id="quote-phone"
+                name="phone"
+                type="tel"
+                dir="ltr"
+                value={phone}
+                onChange={(e) => {
+                  setPhone(e.target.value);
+                  if (errors.phone) setErrors((p) => ({ ...p, phone: undefined }));
+                }}
+                placeholder={t.phonePlaceholder}
+                aria-invalid={Boolean(errors.phone)}
+                className={`${inputBase} ${lang === 'fa' ? 'text-right' : 'text-left'} ${errors.phone ? 'ring-1 ring-[#AB052D]' : ''}`}
+              />
+              {errors.phone && (
+                <p role="alert" className="text-xs text-[#AB052D] font-medium">
+                  {errors.phone}
+                </p>
+              )}
+            </div>
+
+            <div className="space-y-1.5">
+              <label htmlFor="quote-email" className="block text-xs font-semibold">
+                {t.emailLabel}
+              </label>
+              <input
+                id="quote-email"
+                name="email"
+                type="email"
+                dir="ltr"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
+                }}
+                placeholder={t.emailPlaceholder}
+                aria-invalid={Boolean(errors.email)}
+                className={`${inputBase} ${lang === 'fa' ? 'text-right' : 'text-left'} ${errors.email ? 'ring-1 ring-[#AB052D]' : ''}`}
+              />
+              {errors.email && (
+                <p role="alert" className="text-xs text-[#AB052D] font-medium">
+                  {errors.email}
+                </p>
+              )}
+            </div>
+
+            <div className="space-y-1.5">
+              <label htmlFor="quote-product" className="block text-xs font-semibold">
+                {t.productLabel}
+              </label>
+              <input
+                id="quote-product"
+                name="product"
+                type="text"
+                value={product}
+                onChange={(e) => setProduct(e.target.value)}
+                placeholder={t.productPlaceholder}
+                className={inputBase}
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full py-3.5 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition"
+            >
+              {t.submit}
+            </button>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
