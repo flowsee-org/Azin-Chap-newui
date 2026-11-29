@@ -1,5 +1,5 @@
-import AzinChapApp from "@/components/AzinChapApp";
+import { HomeClient } from '@/components/home/HomeClient';
 
 export default function HomePage() {
-  return <AzinChapApp />;
+  return <HomeClient />;
 }
