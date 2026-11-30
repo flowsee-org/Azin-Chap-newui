@@ -75,7 +75,7 @@ export default function AdminPage() {
   const [error, setError] = useState('');
 
   const loadSection = useCallback(async (target: 'products' | 'articles' | 'clients') => {
-    const result = await api(`/api/admin/content?type=${target}`);
+    const result = await api(`/azinchapui/api/admin/content?type=${target}`);
     setItems((current) => ({ ...current, [target]: result.items || [] }));
   }, []);
 
