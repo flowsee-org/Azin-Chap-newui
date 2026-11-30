@@ -3,12 +3,10 @@
 import React from 'react';
 import { Award, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { siteData } from '@/data/siteData';
 import { PageHero } from '@/components/layout/PageHero';
 
 export default function CertificationsPage() {
-  const { lang } = useSite();
-  const t = siteData[lang];
+  const { lang, t } = useSite();
   const cert = t.certificates;
 
   return (

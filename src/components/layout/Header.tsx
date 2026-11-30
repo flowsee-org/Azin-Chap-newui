@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Globe, Menu, X } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { NAV_ITEMS, SITE_COPY } from '@/data/navigation';
+import { NAV_ITEMS } from '@/data/navigation';
 
 function normalizePath(path: string | null): string {
   if (!path || path === '/') return '/';
@@ -13,11 +13,10 @@ function normalizePath(path: string | null): string {
 }
 
 export function Header() {
-  const { lang, toggleLang, openQuote } = useSite();
+  const { lang, toggleLang, openQuote, t } = useSite();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const copy = SITE_COPY[lang];
   const normPath = normalizePath(pathname);
 
   useEffect(() => {
@@ -35,17 +34,17 @@ export function Header() {
         <Link href="/" className="flex items-center gap-3 shrink-0 group">
           <img
             src="/images/arm-azin-chap.png"
-            alt={copy.brandName}
+            alt={t.brandName}
             width={44}
             height={44}
             className="w-11 h-11 rounded-xl object-contain group-hover:scale-105 transition-transform"
           />
           <div>
             <div className="font-extrabold text-base md:text-lg tracking-tight leading-tight whitespace-nowrap">
-              {copy.brandName}
+              {t.brandName}
             </div>
             <div className="text-[11px] text-[var(--text-muted)] hidden sm:block lg:hidden xl:block whitespace-nowrap">
-              {copy.brandSub}
+              {t.brandSub}
             </div>
           </div>
         </Link>
@@ -83,7 +82,7 @@ export function Header() {
             className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full text-xs font-bold bg-[var(--bg-ash)] text-[var(--text-primary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] active:scale-[0.98] transition whitespace-nowrap"
           >
             <Globe className="w-4 h-4" />
-            <span>{copy.langSwitchLabel}</span>
+            <span>{t.langSwitchLabel}</span>
           </button>
 
           <button
@@ -91,7 +90,7 @@ export function Header() {
             onClick={() => openQuote()}
             className="hidden sm:inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] active:scale-[0.98] transition shadow-sm shadow-[#AB052D]/20 whitespace-nowrap"
           >
-            <span>{copy.quoteCta}</span>
+            <span>{t.quoteCta}</span>
           </button>
 
           <button
@@ -139,7 +138,7 @@ export function Header() {
             }}
             className="w-full mt-2 py-3 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition"
           >
-            {copy.quoteCta}
+            {t.quoteCta}
           </button>
         </div>
       )}

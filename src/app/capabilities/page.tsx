@@ -3,12 +3,10 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpLeft, ArrowUpRight, FlaskConical, Layers } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { siteData } from '@/data/siteData';
 import { PageHero } from '@/components/layout/PageHero';
 
 export default function CapabilitiesPage() {
-  const { lang, dir, openQuote } = useSite();
-  const t = siteData[lang];
+  const { lang, dir, openQuote, t } = useSite();
   const cap = t.capabilities;
   const isRtl = dir === 'rtl';
 

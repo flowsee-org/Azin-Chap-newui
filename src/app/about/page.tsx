@@ -4,12 +4,10 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowUpLeft, ArrowUpRight, Factory, ShieldCheck } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { siteData } from '@/data/siteData';
 import { PageHero } from '@/components/layout/PageHero';
 
 export default function AboutPage() {
-  const { lang, dir, openQuote } = useSite();
-  const t = siteData[lang];
+  const { lang, dir, openQuote, t } = useSite();
   const a = t.about;
   const isRtl = dir === 'rtl';
 

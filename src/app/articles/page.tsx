@@ -3,12 +3,11 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpLeft, ArrowUpRight, FileText, Search, X } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { type BlogItem, siteData } from '@/data/siteData';
+import { type BlogItem } from '@/data/siteData';
 import { PageHero } from '@/components/layout/PageHero';
 
 export default function ArticlesPage() {
-  const { lang, dir } = useSite();
-  const t = siteData[lang];
+  const { lang, dir, t } = useSite();
   const isRtl = dir === 'rtl';
 
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');

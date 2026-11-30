@@ -1,0 +1,375 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- CMS editor walks the schema dynamically. */
+'use client';
+
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Check, ImagePlus, LoaderCircle, Plus, RefreshCw, Trash2, UploadCloud } from 'lucide-react';
+import { siteData } from '@/data/siteData';
+
+type LangKey = 'fa' | 'en';
+type AnyRecord = Record<string, any>;
+
+const SECTIONS: Array<{ key: string; label: string }> = [
+  { key: 'brandName', label: 'نام برند' },
+  { key: 'brandSub', label: 'زیرعنوان برند' },
+  { key: 'quoteCta', label: 'متن دکمه استعلام' },
+  { key: 'langSwitchLabel', label: 'متن دکمه تغییر زبان' },
+  { key: 'footer', label: 'فوتر سایت' },
+  { key: 'hero', label: 'بخش اصلی صفحه اول (Hero)' },
+  { key: 'services', label: 'خدمات' },
+  { key: 'projects', label: 'نمونه‌کارها' },
+  { key: 'whyUs', label: 'مزیت‌های رقابتی' },
+  { key: 'catalog', label: 'کاتالوگ فنی' },
+  { key: 'timeline', label: 'مراحل اجرای سفارش' },
+  { key: 'contact', label: 'تماس، آدرس و فرم استعلام' },
+  { key: 'testimonials', label: 'نظرات مشتریان' },
+  { key: 'categories', label: 'دسته‌بندی محصولات' },
+  { key: 'products', label: 'محصولات و صفحات محصول' },
+  { key: 'brands', label: 'برندها و مشتریان' },
+  { key: 'blog', label: 'مقالات' },
+  { key: 'certificates', label: 'گواهینامه‌ها' },
+  { key: 'faq', label: 'سوالات متداول' },
+  { key: 'about', label: 'درباره ما' },
+  { key: 'capabilities', label: 'توانمندی‌ها و ماشین‌آلات' },
+  { key: 'modal', label: 'متن پنجره‌ها' },
+];
+
+const LABELS: Record<string, string> = {
+  brandName: 'نام برند', brandSub: 'زیرعنوان برند', quoteCta: 'متن دکمه استعلام',
+  eyebrow: 'برچسب بالای عنوان', title: 'عنوان', subtitle: 'زیرعنوان', summary: 'خلاصه',
+  description: 'توضیحات', image: 'تصویر', images: 'تصاویر', icon: 'آیکون', logo: 'لوگو',
+  name: 'نام', role: 'سمت', company: 'شرکت', quote: 'نقل‌قول', category: 'دسته‌بندی',
+  client: 'کارفرما', material: 'ساختار فیلم', slug: 'شناسه لاتین (Slug)', code: 'کد',
+  specs: 'مشخصات', label: 'برچسب', value: 'مقدار', items: 'آیتم‌ها', list: 'فهرست',
+  filters: 'فیلترها', filterAll: 'متن فیلتر همه', inspectLabel: 'متن مشاهده جزئیات',
+  clientLabel: 'برچسب کارفرما', materialLabel: 'برچسب ساختار فیلم', featured: 'منتخب',
+  step: 'شماره مرحله', duration: 'مدت زمان', num: 'شماره', q: 'پرسش', a: 'پاسخ',
+  question: 'پرسش', answer: 'پاسخ', fin: 'پایان', addressLabel: 'برچسب آدرس',
+  addressValue: 'آدرس', phoneLabel: 'برچسب تلفن', phoneValue: 'تلفن', emailLabel: 'برچسب ایمیل',
+  emailValue: 'ایمیل', hoursLabel: 'برچسب ساعات کاری', hoursValue: 'ساعات کاری',
+  formTitle: 'عنوان فرم', nameLabel: 'برچسب نام', namePlaceholder: 'راهنمای نام',
+  companyLabel: 'برچسب شرکت', companyPlaceholder: 'راهنمای شرکت',
+  phoneInputLabel: 'برچسب تلفن فرم', phonePlaceholder: 'راهنمای تلفن',
+  emailInputLabel: 'برچسب ایمیل فرم', emailPlaceholder: 'راهنمای ایمیل',
+  productLabel: 'برچسب محصول', productPlaceholder: 'راهنمای محصول',
+  quantityLabel: 'برچسب مقدار', quantityPlaceholder: 'راهنمای مقدار',
+  messageLabel: 'برچسب پیام', messagePlaceholder: 'راهنمای پیام',
+  submitButton: 'متن دکمه ارسال', successMessage: 'پیام موفقیت', errors: 'خطاهای اعتبارسنجی',
+  viewDetailLabel: 'متن مشاهده محصول', requestQuoteLabel: 'متن درخواست استعلام',
+  backToCatalogLabel: 'متن بازگشت به کاتالوگ', structureLabel: 'برچسب ساختار',
+  thicknessLabel: 'برچسب ضخامت', barrierLabel: 'برچسب سد نفوذ', minOrderLabel: 'برچسب حداقل سفارش',
+  applicationsLabel: 'برچسب کاربردها', categoryLabel: 'برچسب دسته', specCode: 'کد فنی',
+  layerStructure: 'ساختار لایه‌ها', thickness: 'ضخامت', barrierSpec: 'مشخصات سد نفوذ',
+  minOrder: 'حداقل سفارش', applications: 'کاربردها', allLabel: 'متن همه',
+  shortLabel: 'برچسب کوتاه', films: 'فیلم‌ها', readMore: 'متن ادامه مطلب',
+  allCategoriesLabel: 'همه دسته‌ها', searchPlaceholder: 'راهنمای جستجو', emptySearch: 'نتیجه خالی',
+  issuer: 'صادرکننده', status: 'وضعیت', scope: 'دامنه', note: 'یادداشت', auditEyebrow: 'برچسب ممیزی',
+  auditTitle: 'عنوان ممیزی', auditItems: 'موارد ممیزی', milestonesEyebrow: 'برچسب افتخارات',
+  milestonesTitle: 'عنوان افتخارات', milestones: 'افتخارات', year: 'سال', desc: 'توضیح',
+  supportTitle: 'عنوان پشتیبانی', supportText: 'متن پشتیبانی', supportCta: 'دکمه پشتیبانی',
+  storyEyebrow: 'برچسب داستان', storyTitle: 'عنوان داستان', storyParagraphs: 'پاراگراف‌های داستان',
+  facilityImage: 'تصویر کارخانه', stats: 'آمار', missionEyebrow: 'برچسب مأموریت',
+  missionTitle: 'عنوان مأموریت', missionCards: 'کارت‌های مأموریت', valuesEyebrow: 'برچسب ارزش‌ها',
+  valuesTitle: 'عنوان ارزش‌ها', values: 'ارزش‌ها', allLinesLabel: 'متن همه خطوط',
+  lines: 'خطوط تولید', qcEyebrow: 'برچسب کنترل کیفیت', qcTitle: 'عنوان کنترل کیفیت',
+  qcSubtitle: 'زیرعنوان کنترل کیفیت', qcTests: 'آزمون‌های کیفی', standard: 'استاندارد',
+  close: 'متن بستن', date: 'تاریخ', readTime: 'زمان مطالعه', excerpt: 'خلاصه', content: 'متن کامل',
+  langSwitchLabel: 'متن دکمه تغییر زبان', footer: 'فوتر سایت', quickLinksTitle: 'عنوان دسترسی سریع',
+  productsTitle: 'عنوان خدمات و محصولات', contactTitle: 'عنوان اطلاعات تماس', watermark: 'واترمارک فوتر',
+};
+
+const LONG_KEY = /description|summary|content|subtitle|paragraph|quote|scope|detail|note|message|answer|supportText|a$/i;
+const IMAGE_KEY = /image|logo|photo|cover|avatar|favicon|facilityImage/i;
+
+function isObject(value: unknown): value is AnyRecord {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function mergeDeep(base: unknown, override: unknown): unknown {
+  if (override === undefined || override === null) return base;
+  if (Array.isArray(override)) {
+    if (Array.isArray(base)) return override.map((item, index) => (index < base.length ? mergeDeep(base[index], item) : item));
+    return override;
+  }
+  if (isObject(override)) {
+    const result: AnyRecord = isObject(base) ? { ...base } : {};
+    Object.keys(override).forEach((key) => { result[key] = mergeDeep(result[key], override[key]); });
+    return result;
+  }
+  return override;
+}
+
+function clone<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T;
+}
+
+function setAtPath(source: any, path: Array<string | number>, value: any): any {
+  if (path.length === 0) return value;
+  const [head, ...rest] = path;
+  if (Array.isArray(source)) {
+    const copy = [...source];
+    copy[head as number] = setAtPath(copy[head as number], rest, value);
+    return copy;
+  }
+  return { ...source, [head as string]: setAtPath(source?.[head as string], rest, value) };
+}
+
+const inputClass = 'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#AB052D] focus:ring-4 focus:ring-[#AB052D]/10';
+
+function ImageField({ value, onChange }: { value: string; onChange: (next: string) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  const upload = async (file?: File) => {
+    if (!file) return;
+    setBusy(true);
+    setError('');
+    try {
+      const form = new FormData();
+      form.append('file', file);
+      const response = await fetch('/azinchapui/api/admin/upload', { method: 'POST', body: form });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || 'بارگذاری تصویر ناموفق بود.');
+      onChange(data.media.publicUrl);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'بارگذاری تصویر ناموفق بود.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap items-center gap-3">
+        {value ? (
+          <img src={value} alt="" className="h-16 w-24 rounded-lg border border-slate-200 bg-white object-contain p-1" />
+        ) : (
+          <div className="grid h-16 w-24 place-items-center rounded-lg border border-dashed border-slate-300 bg-slate-50 text-slate-400">
+            <ImagePlus size={18} />
+          </div>
+        )}
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 px-3.5 py-2.5 text-xs font-bold text-slate-600 transition hover:border-[#AB052D]/50 hover:bg-[#AB052D]/5">
+          {busy ? <LoaderCircle size={15} className="animate-spin" /> : <UploadCloud size={15} />}
+          {busy ? 'در حال بارگذاری...' : 'بارگذاری تصویر'}
+          <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" onChange={(e) => void upload(e.target.files?.[0])} />
+        </label>
+        {value && (
+          <button type="button" onClick={() => onChange('')} className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-500 hover:bg-slate-50">
+            <Trash2 size={13} /> حذف
+          </button>
+        )}
+      </div>
+      <input dir="ltr" value={value} onChange={(e) => onChange(e.target.value)} placeholder="/images/... یا https://..." className={inputClass} />
+      {error && <p className="text-xs font-semibold text-[#AB052D]">{error}</p>}
+    </div>
+  );
+}
+
+function ScalarEditor({ value, fieldKey, onChange }: { value: any; fieldKey: string; onChange: (next: any) => void }) {
+  if (typeof value === 'boolean') {
+    return (
+      <label className="inline-flex items-center gap-2 text-sm text-slate-600">
+        <input type="checkbox" checked={value} onChange={(e) => onChange(e.target.checked)} className="accent-[#AB052D]" />
+        {value ? 'فعال' : 'غیرفعال'}
+      </label>
+    );
+  }
+  if (typeof value === 'number') {
+    return <input type="number" value={value} onChange={(e) => onChange(Number(e.target.value))} className={`${inputClass} max-w-xs`} />;
+  }
+  const stringValue = String(value ?? '');
+  if (IMAGE_KEY.test(fieldKey) || /^\/images\//.test(stringValue) || (/^https?:\/\//.test(stringValue) && /\.(png|jpe?g|webp|svg|avif|gif)(\?|$)/i.test(stringValue))) {
+    return <ImageField value={stringValue} onChange={onChange} />;
+  }
+  if (LONG_KEY.test(fieldKey) || stringValue.length > 90) {
+    return <textarea rows={4} dir="auto" value={stringValue} onChange={(e) => onChange(e.target.value)} className={`${inputClass} resize-y leading-7`} />;
+  }
+  return <input dir="auto" value={stringValue} onChange={(e) => onChange(e.target.value)} className={inputClass} />;
+}
+
+function NodeEditor({ value, path, onChange }: { value: any; path: Array<string | number>; onChange: (path: Array<string | number>, value: any) => void }) {
+  if (Array.isArray(value)) {
+    const primitive = value.every((item) => typeof item !== 'object' || item === null);
+    const addItem = () => {
+      if (primitive) {
+        onChange(path, [...value, '']);
+      } else {
+        const template = value.length ? clone(value[value.length - 1]) : {};
+        onChange(path, [...value, template]);
+      }
+    };
+    return (
+      <div className="space-y-2.5">
+        {value.map((item, index) => (
+          <div key={index} className="rounded-xl border border-slate-200 bg-slate-50/60 p-3">
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-[11px] font-black text-slate-400">#{index + 1}</span>
+              <button type="button" onClick={() => onChange(path, value.filter((_: any, i: number) => i !== index))} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-400 hover:bg-[#AB052D]/5 hover:text-[#AB052D]">
+                <Trash2 size={12} /> حذف
+              </button>
+            </div>
+            {primitive ? (
+              <input dir="auto" value={String(item ?? '')} onChange={(e) => onChange([...path, index], e.target.value)} className={inputClass} />
+            ) : (
+              <NodeEditor value={item} path={[...path, index]} onChange={onChange} />
+            )}
+          </div>
+        ))}
+        <button type="button" onClick={addItem} className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-slate-300 px-3.5 py-2 text-xs font-bold text-slate-600 hover:border-[#AB052D]/50 hover:bg-[#AB052D]/5">
+          <Plus size={14} /> افزودن مورد
+        </button>
+      </div>
+    );
+  }
+
+  if (isObject(value)) {
+    return (
+      <div className="grid gap-3.5">
+        {Object.entries(value).map(([key, child]) => (
+          <div key={key} className={isObject(child) || Array.isArray(child) ? 'rounded-2xl border border-slate-200 bg-white p-3.5' : ''}>
+            <div className="mb-1.5 text-[11px] font-bold text-slate-500">{LABELS[key] || key}</div>
+            <NodeEditor value={child} path={[...path, key]} onChange={onChange} />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  const fieldKey = String(path[path.length - 1] ?? '');
+  return <ScalarEditor value={value} fieldKey={fieldKey} onChange={(next) => onChange(path, next)} />;
+}
+
+export function SiteContentEditor() {
+  const [data, setData] = useState<Record<LangKey, AnyRecord>>({ fa: {}, en: {} });
+  const [activeLang, setActiveLang] = useState<LangKey>('fa');
+  const [activeSection, setActiveSection] = useState<string>('hero');
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState('');
+  const [error, setError] = useState('');
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const response = await fetch('/azinchapui/api/admin/site-content', { cache: 'no-store' });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || 'دریافت محتوا انجام نشد.');
+      const overrides = isObject(payload.content) ? payload.content : {};
+      setData({
+        fa: mergeDeep(clone(siteData.fa), overrides.fa || {}) as AnyRecord,
+        en: mergeDeep(clone(siteData.en), overrides.en || {}) as AnyRecord,
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'دریافت محتوا انجام نشد.');
+      setData({ fa: clone(siteData.fa), en: clone(siteData.en) });
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { void load(); }, [load]);
+
+  const onChange = useCallback((path: Array<string | number>, value: any) => {
+    setData((current) => setAtPath(current, path, value));
+    setNotice('');
+  }, []);
+
+  const save = async () => {
+    setSaving(true);
+    setError('');
+    setNotice('');
+    try {
+      const response = await fetch('/azinchapui/api/admin/site-content', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content: data }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || 'ذخیره محتوا انجام نشد.');
+      setNotice('تغییرات محتوا با موفقیت ذخیره شد و در وب‌سایت اعمال می‌شود.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'ذخیره محتوا انجام نشد.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const reset = async () => {
+    if (!window.confirm('همه تغییرات محتوای سایت به حالت پیش‌فرض بازگردانده شود؟')) return;
+    setSaving(true);
+    setError('');
+    try {
+      const response = await fetch('/azinchapui/api/admin/site-content', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content: {} }),
+      });
+      if (!response.ok) throw new Error('بازنشانی انجام نشد.');
+      setData({ fa: clone(siteData.fa), en: clone(siteData.en) });
+      setNotice('محتوای سایت به حالت پیش‌فرض بازگشت.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'بازنشانی انجام نشد.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const sectionValue = useMemo(() => data[activeLang]?.[activeSection], [data, activeLang, activeSection]);
+
+  if (loading) {
+    return <div className="grid min-h-64 place-items-center rounded-2xl border border-slate-200 bg-white"><LoaderCircle className="h-7 w-7 animate-spin text-[#AB052D]" /></div>;
+  }
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="font-black text-slate-900">ویرایش کامل محتوای سایت</h2>
+          <p className="mt-1 text-xs text-slate-400">تمام متن‌ها، تصاویر، آدرس‌ها و شماره‌ها را از این بخش تغییر دهید.</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex rounded-xl border border-slate-200 p-1">
+            {(['fa', 'en'] as LangKey[]).map((code) => (
+              <button key={code} type="button" onClick={() => setActiveLang(code)} className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition ${activeLang === code ? 'bg-[#AB052D] text-white' : 'text-slate-500 hover:bg-slate-50'}`}>
+                {code === 'fa' ? 'فارسی' : 'English'}
+              </button>
+            ))}
+          </div>
+          <button type="button" onClick={reset} disabled={saving} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-500 hover:bg-slate-50 disabled:opacity-50">
+            <RefreshCw size={14} /> بازنشانی
+          </button>
+          <button type="button" onClick={() => void save()} disabled={saving} className="inline-flex items-center gap-1.5 rounded-xl bg-[#AB052D] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#8f0426] disabled:opacity-60">
+            {saving ? <LoaderCircle size={15} className="animate-spin" /> : <Check size={15} />}
+            {saving ? 'در حال ذخیره...' : 'ذخیره تغییرات'}
+          </button>
+        </div>
+      </div>
+
+      {notice && <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"><Check size={16} />{notice}</div>}
+      {error && <div className="rounded-xl border border-[#AB052D]/20 bg-[#AB052D]/5 px-4 py-3 text-sm text-[#AB052D]">{error}</div>}
+
+      <div className="grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
+        <aside className="rounded-2xl border border-slate-200 bg-white p-2.5">
+          <p className="px-2.5 py-2 text-[10px] font-black tracking-[.16em] text-slate-400">بخش‌های سایت</p>
+          <div className="max-h-[60vh] space-y-1 overflow-y-auto">
+            {SECTIONS.map((section) => (
+              <button key={section.key} type="button" onClick={() => { setActiveSection(section.key); setNotice(''); }} className={`w-full rounded-xl px-3 py-2.5 text-right text-xs font-semibold transition ${activeSection === section.key ? 'bg-[#AB052D]/10 text-[#AB052D]' : 'text-slate-600 hover:bg-slate-50'}`}>
+                {section.label}
+              </button>
+            ))}
+          </div>
+        </aside>
+
+        <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h3 className="font-black text-slate-900">{SECTIONS.find((item) => item.key === activeSection)?.label || activeSection}</h3>
+              <p className="mt-1 font-mono text-[11px] text-slate-400" dir="ltr">{activeLang}.{activeSection}</p>
+            </div>
+          </div>
+          <NodeEditor value={sectionValue} path={[activeLang, activeSection]} onChange={onChange} />
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpLeft, ArrowUpRight, CheckCircle2, Paperclip, X } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { siteData } from '@/data/siteData';
 
 type InquiryErrors = {
   name?: string;
@@ -27,8 +26,8 @@ export function ContactInquiryForm({
   initialProduct = '',
   extended = false,
 }: ContactInquiryFormProps) {
-  const { lang, dir } = useSite();
-  const t = siteData[lang].contact;
+  const { lang, dir, t: site } = useSite();
+  const t = site.contact;
   const isRtl = dir === 'rtl';
 
   const [name, setName] = useState('');
@@ -41,6 +40,8 @@ export function ContactInquiryForm({
   const [artworkFile, setArtworkFile] = useState<File | null>(null);
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
     if (initialProduct) {
@@ -68,7 +69,7 @@ export function ContactInquiryForm({
     return next;
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const nextErrors = validate();
     if (Object.keys(nextErrors).length > 0) {
@@ -76,7 +77,48 @@ export function ContactInquiryForm({
       return;
     }
     setErrors({});
-    setSubmitted(true);
+    setSubmitError('');
+    setSubmitting(true);
+    try {
+      const composedMessage = artworkFile
+        ? `${message}\n\n[${lang === 'fa' ? 'فایل ضمیمه' : 'Attached file'}: ${artworkFile.name}]`
+        : message;
+      const response = await fetch('/azinchapui/api/public/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          company,
+          phone,
+          email,
+          product,
+          quantity,
+          message: composedMessage,
+          source: extended ? 'CONTACT_PAGE' : 'HOME_CONTACT',
+          locale: lang,
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(
+          data.error ||
+            (lang === 'fa'
+              ? 'ثبت درخواست انجام نشد. لطفاً دوباره تلاش کنید.'
+              : 'Could not submit your request. Please try again.'),
+        );
+      }
+      setSubmitted(true);
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : lang === 'fa'
+            ? 'ثبت درخواست انجام نشد.'
+            : 'Could not submit your request.',
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const inputBase =
@@ -306,13 +348,26 @@ export function ContactInquiryForm({
         />
       </div>
 
+      {submitError && (
+        <p role="alert" className="rounded-2xl bg-[#AB052D]/10 px-4 py-3 text-xs font-semibold text-[#AB052D]">
+          {submitError}
+        </p>
+      )}
+
       <button
         type="submit"
-        className={`inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition min-h-[44px] ${
+        disabled={submitting}
+        className={`inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition min-h-[44px] disabled:cursor-not-allowed disabled:opacity-60 ${
           isRtl ? 'ms-auto' : 'me-auto'
         }`}
       >
-        <span>{t.submitButton}</span>
+        <span>
+          {submitting
+            ? lang === 'fa'
+              ? 'در حال ارسال...'
+              : 'Sending...'
+            : t.submitButton}
+        </span>
         {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
       </button>
     </form>

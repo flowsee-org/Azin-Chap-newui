@@ -1,0 +1,125 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/admin-auth';
+import { prisma } from '@/lib/prisma';
+
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
+const STATUSES = ['NEW', 'REVIEWED', 'CONTACTED', 'CLOSED', 'SPAM'] as const;
+type InquiryStatusValue = (typeof STATUSES)[number];
+
+const text = (value: unknown, max = 5000) => String(value ?? '').trim().slice(0, max);
+
+export async function GET(request: NextRequest) {
+  try {
+    await requireAdmin();
+    const status = request.nextUrl.searchParams.get('status');
+    const where = status && STATUSES.includes(status as InquiryStatusValue)
+      ? { status: status as InquiryStatusValue }
+      : {};
+
+    const [items, counts] = await Promise.all([
+      prisma.contactInquiry.findMany({
+        where,
+        orderBy: { submittedAt: 'desc' },
+        take: 500,
+        include: {
+          assignedTo: { select: { id: true, name: true, email: true } },
+          attachments: { include: { media: true } },
+        },
+      }),
+      prisma.contactInquiry.groupBy({ by: ['status'], _count: { _all: true } }),
+    ]);
+
+    return NextResponse.json({
+      items,
+      counts: counts.reduce<Record<string, number>>((acc, row) => {
+        acc[row.status] = row._count._all;
+        return acc;
+      }, {}),
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === 'UNAUTHORIZED') {
+      return NextResponse.json({ error: 'برای ادامه وارد شوید.' }, { status: 401 });
+    }
+    return NextResponse.json({ error: 'دریافت درخواست‌ها انجام نشد.' }, { status: 500 });
+  }
+}
+
+export async function PATCH(request: NextRequest) {
+  try {
+    const admin = await requireAdmin();
+    if (request.headers.get('origin') !== request.nextUrl.origin) {
+      return NextResponse.json({ error: 'درخواست نامعتبر است.' }, { status: 403 });
+    }
+    const body = await request.json();
+    const id = text(body.id, 100);
+    if (!id) return NextResponse.json({ error: 'شناسه درخواست الزامی است.' }, { status: 400 });
+
+    const data: Record<string, unknown> = {};
+    if (typeof body.status === 'string' && STATUSES.includes(body.status as InquiryStatusValue)) {
+      data.status = body.status as InquiryStatusValue;
+    }
+    if (typeof body.internalNotes === 'string') {
+      data.internalNotes = text(body.internalNotes, 5000) || null;
+    }
+    if (body.assignedToId !== undefined) {
+      data.assignedToId = text(body.assignedToId, 100) || null;
+    }
+
+    const previous = await prisma.contactInquiry.findUnique({ where: { id }, select: { status: true } });
+    const item = await prisma.contactInquiry.update({
+      where: { id },
+      data,
+      include: {
+        assignedTo: { select: { id: true, name: true, email: true } },
+        attachments: { include: { media: true } },
+      },
+    });
+
+    if (data.status && previous && previous.status !== data.status) {
+      await prisma.inquiryStatusHistory.create({
+        data: {
+          inquiryId: id,
+          fromStatus: previous.status,
+          toStatus: data.status as InquiryStatusValue,
+          changedById: admin.id,
+          note: 'به‌روزرسانی از پنل مدیریت',
+        },
+      });
+    }
+
+    await prisma.auditLog.create({
+      data: { userId: admin.id, action: 'UPDATE', entityType: 'ContactInquiry', entityId: id, summary: `Updated inquiry ${item.trackingCode}` },
+    });
+
+    return NextResponse.json({ item });
+  } catch (error) {
+    if (error instanceof Error && error.message === 'UNAUTHORIZED') {
+      return NextResponse.json({ error: 'برای ادامه وارد شوید.' }, { status: 401 });
+    }
+    return NextResponse.json({ error: 'به‌روزرسانی درخواست انجام نشد.' }, { status: 500 });
+  }
+}
+
+export async function DELETE(request: NextRequest) {
+  try {
+    const admin = await requireAdmin();
+    if (request.headers.get('origin') !== request.nextUrl.origin) {
+      return NextResponse.json({ error: 'درخواست نامعتبر است.' }, { status: 403 });
+    }
+    const { id } = await request.json();
+    const inquiryId = text(id, 100);
+    if (!inquiryId) return NextResponse.json({ error: 'شناسه نامعتبر است.' }, { status: 400 });
+    await prisma.contactInquiry.delete({ where: { id: inquiryId } });
+    await prisma.auditLog.create({
+      data: { userId: admin.id, action: 'DELETE', entityType: 'ContactInquiry', entityId: inquiryId, summary: 'Deleted inquiry' },
+    });
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    if (error instanceof Error && error.message === 'UNAUTHORIZED') {
+      return NextResponse.json({ error: 'برای ادامه وارد شوید.' }, { status: 401 });
+    }
+    return NextResponse.json({ error: 'حذف درخواست انجام نشد.' }, { status: 500 });
+  }
+}

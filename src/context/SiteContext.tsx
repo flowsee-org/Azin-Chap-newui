@@ -1,8 +1,11 @@
 'use client';
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { type SiteDataDictionary, siteData } from '@/data/siteData';
 
 export type LangMode = 'fa' | 'en';
+
+export type SiteContentOverrides = Partial<Record<LangMode, Record<string, unknown>>>;
 
 export interface SiteContextValue {
   lang: LangMode;
@@ -12,18 +15,65 @@ export interface SiteContextValue {
   openQuote: (productName?: string) => void;
   closeQuote: () => void;
   preselectedProduct: string;
+  /** Fully merged site content for the active language (static defaults + CMS overrides). */
+  t: SiteDataDictionary;
+  /** Raw CMS overrides as stored in the database. */
+  siteContent: SiteContentOverrides;
+  /** Re-fetch the CMS content (used after admin edits). */
+  refreshSiteContent: () => Promise<void>;
 }
 
 const SiteContext = createContext<SiteContextValue | undefined>(undefined);
 
 const LANG_STORAGE_KEY = 'azin_lang';
+const SITE_CONTENT_ENDPOINT = '/azinchapui/api/public/site-content';
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function mergeDeep(base: unknown, override: unknown): unknown {
+  if (override === undefined || override === null) return base;
+  if (Array.isArray(override)) {
+    if (Array.isArray(base)) {
+      return override.map((item, index) => (index < base.length ? mergeDeep(base[index], item) : item));
+    }
+    return override;
+  }
+  if (isPlainObject(override)) {
+    const result: Record<string, unknown> = isPlainObject(base) ? { ...base } : {};
+    for (const key of Object.keys(override)) {
+      result[key] = mergeDeep(result[key], override[key]);
+    }
+    return result;
+  }
+  return override;
+}
 
 export function SiteProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<LangMode>('fa');
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [preselectedProduct, setPreselectedProduct] = useState('');
+  const [siteContent, setSiteContent] = useState<SiteContentOverrides>({});
 
   const dir: 'rtl' | 'ltr' = lang === 'fa' ? 'rtl' : 'ltr';
+
+  const refreshSiteContent = useCallback(async () => {
+    try {
+      const response = await fetch(SITE_CONTENT_ENDPOINT, { cache: 'no-store' });
+      if (!response.ok) return;
+      const payload = await response.json();
+      if (payload && typeof payload.content === 'object' && payload.content !== null) {
+        setSiteContent(payload.content as SiteContentOverrides);
+      }
+    } catch {
+      // Static defaults remain in place if the CMS endpoint is unavailable.
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshSiteContent();
+  }, [refreshSiteContent]);
 
   useEffect(() => {
     try {
@@ -65,6 +115,11 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
     setQuoteOpen(false);
   }, []);
 
+  const t = useMemo(() => {
+    const overrides = siteContent[lang];
+    return (overrides ? mergeDeep(siteData[lang], overrides) : siteData[lang]) as SiteDataDictionary;
+  }, [lang, siteContent]);
+
   return (
     <SiteContext.Provider
       value={{
@@ -75,6 +130,9 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
         openQuote,
         closeQuote,
         preselectedProduct,
+        t,
+        siteContent,
+        refreshSiteContent,
       }}
     >
       {children}

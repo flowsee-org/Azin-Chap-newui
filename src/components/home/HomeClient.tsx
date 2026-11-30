@@ -24,18 +24,16 @@ import {
   X,
 } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { type BlogItem, type ProjectItem, siteData } from '@/data/siteData';
+import { type BlogItem } from '@/data/siteData';
 import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
 
 export function HomeClient() {
-  const { lang, dir, openQuote } = useSite();
-  const t = siteData[lang];
+  const { lang, dir, openQuote, t } = useSite();
   const isRtl = dir === 'rtl';
 
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [projectFilter, setProjectFilter] = useState<string>('ALL');
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedBlog, setSelectedBlog] = useState<BlogItem | null>(null);
 
   // Reset project filter when language changes so filter labels match
@@ -43,18 +41,17 @@ export function HomeClient() {
     setProjectFilter('ALL');
   }, [lang]);
 
-  // Close project/blog modal on Escape
+  // Close blog modal on Escape
   useEffect(() => {
-    if (!selectedProject && !selectedBlog) return;
+    if (!selectedBlog) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setSelectedProject(null);
         setSelectedBlog(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedProject, selectedBlog]);
+  }, [selectedBlog]);
 
   const filteredProjects =
     projectFilter === 'ALL'
@@ -261,7 +258,7 @@ export function HomeClient() {
             {filteredProjects.map((project) => (
               <Link
                 key={project.id}
-                href={`/portfolio/#${project.id}`}
+                href={`/portfolio/${project.slug}/`}
                 className="reveal-card group flex flex-col justify-between h-full rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
               >
                 <div>
@@ -874,12 +871,11 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* PROJECT / BLOG INSPECTION MODAL */}
-      {(selectedProject || selectedBlog) && (
+      {/* BLOG INSPECTION MODAL */}
+      {selectedBlog && (
         <div
           onClick={(e) => {
             if (e.target === e.currentTarget) {
-              setSelectedProject(null);
               setSelectedBlog(null);
             }
           }}
@@ -893,7 +889,6 @@ export function HomeClient() {
             <button
               type="button"
               onClick={() => {
-                setSelectedProject(null);
                 setSelectedBlog(null);
               }}
               aria-label={t.modal.close}
@@ -901,31 +896,6 @@ export function HomeClient() {
             >
               <X className="w-4 h-4" />
             </button>
-
-            {selectedProject && (
-              <div>
-                <img
-                  src={selectedProject.image}
-                  alt={selectedProject.title}
-                  className="w-full h-72 sm:h-96 object-contain bg-white p-4 border-b border-[var(--border-subtle)]"
-                />
-                <div className="p-7 sm:p-8 space-y-4">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
-                    <span className="px-3 py-1 rounded-full bg-[var(--bg-ash)] font-bold text-[var(--text-primary)]">
-                      {selectedProject.category}
-                    </span>
-                    <span>{selectedProject.material}</span>
-                  </div>
-                  <h3 className="text-2xl font-black">{selectedProject.title}</h3>
-                  <div className="text-xs font-bold text-[var(--accent)]">
-                    {t.projects.clientLabel}: {selectedProject.client}
-                  </div>
-                  <p className="text-sm text-[var(--text-muted)] leading-8">
-                    {selectedProject.summary}
-                  </p>
-                </div>
-              </div>
-            )}
 
             {selectedBlog && (
               <div>

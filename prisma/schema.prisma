@@ -679,3 +679,12 @@ model AuditLog {
  @@index([entityType,entityId,createdAt])
  @@index([userId,createdAt])
 }
+// Editable site content overrides (CMS). `key` is a logical bucket, `data` holds
+// per-language JSON that is deep-merged over the static defaults at runtime.
+model SiteContent {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  data      Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
