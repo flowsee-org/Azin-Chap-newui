@@ -301,6 +301,7 @@ export default function AdminPage() {
           <div className="flex items-center gap-3">
             <span className="hidden text-xs text-slate-500 sm:block">{user?.name || user?.email}</span>
             <a href="/azinchapui/" className="hidden items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 sm:inline-flex">مشاهده وب‌سایت <ArrowUpRight size={14} /></a>
+            <a href="/azinchapui/admin/settings" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-[#AB052D]/[0.250] hover:bg-[#AB052D]/[0.050] hover:text-[#AB052D]"><ShieldCheck size={14} /> تنظیمات حساب</a>
             <button onClick={logout} className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold text-slate-600 transition hover:bg-[#AB052D]/[0.060] hover:text-[#AB052D]"><LogOut size={15} /> خروج</button>
           </div>
         </div>
