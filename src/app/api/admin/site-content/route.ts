@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { requireAdmin } from '@/lib/admin-auth';
+import { isSameOrigin, requireAdmin } from '@/lib/admin-auth';
 import { prisma } from '@/lib/prisma';
 
 export const runtime = 'nodejs';
@@ -23,7 +23,7 @@ export async function GET() {
 export async function PUT(request: NextRequest) {
   try {
     const admin = await requireAdmin();
-    if (request.headers.get('origin') !== request.nextUrl.origin) {
+    if (!isSameOrigin(request)) {
       return NextResponse.json({ error: 'درخواست نامعتبر است.' }, { status: 403 });
     }
 

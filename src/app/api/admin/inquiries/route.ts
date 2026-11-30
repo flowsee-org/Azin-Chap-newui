@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { requireAdmin } from '@/lib/admin-auth';
+import { isSameOrigin, requireAdmin } from '@/lib/admin-auth';
 import { prisma } from '@/lib/prisma';
 
 export const runtime = 'nodejs';
@@ -49,7 +49,7 @@ export async function GET(request: NextRequest) {
 export async function PATCH(request: NextRequest) {
   try {
     const admin = await requireAdmin();
-    if (request.headers.get('origin') !== request.nextUrl.origin) {
+    if (!isSameOrigin(request)) {
       return NextResponse.json({ error: 'درخواست نامعتبر است.' }, { status: 403 });
     }
     const body = await request.json();
@@ -105,7 +105,7 @@ export async function PATCH(request: NextRequest) {
 export async function DELETE(request: NextRequest) {
   try {
     const admin = await requireAdmin();
-    if (request.headers.get('origin') !== request.nextUrl.origin) {
+    if (!isSameOrigin(request)) {
       return NextResponse.json({ error: 'درخواست نامعتبر است.' }, { status: 403 });
     }
     const { id } = await request.json();
