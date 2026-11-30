@@ -114,6 +114,7 @@ export interface QcTestItem {
 export interface SiteDataDictionary {
   brandName: string;
   brandSub: string;
+  brandLogo: string;
   quoteCta: string;
   langSwitchLabel: string;
   footer: {
@@ -325,6 +326,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
   fa: {
     brandName: 'آذین چاپ البرز',
     brandSub: 'صنایع چاپ و بسته‌بندی انعطاف‌پذیر',
+    brandLogo: '/images/arm-azin-chap.png',
     quoteCta: 'استعلام قیمت',
     langSwitchLabel: 'EN',
     footer: {
@@ -1208,6 +1210,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
   en: {
     brandName: 'Azin Chap Alborz',
     brandSub: 'Flexible Packaging & Rotogravure Printing',
+    brandLogo: '/images/arm-azin-chap.png',
     quoteCta: 'Quick Quote',
     langSwitchLabel: 'FA',
     footer: {

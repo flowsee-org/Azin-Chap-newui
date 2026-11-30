@@ -11,6 +11,7 @@ type AnyRecord = Record<string, any>;
 const SECTIONS: Array<{ key: string; label: string }> = [
   { key: 'brandName', label: 'نام برند' },
   { key: 'brandSub', label: 'زیرعنوان برند' },
+  { key: 'brandLogo', label: 'لوگوی برند' },
   { key: 'quoteCta', label: 'متن دکمه استعلام' },
   { key: 'langSwitchLabel', label: 'متن دکمه تغییر زبان' },
   { key: 'footer', label: 'فوتر سایت' },
@@ -34,7 +35,7 @@ const SECTIONS: Array<{ key: string; label: string }> = [
 ];
 
 const LABELS: Record<string, string> = {
-  brandName: 'نام برند', brandSub: 'زیرعنوان برند', quoteCta: 'متن دکمه استعلام',
+  brandName: 'نام برند', brandSub: 'زیرعنوان برند', brandLogo: 'لوگوی برند', quoteCta: 'متن دکمه استعلام',
   eyebrow: 'برچسب بالای عنوان', title: 'عنوان', subtitle: 'زیرعنوان', summary: 'خلاصه',
   description: 'توضیحات', image: 'تصویر', images: 'تصاویر', icon: 'آیکون', logo: 'لوگو',
   name: 'نام', role: 'سمت', company: 'شرکت', quote: 'نقل‌قول', category: 'دسته‌بندی',
