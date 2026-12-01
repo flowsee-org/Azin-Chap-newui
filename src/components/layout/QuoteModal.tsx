@@ -105,6 +105,8 @@ function QuoteModalDialog({
   const [product, setProduct] = useState(() => preselectedProduct || '');
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -136,7 +138,7 @@ function QuoteModalDialog({
     return next;
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const nextErrors = validate();
     if (Object.keys(nextErrors).length > 0) {
@@ -144,7 +146,42 @@ function QuoteModalDialog({
       return;
     }
     setErrors({});
-    setSubmitted(true);
+    setSubmitError('');
+    setSubmitting(true);
+    try {
+      const response = await fetch('/azinchapui/api/public/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: `${firstName.trim()} ${lastName.trim()}`.trim(),
+          phone,
+          email,
+          product,
+          source: 'QUOTE_MODAL',
+          locale: lang,
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(
+          data.error ||
+            (lang === 'fa'
+              ? 'ثبت درخواست انجام نشد. لطفاً دوباره تلاش کنید.'
+              : 'Could not submit your request. Please try again.'),
+        );
+      }
+      setSubmitted(true);
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : lang === 'fa'
+            ? 'ثبت درخواست انجام نشد.'
+            : 'Could not submit your request.',
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const inputBase =
@@ -309,11 +346,22 @@ function QuoteModalDialog({
               />
             </div>
 
+            {submitError && (
+              <p role="alert" className="rounded-xl bg-[#AB052D]/10 px-4 py-3 text-xs font-semibold text-[#AB052D]">
+                {submitError}
+              </p>
+            )}
+
             <button
               type="submit"
-              className="w-full py-3.5 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition"
+              disabled={submitting}
+              className="w-full py-3.5 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {t.submit}
+              {submitting
+                ? lang === 'fa'
+                  ? 'در حال ارسال...'
+                  : 'Sending...'
+                : t.submit}
             </button>
           </form>
         )}

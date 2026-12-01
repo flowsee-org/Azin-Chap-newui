@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { NextRequest, NextResponse } from 'next/server';
-import { requireAdmin } from '@/lib/admin-auth';
+import { isSameOrigin, requireAdmin } from '@/lib/admin-auth';
 import { prisma } from '@/lib/prisma';
 
 export const runtime = 'nodejs';
@@ -26,7 +26,7 @@ function hasValidSignature(type: string, bytes: Buffer) {
 export async function POST(request: NextRequest) {
   try {
     const admin = await requireAdmin();
-    if (request.headers.get('origin') !== request.nextUrl.origin) {
+    if (!isSameOrigin(request)) {
       return NextResponse.json({ error: 'درخواست نامعتبر است.' }, { status: 403 });
     }
 

@@ -1,11 +1,28 @@
 import { createHash, randomBytes, scrypt as scryptCallback, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import { cookies, headers } from 'next/headers';
+import type { NextRequest } from 'next/server';
 import { prisma } from '@/lib/prisma';
 
 const scrypt = promisify(scryptCallback);
 const COOKIE_NAME = 'azhin_admin_session';
 const SESSION_DAYS = 7;
+
+/**
+ * Scheme-agnostic same-origin check. Behind a reverse proxy the request origin
+ * may be computed as http:// while the browser sends https://, so we compare hosts.
+ */
+export function isSameOrigin(request: NextRequest) {
+  const origin = request.headers.get('origin');
+  if (!origin) return true;
+  try {
+    const originUrl = new URL(origin);
+    const host = request.headers.get('host');
+    return !host || originUrl.host === host;
+  } catch {
+    return false;
+  }
+}
 
 export async function hashPassword(password: string) {
   const salt = randomBytes(16);

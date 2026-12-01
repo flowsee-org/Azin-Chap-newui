@@ -4,13 +4,11 @@ import React, { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { siteData } from '@/data/siteData';
 import { PageHero } from '@/components/layout/PageHero';
 import { ContactInquiryForm } from '@/components/shared/ContactInquiryForm';
 
 function ContactContent() {
-  const { lang } = useSite();
-  const t = siteData[lang];
+  const { lang, t } = useSite();
   const searchParams = useSearchParams();
   const productSlug = searchParams.get('product') ?? '';
 

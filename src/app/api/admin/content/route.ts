@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { requireAdmin } from '@/lib/admin-auth';
+import { isSameOrigin, requireAdmin } from '@/lib/admin-auth';
 import { prisma } from '@/lib/prisma';
 
 export const runtime = 'nodejs';
@@ -104,7 +104,7 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const admin = await requireAdmin();
-    if (request.headers.get('origin') !== request.nextUrl.origin) return NextResponse.json({ error: 'درخواست نامعتبر است.' }, { status: 403 });
+    if (!isSameOrigin(request)) return NextResponse.json({ error: 'درخواست نامعتبر است.' }, { status: 403 });
     const body = await request.json();
     const type = text(body.type, 20);
 
@@ -182,7 +182,7 @@ export async function POST(request: NextRequest) {
 export async function PATCH(request: NextRequest) {
   try {
     const admin = await requireAdmin();
-    if (request.headers.get('origin') !== request.nextUrl.origin) return NextResponse.json({ error: 'درخواست نامعتبر است.' }, { status: 403 });
+    if (!isSameOrigin(request)) return NextResponse.json({ error: 'درخواست نامعتبر است.' }, { status: 403 });
     const body = await request.json();
     const id = text(body.id, 100);
     const type = text(body.type, 20);
@@ -265,7 +265,7 @@ export async function PATCH(request: NextRequest) {
 export async function DELETE(request: NextRequest) {
   try {
     const admin = await requireAdmin();
-    if (request.headers.get('origin') !== request.nextUrl.origin) return NextResponse.json({ error: 'درخواست نامعتبر است.' }, { status: 403 });
+    if (!isSameOrigin(request)) return NextResponse.json({ error: 'درخواست نامعتبر است.' }, { status: 403 });
     const { id, type } = await request.json();
     const entityId = text(id, 100);
     if (!entityId) return NextResponse.json({ error: 'شناسه نامعتبر است.' }, { status: 400 });

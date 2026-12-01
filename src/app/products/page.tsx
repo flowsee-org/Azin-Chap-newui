@@ -4,13 +4,11 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpLeft, ArrowUpRight } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { siteData } from '@/data/siteData';
 import { PageHero } from '@/components/layout/PageHero';
 import { PackagingArtwork } from '@/components/shared/PackagingArtwork';
 
 export default function ProductsCatalogPage() {
-  const { lang, dir } = useSite();
-  const t = siteData[lang];
+  const { lang, dir, t } = useSite();
   const isRtl = dir === 'rtl';
 
   const [activeCategory, setActiveCategory] = useState<string>('ALL');

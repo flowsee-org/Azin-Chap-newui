@@ -4,13 +4,11 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, CheckCircle2, Layers } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { siteData } from '@/data/siteData';
 import { PageHero } from '@/components/layout/PageHero';
 import { PackagingArtwork } from '@/components/shared/PackagingArtwork';
 
 export function ProductDetailClient({ slug }: { slug: string }) {
-  const { lang, dir } = useSite();
-  const t = siteData[lang];
+  const { lang, dir, t } = useSite();
   const isRtl = dir === 'rtl';
 
   const product = t.products.items.find((p) => p.slug === slug) ?? t.products.items[0];

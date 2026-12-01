@@ -11,6 +11,7 @@ export interface ServiceItem {
 
 export interface ProjectItem {
   id: string;
+  slug: string;
   title: string;
   category: string;
   client: string;
@@ -113,7 +114,16 @@ export interface QcTestItem {
 export interface SiteDataDictionary {
   brandName: string;
   brandSub: string;
+  brandLogo: string;
   quoteCta: string;
+  langSwitchLabel: string;
+  footer: {
+    description: string;
+    quickLinksTitle: string;
+    productsTitle: string;
+    contactTitle: string;
+    watermark: string;
+  };
   hero: {
     eyebrow: string;
     title: string;
@@ -304,11 +314,29 @@ export const PRODUCT_SLUGS = [
   'high-barrier-detergent-laminate',
 ] as const;
 
+export const PROJECT_SLUGS = [
+  'metallized-snack-film',
+  'shrink-beverage-sleeve',
+  'coffee-pouch',
+  'detergent-laminate',
+  'frozen-dairy-wrap',
+] as const;
+
 export const siteData: Record<LangMode, SiteDataDictionary> = {
   fa: {
     brandName: 'آذین چاپ البرز',
     brandSub: 'صنایع چاپ و بسته‌بندی انعطاف‌پذیر',
+    brandLogo: '/images/arm-azin-chap.png',
     quoteCta: 'استعلام قیمت',
+    langSwitchLabel: 'EN',
+    footer: {
+      description:
+        'شرکت صنایع بسته‌بندی آذین چاپ البرز (تاسیس ۱۳۸۳) — تنها تولیدکننده فیلم PVC شرینک با عرض ۱۰۵۰ میلی‌متر در ایران، مجهز به خط کامل سیلندرسازی و چاپ روتوگراور ۷ و ۸ رنگ.',
+      quickLinksTitle: 'دسترسی سریع',
+      productsTitle: 'خدمات و محصولات',
+      contactTitle: 'اطلاعات تماس کارخانه و دفتر تهران',
+      watermark: 'AZIN CHAP',
+    },
     hero: {
       eyebrow: 'AZIN CHAP ALBORZ // CASPIAN INDUSTRIAL PARK',
       title: 'مهندسی چاپ و بسته‌بندی انعطاف‌پذیر برای برندهای پیشرو',
@@ -387,6 +415,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       items: [
         {
           id: 'proj-1',
+          slug: 'metallized-snack-film',
           title: 'لفاف سه‌لایه متالایز اسنک و چیپس',
           category: 'بسته‌بندی غذایی',
           client: 'صنایع غذایی ستاره کاسپین',
@@ -398,6 +427,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           id: 'proj-2',
+          slug: 'shrink-beverage-sleeve',
           title: 'لیبل شرینک اسلیو شرینک ۷۰ درصد شرینک بطری نوشیدنی',
           category: 'شرینک اسلیو',
           client: 'گروه نوشیدنی البرز',
@@ -408,6 +438,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           id: 'proj-3',
+          slug: 'coffee-pouch',
           title: 'چاپ لفاف چندلایه پلی‌استر و آلومینیوم',
           category: 'پاکت قهوه و خشکبار',
           client: 'رستری آروما',
@@ -418,6 +449,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           id: 'proj-4',
+          slug: 'detergent-laminate',
           title: 'لفاف بسته‌بندی پودر شوینده و کپسول لباسشویی',
           category: 'شوینده و بهداشتی',
           client: 'پاک‌شوما شیمی',
@@ -428,6 +460,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           id: 'proj-5',
+          slug: 'frozen-dairy-wrap',
           title: 'لفاف بسته‌بندی بستنی و لبنیات سردخانه‌ای',
           category: 'بسته‌بندی غذایی',
           client: 'لبنیات سپید',
@@ -1177,7 +1210,17 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
   en: {
     brandName: 'Azin Chap Alborz',
     brandSub: 'Flexible Packaging & Rotogravure Printing',
+    brandLogo: '/images/arm-azin-chap.png',
     quoteCta: 'Quick Quote',
+    langSwitchLabel: 'FA',
+    footer: {
+      description:
+        'Azin Chap Alborz Packaging Industry (Est. 2004) — Iran’s sole producer of 1050mm PVC shrink film, equipped with an in-house European cylinder engraving line and 7 & 8 color rotogravure printing.',
+      quickLinksTitle: 'Navigation',
+      productsTitle: 'Capabilities',
+      contactTitle: 'Factory & Tehran Office',
+      watermark: 'AZIN CHAP',
+    },
     hero: {
       eyebrow: 'AZIN CHAP ALBORZ // CASPIAN INDUSTRIAL PARK',
       title: 'Precision Flexible Packaging & Commercial Printing for Leading Brands',
@@ -1256,6 +1299,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       items: [
         {
           id: 'proj-1',
+          slug: 'metallized-snack-film',
           title: '3-Layer Metallized Snack & Chips Film',
           category: 'Food Packaging',
           client: 'Caspian Star Foods',
@@ -1267,6 +1311,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           id: 'proj-2',
+          slug: 'shrink-beverage-sleeve',
           title: '70% Shrink Beverage Bottle Sleeve',
           category: 'Shrink Sleeve',
           client: 'Alborz Beverage Group',
@@ -1277,6 +1322,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           id: 'proj-3',
+          slug: 'coffee-pouch',
           title: 'Zippered & Valved Specialty Coffee Pouch',
           category: 'Coffee & Nuts',
           client: 'Aroma Roastery',
@@ -1287,6 +1333,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           id: 'proj-4',
+          slug: 'detergent-laminate',
           title: 'Heavy-Duty Detergent & Pod Laminate',
           category: 'Home & Personal Care',
           client: 'Pakshoma Chemical',
@@ -1297,6 +1344,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           id: 'proj-5',
+          slug: 'frozen-dairy-wrap',
           title: 'Cold-Seal Ice Cream & Frozen Dairy Wrap',
           category: 'Food Packaging',
           client: 'Sepid Dairy',

@@ -1,32 +1,21 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { ArrowUpLeft, ArrowUpRight, X } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowUpLeft, ArrowUpRight } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { type ProjectItem, siteData } from '@/data/siteData';
 import { PageHero } from '@/components/layout/PageHero';
 import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
 
 export default function PortfolioPage() {
-  const { lang, dir, openQuote } = useSite();
-  const t = siteData[lang];
+  const { lang, dir, openQuote, t } = useSite();
   const isRtl = dir === 'rtl';
 
   const [filter, setFilter] = useState<string>('ALL');
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   useEffect(() => {
     setFilter('ALL');
   }, [lang]);
-
-  useEffect(() => {
-    if (!selectedProject) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedProject(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedProject]);
 
   const filtered =
     filter === 'ALL'
@@ -88,11 +77,10 @@ export default function PortfolioPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-7 items-stretch">
             {filtered.map((project) => (
-              <article
-                key={project.id}
-                id={project.id}
-                onClick={() => setSelectedProject(project)}
-                className="reveal-card group cursor-pointer rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden flex flex-col justify-between h-full shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
+              <Link
+                key={project.slug}
+                href={`/portfolio/${project.slug}/`}
+                className="reveal-card group rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden flex flex-col justify-between h-full shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
               >
                 <div>
                   <div className="relative aspect-[4/3] overflow-hidden bg-white border-b border-[var(--border-subtle)]">
@@ -117,7 +105,7 @@ export default function PortfolioPage() {
                   <span>{t.projects.inspectLabel}</span>
                   {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>
@@ -184,49 +172,6 @@ export default function PortfolioPage() {
           </div>
         </div>
       </section>
-
-      {/* Case Study Modal */}
-      {selectedProject && (
-        <div
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedProject(null);
-          }}
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            className="bg-[var(--bg-surface)] text-[var(--text-primary)] rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl relative max-h-[90vh] overflow-y-auto"
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedProject(null)}
-              aria-label={t.modal.close}
-              className="p-2.5 rounded-full bg-white/90 text-neutral-900 shadow absolute top-4 end-4 z-10"
-            >
-              <X className="w-4 h-4" />
-            </button>
-            <img
-              src={selectedProject.image}
-              alt={selectedProject.title}
-              className="w-full h-72 sm:h-96 object-contain bg-white p-4 border-b border-[var(--border-subtle)]"
-            />
-            <div className="p-7 sm:p-8 space-y-4">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
-                <span className="px-3 py-1 rounded-full bg-[var(--bg-ash)] font-bold text-[var(--text-primary)]">
-                  {selectedProject.category}
-                </span>
-                <span>{selectedProject.material}</span>
-              </div>
-              <h3 className="text-2xl font-black">{selectedProject.title}</h3>
-              <div className="text-xs font-bold text-[var(--accent)]">
-                {t.projects.clientLabel}: {selectedProject.client}
-              </div>
-              <p className="text-sm text-[var(--text-muted)] leading-8">{selectedProject.summary}</p>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }

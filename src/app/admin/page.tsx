@@ -4,11 +4,13 @@
 import { FormEvent, InputHTMLAttributes, ReactNode, TextareaHTMLAttributes, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Activity, ArrowUpRight, BookOpen, Boxes, Building2, Check, ChevronLeft,
-  FileImage, FileText, Globe2, ImagePlus, LayoutDashboard, LoaderCircle,
-  LogOut, Pencil, Plus, Search, ShieldCheck, Trash2, UploadCloud, Users, X,
+  FileImage, FileText, Globe2, ImagePlus, Inbox, LayoutDashboard, LayoutTemplate,
+  LoaderCircle, LogOut, Pencil, Plus, Search, ShieldCheck, Trash2, UploadCloud, Users, X,
 } from 'lucide-react';
+import { SiteContentEditor } from '@/components/admin/SiteContentEditor';
+import { InquiriesInbox } from '@/components/admin/InquiriesInbox';
 
-type Section = 'overview' | 'products' | 'articles' | 'clients';
+type Section = 'overview' | 'site' | 'inquiries' | 'products' | 'articles' | 'clients';
 type ContentItem = Record<string, any>;
 type MediaItem = { id: string; publicUrl: string; originalName?: string };
 
@@ -82,8 +84,8 @@ export default function AdminPage() {
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
 
-  const loadSection = useCallback(async (target: Exclude<Section, 'overview'>) => {
-    const result = await api(`/api/admin/content?type=${target}`);
+  const loadSection = useCallback(async (target: 'products' | 'articles' | 'clients') => {
+    const result = await api(`/azinchapui/api/admin/content?type=${target}`);
     setItems((current) => ({ ...current, [target]: result.items || [] }));
   }, []);
 
@@ -275,13 +277,28 @@ export default function AdminPage() {
 
   const nav: Array<{ id: Section; label: string; icon: typeof LayoutDashboard }> = [
     { id: 'overview', label: 'نمای کلی', icon: LayoutDashboard },
+    { id: 'inquiries', label: 'درخواست‌های استعلام', icon: Inbox },
+    { id: 'site', label: 'محتوای سایت', icon: LayoutTemplate },
     { id: 'products', label: 'محصولات', icon: Boxes },
     { id: 'articles', label: 'مقالات دانشنامه چاپ', icon: BookOpen },
     { id: 'clients', label: 'مشتریان و شرکا', icon: Users },
   ];
 
-  const title = section === 'products' ? 'مدیریت محصولات' : section === 'articles' ? 'مدیریت مقالات دانشنامه چاپ' : 'مشتریان و شرکای ما';
-  const description = section === 'products' ? 'محصولات معرفی‌شده در کاتالوگ آذین چاپ را مدیریت کنید.' : section === 'articles' ? 'مقالات فارسی و انگلیسی را بنویسید، ویرایش و منتشر کنید.' : 'لوگو و اطلاعات برندهایی که به آذین چاپ اعتماد کرده‌اند را مدیریت کنید.';
+  const title =
+    section === 'products' ? 'مدیریت محصولات'
+    : section === 'articles' ? 'مدیریت مقالات دانشنامه چاپ'
+    : section === 'clients' ? 'مشتریان و شرکای ما'
+    : section === 'site' ? 'ویرایش محتوای سایت'
+    : section === 'inquiries' ? 'درخواست‌های استعلام'
+    : 'نمای کلی';
+
+  const description =
+    section === 'products' ? 'محصولات معرفی‌شده در کاتالوگ آذین چاپ را مدیریت کنید.'
+    : section === 'articles' ? 'مقالات فارسی و انگلیسی را بنویسید، ویرایش و منتشر کنید.'
+    : section === 'clients' ? 'لوگو و اطلاعات برندهایی که به آذین چاپ اعتماد کرده‌اند را مدیریت کنید.'
+    : section === 'site' ? 'تمام متن‌ها، تصاویر، آدرس‌ها، شماره تماس و محتوای کارت‌ها را ویرایش کنید.'
+    : section === 'inquiries' ? 'درخواست‌های استعلام ثبت‌شده از فرم‌های سایت را مشاهده و پیگیری کنید.'
+    : 'نمای کلی محتوای وب‌سایت آذین چاپ';
 
   return (
     <main dir="rtl" className="min-h-screen bg-[#f7f8fa] text-slate-900">
@@ -294,6 +311,7 @@ export default function AdminPage() {
           <div className="flex items-center gap-3">
             <span className="hidden text-xs text-slate-500 sm:block">{user?.name || user?.email}</span>
             <a href="/azinchapui/" className="hidden items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 sm:inline-flex">مشاهده وب‌سایت <ArrowUpRight size={14} /></a>
+            <a href="/azinchapui/admin/settings" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-[#AB052D]/[0.250] hover:bg-[#AB052D]/[0.050] hover:text-[#AB052D]"><ShieldCheck size={14} /> تنظیمات حساب</a>
             <button onClick={logout} className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold text-slate-600 transition hover:bg-[#AB052D]/[0.060] hover:text-[#AB052D]"><LogOut size={15} /> خروج</button>
           </div>
         </div>
@@ -317,7 +335,7 @@ export default function AdminPage() {
         <section className="min-w-0 space-y-7">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div><div className="mb-2 flex items-center gap-2 text-[11px] font-bold text-slate-400"><span>پنل مدیریت</span><ChevronLeft size={12} /><span className="text-[#AB052D]">{nav.find((item) => item.id === section)?.label}</span></div><h1 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">{section === 'overview' ? 'سلام، خوش آمدید' : title}</h1><p className="mt-2 text-sm text-slate-500">{section === 'overview' ? 'نمای کلی محتوای وب‌سایت آذین چاپ' : description}</p></div>
-            {section !== 'overview' && <button onClick={showNew} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#AB052D] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#AB052D]/[0.150] transition hover:-translate-y-0.5 hover:bg-[#AB052D]"><Plus size={17} /> افزودن {section === 'products' ? 'محصول' : section === 'articles' ? 'مقاله' : 'مشتری'}</button>}
+            {(section === 'products' || section === 'articles' || section === 'clients') && <button onClick={showNew} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#AB052D] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#AB052D]/[0.150] transition hover:-translate-y-0.5 hover:bg-[#AB052D]"><Plus size={17} /> افزودن {section === 'products' ? 'محصول' : section === 'articles' ? 'مقاله' : 'مشتری'}</button>}
           </div>
 
           {notice && <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"><span className="flex items-center gap-2"><Check size={16} />{notice}</span><button onClick={() => setNotice('')}><X size={15} /></button></div>}
@@ -338,6 +356,10 @@ export default function AdminPage() {
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><div className="mb-5 flex items-center justify-between"><div><h2 className="font-black">آخرین مقالات</h2><p className="mt-1 text-xs text-slate-400">محتوای خبری و آموزشی</p></div><button onClick={() => setSection('articles')} className="text-xs font-bold text-[#AB052D]">مشاهده همه</button></div>{items.articles.slice(0, 4).map((item) => <div key={item.id} className="flex items-center gap-3 border-t border-slate-100 py-3"><div className="grid h-11 w-11 place-items-center rounded-lg bg-[#AB052D]/[0.060] text-[#AB052D]"><FileText size={18} /></div><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold">{item.texts?.find((entry: ContentItem) => entry.locale === 'fa')?.title}</p><p className="mt-1 text-[11px] text-slate-400">{item.category?.texts?.find((entry: ContentItem) => entry.locale === 'fa')?.name || 'بدون دسته‌بندی'}</p></div><Status status={item.status} /></div>)}{items.articles.length === 0 && <p className="py-8 text-center text-sm text-slate-400">هنوز مقاله‌ای ثبت نشده است.</p>}</div>
               </div>
             </div>
+          ) : section === 'site' ? (
+            <SiteContentEditor />
+          ) : section === 'inquiries' ? (
+            <InquiriesInbox />
           ) : (
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
               <div className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
