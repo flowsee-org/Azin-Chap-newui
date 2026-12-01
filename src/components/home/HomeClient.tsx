@@ -1,9 +1,11 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { withBasePath } from '@/lib/assets';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  ArrowLeft,
   ArrowUpLeft,
   ArrowUpRight,
   Award,
@@ -24,34 +26,38 @@ import {
   X,
 } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { type BlogItem } from '@/data/siteData';
+import { type BlogItem, type ProjectItem, siteData } from '@/data/siteData';
 import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
 
 export function HomeClient() {
-  const { lang, dir, openQuote, t } = useSite();
+  const { lang, dir, openQuote } = useSite();
+  const t = siteData[lang];
   const isRtl = dir === 'rtl';
 
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [projectFilter, setProjectFilter] = useState<string>('ALL');
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedBlog, setSelectedBlog] = useState<BlogItem | null>(null);
+  const projectsRowRef = useRef<HTMLDivElement>(null);
 
   // Reset project filter when language changes so filter labels match
   useEffect(() => {
     setProjectFilter('ALL');
   }, [lang]);
 
-  // Close blog modal on Escape
+  // Close project/blog modal on Escape
   useEffect(() => {
-    if (!selectedBlog) return;
+    if (!selectedProject && !selectedBlog) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        setSelectedProject(null);
         setSelectedBlog(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedBlog]);
+  }, [selectedProject, selectedBlog]);
 
   const filteredProjects =
     projectFilter === 'ALL'
@@ -67,23 +73,23 @@ export function HomeClient() {
       <section id="hero" className="w-full relative overflow-hidden">
         <div className="relative w-full min-h-[520px] lg:min-h-[600px] flex flex-col justify-center">
           <img
-            src="/images/machine-heliostar.jpg"
+            src="/azinchapui/images/machine-heliostar.jpg"
             alt={lang === 'fa' ? 'خط چاپ روتوگراور ۷ و ۸ رنگ آذین چاپ البرز' : 'Azin Chap Alborz Rotogravure Line'}
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/50" />
 
-          <div className="relative z-10 shell w-full pt-16 pb-20 lg:pt-24 lg:pb-28 flex-1 flex flex-col justify-center">
-            <div className="w-full space-y-6 text-white">
-              <h1 className="text-3xl sm:text-5xl lg:text-[50px] font-black leading-[1.3] tracking-tight">
+          <div className="relative z-10 shell w-full pt-24 pb-16 lg:pt-32 lg:pb-24 flex-1 flex flex-col items-center justify-center text-center">
+            <div className="w-full max-w-4xl mx-auto space-y-6 text-white">
+              <h1 className="text-2xl sm:text-3xl lg:text-[34px] lg:whitespace-nowrap font-black leading-[1.35] tracking-tight text-center">
                 {t.hero.title}
               </h1>
 
-              <p className="text-base sm:text-lg text-white/90 leading-8">
+              <p className="text-base sm:text-lg text-white/90 leading-8 text-justify [text-align-last:center] max-w-3xl mx-auto">
                 {t.hero.subtitle}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
                 <button
                   type="button"
                   onClick={() => openQuote()}
@@ -254,38 +260,53 @@ export function HomeClient() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-7 items-stretch">
-            {filteredProjects.map((project) => (
-              <Link
-                key={project.id}
-                href={`/portfolio/${project.slug}/`}
-                className="reveal-card group flex flex-col justify-between h-full rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
+          <div className="relative">
+            <div
+              ref={projectsRowRef}
+              className="flex flex-nowrap overflow-x-auto gap-6 scroll-smooth snap-x pb-3 no-scrollbar"
+            >
+              {filteredProjects.map((project) => (
+                <Link
+                  key={project.id}
+                  href={`/portfolio/#${project.id}`}
+                  className="reveal-card group flex flex-col justify-between w-[82%] sm:w-[48%] lg:w-[calc((100%-4.5rem)/4)] shrink-0 snap-start rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
+                >
+                  <div>
+                    <div className="relative aspect-[4/3] overflow-hidden bg-white border-b border-[var(--border-subtle)]">
+                      <img
+                        src={withBasePath(project.image)}
+                        alt={project.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <span className="absolute top-3.5 start-3.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[var(--bg-ash)]/95 text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-sm backdrop-blur-sm">
+                        {project.category}
+                      </span>
+                    </div>
+                    <div className="p-5 pb-3 space-y-2">
+                      <div className="text-[11px] font-mono text-[var(--text-muted)]">{project.material}</div>
+                      <h3 className="text-base font-extrabold leading-snug group-hover:text-[var(--accent)] transition-colors line-clamp-1">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-6 line-clamp-2">{project.summary}</p>
+                    </div>
+                  </div>
+                  <div className="px-5 pb-5 pt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)]">
+                    <span>{t.projects.inspectLabel}</span>
+                    {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+                  </div>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-4 flex justify-end">
+              <button
+                type="button"
+                aria-label={lang === 'fa' ? 'اسکرول به چپ' : 'Scroll Left'}
+                onClick={() => projectsRowRef.current?.scrollBy({ left: -360, behavior: 'smooth' })}
+                className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] hover:bg-[var(--accent)] hover:text-white hover:border-[var(--accent)] shadow-sm transition"
               >
-                <div>
-                  <div className="relative aspect-[4/3] overflow-hidden bg-white border-b border-[var(--border-subtle)]">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <span className="absolute top-3.5 start-3.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[var(--bg-ash)]/95 text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-sm backdrop-blur-sm">
-                      {project.category}
-                    </span>
-                  </div>
-                  <div className="p-6 pb-3 space-y-2.5">
-                    <div className="text-[11px] font-mono text-[var(--text-muted)]">{project.material}</div>
-                    <h3 className="text-lg font-extrabold leading-snug group-hover:text-[var(--accent)] transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-[var(--text-muted)] leading-7 line-clamp-2">{project.summary}</p>
-                  </div>
-                </div>
-                <div className="px-6 pb-6 pt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)]">
-                  <span>{t.projects.inspectLabel}</span>
-                  {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
-                </div>
-              </Link>
-            ))}
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -408,14 +429,6 @@ export function HomeClient() {
                   <Download className="w-4 h-4" />
                   <span>{t.catalog.button}</span>
                 </button>
-                <a
-                  href="/docs/azin-chap-catalog-2026.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] underline underline-offset-4"
-                >
-                  {t.catalog.fileMeta}
-                </a>
               </div>
             </div>
 
@@ -499,7 +512,7 @@ export function HomeClient() {
                   ];
 
             return (
-              <div className="relative max-w-5xl mx-auto py-4">
+              <div className="relative max-w-6xl mx-auto py-4">
                 {/* Center Vertical Rail on Desktop / Side Rail on Mobile */}
                 <motion.div
                   initial={{ scaleY: 0 }}
@@ -510,7 +523,7 @@ export function HomeClient() {
                   className="hidden md:block absolute left-1/2 -translate-x-1/2 top-6 bottom-6 w-0.5 bg-gradient-to-b from-[var(--accent)] via-[var(--accent)]/40 to-[var(--border-subtle)]"
                 />
 
-                <div className="space-y-8 md:space-y-12">
+                <div className="space-y-4 md:space-y-5">
                   {steps.map((st, idx) => {
                     const IconComp = st.icon;
                     const textOnRight = idx % 2 === 0;
@@ -677,7 +690,7 @@ export function HomeClient() {
               >
                 <div className="h-56 overflow-hidden">
                   <img
-                    src={post.image}
+                    src={withBasePath(post.image)}
                     alt={post.title}
                     className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
@@ -735,10 +748,10 @@ export function HomeClient() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {t.certificates.items.map((cert, idx) => {
               const cardImages = [
-                '/images/tandis-awards.png',
-                '/images/award-1.jpg',
-                '/images/award-2.jpg',
-                '/images/award-3.jpg',
+                '/images/awards/trophy-1.jpg',
+                '/images/awards/trophy-2.jpg',
+                '/images/awards/trophy-3.jpg',
+                '/images/awards/trophy-4.jpg',
               ];
               return (
                 <div
@@ -747,7 +760,7 @@ export function HomeClient() {
                 >
                   <div className="aspect-[4/3] overflow-hidden relative bg-white border-b border-[var(--border-subtle)] flex items-center justify-center p-4">
                     <img
-                      src={cardImages[idx % cardImages.length]}
+                      src={withBasePath(cardImages[idx % cardImages.length])}
                       alt={cert.title}
                       className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                     />
@@ -871,11 +884,12 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* BLOG INSPECTION MODAL */}
-      {selectedBlog && (
+      {/* PROJECT / BLOG INSPECTION MODAL */}
+      {(selectedProject || selectedBlog) && (
         <div
           onClick={(e) => {
             if (e.target === e.currentTarget) {
+              setSelectedProject(null);
               setSelectedBlog(null);
             }
           }}
@@ -889,6 +903,7 @@ export function HomeClient() {
             <button
               type="button"
               onClick={() => {
+                setSelectedProject(null);
                 setSelectedBlog(null);
               }}
               aria-label={t.modal.close}
@@ -897,10 +912,35 @@ export function HomeClient() {
               <X className="w-4 h-4" />
             </button>
 
+            {selectedProject && (
+              <div>
+                <img
+                  src={withBasePath(selectedProject.image)}
+                  alt={selectedProject.title}
+                  className="w-full h-72 sm:h-96 object-contain bg-white p-4 border-b border-[var(--border-subtle)]"
+                />
+                <div className="p-7 sm:p-8 space-y-4">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
+                    <span className="px-3 py-1 rounded-full bg-[var(--bg-ash)] font-bold text-[var(--text-primary)]">
+                      {selectedProject.category}
+                    </span>
+                    <span>{selectedProject.material}</span>
+                  </div>
+                  <h3 className="text-2xl font-black">{selectedProject.title}</h3>
+                  <div className="text-xs font-bold text-[var(--accent)]">
+                    {t.projects.clientLabel}: {selectedProject.client}
+                  </div>
+                  <p className="text-sm text-[var(--text-muted)] leading-8">
+                    {selectedProject.summary}
+                  </p>
+                </div>
+              </div>
+            )}
+
             {selectedBlog && (
               <div>
                 <img
-                  src={selectedBlog.image}
+                  src={withBasePath(selectedBlog.image)}
                   alt={selectedBlog.title}
                   className="w-full h-72 sm:h-96 object-cover"
                 />

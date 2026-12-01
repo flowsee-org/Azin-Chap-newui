@@ -3,16 +3,17 @@
 import React from 'react';
 import Link from 'next/link';
 import { useSite } from '@/context/SiteContext';
-import { FOOTER_PRODUCT_LINKS, NAV_ITEMS } from '@/data/navigation';
+import { FOOTER_PRODUCT_LINKS, NAV_ITEMS, SITE_COPY } from '@/data/navigation';
 
 export function Footer() {
-  const { lang, t } = useSite();
+  const { lang } = useSite();
+  const copy = SITE_COPY[lang];
 
   return (
     <footer className="relative bg-[var(--bg-footer)] text-white pt-16 pb-10 overflow-hidden">
       <div
         aria-hidden="true"
-        className="honeycomb-texture pointer-events-none absolute inset-0 opacity-[0.012]"
+        className="honeycomb-texture pointer-events-none absolute inset-0 opacity-[0.025]"
       />
 
       <div className="shell relative z-10">
@@ -20,20 +21,20 @@ export function Footer() {
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
               <img
-                src={t.brandLogo}
-                alt={t.brandName}
+                src="/azinchapui/images/arm-azin-chap.png"
+                alt={copy.brandName}
                 width={44}
                 height={44}
                 className="w-11 h-11 rounded-xl bg-white p-1 object-contain"
               />
-              <span className="text-lg font-black">{t.brandName}</span>
+              <span className="text-lg font-black">{copy.brandName}</span>
             </div>
-            <p className="text-sm text-white/70 leading-8 max-w-md">{t.footer.description}</p>
+            <p className="text-sm text-white/70 leading-8 max-w-md">{copy.footer.description}</p>
           </div>
 
           <div className="lg:col-span-2 space-y-3">
             <div className="text-xs font-mono uppercase tracking-wider text-white/50">
-              {t.footer.quickLinksTitle}
+              {copy.footer.quickLinksTitle}
             </div>
             <ul className="space-y-2.5 text-sm text-white/80">
               {NAV_ITEMS.map((item) => (
@@ -48,7 +49,7 @@ export function Footer() {
 
           <div className="lg:col-span-2 space-y-3">
             <div className="text-xs font-mono uppercase tracking-wider text-white/50">
-              {t.footer.productsTitle}
+              {copy.footer.productsTitle}
             </div>
             <ul className="space-y-2.5 text-sm text-white/80">
               {FOOTER_PRODUCT_LINKS.map((item) => (
@@ -63,13 +64,13 @@ export function Footer() {
 
           <div className="lg:col-span-3 space-y-3">
             <div className="text-xs font-mono uppercase tracking-wider text-white/50">
-              {t.footer.contactTitle}
+              {copy.footer.contactTitle}
             </div>
-            <p className="text-sm text-white/75 leading-7">{t.contact.addressValue}</p>
+            <p className="text-sm text-white/75 leading-7">{copy.contact.addressValue}</p>
             <p className="text-sm font-mono text-white/90" dir="ltr">
-              {t.contact.phoneValue}
+              {copy.contact.phoneValue}
             </p>
-            <p className="text-sm font-mono text-white/75">{t.contact.emailValue}</p>
+            <p className="text-sm font-mono text-white/75">{copy.contact.emailValue}</p>
           </div>
         </div>
 
@@ -77,7 +78,7 @@ export function Footer() {
           aria-hidden="true"
           className="mt-10 select-none text-center font-fa font-black tracking-[0.22em] text-white/[0.06] text-5xl sm:text-7xl lg:text-[116px] leading-none"
         >
-          {t.footer.watermark}
+          {copy.footer.watermark}
         </div>
       </div>
     </footer>

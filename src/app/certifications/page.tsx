@@ -27,10 +27,14 @@ export default function CertificationsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {cert.items.map((item, idx) => {
               const cardImages = [
-                '/images/tandis-awards.png',
-                '/images/award-1.jpg',
-                '/images/award-2.jpg',
-                '/images/award-3.jpg',
+                '/images/awards/trophy-1.jpg',
+                '/images/awards/trophy-2.jpg',
+                '/images/awards/trophy-3.jpg',
+                '/images/awards/trophy-4.jpg',
+                '/images/awards/trophy-5.jpg',
+                '/images/awards/trophy-6.jpg',
+                '/images/awards/trophy-7.jpg',
+                '/images/awards/trophy-8.jpg',
               ];
               return (
                 <div

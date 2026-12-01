@@ -33,14 +33,24 @@ const emptyClient = {
 const cx = (...values: Array<string | false | null | undefined>) => values.filter(Boolean).join(' ');
 
 async function api(path: string, init?: RequestInit) {
-  const response = await fetch(path, { ...init, headers: { ...(init?.body ? { 'Content-Type': 'application/json' } : {}), ...init?.headers } });
+  const resolvedPath = path.startsWith('/api/') ? `/azinchapui${path}` : path;
+  const response = await fetch(resolvedPath, { ...init, headers: { ...(init?.body ? { 'Content-Type': 'application/json' } : {}), ...init?.headers } });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.error || 'درخواست انجام نشد.');
   return data;
 }
 
-function Field({ label, children, className = '' }: { label: string; children: ReactNode; className?: string }) {
-  return <label className={cx('block space-y-2', className)}><span className="text-sm font-semibold text-slate-700">{label}</span>{children}</label>;
+const PRODUCT_CATEGORIES = [
+  { fa: 'بسته‌بندی غذایی', en: 'Food Packaging' },
+  { fa: 'لیبل شرینک اسلیو', en: 'Shrink Sleeve Label' },
+  { fa: 'لفاف چندلایه', en: 'Multi-layer Laminate' },
+  { fa: 'فیلم PVC شرینک', en: 'PVC Shrink Film' },
+  { fa: 'پاکت ایستاده و زیپ‌دار', en: 'Stand-up & Zipper Pouch' },
+  { fa: 'بسته‌بندی دارویی و بهداشتی', en: 'Pharma & Hygiene Packaging' },
+];
+
+function Field({ label, children, className = '', dir }: { label: string; children: ReactNode; className?: string; dir?: 'rtl' | 'ltr' }) {
+  return <label dir={dir} className={cx('block space-y-2', dir === 'ltr' && 'text-left', className)}><span className="block text-sm font-semibold text-slate-700">{label}</span>{children}</label>;
 }
 
 function TextInput(props: InputHTMLAttributes<HTMLInputElement>) {
@@ -379,15 +389,49 @@ export default function AdminPage() {
       </div>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-slate-950/55 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="content-form-title">
-          <form onSubmit={save} className="my-auto w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+        <div
+          onClick={() => setModalOpen(false)}
+          className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-slate-950/55 p-3 backdrop-blur-sm sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="content-form-title"
+        >
+          <form onSubmit={save} onClick={(e) => e.stopPropagation()} className="my-auto w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-7"><div><h2 id="content-form-title" className="font-black">{editing ? 'ویرایش محتوا' : 'افزودن محتوای جدید'}</h2><p className="mt-1 text-xs text-slate-400">فیلدهای ستاره‌دار الزامی هستند.</p></div><button type="button" onClick={() => setModalOpen(false)} className="grid h-9 w-9 place-items-center rounded-lg text-slate-400 hover:bg-slate-100"><X size={18} /></button></div>
             <div className="max-h-[72vh] space-y-6 overflow-y-auto p-5 sm:p-7">
+              {error && <div role="alert" className="flex items-center justify-between rounded-xl border border-[#AB052D]/30 bg-[#AB052D]/[0.08] px-4 py-3 text-sm font-semibold text-[#AB052D]"><span>{error}</span><button type="button" onClick={() => setError('')}><X size={15} /></button></div>}
               {section === 'products' && <>
-                <div className="grid gap-4 sm:grid-cols-2"><Field label="نام محصول (فارسی) *"><TextInput required value={form.titleFa} onChange={(e) => setForm({ ...form, titleFa: e.target.value })} /></Field><Field label="Product name (English)"><TextInput dir="ltr" value={form.titleEn} onChange={(e) => setForm({ ...form, titleEn: e.target.value })} /></Field></div>
-                <div className="grid gap-4 sm:grid-cols-2"><Field label="دسته‌بندی (فارسی) *"><TextInput required value={form.categoryFa} onChange={(e) => setForm({ ...form, categoryFa: e.target.value })} placeholder="مثلاً جعبه هاردباکس" /></Field><Field label="Category (English)"><TextInput dir="ltr" value={form.categoryEn} onChange={(e) => setForm({ ...form, categoryEn: e.target.value })} placeholder="Rigid boxes" /></Field></div>
-                <div className="grid gap-4 sm:grid-cols-2"><Field label="توضیح کوتاه (فارسی)"><TextArea rows={3} value={form.summaryFa} onChange={(e) => setForm({ ...form, summaryFa: e.target.value })} /></Field><Field label="Short description (English)"><TextArea dir="ltr" rows={3} value={form.summaryEn} onChange={(e) => setForm({ ...form, summaryEn: e.target.value })} /></Field></div>
-                <div className="grid gap-4 sm:grid-cols-2"><Field label="درباره محصول (فارسی)"><TextArea rows={6} value={form.descriptionFa} onChange={(e) => setForm({ ...form, descriptionFa: e.target.value })} /></Field><Field label="About this product (English)"><TextArea dir="ltr" rows={6} value={form.descriptionEn} onChange={(e) => setForm({ ...form, descriptionEn: e.target.value })} /></Field></div>
+                <div className="grid gap-4 sm:grid-cols-2"><Field label="نام محصول (فارسی) *"><TextInput required value={form.titleFa} onChange={(e) => setForm({ ...form, titleFa: e.target.value })} /></Field><Field dir="ltr" label="Product name (English)"><TextInput dir="ltr" value={form.titleEn} onChange={(e) => setForm({ ...form, titleEn: e.target.value })} /></Field></div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field label="دسته‌بندی (فارسی) *">
+                    <select
+                      required
+                      value={form.categoryFa}
+                      onChange={(e) => {
+                        const selected = PRODUCT_CATEGORIES.find((c) => c.fa === e.target.value);
+                        setForm({ ...form, categoryFa: e.target.value, categoryEn: selected ? selected.en : form.categoryEn });
+                      }}
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#AB052D] focus:ring-4 focus:ring-[#AB052D]/[0.100]"
+                    >
+                      <option value="">انتخاب دسته‌بندی...</option>
+                      {PRODUCT_CATEGORIES.map((cat) => (
+                        <option key={cat.fa} value={cat.fa}>{cat.fa}</option>
+                      ))}
+                    </select>
+                  </Field>
+                  <Field dir="ltr" label="Category (English)">
+                    <TextInput dir="ltr" value={form.categoryEn} onChange={(e) => setForm({ ...form, categoryEn: e.target.value })} placeholder="Auto-filled from category" />
+                  </Field>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field label={`توضیح کوتاه (فارسی) (${(form.summaryFa || '').length}/180)`}>
+                    <TextArea rows={3} maxLength={180} value={form.summaryFa} onChange={(e) => setForm({ ...form, summaryFa: e.target.value })} />
+                  </Field>
+                  <Field dir="ltr" label={`Short description (English) (${(form.summaryEn || '').length}/180)`}>
+                    <TextArea dir="ltr" rows={3} maxLength={180} value={form.summaryEn} onChange={(e) => setForm({ ...form, summaryEn: e.target.value })} />
+                  </Field>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2"><Field label="درباره محصول (فارسی)"><TextArea rows={6} value={form.descriptionFa} onChange={(e) => setForm({ ...form, descriptionFa: e.target.value })} /></Field><Field dir="ltr" label="About this product (English)"><TextArea dir="ltr" rows={6} value={form.descriptionEn} onChange={(e) => setForm({ ...form, descriptionEn: e.target.value })} /></Field></div>
                 <Field label="تصویر اصلی محصول"><div className="flex flex-wrap items-center gap-4"><label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 px-4 py-3 text-xs font-bold text-slate-600 hover:border-[#AB052D]/[0.550] hover:bg-[#AB052D]/[0.060]"><ImagePlus size={17} /> انتخاب تصویر<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" onChange={(e) => void handleImage(e.target.files?.[0])} /></label>{form.coverPreview && <div className="relative"><img src={form.coverPreview} alt="پیش‌نمایش" className="h-16 w-24 rounded-lg border object-cover" /><button type="button" onClick={() => setForm({ ...form, coverId: '', coverPreview: '' })} className="absolute -left-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-[#AB052D] text-white" aria-label="حذف تصویر"><X size={12} /></button></div>}{uploading && <LoaderCircle className="animate-spin text-[#AB052D]" size={18} />}</div></Field>
                 <Field label="گالری تصاویر"><div className="flex flex-wrap items-center gap-3"><label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 px-4 py-3 text-xs font-bold text-slate-600 hover:border-[#AB052D]/[0.550] hover:bg-[#AB052D]/[0.060]"><UploadCloud size={16} /> افزودن تصویر<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple className="hidden" onChange={(e) => Array.from(e.target.files || []).forEach((file) => void handleImage(file, true))} /></label><span className="text-xs text-slate-400">{form.imageIds?.length || 0} تصویر انتخاب شده</span>{(form.imagePreviews || []).map((src: string, index: number) => <div key={form.imageIds?.[index] || src} className="relative"><img src={src} alt={`تصویر محصول ${index + 1}`} className="h-16 w-20 rounded-lg border object-cover" /><button type="button" onClick={() => setForm((current) => ({ ...current, imageIds: current.imageIds.filter((_: string, i: number) => i !== index), imagePreviews: current.imagePreviews.filter((_: string, i: number) => i !== index) }))} className="absolute -left-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-[#AB052D] text-white" aria-label="حذف تصویر"><X size={12} /></button></div>)}</div></Field>
                 <div className="flex flex-wrap gap-5"><label className="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} className="accent-[#AB052D]" /> محصول منتخب</label><Field label="وضعیت انتشار"><select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"><option value="DRAFT">پیش‌نویس</option><option value="PUBLISHED">منتشر شود</option></select></Field></div>
