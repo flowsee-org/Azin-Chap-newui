@@ -34,14 +34,14 @@ export function PartnerLogosMarquee({
 
   return (
     <div className="space-y-4 select-none" dir="ltr">
-      {/* Row 1: Smooth Leftward Marquee */}
-      <div className="marquee-wrap relative overflow-hidden rounded-3xl bg-[var(--bg-ash)]/70 border border-[var(--border-subtle)] py-5">
+      {/* Row 1: Smooth Leftward Marquee (Edge-to-Edge Fade, No Border) */}
+      <div className="marquee-wrap relative overflow-hidden py-4">
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-20 z-10"
+          className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10"
           style={{ background: `linear-gradient(to right, ${fadeFrom}, transparent)` }}
         />
         <div
-          className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-20 z-10"
+          className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10"
           style={{ background: `linear-gradient(to left, ${fadeFrom}, transparent)` }}
         />
         <div className="marquee-track items-center gap-4 pr-4">
@@ -54,14 +54,14 @@ export function PartnerLogosMarquee({
         </div>
       </div>
 
-      {/* Row 2: Smooth Rightward Counter-Marquee */}
-      <div className="marquee-wrap relative overflow-hidden rounded-3xl bg-[var(--bg-ash)]/70 border border-[var(--border-subtle)] py-5">
+      {/* Row 2: Smooth Rightward Counter-Marquee (Edge-to-Edge Fade, No Border) */}
+      <div className="marquee-wrap relative overflow-hidden py-4">
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-20 z-10"
+          className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10"
           style={{ background: `linear-gradient(to right, ${fadeFrom}, transparent)` }}
         />
         <div
-          className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-20 z-10"
+          className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10"
           style={{ background: `linear-gradient(to left, ${fadeFrom}, transparent)` }}
         />
         <div className="marquee-track-reverse items-center gap-4 pr-4">

@@ -45,11 +45,11 @@ export function PageHero({ eyebrow, title, subtitle, breadcrumbs, action }: Page
           {eyebrow}
         </div>
 
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.2] text-[var(--text-primary)] max-w-4xl">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-[1.3] text-[var(--text-primary)] text-center mx-auto max-w-4xl">
           {title}
         </h1>
 
-        <p className="text-base sm:text-lg text-[var(--text-muted)] leading-8 max-w-2xl">
+        <p className="text-sm sm:text-base text-[var(--text-muted)] leading-8 text-center mx-auto max-w-2xl">
           {subtitle}
         </p>
 

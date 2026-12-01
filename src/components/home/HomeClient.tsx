@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  ArrowLeft,
   ArrowUpLeft,
   ArrowUpRight,
   Award,
@@ -37,6 +38,7 @@ export function HomeClient() {
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedBlog, setSelectedBlog] = useState<BlogItem | null>(null);
+  const projectsRowRef = useRef<HTMLDivElement>(null);
 
   // Reset project filter when language changes so filter labels match
   useEffect(() => {
@@ -76,17 +78,17 @@ export function HomeClient() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/50" />
 
-          <div className="relative z-10 shell w-full pt-16 pb-20 lg:pt-24 lg:pb-28 flex-1 flex flex-col justify-center">
-            <div className="w-full space-y-6 text-white">
-              <h1 className="text-3xl sm:text-5xl lg:text-[50px] font-black leading-[1.3] tracking-tight">
+          <div className="relative z-10 shell w-full pt-24 pb-16 lg:pt-32 lg:pb-24 flex-1 flex flex-col items-center justify-center text-center">
+            <div className="w-full max-w-4xl mx-auto space-y-6 text-white">
+              <h1 className="text-2xl sm:text-4xl lg:text-[40px] font-black leading-[1.35] tracking-tight text-center">
                 {t.hero.title}
               </h1>
 
-              <p className="text-base sm:text-lg text-white/90 leading-8">
+              <p className="text-base sm:text-lg text-white/90 leading-8 text-justify [text-align-last:center] max-w-3xl mx-auto">
                 {t.hero.subtitle}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
                 <button
                   type="button"
                   onClick={() => openQuote()}
@@ -257,38 +259,53 @@ export function HomeClient() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-7 items-stretch">
-            {filteredProjects.map((project) => (
-              <Link
-                key={project.id}
-                href={`/portfolio/#${project.id}`}
-                className="reveal-card group flex flex-col justify-between h-full rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
+          <div className="relative">
+            <div
+              ref={projectsRowRef}
+              className="flex flex-nowrap overflow-x-auto gap-6 scroll-smooth snap-x pb-3 no-scrollbar"
+            >
+              {filteredProjects.map((project) => (
+                <Link
+                  key={project.id}
+                  href={`/portfolio/#${project.id}`}
+                  className="reveal-card group flex flex-col justify-between w-[82%] sm:w-[48%] lg:w-[calc((100%-4.5rem)/4)] shrink-0 snap-start rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
+                >
+                  <div>
+                    <div className="relative aspect-[4/3] overflow-hidden bg-white border-b border-[var(--border-subtle)]">
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <span className="absolute top-3.5 start-3.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[var(--bg-ash)]/95 text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-sm backdrop-blur-sm">
+                        {project.category}
+                      </span>
+                    </div>
+                    <div className="p-5 pb-3 space-y-2">
+                      <div className="text-[11px] font-mono text-[var(--text-muted)]">{project.material}</div>
+                      <h3 className="text-base font-extrabold leading-snug group-hover:text-[var(--accent)] transition-colors line-clamp-1">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-6 line-clamp-2">{project.summary}</p>
+                    </div>
+                  </div>
+                  <div className="px-5 pb-5 pt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)]">
+                    <span>{t.projects.inspectLabel}</span>
+                    {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+                  </div>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-4 flex justify-end">
+              <button
+                type="button"
+                aria-label={lang === 'fa' ? 'اسکرول به چپ' : 'Scroll Left'}
+                onClick={() => projectsRowRef.current?.scrollBy({ left: -360, behavior: 'smooth' })}
+                className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] hover:bg-[var(--accent)] hover:text-white hover:border-[var(--accent)] shadow-sm transition"
               >
-                <div>
-                  <div className="relative aspect-[4/3] overflow-hidden bg-white border-b border-[var(--border-subtle)]">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <span className="absolute top-3.5 start-3.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[var(--bg-ash)]/95 text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-sm backdrop-blur-sm">
-                      {project.category}
-                    </span>
-                  </div>
-                  <div className="p-6 pb-3 space-y-2.5">
-                    <div className="text-[11px] font-mono text-[var(--text-muted)]">{project.material}</div>
-                    <h3 className="text-lg font-extrabold leading-snug group-hover:text-[var(--accent)] transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-[var(--text-muted)] leading-7 line-clamp-2">{project.summary}</p>
-                  </div>
-                </div>
-                <div className="px-6 pb-6 pt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)]">
-                  <span>{t.projects.inspectLabel}</span>
-                  {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
-                </div>
-              </Link>
-            ))}
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -411,14 +428,6 @@ export function HomeClient() {
                   <Download className="w-4 h-4" />
                   <span>{t.catalog.button}</span>
                 </button>
-                <a
-                  href="/docs/azin-chap-catalog-2026.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] underline underline-offset-4"
-                >
-                  {t.catalog.fileMeta}
-                </a>
               </div>
             </div>
 
@@ -513,7 +522,7 @@ export function HomeClient() {
                   className="hidden md:block absolute left-1/2 -translate-x-1/2 top-6 bottom-6 w-0.5 bg-gradient-to-b from-[var(--accent)] via-[var(--accent)]/40 to-[var(--border-subtle)]"
                 />
 
-                <div className="space-y-8 md:space-y-12">
+                <div className="space-y-4 md:space-y-5">
                   {steps.map((st, idx) => {
                     const IconComp = st.icon;
                     const textOnRight = idx % 2 === 0;
@@ -738,10 +747,10 @@ export function HomeClient() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {t.certificates.items.map((cert, idx) => {
               const cardImages = [
-                '/images/tandis-awards.png',
-                '/images/award-1.jpg',
-                '/images/award-2.jpg',
-                '/images/award-3.jpg',
+                '/images/awards/trophy-1.jpg',
+                '/images/awards/trophy-2.jpg',
+                '/images/awards/trophy-3.jpg',
+                '/images/awards/trophy-4.jpg',
               ];
               return (
                 <div
