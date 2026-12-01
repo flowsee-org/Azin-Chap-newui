@@ -81,7 +81,7 @@ export function HomeClient() {
 
           <div className="relative z-10 shell w-full pt-24 pb-16 lg:pt-32 lg:pb-24 flex-1 flex flex-col items-center justify-center text-center">
             <div className="w-full max-w-4xl mx-auto space-y-6 text-white">
-              <h1 className="text-2xl sm:text-3xl lg:text-[34px] lg:whitespace-nowrap font-black leading-[1.35] tracking-tight text-center">
+              <h1 className="text-xl sm:text-3xl lg:text-[34px] lg:whitespace-nowrap font-black leading-[1.4] tracking-tight text-right sm:text-center">
                 {t.hero.title}
               </h1>
 
@@ -609,7 +609,7 @@ export function HomeClient() {
                         {lang === 'fa' ? 'قزوین، کاسپین ۱، میدان دهخدا، خیابان نهم' : 'Caspian 1, 9th St., Qazvin'}
                       </div>
                     </div>
-                    <div className="text-xs text-white/85 font-mono" dir="ltr">
+                    <div className="text-base font-mono font-bold text-white" dir="ltr">
                       {lang === 'fa' ? 'صندوق پستی: ۳۱۴۱-۳۴۱۸۵' : 'P.O. Box: 34185-3141'}
                     </div>
                   </div>
@@ -624,7 +624,7 @@ export function HomeClient() {
                   </div>
                   <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
                     <div className="font-bold text-white">
-                      {lang === 'fa' ? 'شماره‌های تماس' : 'Phone Numbers'}
+                      {lang === 'fa' ? 'شماره تماس' : 'Phone Number'}
                     </div>
                     <div className="font-mono font-bold text-white text-base" dir="ltr">
                       {lang === 'fa' ? '۰۲۸ - ۳۲ ۸۴ ۸۱۶۴' : '028 - 32 84 8164'}
@@ -643,7 +643,7 @@ export function HomeClient() {
                     <div className="font-bold text-white">
                       {lang === 'fa' ? 'آدرس ایمیل' : 'Email Address'}
                     </div>
-                    <div className="font-mono text-white" dir="ltr">
+                    <div className="font-mono font-bold text-white text-base" dir="ltr">
                       {t.contact.emailValue}
                     </div>
                   </div>

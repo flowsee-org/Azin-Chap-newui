@@ -21,7 +21,7 @@ export function Footer() {
       />
 
       <div className="shell relative z-10">
-        <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 lg:pb-14 border-b border-white/10">
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
               <img
