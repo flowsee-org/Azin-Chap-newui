@@ -36,7 +36,7 @@ export function PartnerLogosMarquee({
   return (
     <div className="space-y-4 select-none" dir="ltr">
       {/* Row 1: Smooth Leftward Marquee (Edge-to-Edge Fade, No Border) */}
-      <div className="marquee-wrap relative overflow-hidden py-4">
+      <div className="marquee-wrap relative overflow-hidden py-6">
         <div
           className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10"
           style={{ background: `linear-gradient(to right, ${fadeFrom}, transparent)` }}
@@ -56,7 +56,7 @@ export function PartnerLogosMarquee({
       </div>
 
       {/* Row 2: Smooth Rightward Counter-Marquee (Edge-to-Edge Fade, No Border) */}
-      <div className="marquee-wrap relative overflow-hidden py-4">
+      <div className="marquee-wrap relative overflow-hidden py-6">
         <div
           className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10"
           style={{ background: `linear-gradient(to right, ${fadeFrom}, transparent)` }}

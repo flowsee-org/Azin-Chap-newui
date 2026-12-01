@@ -36,7 +36,7 @@ export function HomeClient() {
 
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [projectFilter, setProjectFilter] = useState<string>('ALL');
-  const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number>(-1);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedBlog, setSelectedBlog] = useState<BlogItem | null>(null);
   const projectsRowRef = useRef<HTMLDivElement>(null);
@@ -276,9 +276,9 @@ export function HomeClient() {
                       <img
                         src={withBasePath(project.image)}
                         alt={project.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500"
                       />
-                      <span className="absolute top-3.5 start-3.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[var(--bg-ash)]/95 text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-sm backdrop-blur-sm">
+                      <span className="absolute top-3.5 start-3.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/95 text-slate-900 border border-[var(--border-subtle)] shadow-sm backdrop-blur-sm">
                         {project.category}
                       </span>
                     </div>
@@ -580,67 +580,84 @@ export function HomeClient() {
       {/* 7. QUICK QUOTE DIRECT CALL BOX */}
       <section id="contact" className="section-space bg-[var(--bg-ash)]">
         <div className="shell">
-          <div className="reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center shadow-sm">
-            <div className="lg:col-span-6 space-y-6">
-              <div className="space-y-3">
-                <h2 className="text-xl sm:text-2xl lg:text-[28px] font-black leading-[1.6] tracking-tight">
+          <div className="reveal-card rounded-[28px] bg-[#730620] text-white p-6 sm:p-10 lg:p-12 grid lg:grid-cols-12 gap-8 items-stretch shadow-xl">
+            <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
+              <div className="space-y-2">
+                <h2 className="text-xl sm:text-2xl lg:text-[28px] font-black leading-[1.5] tracking-tight text-white">
                   {lang === 'fa'
                     ? 'استعلام قیمت و تماس مستقیم با کارشناس فروش'
                     : 'Price Inquiry & Direct Sales Consultation'}
                 </h2>
-                <p className="text-sm sm:text-base text-[var(--text-muted)] leading-8">
+                <p className="text-sm text-white/80 leading-7">
                   {lang === 'fa'
-                    ? 'بدون معطلی با دفتر فروش کارخانه قزوین تماس بگیرید و یا فایل طرح خود را از صفحه تماس با ما ارسال کنید.'
-                    : 'Call our Qazvin factory sales desk directly, or upload your artwork in our full inquiry page.'}
+                    ? 'پاسخگویی مستقیم شنبه تا چهارشنبه ۸ الی ۱۶:۳۰'
+                    : 'Sat–Wed 08:00–16:30 Direct Response'}
                 </p>
               </div>
 
-              <div className="rounded-2xl bg-gradient-to-br from-[#AB052D] to-[#890424] text-white p-6 sm:p-7 flex flex-col items-center justify-center text-center gap-3.5 shadow-lg shadow-[#AB052D]/20">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold tracking-wide text-white/95">
-                  <Phone className="w-3.5 h-3.5" />
-                  <span>{lang === 'fa' ? 'تلفن مستقیم کارخانه و کارشناس فروش' : 'Factory & Sales Expert Direct Line'}</span>
+              <div className="space-y-3.5">
+                <div className="rounded-2xl bg-white/10 border border-white/10 px-5 py-4 flex items-center gap-4">
+                  <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                    <MapPin className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <div>
+                      <div className="text-xs font-bold text-white/75 mb-0.5">
+                        {lang === 'fa' ? 'نشانی کارخانه' : 'Factory Address'}
+                      </div>
+                      <div className="font-semibold text-white">
+                        {lang === 'fa' ? 'قزوین، کاسپین ۱، میدان دهخدا، خیابان نهم' : 'Caspian 1, 9th St., Qazvin'}
+                      </div>
+                    </div>
+                    <div className="text-xs text-white/85 font-mono" dir="ltr">
+                      {lang === 'fa' ? 'صندوق پستی: ۳۱۴۱-۳۴۱۸۵' : 'P.O. Box: 34185-3141'}
+                    </div>
+                  </div>
                 </div>
+
                 <a
                   href="tel:+982832848164"
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white text-[var(--accent)] font-black text-lg sm:text-xl tracking-wide shadow-md hover:scale-[1.02] active:scale-[0.98] transition min-h-[44px]"
-                  dir="ltr"
+                  className="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 px-5 py-4 flex items-center gap-4 transition-colors"
                 >
-                  <Phone className="w-4 h-4 shrink-0" />
-                  <span>{lang === 'fa' ? '۰۲۸-۳۲۸۴۸۱۶۴-۷' : '028-32848164-7'}</span>
+                  <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                    <Phone className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <div className="font-bold text-white">
+                      {lang === 'fa' ? 'شماره‌های تماس' : 'Phone Numbers'}
+                    </div>
+                    <div className="font-mono font-bold text-white text-base" dir="ltr">
+                      {lang === 'fa' ? '۰۲۸ - ۳۲ ۸۴ ۸۱۶۴' : '028 - 32 84 8164'}
+                    </div>
+                  </div>
                 </a>
-                <div className="text-xs text-white/80">
-                  {lang === 'fa' ? 'پاسخگویی مستقیم شنبه تا چهارشنبه ۸ الی ۱۶:۳۰' : 'Sat–Wed 08:00–16:30 Direct Response'}
-                </div>
+
+                <a
+                  href={`mailto:${t.contact.emailValue}`}
+                  className="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 px-5 py-4 flex items-center gap-4 transition-colors"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                    <Mail className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <div className="font-bold text-white">
+                      {lang === 'fa' ? 'آدرس ایمیل' : 'Email Address'}
+                    </div>
+                    <div className="font-mono text-white" dir="ltr">
+                      {t.contact.emailValue}
+                    </div>
+                  </div>
+                </a>
               </div>
             </div>
 
-            <div className="lg:col-span-6 grid gap-4">
-              <div className="rounded-2xl bg-[var(--bg-ash)] border border-[var(--border-subtle)] p-5 flex flex-wrap items-center justify-between gap-4">
-                <a
-                  href={`mailto:${t.contact.emailValue}`}
-                  className="inline-flex items-center gap-2.5 text-sm font-bold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
-                >
-                  <Mail className="w-5 h-5 text-[var(--accent)] shrink-0" />
-                  <span dir="ltr">{t.contact.emailValue}</span>
-                </a>
-                <a
-                  href="https://maps.google.com/maps?q=%D8%A2%D8%B0%DB%8C%D9%86%20%DA%86%D8%A7%D9%BE%20%D8%A7%D9%84%D8%A8%D8%B1%D8%B2%20%D9%82%D8%B2%D9%88%DB%8C%D9%86"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
-                >
-                  <MapPin className="w-4 h-4 text-[var(--accent)] shrink-0" />
-                  <span>{lang === 'fa' ? 'کاسپین ۱، میدان دهخدا، خیابان نهم' : 'Caspian 1, 9th St., Qazvin'}</span>
-                </a>
-              </div>
-              <div className="rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-ash)] h-44">
-                <iframe
-                  title={lang === 'fa' ? 'لوکیشن کارخانه آذین چاپ البرز' : 'Azin Chap Alborz Map'}
-                  src="https://www.openstreetmap.org/export/embed.html?bbox=50.2947%2C36.1586%2C50.3547%2C36.1986&layer=mapnik&marker=36.1786%2C50.3247"
-                  className="w-full h-full border-0"
-                  loading="lazy"
-                />
-              </div>
+            <div className="lg:col-span-5 min-h-[260px] rounded-2xl overflow-hidden border border-white/15 bg-white">
+              <iframe
+                title={lang === 'fa' ? 'لوکیشن کارخانه آذین چاپ البرز' : 'Azin Chap Alborz Map'}
+                src="https://www.openstreetmap.org/export/embed.html?bbox=50.2947%2C36.1586%2C50.3547%2C36.1986&layer=mapnik&marker=36.1786%2C50.3247"
+                className="w-full h-full min-h-[260px] border-0"
+                loading="lazy"
+              />
             </div>
           </div>
         </div>

@@ -2,12 +2,16 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useSite } from '@/context/SiteContext';
 import { FOOTER_PRODUCT_LINKS, NAV_ITEMS, SITE_COPY } from '@/data/navigation';
 
 export function Footer() {
   const { lang } = useSite();
+  const pathname = usePathname();
   const copy = SITE_COPY[lang];
+
+  if (pathname?.startsWith('/admin')) return null;
 
   return (
     <footer className="relative bg-[var(--bg-footer)] text-white pt-16 pb-10 overflow-hidden">
@@ -29,7 +33,7 @@ export function Footer() {
               />
               <span className="text-lg font-black">{copy.brandName}</span>
             </div>
-            <p className="text-sm text-white/70 leading-8 max-w-md">{copy.footer.description}</p>
+            <p className="text-sm text-white/70 leading-8 max-w-md text-justify">{copy.footer.description}</p>
           </div>
 
           <div className="lg:col-span-2 space-y-3">
@@ -67,7 +71,7 @@ export function Footer() {
               {copy.footer.contactTitle}
             </div>
             <p className="text-sm text-white/75 leading-7">{copy.contact.addressValue}</p>
-            <p className="text-sm font-mono text-white/90" dir="ltr">
+            <p className="text-sm font-mono text-white/90 text-right" dir="rtl">
               {copy.contact.phoneValue}
             </p>
             <p className="text-sm font-mono text-white/75">{copy.contact.emailValue}</p>

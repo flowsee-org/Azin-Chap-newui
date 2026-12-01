@@ -24,6 +24,8 @@ export function Header() {
     setMobileOpen(false);
   }, [pathname]);
 
+  if (pathname?.startsWith('/admin')) return null;
+
   const checkActive = (href: string): boolean => {
     if (href === '/') return normPath === '/';
     return normPath.startsWith(href);
