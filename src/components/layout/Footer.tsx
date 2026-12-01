@@ -21,8 +21,8 @@ export function Footer() {
       />
 
       <div className="shell relative z-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 lg:pb-14 border-b border-white/10">
-          <div className="lg:col-span-5 space-y-4">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 lg:pb-14 border-b border-white/10">
+          <div className="col-span-2 lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
               <img
                 src="/azinchapui/images/arm-azin-chap.png"
@@ -66,7 +66,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-3 space-y-3">
+          <div className="col-span-2 lg:col-span-3 space-y-3">
             <div className="text-xs font-mono uppercase tracking-wider text-white/50">
               {copy.footer.contactTitle}
             </div>

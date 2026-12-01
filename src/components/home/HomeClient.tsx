@@ -601,13 +601,8 @@ export function HomeClient() {
                     <MapPin className="w-5 h-5 text-white" />
                   </div>
                   <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <div>
-                      <div className="text-xs font-bold text-white/75 mb-0.5">
-                        {lang === 'fa' ? 'نشانی کارخانه' : 'Factory Address'}
-                      </div>
-                      <div className="font-semibold text-white">
-                        {lang === 'fa' ? 'قزوین، کاسپین ۱، میدان دهخدا، خیابان نهم' : 'Caspian 1, 9th St., Qazvin'}
-                      </div>
+                    <div className="font-semibold text-white">
+                      {lang === 'fa' ? 'قزوین، کاسپین ۱، میدان دهخدا، خیابان نهم' : 'Caspian 1, 9th St., Qazvin'}
                     </div>
                     <div className="text-base font-mono font-bold text-white" dir="ltr">
                       {lang === 'fa' ? 'صندوق پستی: ۳۱۴۱-۳۴۱۸۵' : 'P.O. Box: 34185-3141'}
@@ -651,14 +646,39 @@ export function HomeClient() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 min-h-[260px] rounded-2xl overflow-hidden border border-white/15 bg-white">
-              <iframe
-                title={lang === 'fa' ? 'لوکیشن کارخانه آذین چاپ البرز' : 'Azin Chap Alborz Map'}
-                src="https://www.openstreetmap.org/export/embed.html?bbox=50.2947%2C36.1586%2C50.3547%2C36.1986&layer=mapnik&marker=36.1786%2C50.3247"
-                className="w-full h-full min-h-[260px] border-0"
-                loading="lazy"
+            <a
+              href="https://maps.google.com/maps?q=36.1786,50.3247"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="lg:col-span-5 min-h-[260px] rounded-2xl overflow-hidden border border-white/15 bg-[#f4f5f7] relative flex flex-col items-center justify-center p-6 text-center group hover:border-white/40 transition-colors"
+            >
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 opacity-35"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(to right, #cbd5e1 1px, transparent 1px), linear-gradient(to bottom, #cbd5e1 1px, transparent 1px)',
+                  backgroundSize: '28px 28px',
+                }}
               />
-            </div>
+              <div className="relative z-10 flex flex-col items-center gap-3">
+                <div className="w-14 h-14 rounded-full bg-[#AB052D] text-white flex items-center justify-center shadow-lg shadow-[#AB052D]/35 group-hover:scale-110 transition-transform">
+                  <MapPin className="w-7 h-7" />
+                </div>
+                <div className="bg-white/95 backdrop-blur-sm px-4 py-2 rounded-xl shadow-sm border border-slate-200">
+                  <div className="text-xs font-black text-slate-900">
+                    {lang === 'fa' ? 'کارخانه آذین چاپ البرز' : 'Azin Chap Alborz Factory'}
+                  </div>
+                  <div className="text-[11px] text-slate-500 mt-0.5">
+                    {lang === 'fa' ? 'شهرک صنعتی کاسپین ۱، قزوین' : 'Caspian 1 Industrial Park, Qazvin'}
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#AB052D] text-white text-xs font-bold shadow-md">
+                  <ArrowUpLeft className="w-3.5 h-3.5" />
+                  <span>{lang === 'fa' ? 'مسیریابی روی نقشه گوگل' : 'Open in Google Maps'}</span>
+                </span>
+              </div>
+            </a>
           </div>
         </div>
       </section>
