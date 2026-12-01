@@ -3,6 +3,7 @@
 import React from 'react';
 import { PARTNER_LOGOS, type PartnerLogoItem } from '@/data/partnerLogos';
 import type { LangMode } from '@/context/SiteContext';
+import { withBasePath } from '@/lib/assets';
 
 function LogoCard({ item, lang }: { item: PartnerLogoItem; lang: LangMode }) {
   const label = lang === 'fa' ? item.nameFa : item.nameEn;
@@ -12,7 +13,7 @@ function LogoCard({ item, lang }: { item: PartnerLogoItem; lang: LangMode }) {
       className="group/logo shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-3.5 flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:border-[var(--accent)]/50 hover:shadow-[0_10px_28px_rgba(171,5,45,0.1)] hover:-translate-y-0.5 transition-all duration-300"
     >
       <img
-        src={item.file}
+        src={withBasePath(item.file)}
         alt={label}
         loading="eager"
         decoding="async"

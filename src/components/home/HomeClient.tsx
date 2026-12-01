@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { withBasePath } from '@/lib/assets';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -72,7 +73,7 @@ export function HomeClient() {
       <section id="hero" className="w-full relative overflow-hidden">
         <div className="relative w-full min-h-[520px] lg:min-h-[600px] flex flex-col justify-center">
           <img
-            src="/images/machine-heliostar.jpg"
+            src="/azinchapui/images/machine-heliostar.jpg"
             alt={lang === 'fa' ? 'خط چاپ روتوگراور ۷ و ۸ رنگ آذین چاپ البرز' : 'Azin Chap Alborz Rotogravure Line'}
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
@@ -80,7 +81,7 @@ export function HomeClient() {
 
           <div className="relative z-10 shell w-full pt-24 pb-16 lg:pt-32 lg:pb-24 flex-1 flex flex-col items-center justify-center text-center">
             <div className="w-full max-w-4xl mx-auto space-y-6 text-white">
-              <h1 className="text-2xl sm:text-4xl lg:text-[40px] font-black leading-[1.35] tracking-tight text-center">
+              <h1 className="text-2xl sm:text-3xl lg:text-[34px] lg:whitespace-nowrap font-black leading-[1.35] tracking-tight text-center">
                 {t.hero.title}
               </h1>
 
@@ -273,7 +274,7 @@ export function HomeClient() {
                   <div>
                     <div className="relative aspect-[4/3] overflow-hidden bg-white border-b border-[var(--border-subtle)]">
                       <img
-                        src={project.image}
+                        src={withBasePath(project.image)}
                         alt={project.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
@@ -511,7 +512,7 @@ export function HomeClient() {
                   ];
 
             return (
-              <div className="relative max-w-5xl mx-auto py-4">
+              <div className="relative max-w-6xl mx-auto py-4">
                 {/* Center Vertical Rail on Desktop / Side Rail on Mobile */}
                 <motion.div
                   initial={{ scaleY: 0 }}
@@ -689,7 +690,7 @@ export function HomeClient() {
               >
                 <div className="h-56 overflow-hidden">
                   <img
-                    src={post.image}
+                    src={withBasePath(post.image)}
                     alt={post.title}
                     className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
@@ -759,7 +760,7 @@ export function HomeClient() {
                 >
                   <div className="aspect-[4/3] overflow-hidden relative bg-white border-b border-[var(--border-subtle)] flex items-center justify-center p-4">
                     <img
-                      src={cardImages[idx % cardImages.length]}
+                      src={withBasePath(cardImages[idx % cardImages.length])}
                       alt={cert.title}
                       className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                     />
@@ -914,7 +915,7 @@ export function HomeClient() {
             {selectedProject && (
               <div>
                 <img
-                  src={selectedProject.image}
+                  src={withBasePath(selectedProject.image)}
                   alt={selectedProject.title}
                   className="w-full h-72 sm:h-96 object-contain bg-white p-4 border-b border-[var(--border-subtle)]"
                 />
@@ -939,7 +940,7 @@ export function HomeClient() {
             {selectedBlog && (
               <div>
                 <img
-                  src={selectedBlog.image}
+                  src={withBasePath(selectedBlog.image)}
                   alt={selectedBlog.title}
                   className="w-full h-72 sm:h-96 object-cover"
                 />

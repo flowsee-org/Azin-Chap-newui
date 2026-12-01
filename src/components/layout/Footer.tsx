@@ -21,7 +21,7 @@ export function Footer() {
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
               <img
-                src="/images/arm-azin-chap.png"
+                src="/azinchapui/images/arm-azin-chap.png"
                 alt={copy.brandName}
                 width={44}
                 height={44}
