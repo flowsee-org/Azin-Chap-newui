@@ -56,13 +56,13 @@ async function main() {
                 locale: 'fa',
                 title: fa.title,
                 summary: (fa.summary || '').slice(0, 500),
-                description: (fa.description || fa.summary || '').slice(0, 12000),
+                description: (fa.summary || '').slice(0, 12000),
               },
               {
                 locale: 'en',
                 title: en.title,
                 summary: (en.summary || '').slice(0, 500),
-                description: (en.description || en.summary || '').slice(0, 12000),
+                description: (en.summary || '').slice(0, 12000),
               },
             ],
           },
@@ -71,8 +71,8 @@ async function main() {
     }
   }
 
-  const faPosts = siteData.fa.blog.posts;
-  const enPosts = siteData.en.blog.posts;
+  const faPosts = siteData.fa.blog?.items || [];
+  const enPosts = siteData.en.blog?.items || [];
 
   for (let i = 0; i < faPosts.length; i++) {
     const fa = faPosts[i];
