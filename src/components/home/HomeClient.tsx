@@ -85,15 +85,15 @@ export function HomeClient() {
                 {t.hero.title}
               </h1>
 
-              <p className="text-base sm:text-lg text-white/90 leading-8 text-justify [text-align-last:center] max-w-3xl mx-auto">
+              <p className="text-sm sm:text-lg text-white/90 leading-8 text-justify [text-align-last:right] sm:[text-align-last:center] max-w-3xl mx-auto">
                 {t.hero.subtitle}
               </p>
 
-              <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3.5 pt-2 w-full">
                 <button
                   type="button"
                   onClick={() => openQuote()}
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] active:scale-[0.98] transition shadow-lg shadow-[#AB052D]/30 min-h-[44px]"
+                  className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] active:scale-[0.98] transition shadow-lg shadow-[#AB052D]/30 min-h-[44px]"
                 >
                   <span>{t.hero.primaryCta}</span>
                   {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
@@ -101,7 +101,7 @@ export function HomeClient() {
 
                 <a
                   href="#projects"
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-white/15 hover:bg-white/25 text-white backdrop-blur-md transition min-h-[44px]"
+                  className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-white/15 hover:bg-white/25 text-white backdrop-blur-md transition min-h-[44px]"
                 >
                   <span>{t.hero.secondaryCta}</span>
                 </a>
