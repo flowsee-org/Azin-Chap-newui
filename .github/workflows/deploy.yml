@@ -7,45 +7,28 @@ on:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
-      # ۱. دریافت جدیدترین کدهای شاخه main
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # ۲. آمادهسازی محیط Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20' # میتوانید با نسخه سرور خود هماهنگ کنید
+          node-version: '20'
           cache: 'npm'
 
-      # ۳. نصب پکیجها و اجرای بیلد سنگین روی سرور گیتهاب
-      - name: Install Dependencies and Build
+      - name: Build and Sync to Live
         run: |
+          cp /var/www/azinchapui-live/.env .env || true
           npm ci
+          npx prisma generate
           npm run build
+          rsync -av --exclude='.git' --exclude='.github' --exclude='.env*' ./ /var/www/azinchapui-live/
 
-      # ۴. انتقال فایلهای جدید به سرور لینوکس (بدون پوشههای سنگین)
-      - name: Sync files to server
-        uses: easingthemes/ssh-deploy@main
-        with:
-          SSH_PRIVATE_KEY: ${{ secrets.SERVER_SSH_KEY }}
-          REMOTE_HOST: ${{ secrets.SERVER_IP }}
-          REMOTE_USER: ${{ secrets.SERVER_USER }}
-          TARGET: /var/www/azinchapui-live/
-          EXCLUDE: "/node_modules/, /.git/, /.github/"
-
-      # ۵. اتصال به سرور، نصب پکیجهای ضروری، ساخت پریسما و ریاستارت
-      - name: Execute post-deploy scripts
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.SERVER_IP }}
-          username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SERVER_SSH_KEY }}
-          script: |
-            cd /var/www/azinchapui-live
-            npm ci --omit=dev
-            npx prisma generate
-            systemctl restart azhin-chap.service
+      - name: Restart Service
+        run: |
+          cd /var/www/azinchapui-live
+          npx prisma generate
+          systemctl restart azhin-chap.service
