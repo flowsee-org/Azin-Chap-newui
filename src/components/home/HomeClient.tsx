@@ -134,7 +134,7 @@ export function HomeClient() {
         <div className="shell">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="flex-1 space-y-2.5">
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight">{t.services.title}</h2>
+              <h2 className="text-xl sm:text-3xl font-black tracking-tight">{t.services.title}</h2>
               <p className="text-[var(--text-muted)] leading-8">{t.services.subtitle}</p>
             </div>
             <Link
@@ -219,7 +219,7 @@ export function HomeClient() {
           <div className="space-y-6 mb-12">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="flex-1 space-y-2.5">
-                <h2 className="text-3xl sm:text-4xl font-black tracking-tight">{t.projects.title}</h2>
+                <h2 className="text-xl sm:text-3xl font-black tracking-tight">{t.projects.title}</h2>
                 <p className="text-[var(--text-muted)] leading-8">{t.projects.subtitle}</p>
               </div>
               <Link
@@ -418,7 +418,7 @@ export function HomeClient() {
         <div className="shell">
           <div className="catalog-banner reveal-card rounded-3xl bg-[var(--bg-ash)] p-8 sm:p-12 lg:p-16 grid lg:grid-cols-12 gap-10 items-center overflow-hidden">
             <div className="lg:col-span-7 space-y-5">
-              <h2 className="text-2xl sm:text-4xl font-black leading-tight">{t.catalog.title}</h2>
+              <h2 className="text-xl sm:text-3xl font-black leading-tight">{t.catalog.title}</h2>
               <p className="text-[var(--text-muted)] leading-8 max-w-xl">{t.catalog.subtitle}</p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <button
@@ -481,7 +481,7 @@ export function HomeClient() {
         <div className="shell space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="flex-1 space-y-2.5">
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight">{t.timeline.title}</h2>
+              <h2 className="text-xl sm:text-3xl font-black tracking-tight">{t.timeline.title}</h2>
               <p className="text-[var(--text-muted)] leading-8">{t.timeline.subtitle}</p>
             </div>
             <div className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent-border)] text-xs font-extrabold text-[var(--accent)] shrink-0">
@@ -706,7 +706,7 @@ export function HomeClient() {
         <div className="shell">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="flex-1 space-y-2.5">
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight">{t.blog.title}</h2>
+              <h2 className="text-xl sm:text-3xl font-black tracking-tight">{t.blog.title}</h2>
               <p className="text-[var(--text-muted)] leading-8">{t.blog.subtitle}</p>
             </div>
             <Link
@@ -825,7 +825,7 @@ export function HomeClient() {
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
               <div className="space-y-3">
-                <h2 className="text-2xl sm:text-3xl font-black leading-[1.4] tracking-tight">
+                <h2 className="text-xl sm:text-3xl font-black leading-[1.4] tracking-tight">
                   {t.faq.title}
                 </h2>
                 <p className="text-sm text-[var(--text-muted)] leading-7">{t.faq.subtitle}</p>
