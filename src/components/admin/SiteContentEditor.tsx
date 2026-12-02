@@ -2,7 +2,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Check, ImagePlus, LoaderCircle, Plus, RefreshCw, Trash2, UploadCloud } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, ImagePlus, LoaderCircle, Plus, RefreshCw, Trash2, UploadCloud } from 'lucide-react';
 import { siteData } from '@/data/siteData';
 
 type LangKey = 'fa' | 'en';
@@ -227,14 +227,35 @@ function NodeEditor({ value, path, onChange }: { value: any; path: Array<string 
   }
 
   if (isObject(value)) {
+    const entries = Object.entries(value);
+    const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
     return (
       <div className="grid gap-3.5">
-        {Object.entries(value).map(([key, child]) => (
-          <div key={key} className={isObject(child) || Array.isArray(child) ? 'rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm' : ''}>
-            <div className="mb-1.5 text-[11px] font-bold text-slate-500">{LABELS[key] || key}</div>
-            <NodeEditor value={child} path={[...path, key]} onChange={onChange} />
-          </div>
-        ))}
+        {entries.map(([key, child]) => {
+          const isCollapsed = collapsed[key];
+          const hasChildren = isObject(child) || Array.isArray(child);
+          return (
+            <div key={key} className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <div className="flex items-center justify-between px-4 py-3 cursor-pointer bg-slate-50 rounded-xl border-b border-slate-200" onClick={(e) => { e.stopPropagation(); setCollapsed((prev) => ({ ...prev, [key]: !prev[key] })); }}>
+                <span className="text-[11px] font-black text-slate-500">{LABELS[key] || key}</span>
+                {hasChildren && (
+                  <span className={`text-slate-400 transition-transform ${isCollapsed ? 'rotate-90' : ''}`}>
+                    {isCollapsed ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
+                  </span>
+                )}
+              </div>
+              {!isCollapsed && (
+                <div className="p-4">
+                  {hasChildren ? (
+                    <NodeEditor value={child} path={[...path, key]} onChange={onChange} />
+                  ) : (
+                    <ScalarEditor value={child} fieldKey={key} onChange={(next) => onChange([...path, key], next)} />
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     );
   }
