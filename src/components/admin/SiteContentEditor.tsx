@@ -8,31 +8,35 @@ import { siteData } from '@/data/siteData';
 type LangKey = 'fa' | 'en';
 type AnyRecord = Record<string, any>;
 
-const SECTIONS: Array<{ key: string; label: string }> = [
-  { key: 'brandName', label: 'نام برند' },
-  { key: 'brandSub', label: 'زیرعنوان برند' },
-  { key: 'brandLogo', label: 'لوگوی برند' },
-  { key: 'quoteCta', label: 'متن دکمه استعلام' },
-  { key: 'langSwitchLabel', label: 'متن دکمه تغییر زبان' },
-  { key: 'footer', label: 'فوتر سایت' },
-  { key: 'hero', label: 'بخش اصلی صفحه اول (Hero)' },
-  { key: 'services', label: 'خدمات' },
-  { key: 'projects', label: 'نمونه‌کارها' },
-  { key: 'whyUs', label: 'مزیت‌های رقابتی' },
-  { key: 'catalog', label: 'کاتالوگ فنی' },
-  { key: 'timeline', label: 'مراحل اجرای سفارش' },
-  { key: 'contact', label: 'تماس، آدرس و فرم استعلام' },
-  { key: 'testimonials', label: 'نظرات مشتریان' },
-  { key: 'categories', label: 'دسته‌بندی محصولات' },
-  { key: 'products', label: 'محصولات و صفحات محصول' },
-  { key: 'brands', label: 'برندها و مشتریان' },
-  { key: 'blog', label: 'مقالات' },
-  { key: 'certificates', label: 'گواهینامه‌ها' },
-  { key: 'faq', label: 'سوالات متداول' },
-  { key: 'about', label: 'درباره ما' },
-  { key: 'capabilities', label: 'توانمندی‌ها و ماشین‌آلات' },
-  { key: 'modal', label: 'متن پنجره‌ها' },
+type SectionGroup = { group: string; key: string; label: string };
+
+const SECTIONS: SectionGroup[] = [
+  { group: 'برند و هویت', key: 'brandName', label: 'نام برند' },
+  { group: 'برند و هویت', key: 'brandSub', label: 'زیرعنوان برند' },
+  { group: 'برند و هویت', key: 'brandLogo', label: 'لوگوی برند' },
+  { group: 'برند و هویت', key: 'quoteCta', label: 'متن دکمه استعلام' },
+  { group: 'برند و هویت', key: 'langSwitchLabel', label: 'متن دکمه تغییر زبان' },
+  { group: 'فوتر', key: 'footer', label: 'فوتر سایت' },
+  { group: 'صفحه اصلی', key: 'hero', label: 'بخش اصلی صفحه اول (Hero)' },
+  { group: 'صفحه اصلی', key: 'services', label: 'خدمات' },
+  { group: 'نمونه‌کار', key: 'projects', label: 'نمونه‌کارها' },
+  { group: 'نمونه‌کار', key: 'whyUs', label: 'مزیت‌های رقابتی' },
+  { group: 'کاتالوگ و محصول', key: 'catalog', label: 'کاتالوگ فنی' },
+  { group: 'کاتالوگ و محصول', key: 'categories', label: 'دسته‌بندی محصولات' },
+  { group: 'کاتالوگ و محصول', key: 'products', label: 'محصولات و صفحات محصول' },
+  { group: 'مراحل و تماس', key: 'timeline', label: 'مراحل اجرای سفارش' },
+  { group: 'مراحل و تماس', key: 'contact', label: 'تماس، آدرس و فرم استعلام' },
+  { group: 'کاربران و مقالات', key: 'testimonials', label: 'نظرات مشتریان' },
+  { group: 'کاربران و مقالات', key: 'brands', label: 'برندها و مشتریان' },
+  { group: 'کاربران و مقالات', key: 'blog', label: 'مقالات' },
+  { group: 'گوناگون', key: 'certificates', label: 'گواهینامه‌ها' },
+  { group: 'گوناگون', key: 'faq', label: 'سوالات متداول' },
+  { group: 'گوناگون', key: 'about', label: 'درباره ما' },
+  { group: 'گوناگون', key: 'capabilities', label: 'توانمندی‌ها و ماشین‌آلات' },
+  { group: 'گوناگون', key: 'modal', label: 'متن پنجره‌ها' },
 ];
+
+const GROUP_ORDER = ['برند و هویت', 'فوتر', 'صفحه اصلی', 'نمونه‌کار', 'کاتالوگ و محصول', 'مراحل و تماس', 'کاربران و مقالات', 'گوناگون'];
 
 const LABELS: Record<string, string> = {
   brandName: 'نام برند', brandSub: 'زیرعنوان برند', brandLogo: 'لوگوی برند', quoteCta: 'متن دکمه استعلام',
@@ -199,11 +203,11 @@ function NodeEditor({ value, path, onChange }: { value: any; path: Array<string 
       }
     };
     return (
-      <div className="space-y-2.5">
+      <div className="space-y-3">
         {value.map((item, index) => (
-          <div key={index} className="rounded-xl border border-slate-200 bg-slate-50/60 p-3">
+          <div key={index} className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-[11px] font-black text-slate-400">#{index + 1}</span>
+              <span className="text-[11px] font-black text-slate-400">مورد #{index + 1}</span>
               <button type="button" onClick={() => onChange(path, value.filter((_: any, i: number) => i !== index))} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-400 hover:bg-[#AB052D]/5 hover:text-[#AB052D]">
                 <Trash2 size={12} /> حذف
               </button>
@@ -226,7 +230,7 @@ function NodeEditor({ value, path, onChange }: { value: any; path: Array<string 
     return (
       <div className="grid gap-3.5">
         {Object.entries(value).map(([key, child]) => (
-          <div key={key} className={isObject(child) || Array.isArray(child) ? 'rounded-2xl border border-slate-200 bg-white p-3.5' : ''}>
+          <div key={key} className={isObject(child) || Array.isArray(child) ? 'rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm' : ''}>
             <div className="mb-1.5 text-[11px] font-bold text-slate-500">{LABELS[key] || key}</div>
             <NodeEditor value={child} path={[...path, key]} onChange={onChange} />
           </div>
@@ -242,7 +246,8 @@ function NodeEditor({ value, path, onChange }: { value: any; path: Array<string 
 export function SiteContentEditor() {
   const [data, setData] = useState<Record<LangKey, AnyRecord>>({ fa: {}, en: {} });
   const [activeLang, setActiveLang] = useState<LangKey>('fa');
-  const [activeSection, setActiveSection] = useState<string>('hero');
+  const [activeGroup, setActiveGroup] = useState<string>('برند و هویت');
+  const [activeSection, setActiveSection] = useState<string>('brandName');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState('');
@@ -315,7 +320,18 @@ export function SiteContentEditor() {
     }
   };
 
+  const grouped = useMemo(() => {
+    const map = new Map<string, SectionGroup[]>();
+    for (const s of SECTIONS) {
+      const arr = map.get(s.group) ?? [];
+      arr.push(s);
+      map.set(s.group, arr);
+    }
+    return GROUP_ORDER.map((g) => ({ group: g, sections: map.get(g) ?? [] }));
+  }, []);
+
   const sectionValue = useMemo(() => data[activeLang]?.[activeSection], [data, activeLang, activeSection]);
+  const currentGroupSections = grouped.find((g) => g.group === activeGroup)?.sections ?? [];
 
   if (loading) {
     return <div className="grid min-h-64 place-items-center rounded-2xl border border-slate-200 bg-white"><LoaderCircle className="h-7 w-7 animate-spin text-[#AB052D]" /></div>;
@@ -349,14 +365,21 @@ export function SiteContentEditor() {
       {notice && <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"><Check size={16} />{notice}</div>}
       {error && <div className="rounded-xl border border-[#AB052D]/20 bg-[#AB052D]/5 px-4 py-3 text-sm text-[#AB052D]">{error}</div>}
 
-      <div className="grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
+      <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
         <aside className="rounded-2xl border border-slate-200 bg-white p-2.5">
-          <p className="px-2.5 py-2 text-[10px] font-black tracking-[.16em] text-slate-400">بخش‌های سایت</p>
-          <div className="max-h-[60vh] space-y-1 overflow-y-auto">
-            {SECTIONS.map((section) => (
-              <button key={section.key} type="button" onClick={() => { setActiveSection(section.key); setNotice(''); }} className={`w-full rounded-xl px-3 py-2.5 text-right text-xs font-semibold transition ${activeSection === section.key ? 'bg-[#AB052D]/10 text-[#AB052D]' : 'text-slate-600 hover:bg-slate-50'}`}>
-                {section.label}
-              </button>
+          <p className="px-2.5 py-2 text-[10px] font-black tracking-[.16em] text-slate-400">دسته‌بندی محتوای سایت</p>
+          <div className="space-y-2 max-h-[62vh] overflow-y-auto">
+            {grouped.map((g) => (
+              <div key={g.group} className="border-b border-slate-100 pb-2 mb-2 last:border-0 last:pb-0 last:mb-0">
+                <p className="px-2 py-1 text-[10px] font-black tracking-[.1em] text-slate-400 uppercase">{g.group}</p>
+                <div className="space-y-0.5">
+                  {g.sections.map((section) => (
+                    <button key={section.key} type="button" onClick={() => { setActiveGroup(g.group); setActiveSection(section.key); setNotice(''); }} className={`w-full rounded-xl px-2.5 py-2 text-right text-xs font-semibold transition ${activeSection === section.key ? 'bg-[#AB052D]/10 text-[#AB052D] border border-[#AB052D]/30' : 'text-slate-600 hover:bg-slate-50 border border-transparent hover:border-slate-200'}`}>
+                      {section.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </aside>
@@ -364,7 +387,7 @@ export function SiteContentEditor() {
         <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
           <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
-              <h3 className="font-black text-slate-900">{SECTIONS.find((item) => item.key === activeSection)?.label || activeSection}</h3>
+              <h3 className="font-black text-slate-900">{currentGroupSections.find((item) => item.key === activeSection)?.label || activeSection}</h3>
               <p className="mt-1 font-mono text-[11px] text-slate-400" dir="ltr">{activeLang}.{activeSection}</p>
             </div>
           </div>

@@ -64,6 +64,7 @@ export default function AdminPage() {
   const [login, setLogin] = useState({ email: '', password: '' });
   const [loginBusy, setLoginBusy] = useState(false);
   const [items, setItems] = useState<Record<'products' | 'articles' | 'clients', ContentItem[]>>({ products: [], articles: [], clients: [] });
+  const [categories, setCategories] = useState<Record<'products' | 'articles', ContentItem[]>>({ products: [], articles: [] });
   const [loading, setLoading] = useState(false);
   const [query, setQuery] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
@@ -77,6 +78,9 @@ export default function AdminPage() {
   const loadSection = useCallback(async (target: 'products' | 'articles' | 'clients') => {
     const result = await api(`/azinchapui/api/admin/content?type=${target}`);
     setItems((current) => ({ ...current, [target]: result.items || [] }));
+    if (target === 'products' || target === 'articles') {
+      setCategories((current) => ({ ...current, [target]: result.categories || [] }));
+    }
   }, []);
 
   const loadAll = useCallback(async () => {
@@ -112,6 +116,11 @@ export default function AdminPage() {
   }), [items]);
 
   const currentItems = section === 'products' ? items.products : section === 'articles' ? items.articles : items.clients;
+  const sectionCategories = section === 'products' ? categories.products : section === 'articles' ? categories.articles : [];
+  const categoryLabel = (cat: ContentItem, lang: 'fa' | 'en') => {
+    const t = cat.texts?.find((entry: ContentItem) => entry.locale === lang);
+    return t?.name || cat.name || (lang === 'fa' ? 'بدون دسته‌بندی' : 'No category');
+  };
   const filteredItems = currentItems.filter((item) => {
     const label = section === 'products'
       ? item.texts?.map((entry: ContentItem) => entry.title).join(' ')
@@ -126,6 +135,12 @@ export default function AdminPage() {
     setForm(section === 'products' ? { ...emptyProduct } : section === 'articles' ? { ...emptyArticle } : { ...emptyClient });
     setError('');
     setModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setModalOpen(false);
+    setEditing(null);
+    setError('');
   };
 
   const showEdit = (item: ContentItem) => {
@@ -198,7 +213,11 @@ export default function AdminPage() {
           ? current[key].map((item) => item.id === editing.id ? response.item : item)
           : [response.item, ...current[key]],
       }));
+      if (section === 'products' || section === 'articles') {
+        void loadSection(section);
+      }
       setModalOpen(false);
+      setEditing(null);
       setNotice(editing ? 'تغییرات ذخیره شد.' : 'محتوا با موفقیت ایجاد شد.');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'ذخیره‌سازی ناموفق بود.');
@@ -378,14 +397,16 @@ export default function AdminPage() {
       </div>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-slate-950/55 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="content-form-title">
-          <form onSubmit={save} className="my-auto w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+        <div
+          onClick={(e) => { if (e.target === e.currentTarget) closeModal(); }}
+          className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-slate-950/55 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="content-form-title">
+          <form onSubmit={save} className="my-auto w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-7"><div><h2 id="content-form-title" className="font-black">{editing ? 'ویرایش محتوا' : 'افزودن محتوای جدید'}</h2><p className="mt-1 text-xs text-slate-400">فیلدهای ستاره‌دار الزامی هستند.</p></div><button type="button" onClick={() => setModalOpen(false)} className="grid h-9 w-9 place-items-center rounded-lg text-slate-400 hover:bg-slate-100"><X size={18} /></button></div>
             <div className="max-h-[72vh] space-y-6 overflow-y-auto p-5 sm:p-7">
               {section === 'products' && <>
                 <div className="grid gap-4 sm:grid-cols-2"><Field label="نام محصول (فارسی) *"><TextInput required value={form.titleFa} onChange={(e) => setForm({ ...form, titleFa: e.target.value })} /></Field><Field label="Product name (English)"><TextInput dir="ltr" value={form.titleEn} onChange={(e) => setForm({ ...form, titleEn: e.target.value })} /></Field></div>
-                <div className="grid gap-4 sm:grid-cols-2"><Field label="دسته‌بندی (فارسی) *"><TextInput required value={form.categoryFa} onChange={(e) => setForm({ ...form, categoryFa: e.target.value })} placeholder="مثلاً جعبه هاردباکس" /></Field><Field label="Category (English)"><TextInput dir="ltr" value={form.categoryEn} onChange={(e) => setForm({ ...form, categoryEn: e.target.value })} placeholder="Rigid boxes" /></Field></div>
-                <div className="grid gap-4 sm:grid-cols-2"><Field label="توضیح کوتاه (فارسی)"><TextArea rows={3} value={form.summaryFa} onChange={(e) => setForm({ ...form, summaryFa: e.target.value })} /></Field><Field label="Short description (English)"><TextArea dir="ltr" rows={3} value={form.summaryEn} onChange={(e) => setForm({ ...form, summaryEn: e.target.value })} /></Field></div>
+                <div className="grid gap-4 sm:grid-cols-2"><Field label="دسته‌بندی (فارسی) *"><select required value={form.categoryFa} onChange={(e) => { const v = e.target.value; setForm({ ...form, categoryFa: v, categoryEn: v === '' ? '' : form.categoryEn }); }} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#AB052D] focus:ring-4 focus:ring-[#AB052D]/[0.100]"><option value="">انتخاب دسته‌بندی</option>{sectionCategories.map((cat) => <option key={cat.id} value={categoryLabel(cat, 'fa')}>{categoryLabel(cat, 'fa')}</option>)}</select></Field><Field label="Category (English)"><select value={form.categoryEn} onChange={(e) => setForm({ ...form, categoryEn: e.target.value })} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#AB052D] focus:ring-4 focus:ring-[#AB052D]/[0.100]"><option value="">Select category</option>{sectionCategories.map((cat) => <option key={cat.id + '-en'} value={categoryLabel(cat, 'en')}>{categoryLabel(cat, 'en')}</option>)}</select></Field></div>
+                <div className="grid gap-4 sm:grid-cols-2"><Field label="توضیح کوتاه (فارسی) *"><TextArea required rows={3} maxLength={220} value={form.summaryFa} onChange={(e) => setForm({ ...form, summaryFa: e.target.value })} /></Field><Field label="Short description (English) *"><TextArea dir="ltr" required rows={3} maxLength={220} value={form.summaryEn} onChange={(e) => setForm({ ...form, summaryEn: e.target.value })} /></Field></div>
                 <div className="grid gap-4 sm:grid-cols-2"><Field label="درباره محصول (فارسی)"><TextArea rows={6} value={form.descriptionFa} onChange={(e) => setForm({ ...form, descriptionFa: e.target.value })} /></Field><Field label="About this product (English)"><TextArea dir="ltr" rows={6} value={form.descriptionEn} onChange={(e) => setForm({ ...form, descriptionEn: e.target.value })} /></Field></div>
                 <Field label="تصویر اصلی محصول"><div className="flex flex-wrap items-center gap-4"><label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 px-4 py-3 text-xs font-bold text-slate-600 hover:border-[#AB052D]/[0.550] hover:bg-[#AB052D]/[0.060]"><ImagePlus size={17} /> انتخاب تصویر<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" onChange={(e) => void handleImage(e.target.files?.[0])} /></label>{form.coverPreview && <div className="relative"><img src={form.coverPreview} alt="پیش‌نمایش" className="h-16 w-24 rounded-lg border object-cover" /><button type="button" onClick={() => setForm({ ...form, coverId: '', coverPreview: '' })} className="absolute -left-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-[#AB052D] text-white" aria-label="حذف تصویر"><X size={12} /></button></div>}{uploading && <LoaderCircle className="animate-spin text-[#AB052D]" size={18} />}</div></Field>
                 <Field label="گالری تصاویر"><div className="flex flex-wrap items-center gap-3"><label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 px-4 py-3 text-xs font-bold text-slate-600 hover:border-[#AB052D]/[0.550] hover:bg-[#AB052D]/[0.060]"><UploadCloud size={16} /> افزودن تصویر<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple className="hidden" onChange={(e) => Array.from(e.target.files || []).forEach((file) => void handleImage(file, true))} /></label><span className="text-xs text-slate-400">{form.imageIds?.length || 0} تصویر انتخاب شده</span>{(form.imagePreviews || []).map((src: string, index: number) => <div key={form.imageIds?.[index] || src} className="relative"><img src={src} alt={`تصویر محصول ${index + 1}`} className="h-16 w-20 rounded-lg border object-cover" /><button type="button" onClick={() => setForm((current) => ({ ...current, imageIds: current.imageIds.filter((_: string, i: number) => i !== index), imagePreviews: current.imagePreviews.filter((_: string, i: number) => i !== index) }))} className="absolute -left-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-[#AB052D] text-white" aria-label="حذف تصویر"><X size={12} /></button></div>)}</div></Field>
@@ -393,7 +414,7 @@ export default function AdminPage() {
               </>}
               {section === 'articles' && <>
                 <div className="grid gap-4 sm:grid-cols-2"><Field label="عنوان مقاله (فارسی) *"><TextInput required value={form.titleFa} onChange={(e) => setForm({ ...form, titleFa: e.target.value })} /></Field><Field label="Article title (English)"><TextInput dir="ltr" value={form.titleEn} onChange={(e) => setForm({ ...form, titleEn: e.target.value })} /></Field></div>
-                <div className="grid gap-4 sm:grid-cols-2"><Field label="دسته‌بندی (فارسی)"><TextInput value={form.categoryFa} onChange={(e) => setForm({ ...form, categoryFa: e.target.value })} /></Field><Field label="Category (English)"><TextInput dir="ltr" value={form.categoryEn} onChange={(e) => setForm({ ...form, categoryEn: e.target.value })} /></Field></div>
+                <div className="grid gap-4 sm:grid-cols-2"><Field label="دسته‌بندی (فارسی)"><select value={form.categoryFa} onChange={(e) => setForm({ ...form, categoryFa: e.target.value })} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#AB052D] focus:ring-4 focus:ring-[#AB052D]/[0.100]"><option value="">انتخاب دسته‌بندی</option>{sectionCategories.map((cat) => <option key={cat.id} value={categoryLabel(cat, 'fa')}>{categoryLabel(cat, 'fa')}</option>)}</select></Field><Field label="Category (English)"><select dir="ltr" value={form.categoryEn} onChange={(e) => setForm({ ...form, categoryEn: e.target.value })} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#AB052D] focus:ring-4 focus:ring-[#AB052D]/[0.100]"><option value="">Select category</option>{sectionCategories.map((cat) => <option key={cat.id + '-en'} value={categoryLabel(cat, 'en')}>{categoryLabel(cat, 'en')}</option>)}</select></Field></div>
                 <div className="grid gap-4 sm:grid-cols-2"><Field label="خلاصه مقاله (فارسی)"><TextArea rows={3} value={form.excerptFa} onChange={(e) => setForm({ ...form, excerptFa: e.target.value })} /></Field><Field label="Article excerpt (English)"><TextArea dir="ltr" rows={3} value={form.excerptEn} onChange={(e) => setForm({ ...form, excerptEn: e.target.value })} /></Field></div>
                 <Field label="متن کامل مقاله (فارسی) *"><TextArea required rows={10} value={form.contentFa} onChange={(e) => setForm({ ...form, contentFa: e.target.value })} placeholder="متن مقاله را وارد کنید..." /></Field>
                 <Field label="Article body (English)"><TextArea dir="ltr" rows={8} value={form.contentEn} onChange={(e) => setForm({ ...form, contentEn: e.target.value })} /></Field>
@@ -410,7 +431,7 @@ export default function AdminPage() {
                 <div className="flex flex-wrap gap-5"><label className="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} className="accent-[#AB052D]" /> نمایش در وب‌سایت</label><label className="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} className="accent-[#AB052D]" /> مشتری منتخب</label><Field label="ترتیب نمایش"><TextInput type="number" min="0" value={form.sortOrder} onChange={(e) => setForm({ ...form, sortOrder: Number(e.target.value) })} className="w-28" /></Field></div>
               </>}
             </div>
-            <div className="flex flex-col-reverse gap-3 border-t border-slate-100 bg-slate-50/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7"><p className="text-[11px] text-slate-400">{uploading ? 'در حال بارگذاری تصویر...' : 'اطلاعات در پایگاه داده ذخیره می‌شود.'}</p><div className="flex gap-2"><button type="button" onClick={() => setModalOpen(false)} className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-50">انصراف</button><button disabled={saving || uploading} className="inline-flex items-center gap-2 rounded-xl bg-[#AB052D] px-6 py-2.5 text-xs font-bold text-white transition hover:bg-[#AB052D] disabled:opacity-50">{saving ? <LoaderCircle size={15} className="animate-spin" /> : <Check size={15} />}{saving ? 'در حال ذخیره...' : editing ? 'ذخیره تغییرات' : 'ثبت محتوا'}</button></div></div>
+            <div className="flex flex-col-reverse gap-3 border-t border-slate-100 bg-slate-50/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7"><p className="text-[11px] text-slate-400">{uploading ? 'در حال بارگذاری تصویر...' : 'اطلاعات در پایگاه داده ذخیره می‌شود.'}</p><div className="flex gap-2"><button type="button" onClick={closeModal} className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-50">انصراف</button><button disabled={saving || uploading} className="inline-flex items-center gap-2 rounded-xl bg-[#AB052D] px-6 py-2.5 text-xs font-bold text-white transition hover:bg-[#AB052D] disabled:opacity-50">{saving ? <LoaderCircle size={15} className="animate-spin" /> : <Check size={15} />}{saving ? 'در حال ذخیره...' : editing ? 'ذخیره تغییرات' : 'ثبت محتوا'}</button></div></div>
           </form>
         </div>
       )}

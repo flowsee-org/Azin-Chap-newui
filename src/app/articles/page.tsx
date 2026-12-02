@@ -1,10 +1,25 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { ArrowUpLeft, ArrowUpRight, FileText, Search, X } from 'lucide-react';
+import { ArrowUpLeft, ArrowUpRight, FileText, LoaderCircle, Search, X } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { type BlogItem } from '@/data/siteData';
 import { PageHero } from '@/components/layout/PageHero';
+
+type PublicArticle = {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  author: string;
+  publishedAt: string;
+  readTimeMinutes: number;
+  readTime: string;
+  date: string;
+  category: string;
+  tags: string[];
+  coverImage: string;
+};
 
 export default function ArticlesPage() {
   const { lang, dir, t } = useSite();
@@ -12,12 +27,35 @@ export default function ArticlesPage() {
 
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [selectedArticle, setSelectedArticle] = useState<BlogItem | null>(null);
+  const [selectedArticle, setSelectedArticle] = useState<PublicArticle | null>(null);
+  const [articles, setArticles] = useState<PublicArticle[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     setSelectedCategory('ALL');
     setSearchQuery('');
-  }, [lang]);
+    setLoading(true);
+    setError('');
+    fetch('/azinchapui/api/public/content?type=articles', { cache: 'no-store' })
+      .then((r) => {
+        if (!r.ok) throw new Error('فهرست مقالات در دسترس نیست.');
+        return r.json();
+      })
+      .then((data) => {
+        const items = (data.items || []).map((item: PublicArticle) => ({
+          ...item,
+          readTime: `${item.readTimeMinutes || 3} دقیقه`,
+          date: new Date(item.publishedAt).toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }),
+        }));
+        setArticles(items.length ? items : t.blog.items as unknown as PublicArticle[]);
+      })
+      .catch((err) => {
+        setError(err instanceof Error ? err.message : 'بارگذاری مقالات ناموفق بود.');
+        setArticles(t.blog.items as unknown as PublicArticle[]);
+      })
+      .finally(() => setLoading(false));
+  }, [lang, t.blog.items]);
 
   useEffect(() => {
     if (!selectedArticle) return;
@@ -28,10 +66,10 @@ export default function ArticlesPage() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [selectedArticle]);
 
-  const categories = Array.from(new Set(t.blog.items.map((b) => b.category)));
+  const categories = Array.from(new Set(articles.map((a) => a.category).filter(Boolean)));
   const q = searchQuery.trim().toLowerCase();
 
-  const filtered = t.blog.items.filter((post) => {
+  const filtered = articles.filter((post) => {
     const matchesCat = selectedCategory === 'ALL' || post.category === selectedCategory;
     const matchesQuery =
       !q ||
@@ -41,6 +79,25 @@ export default function ArticlesPage() {
       post.category.toLowerCase().includes(q);
     return matchesCat && matchesQuery;
   });
+
+  if (loading) {
+    return (
+      <>
+        <PageHero
+          eyebrow={t.blog.eyebrow}
+          title={lang === 'fa' ? 'مقالات تخصصی و اخبار صنعت بسته‌بندی' : 'Technical Articles & Packaging News'}
+          subtitle={t.blog.subtitle}
+          breadcrumbs={[
+            { label: lang === 'fa' ? 'صفحه اصلی' : 'Home', href: '/' },
+            { label: lang === 'fa' ? 'مقالات و اخبار' : 'Articles & News' },
+          ]}
+        />
+        <section className="section-space bg-[var(--bg-main)]">
+          <div className="shell"><div className="grid min-h-64 place-items-center"><LoaderCircle className="h-7 w-7 animate-spin text-[#AB052D]" /></div></div>
+        </section>
+      </>
+    );
+  }
 
   return (
     <>
@@ -99,6 +156,8 @@ export default function ArticlesPage() {
             </div>
           </div>
 
+          {error && <p className="rounded-xl border border-[#AB052D]/20 bg-[#AB052D]/5 px-4 py-3 text-sm text-[#AB052D]">{error}</p>}
+
           {filtered.length === 0 ? (
             <div className="rounded-3xl bg-[var(--bg-ash)] p-10 text-center space-y-4">
               <p className="text-sm text-[var(--text-muted)]">{t.blog.emptySearch}</p>
@@ -124,7 +183,7 @@ export default function ArticlesPage() {
                   <div>
                     <div className="h-60 overflow-hidden">
                       <img
-                        src={post.image}
+                        src={post.coverImage || ''}
                         alt={post.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
@@ -180,7 +239,7 @@ export default function ArticlesPage() {
               <X className="w-4 h-4" />
             </button>
             <img
-              src={selectedArticle.image}
+              src={selectedArticle.coverImage || ''}
               alt={selectedArticle.title}
               className="w-full h-72 sm:h-96 object-cover"
             />
