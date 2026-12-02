@@ -226,8 +226,11 @@ export function InquiriesInbox() {
       </div>
 
       {selected && (
-        <div className="fixed inset-0 z-[110] flex items-start justify-center overflow-y-auto bg-slate-950/55 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true">
-          <div className="my-auto w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+        <div
+          onClick={(e) => { if (e.target === e.currentTarget) setSelected(null); }}
+          className="fixed inset-0 z-[110] flex items-start justify-center overflow-y-auto bg-slate-950/55 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true"
+        >
+          <div className="my-auto w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-7">
               <div>
                 <h2 className="font-black text-slate-900">جزئیات درخواست استعلام</h2>
@@ -277,8 +280,8 @@ export function InquiriesInbox() {
               <div className="space-y-2">
                 <label className="block text-[11px] font-bold text-slate-400">یادداشت داخلی</label>
                 <textarea rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} className="w-full resize-y rounded-xl border border-slate-200 px-4 py-3 text-sm leading-7 outline-none focus:border-[#AB052D] focus:ring-4 focus:ring-[#AB052D]/10" />
-                <button type="button" onClick={() => void update(selected.id, { internalNotes: notes })} disabled={busyId === selected.id} className="inline-flex items-center gap-2 rounded-xl bg-[#AB052D] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-60">
-                  {busyId === selected.id ? <LoaderCircle size={14} className="animate-spin" /> : <Check size={14} />} ذخیره یادداشت
+                <button type="button" onClick={async () => { await update(selected.id, { internalNotes: notes }); setSelected(null); }} disabled={busyId === selected.id} className="inline-flex items-center gap-2 rounded-xl bg-[#AB052D] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-60">
+                  {busyId === selected.id ? <LoaderCircle size={14} className="animate-spin" /> : <Check size={14} />} ذخیره یادداشت و بسته شدن
                 </button>
               </div>
             </div>

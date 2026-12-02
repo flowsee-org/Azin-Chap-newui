@@ -13,6 +13,20 @@ const slugify = (value: string) =>
 const text = (value: unknown, max = 10000) => String(value ?? '').trim().slice(0, max);
 const optionalId = (value: unknown) => text(value, 100) || null;
 
+/** Recursively convert BigInt values to Numbers so JSON.stringify works. */
+const jsonSafe = (value: unknown): unknown => {
+  if (typeof value === 'bigint') return Number(value);
+  if (Array.isArray(value)) return value.map(jsonSafe);
+  if (value && typeof value === 'object') {
+    const result: Record<string, unknown> = {};
+    for (const [key, val] of Object.entries(value as Record<string, unknown>)) {
+      result[key] = jsonSafe(val);
+    }
+    return result;
+  }
+  return value;
+};
+
 async function ensureProductCategory(nameFa: string, nameEn: string) {
   const labelFa = nameFa || nameEn;
   if (!labelFa) throw new Error('CATEGORY_REQUIRED');
@@ -78,7 +92,7 @@ export async function GET(request: NextRequest) {
         }),
         prisma.productCategory.findMany({ orderBy: { sortOrder: 'asc' }, include: { texts: true } }),
       ]);
-      return NextResponse.json({ items, categories });
+      return NextResponse.json(jsonSafe({ items, categories }));
     }
     if (type === 'articles') {
       const [items, categories] = await Promise.all([
@@ -88,11 +102,11 @@ export async function GET(request: NextRequest) {
         }),
         prisma.articleCategory.findMany({ orderBy: { sortOrder: 'asc' }, include: { texts: true } }),
       ]);
-      return NextResponse.json({ items, categories });
+      return NextResponse.json(jsonSafe({ items, categories }));
     }
     if (type === 'clients') {
       const items = await prisma.client.findMany({ orderBy: [{ sortOrder: 'asc' }, { updatedAt: 'desc' }], include: { logo: true } });
-      return NextResponse.json({ items });
+      return NextResponse.json(jsonSafe({ items }));
     }
     return NextResponse.json({ error: 'نوع محتوا نامعتبر است.' }, { status: 400 });
   } catch (error) {
@@ -127,7 +141,7 @@ export async function POST(request: NextRequest) {
         include: { category: { include: { texts: true } }, texts: true, cover: true, images: { include: { media: true } } },
       });
       await prisma.auditLog.create({ data: { userId: admin.id, action: 'CREATE', entityType: 'Product', entityId: product.id, summary: `Created product: ${titleFa}` } });
-      return NextResponse.json({ item: product }, { status: 201 });
+      return NextResponse.json({ item: jsonSafe(product) }, { status: 201 });
     }
 
     if (type === 'article') {
@@ -152,7 +166,7 @@ export async function POST(request: NextRequest) {
         include: { texts: true, category: { include: { texts: true } }, cover: true, tags: true, seo: true },
       });
       await prisma.auditLog.create({ data: { userId: admin.id, action: 'CREATE', entityType: 'Article', entityId: article.id, summary: `Created article: ${titleFa}` } });
-      return NextResponse.json({ item: article }, { status: 201 });
+      return NextResponse.json({ item: jsonSafe(article) }, { status: 201 });
     }
 
     if (type === 'client') {
@@ -168,7 +182,7 @@ export async function POST(request: NextRequest) {
         include: { logo: true },
       });
       await prisma.auditLog.create({ data: { userId: admin.id, action: 'CREATE', entityType: 'Client', entityId: client.id, summary: `Created client: ${name}` } });
-      return NextResponse.json({ item: client }, { status: 201 });
+      return NextResponse.json({ item: jsonSafe(client) }, { status: 201 });
     }
 
     return NextResponse.json({ error: 'نوع محتوا نامعتبر است.' }, { status: 400 });
@@ -241,7 +255,7 @@ export async function PATCH(request: NextRequest) {
         return tx.article.findUnique({ where: { id }, include: { texts: true, category: { include: { texts: true } }, cover: true, tags: true, seo: true } });
       });
       await prisma.auditLog.create({ data: { userId: admin.id, action: 'UPDATE', entityType: 'Article', entityId: id, summary: `Updated article: ${titleFa}` } });
-      return NextResponse.json({ item });
+      return NextResponse.json({ item: jsonSafe(item) });
     }
 
     if (type === 'client') {
@@ -253,7 +267,7 @@ export async function PATCH(request: NextRequest) {
         include: { logo: true },
       });
       await prisma.auditLog.create({ data: { userId: admin.id, action: 'UPDATE', entityType: 'Client', entityId: id, summary: `Updated client: ${name}` } });
-      return NextResponse.json({ item });
+      return NextResponse.json({ item: jsonSafe(item) });
     }
     return NextResponse.json({ error: 'نوع محتوا نامعتبر است.' }, { status: 400 });
   } catch (error) {
