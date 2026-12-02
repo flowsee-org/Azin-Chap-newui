@@ -2,7 +2,7 @@
 const nextConfig = {
   basePath: '/azinchapui',
   images: {
-    unoptimized: true
+    formats: ['image/avif', 'image/webp']
   }
 };
 

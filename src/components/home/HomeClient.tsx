@@ -1,9 +1,11 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { withBasePath } from '@/lib/assets';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  ArrowLeft,
   ArrowUpLeft,
   ArrowUpRight,
   Award,
@@ -24,34 +26,38 @@ import {
   X,
 } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { type BlogItem } from '@/data/siteData';
+import { type BlogItem, type ProjectItem, siteData } from '@/data/siteData';
 import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
 
 export function HomeClient() {
-  const { lang, dir, openQuote, t } = useSite();
+  const { lang, dir, openQuote } = useSite();
+  const t = siteData[lang];
   const isRtl = dir === 'rtl';
 
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [projectFilter, setProjectFilter] = useState<string>('ALL');
-  const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number>(-1);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedBlog, setSelectedBlog] = useState<BlogItem | null>(null);
+  const projectsRowRef = useRef<HTMLDivElement>(null);
 
   // Reset project filter when language changes so filter labels match
   useEffect(() => {
     setProjectFilter('ALL');
   }, [lang]);
 
-  // Close blog modal on Escape
+  // Close project/blog modal on Escape
   useEffect(() => {
-    if (!selectedBlog) return;
+    if (!selectedProject && !selectedBlog) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        setSelectedProject(null);
         setSelectedBlog(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedBlog]);
+  }, [selectedProject, selectedBlog]);
 
   const filteredProjects =
     projectFilter === 'ALL'
@@ -67,27 +73,27 @@ export function HomeClient() {
       <section id="hero" className="w-full relative overflow-hidden">
         <div className="relative w-full min-h-[520px] lg:min-h-[600px] flex flex-col justify-center">
           <img
-            src="/images/machine-heliostar.jpg"
+            src="/azinchapui/images/machine-heliostar.jpg"
             alt={lang === 'fa' ? 'خط چاپ روتوگراور ۷ و ۸ رنگ آذین چاپ البرز' : 'Azin Chap Alborz Rotogravure Line'}
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/50" />
 
-          <div className="relative z-10 shell w-full pt-16 pb-20 lg:pt-24 lg:pb-28 flex-1 flex flex-col justify-center">
-            <div className="w-full space-y-6 text-white">
-              <h1 className="text-3xl sm:text-5xl lg:text-[50px] font-black leading-[1.3] tracking-tight">
+          <div className="relative z-10 shell w-full pt-24 pb-16 lg:pt-32 lg:pb-24 flex-1 flex flex-col items-center justify-center text-center">
+            <div className="w-full max-w-4xl mx-auto space-y-6 text-white">
+              <h1 className="text-xl sm:text-3xl lg:text-[34px] lg:whitespace-nowrap font-black leading-[1.4] tracking-tight text-right sm:text-center">
                 {t.hero.title}
               </h1>
 
-              <p className="text-base sm:text-lg text-white/90 leading-8">
+              <p className="text-sm sm:text-lg text-white/90 leading-8 text-justify [text-align-last:right] sm:[text-align-last:center] max-w-3xl mx-auto">
                 {t.hero.subtitle}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3.5 pt-2 w-full">
                 <button
                   type="button"
                   onClick={() => openQuote()}
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] active:scale-[0.98] transition shadow-lg shadow-[#AB052D]/30 min-h-[44px]"
+                  className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] active:scale-[0.98] transition shadow-lg shadow-[#AB052D]/30 min-h-[44px]"
                 >
                   <span>{t.hero.primaryCta}</span>
                   {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
@@ -95,7 +101,7 @@ export function HomeClient() {
 
                 <a
                   href="#projects"
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-white/15 hover:bg-white/25 text-white backdrop-blur-md transition min-h-[44px]"
+                  className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-white/15 hover:bg-white/25 text-white backdrop-blur-md transition min-h-[44px]"
                 >
                   <span>{t.hero.secondaryCta}</span>
                 </a>
@@ -254,38 +260,53 @@ export function HomeClient() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-7 items-stretch">
-            {filteredProjects.map((project) => (
-              <Link
-                key={project.id}
-                href={`/portfolio/${project.slug}/`}
-                className="reveal-card group flex flex-col justify-between h-full rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
+          <div className="relative">
+            <div
+              ref={projectsRowRef}
+              className="flex flex-nowrap overflow-x-auto gap-6 scroll-smooth snap-x pb-3 no-scrollbar"
+            >
+              {filteredProjects.map((project) => (
+                <Link
+                  key={project.id}
+                  href={`/portfolio/#${project.id}`}
+                  className="reveal-card group flex flex-col justify-between w-[82%] sm:w-[48%] lg:w-[calc((100%-4.5rem)/4)] shrink-0 snap-start rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
+                >
+                  <div>
+                    <div className="relative aspect-[4/3] overflow-hidden bg-white border-b border-[var(--border-subtle)]">
+                      <img
+                        src={withBasePath(project.image)}
+                        alt={project.title}
+                        className="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <span className="absolute top-3.5 start-3.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/95 text-slate-900 border border-[var(--border-subtle)] shadow-sm backdrop-blur-sm">
+                        {project.category}
+                      </span>
+                    </div>
+                    <div className="p-5 pb-3 space-y-2">
+                      <div className="text-[11px] font-mono text-[var(--text-muted)]">{project.material}</div>
+                      <h3 className="text-base font-extrabold leading-snug group-hover:text-[var(--accent)] transition-colors line-clamp-1">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-6 line-clamp-2">{project.summary}</p>
+                    </div>
+                  </div>
+                  <div className="px-5 pb-5 pt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)]">
+                    <span>{t.projects.inspectLabel}</span>
+                    {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+                  </div>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-4 flex justify-end">
+              <button
+                type="button"
+                aria-label={lang === 'fa' ? 'اسکرول به چپ' : 'Scroll Left'}
+                onClick={() => projectsRowRef.current?.scrollBy({ left: -360, behavior: 'smooth' })}
+                className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] hover:bg-[var(--accent)] hover:text-white hover:border-[var(--accent)] shadow-sm transition"
               >
-                <div>
-                  <div className="relative aspect-[4/3] overflow-hidden bg-white border-b border-[var(--border-subtle)]">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <span className="absolute top-3.5 start-3.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[var(--bg-ash)]/95 text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-sm backdrop-blur-sm">
-                      {project.category}
-                    </span>
-                  </div>
-                  <div className="p-6 pb-3 space-y-2.5">
-                    <div className="text-[11px] font-mono text-[var(--text-muted)]">{project.material}</div>
-                    <h3 className="text-lg font-extrabold leading-snug group-hover:text-[var(--accent)] transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-[var(--text-muted)] leading-7 line-clamp-2">{project.summary}</p>
-                  </div>
-                </div>
-                <div className="px-6 pb-6 pt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)]">
-                  <span>{t.projects.inspectLabel}</span>
-                  {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
-                </div>
-              </Link>
-            ))}
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -408,14 +429,6 @@ export function HomeClient() {
                   <Download className="w-4 h-4" />
                   <span>{t.catalog.button}</span>
                 </button>
-                <a
-                  href="/docs/azin-chap-catalog-2026.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] underline underline-offset-4"
-                >
-                  {t.catalog.fileMeta}
-                </a>
               </div>
             </div>
 
@@ -499,7 +512,7 @@ export function HomeClient() {
                   ];
 
             return (
-              <div className="relative max-w-5xl mx-auto py-4">
+              <div className="relative max-w-6xl mx-auto py-4">
                 {/* Center Vertical Rail on Desktop / Side Rail on Mobile */}
                 <motion.div
                   initial={{ scaleY: 0 }}
@@ -510,7 +523,7 @@ export function HomeClient() {
                   className="hidden md:block absolute left-1/2 -translate-x-1/2 top-6 bottom-6 w-0.5 bg-gradient-to-b from-[var(--accent)] via-[var(--accent)]/40 to-[var(--border-subtle)]"
                 />
 
-                <div className="space-y-8 md:space-y-12">
+                <div className="space-y-4 md:space-y-5">
                   {steps.map((st, idx) => {
                     const IconComp = st.icon;
                     const textOnRight = idx % 2 === 0;
@@ -567,68 +580,105 @@ export function HomeClient() {
       {/* 7. QUICK QUOTE DIRECT CALL BOX */}
       <section id="contact" className="section-space bg-[var(--bg-ash)]">
         <div className="shell">
-          <div className="reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center shadow-sm">
-            <div className="lg:col-span-6 space-y-6">
-              <div className="space-y-3">
-                <h2 className="text-xl sm:text-2xl lg:text-[28px] font-black leading-[1.6] tracking-tight">
+          <div className="reveal-card rounded-[28px] bg-[#730620] text-white p-6 sm:p-10 lg:p-12 grid lg:grid-cols-12 gap-8 items-stretch shadow-xl">
+            <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
+              <div className="space-y-2">
+                <h2 className="text-xl sm:text-2xl lg:text-[28px] font-black leading-[1.5] tracking-tight text-white">
                   {lang === 'fa'
                     ? 'استعلام قیمت و تماس مستقیم با کارشناس فروش'
                     : 'Price Inquiry & Direct Sales Consultation'}
                 </h2>
-                <p className="text-sm sm:text-base text-[var(--text-muted)] leading-8">
+                <p className="text-sm text-white/80 leading-7">
                   {lang === 'fa'
-                    ? 'بدون معطلی با دفتر فروش کارخانه قزوین تماس بگیرید و یا فایل طرح خود را از صفحه تماس با ما ارسال کنید.'
-                    : 'Call our Qazvin factory sales desk directly, or upload your artwork in our full inquiry page.'}
+                    ? 'پاسخگویی مستقیم شنبه تا چهارشنبه ۸ الی ۱۶:۳۰'
+                    : 'Sat–Wed 08:00–16:30 Direct Response'}
                 </p>
               </div>
 
-              <div className="rounded-2xl bg-gradient-to-br from-[#AB052D] to-[#890424] text-white p-6 sm:p-7 flex flex-col items-center justify-center text-center gap-3.5 shadow-lg shadow-[#AB052D]/20">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold tracking-wide text-white/95">
-                  <Phone className="w-3.5 h-3.5" />
-                  <span>{lang === 'fa' ? 'تلفن مستقیم کارخانه و کارشناس فروش' : 'Factory & Sales Expert Direct Line'}</span>
+              <div className="space-y-3.5">
+                <div className="rounded-2xl bg-white/10 border border-white/10 px-5 py-4 flex items-center gap-4">
+                  <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                    <MapPin className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <div className="font-semibold text-white">
+                      {lang === 'fa' ? 'قزوین، کاسپین ۱، میدان دهخدا، خیابان نهم' : 'Caspian 1, 9th St., Qazvin'}
+                    </div>
+                    <div className="text-base font-mono font-bold text-white" dir="ltr">
+                      {lang === 'fa' ? 'صندوق پستی: ۳۱۴۱-۳۴۱۸۵' : 'P.O. Box: 34185-3141'}
+                    </div>
+                  </div>
                 </div>
+
                 <a
                   href="tel:+982832848164"
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white text-[var(--accent)] font-black text-lg sm:text-xl tracking-wide shadow-md hover:scale-[1.02] active:scale-[0.98] transition min-h-[44px]"
-                  dir="ltr"
+                  className="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 px-5 py-4 flex items-center gap-4 transition-colors"
                 >
-                  <Phone className="w-4 h-4 shrink-0" />
-                  <span>{lang === 'fa' ? '۰۲۸-۳۲۸۴۸۱۶۴-۷' : '028-32848164-7'}</span>
+                  <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                    <Phone className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <div className="font-bold text-white">
+                      {lang === 'fa' ? 'شماره تماس' : 'Phone Number'}
+                    </div>
+                    <div className="font-mono font-bold text-white text-base" dir="ltr">
+                      {lang === 'fa' ? '۰۲۸ - ۳۲ ۸۴ ۸۱۶۴' : '028 - 32 84 8164'}
+                    </div>
+                  </div>
                 </a>
-                <div className="text-xs text-white/80">
-                  {lang === 'fa' ? 'پاسخگویی مستقیم شنبه تا چهارشنبه ۸ الی ۱۶:۳۰' : 'Sat–Wed 08:00–16:30 Direct Response'}
-                </div>
+
+                <a
+                  href={`mailto:${t.contact.emailValue}`}
+                  className="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 px-5 py-4 flex items-center gap-4 transition-colors"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                    <Mail className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <div className="font-bold text-white">
+                      {lang === 'fa' ? 'آدرس ایمیل' : 'Email Address'}
+                    </div>
+                    <div className="font-mono font-bold text-white text-base" dir="ltr">
+                      {t.contact.emailValue}
+                    </div>
+                  </div>
+                </a>
               </div>
             </div>
 
-            <div className="lg:col-span-6 grid gap-4">
-              <div className="rounded-2xl bg-[var(--bg-ash)] border border-[var(--border-subtle)] p-5 flex flex-wrap items-center justify-between gap-4">
-                <a
-                  href={`mailto:${t.contact.emailValue}`}
-                  className="inline-flex items-center gap-2.5 text-sm font-bold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
-                >
-                  <Mail className="w-5 h-5 text-[var(--accent)] shrink-0" />
-                  <span dir="ltr">{t.contact.emailValue}</span>
-                </a>
-                <a
-                  href="https://maps.google.com/maps?q=%D8%A2%D8%B0%DB%8C%D9%86%20%DA%86%D8%A7%D9%BE%20%D8%A7%D9%84%D8%A8%D8%B1%D8%B2%20%D9%82%D8%B2%D9%88%DB%8C%D9%86"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
-                >
-                  <MapPin className="w-4 h-4 text-[var(--accent)] shrink-0" />
-                  <span>{lang === 'fa' ? 'کاسپین ۱، میدان دهخدا، خیابان نهم' : 'Caspian 1, 9th St., Qazvin'}</span>
-                </a>
+            <a
+              href="https://maps.google.com/maps?q=36.1786,50.3247"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="lg:col-span-5 min-h-[260px] rounded-2xl overflow-hidden border border-white/15 bg-[#f4f5f7] relative flex flex-col items-center justify-center p-6 text-center group hover:border-white/40 transition-colors"
+            >
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 opacity-35"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(to right, #cbd5e1 1px, transparent 1px), linear-gradient(to bottom, #cbd5e1 1px, transparent 1px)',
+                  backgroundSize: '28px 28px',
+                }}
+              />
+              <div className="relative z-10 flex flex-col items-center gap-3">
+                <div className="w-14 h-14 rounded-full bg-[#AB052D] text-white flex items-center justify-center shadow-lg shadow-[#AB052D]/35 group-hover:scale-110 transition-transform">
+                  <MapPin className="w-7 h-7" />
+                </div>
+                <div className="bg-white/95 backdrop-blur-sm px-4 py-2 rounded-xl shadow-sm border border-slate-200">
+                  <div className="text-xs font-black text-slate-900">
+                    {lang === 'fa' ? 'کارخانه آذین چاپ البرز' : 'Azin Chap Alborz Factory'}
+                  </div>
+                  <div className="text-[11px] text-slate-500 mt-0.5">
+                    {lang === 'fa' ? 'شهرک صنعتی کاسپین ۱، قزوین' : 'Caspian 1 Industrial Park, Qazvin'}
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#AB052D] text-white text-xs font-bold shadow-md">
+                  <ArrowUpLeft className="w-3.5 h-3.5" />
+                  <span>{lang === 'fa' ? 'مسیریابی روی نقشه گوگل' : 'Open in Google Maps'}</span>
+                </span>
               </div>
-              <div className="rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-ash)] h-44">
-                <iframe
-                  title={lang === 'fa' ? 'لوکیشن کارخانه آذین چاپ البرز' : 'Azin Chap Alborz Map'}
-                  src="https://www.openstreetmap.org/export/embed.html?bbox=50.2947%2C36.1586%2C50.3547%2C36.1986&layer=mapnik&marker=36.1786%2C50.3247"
-                  className="w-full h-full border-0"
-                  loading="lazy"
-                />
-              </div>
-            </div>
+            </a>
           </div>
         </div>
       </section>
@@ -677,7 +727,7 @@ export function HomeClient() {
               >
                 <div className="h-56 overflow-hidden">
                   <img
-                    src={post.image}
+                    src={withBasePath(post.image)}
                     alt={post.title}
                     className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
@@ -735,10 +785,10 @@ export function HomeClient() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {t.certificates.items.map((cert, idx) => {
               const cardImages = [
-                '/images/tandis-awards.png',
-                '/images/award-1.jpg',
-                '/images/award-2.jpg',
-                '/images/award-3.jpg',
+                '/images/awards/trophy-1.jpg',
+                '/images/awards/trophy-2.jpg',
+                '/images/awards/trophy-3.jpg',
+                '/images/awards/trophy-4.jpg',
               ];
               return (
                 <div
@@ -747,7 +797,7 @@ export function HomeClient() {
                 >
                   <div className="aspect-[4/3] overflow-hidden relative bg-white border-b border-[var(--border-subtle)] flex items-center justify-center p-4">
                     <img
-                      src={cardImages[idx % cardImages.length]}
+                      src={withBasePath(cardImages[idx % cardImages.length])}
                       alt={cert.title}
                       className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                     />
@@ -871,11 +921,12 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* BLOG INSPECTION MODAL */}
-      {selectedBlog && (
+      {/* PROJECT / BLOG INSPECTION MODAL */}
+      {(selectedProject || selectedBlog) && (
         <div
           onClick={(e) => {
             if (e.target === e.currentTarget) {
+              setSelectedProject(null);
               setSelectedBlog(null);
             }
           }}
@@ -889,6 +940,7 @@ export function HomeClient() {
             <button
               type="button"
               onClick={() => {
+                setSelectedProject(null);
                 setSelectedBlog(null);
               }}
               aria-label={t.modal.close}
@@ -897,10 +949,35 @@ export function HomeClient() {
               <X className="w-4 h-4" />
             </button>
 
+            {selectedProject && (
+              <div>
+                <img
+                  src={withBasePath(selectedProject.image)}
+                  alt={selectedProject.title}
+                  className="w-full h-72 sm:h-96 object-contain bg-white p-4 border-b border-[var(--border-subtle)]"
+                />
+                <div className="p-7 sm:p-8 space-y-4">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
+                    <span className="px-3 py-1 rounded-full bg-[var(--bg-ash)] font-bold text-[var(--text-primary)]">
+                      {selectedProject.category}
+                    </span>
+                    <span>{selectedProject.material}</span>
+                  </div>
+                  <h3 className="text-2xl font-black">{selectedProject.title}</h3>
+                  <div className="text-xs font-bold text-[var(--accent)]">
+                    {t.projects.clientLabel}: {selectedProject.client}
+                  </div>
+                  <p className="text-sm text-[var(--text-muted)] leading-8">
+                    {selectedProject.summary}
+                  </p>
+                </div>
+              </div>
+            )}
+
             {selectedBlog && (
               <div>
                 <img
-                  src={selectedBlog.image}
+                  src={withBasePath(selectedBlog.image)}
                   alt={selectedBlog.title}
                   className="w-full h-72 sm:h-96 object-cover"
                 />
