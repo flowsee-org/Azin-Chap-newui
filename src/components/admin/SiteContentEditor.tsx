@@ -191,7 +191,7 @@ function ScalarEditor({ value, fieldKey, onChange }: { value: any; fieldKey: str
   return <input dir="auto" value={stringValue} onChange={(e) => onChange(e.target.value)} className={inputClass} />;
 }
 
-function NodeEditor({ value, path, onChange }: { value: any; path: Array<string | number>; onChange: (path: Array<string | number>, value: any) => void }) {
+function NodeEditor({ value, path, onChange, collapsed, setCollapsed }: { value: any; path: Array<string | number>; onChange: (path: Array<string | number>, value: any) => void; collapsed: Record<string, boolean>; setCollapsed: (next: (prev: Record<string, boolean>) => Record<string, boolean>) => void }) {
   if (Array.isArray(value)) {
     const primitive = value.every((item) => typeof item !== 'object' || item === null);
     const addItem = () => {
@@ -215,7 +215,7 @@ function NodeEditor({ value, path, onChange }: { value: any; path: Array<string 
             {primitive ? (
               <input dir="auto" value={String(item ?? '')} onChange={(e) => onChange([...path, index], e.target.value)} className={inputClass} />
             ) : (
-              <NodeEditor value={item} path={[...path, index]} onChange={onChange} />
+              <NodeEditor value={item} path={[...path, index]} onChange={onChange} collapsed={collapsed} setCollapsed={setCollapsed} />
             )}
           </div>
         ))}
@@ -228,7 +228,6 @@ function NodeEditor({ value, path, onChange }: { value: any; path: Array<string 
 
   if (isObject(value)) {
     const entries = Object.entries(value);
-    const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
     return (
       <div className="grid gap-3.5">
         {entries.map(([key, child]) => {
@@ -247,7 +246,7 @@ function NodeEditor({ value, path, onChange }: { value: any; path: Array<string 
               {!isCollapsed && (
                 <div className="p-4">
                   {hasChildren ? (
-                    <NodeEditor value={child} path={[...path, key]} onChange={onChange} />
+                    <NodeEditor value={child} path={[...path, key]} onChange={onChange} collapsed={collapsed} setCollapsed={setCollapsed} />
                   ) : (
                     <ScalarEditor value={child} fieldKey={key} onChange={(next) => onChange([...path, key], next)} />
                   )}
@@ -273,6 +272,7 @@ export function SiteContentEditor() {
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -412,7 +412,7 @@ export function SiteContentEditor() {
               <p className="mt-1 font-mono text-[11px] text-slate-400" dir="ltr">{activeLang}.{activeSection}</p>
             </div>
           </div>
-          <NodeEditor value={sectionValue} path={[activeLang, activeSection]} onChange={onChange} />
+          <NodeEditor value={sectionValue} path={[activeLang, activeSection]} onChange={onChange} collapsed={collapsed} setCollapsed={setCollapsed} />
         </div>
       </div>
     </div>

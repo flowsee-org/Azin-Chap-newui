@@ -222,7 +222,6 @@ export default function AdminPage() {
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'ذخیره‌سازی ناموفق بود.';
       setError(msg);
-      alert(msg);
     } finally {
       setSaving(false);
     }
@@ -407,7 +406,7 @@ export default function AdminPage() {
           onClick={(e) => { if (e.target === e.currentTarget) closeModal(); }}
           className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-slate-950/55 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="content-form-title">
           <form onSubmit={save} className="my-auto w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-7"><div><h2 id="content-form-title" className="font-black">{editing ? 'ویرایش محتوا' : 'افزودن محتوای جدید'}</h2><p className="mt-1 text-xs text-slate-400">فیلدهای ستاره‌دار الزامی هستند.</p></div><button type="button" onClick={() => setModalOpen(false)} className="grid h-9 w-9 place-items-center rounded-lg text-slate-400 hover:bg-slate-100"><X size={18} /></button></div>
+            <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-7"><div><h2 id="content-form-title" className="font-black">{editing ? 'ویرایش محتوا' : 'افزودن محتوای جدید'}</h2>{error && <p className="mt-1 text-xs text-[#AB052D]">{error}</p>}<p className="mt-1 text-xs text-slate-400">فیلدهای ستاره‌دار الزامی هستند.</p></div><button type="button" onClick={() => setModalOpen(false)} className="grid h-9 w-9 place-items-center rounded-lg text-slate-400 hover:bg-slate-100"><X size={18} /></button></div>
             <div className="max-h-[72vh] space-y-6 overflow-y-auto p-5 sm:p-7">
               <>
                 {section === 'products' && <>
