@@ -97,6 +97,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'نوع محتوا نامعتبر است.' }, { status: 400 });
   } catch (error) {
     if (error instanceof Error && error.message === 'UNAUTHORIZED') return NextResponse.json({ error: 'برای ادامه وارد شوید.' }, { status: 401 });
+    console.error('CONTENT_API_ERROR:', error);
     return NextResponse.json({ error: 'دریافت اطلاعات انجام نشد.' }, { status: 500 });
   }
 }
