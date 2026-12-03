@@ -204,21 +204,47 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed }: { value:
     };
     return (
       <div className="space-y-3">
-        {value.map((item, index) => (
-          <div key={index} className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
-            <div className="mb-2 flex items-center justify-between">
-              <span className="text-[11px] font-black text-slate-400">مورد #{index + 1}</span>
-              <button type="button" onClick={() => onChange(path, value.filter((_: any, i: number) => i !== index))} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-400 hover:bg-[#AB052D]/5 hover:text-[#AB052D]">
-                <Trash2 size={12} /> حذف
-              </button>
+        {value.map((item, index) => {
+          const itemPath = [...path, index].join('.');
+          const isOpen = collapsed[itemPath] === false;
+          const summaryTitle =
+            !primitive && item && typeof item === 'object'
+              ? item.title || item.name || item.q || item.question || item.label || `مورد #${index + 1}`
+              : `مورد #${index + 1}`;
+          return (
+            <div key={index} className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
+              <div className="flex items-center justify-between gap-2">
+                <div className="min-w-0 flex-1">
+                  <span className="text-[11px] font-black text-slate-400">#{index + 1}</span>
+                  {!primitive && (
+                    <p className="truncate text-sm font-bold text-slate-800">{String(summaryTitle)}</p>
+                  )}
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {!primitive && (
+                    <button
+                      type="button"
+                      onClick={() => setCollapsed((prev) => ({ ...prev, [itemPath]: isOpen ? true : false }))}
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-bold text-slate-600 hover:border-[#AB052D]/30 hover:bg-[#AB052D]/5 hover:text-[#AB052D]"
+                    >
+                      {isOpen ? 'بستن' : 'ویرایش'}
+                    </button>
+                  )}
+                  <button type="button" onClick={() => onChange(path, value.filter((_: any, i: number) => i !== index))} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-400 hover:bg-[#AB052D]/5 hover:text-[#AB052D]">
+                    <Trash2 size={12} /> حذف
+                  </button>
+                </div>
+              </div>
+              {primitive ? (
+                <input dir="auto" value={String(item ?? '')} onChange={(e) => onChange([...path, index], e.target.value)} className={`${inputClass} mt-2`} />
+              ) : isOpen ? (
+                <div className="mt-3 border-t border-slate-100 pt-3">
+                  <NodeEditor value={item} path={[...path, index]} onChange={onChange} collapsed={collapsed} setCollapsed={setCollapsed} />
+                </div>
+              ) : null}
             </div>
-            {primitive ? (
-              <input dir="auto" value={String(item ?? '')} onChange={(e) => onChange([...path, index], e.target.value)} className={inputClass} />
-            ) : (
-              <NodeEditor value={item} path={[...path, index]} onChange={onChange} collapsed={collapsed} setCollapsed={setCollapsed} />
-            )}
-          </div>
-        ))}
+          );
+        })}
         <button type="button" onClick={addItem} className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-slate-300 px-3.5 py-2 text-xs font-bold text-slate-600 hover:border-[#AB052D]/50 hover:bg-[#AB052D]/5">
           <Plus size={14} /> افزودن مورد
         </button>
@@ -389,19 +415,37 @@ export function SiteContentEditor() {
       <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
         <aside className="rounded-2xl border border-slate-200 bg-white p-2.5">
           <p className="px-2.5 py-2 text-[10px] font-black tracking-[.16em] text-slate-400">دسته‌بندی محتوای سایت</p>
-          <div className="space-y-2 max-h-[62vh] overflow-y-auto">
-            {grouped.map((g) => (
-              <div key={g.group} className="border-b border-slate-100 pb-2 mb-2 last:border-0 last:pb-0 last:mb-0">
-                <p className="px-2 py-1 text-[10px] font-black tracking-[.1em] text-slate-400 uppercase">{g.group}</p>
-                <div className="space-y-0.5">
-                  {g.sections.map((section) => (
-                    <button key={section.key} type="button" onClick={() => { setActiveGroup(g.group); setActiveSection(section.key); setNotice(''); }} className={`w-full rounded-xl px-2.5 py-2 text-right text-xs font-semibold transition ${activeSection === section.key ? 'bg-[#AB052D]/10 text-[#AB052D] border border-[#AB052D]/30' : 'text-slate-600 hover:bg-slate-50 border border-transparent hover:border-slate-200'}`}>
-                      {section.label}
-                    </button>
-                  ))}
+          <div className="space-y-1.5">
+            {grouped.map((g) => {
+              const isGroupOpen = activeGroup === g.group;
+              return (
+                <div key={g.group} className="rounded-xl border border-slate-100 overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveGroup(g.group);
+                      if (!g.sections.some((s) => s.key === activeSection) && g.sections[0]) {
+                        setActiveSection(g.sections[0].key);
+                      }
+                      setNotice('');
+                    }}
+                    className={`w-full flex items-center justify-between px-3 py-2.5 text-right text-xs font-black transition ${isGroupOpen ? 'bg-slate-50 text-[#AB052D]' : 'bg-white text-slate-700 hover:bg-slate-50'}`}
+                  >
+                    <span>{g.group}</span>
+                    {isGroupOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                  </button>
+                  {isGroupOpen && (
+                    <div className="space-y-0.5 p-1.5 bg-slate-50/50 border-t border-slate-100">
+                      {g.sections.map((section) => (
+                        <button key={section.key} type="button" onClick={() => { setActiveGroup(g.group); setActiveSection(section.key); setNotice(''); }} className={`w-full rounded-lg px-2.5 py-2 text-right text-xs font-semibold transition ${activeSection === section.key ? 'bg-[#AB052D]/10 text-[#AB052D] border border-[#AB052D]/30' : 'text-slate-600 hover:bg-white border border-transparent hover:border-slate-200'}`}>
+                          {section.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </aside>
 
