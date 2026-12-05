@@ -1,13 +1,13 @@
 'use client';
 
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { type SiteDataDictionary, siteData } from '@/data/siteData';
 
 export type LangMode = 'fa' | 'en';
 
 export type SiteContentOverrides = Partial<Record<LangMode, Record<string, unknown>>>;
 
-export interface SiteContextValue {
+export interface SiteContentValue {
   lang: LangMode;
   toggleLang: () => void;
   dir: 'rtl' | 'ltr';
@@ -23,10 +23,11 @@ export interface SiteContextValue {
   refreshSiteContent: () => Promise<void>;
 }
 
-const SiteContext = createContext<SiteContextValue | undefined>(undefined);
+const SiteContext = createContext<SiteContentValue | undefined>(undefined);
 
 const LANG_STORAGE_KEY = 'azin_lang';
 const SITE_CONTENT_ENDPOINT = '/azinchapui/api/public/site-content';
+const CMS_POLL_INTERVAL = 20000; // 20 seconds
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -55,6 +56,8 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [preselectedProduct, setPreselectedProduct] = useState('');
   const [siteContent, setSiteContent] = useState<SiteContentOverrides>({});
+  const [lastUpdatedAt, setLastUpdatedAt] = useState<string | null>(null);
+  const pollIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const dir: 'rtl' | 'ltr' = lang === 'fa' ? 'rtl' : 'ltr';
 
@@ -64,19 +67,24 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
       if (!response.ok) return;
       const payload = await response.json();
       if (payload && typeof payload.content === 'object' && payload.content !== null) {
-        setSiteContent(payload.content as SiteContentOverrides);
+        const newUpdatedAt = payload.updatedAt ?? null;
+        // Only update if content actually changed
+        if (newUpdatedAt !== lastUpdatedAt) {
+          setLastUpdatedAt(newUpdatedAt);
+          setSiteContent(payload.content as SiteContentOverrides);
+        }
       }
     } catch {
       // Static defaults remain in place if the CMS endpoint is unavailable.
     }
-  }, []);
+  }, [lastUpdatedAt]);
 
+  // Initial load + cross-tab + visibility re-fetch
   useEffect(() => {
     void refreshSiteContent();
 
-    // Re-fetch CMS content when admin saves (cross-tab) or when tab becomes visible
     const handleStorage = (e: StorageEvent) => {
-      if (e.key === 'azin_site_content_updated') {
+      if (e.key === 'azin_site_content_updated' || e.key === 'azin_lang') {
         void refreshSiteContent();
       }
     };
@@ -87,11 +95,26 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
     };
     window.addEventListener('storage', handleStorage);
     document.addEventListener('visibilitychange', handleVisibility);
+
+    // Poll for CMS changes so admin saves appear on public site without refresh
+    pollIntervalRef.current = setInterval(() => {
+      void refreshSiteContent();
+    }, CMS_POLL_INTERVAL);
+
     return () => {
       window.removeEventListener('storage', handleStorage);
       document.removeEventListener('visibilitychange', handleVisibility);
+      if (pollIntervalRef.current) {
+        clearInterval(pollIntervalRef.current);
+        pollIntervalRef.current = null;
+      }
     };
   }, [refreshSiteContent]);
+
+  // Also poll when lang changes (in case overrides differ per language)
+  useEffect(() => {
+    void refreshSiteContent();
+  }, [lang, refreshSiteContent]);
 
   useEffect(() => {
     try {
@@ -158,7 +181,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function useSite(): SiteContextValue {
+export function useSite(): SiteContentValue {
   const ctx = useContext(SiteContext);
   if (!ctx) {
     throw new Error('useSite must be used within a SiteProvider');
