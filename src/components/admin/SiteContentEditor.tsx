@@ -322,6 +322,15 @@ export function SiteContentEditor() {
 
   useEffect(() => { void load(); }, [load]);
 
+  // Initialize collapsed state for all top-level keys so toggle works correctly
+  useEffect(() => {
+    const initial: Record<string, boolean> = {};
+    Object.keys(data[activeLang] || {}).forEach((key) => {
+      initial[key] = true; // all sections start collapsed
+    });
+    setCollapsed(initial);
+  }, [data, activeLang]);
+
   const onChange = useCallback((path: Array<string | number>, value: any) => {
     setData((current) => setAtPath(current, path, value));
     setNotice('');
@@ -340,6 +349,12 @@ export function SiteContentEditor() {
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error || 'ذخیره محتوا انجام نشد.');
       setNotice('تغییرات محتوا با موفقیت ذخیره شد و در وب‌سایت اعمال می‌شود.');
+      // Notify public site to re-fetch CMS content (cross-tab)
+      try {
+        localStorage.setItem('azin_site_content_updated', Date.now().toString());
+      } catch {
+        // Ignore localStorage errors
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'ذخیره محتوا انجام نشد.');
     } finally {
@@ -360,6 +375,11 @@ export function SiteContentEditor() {
       if (!response.ok) throw new Error('بازنشانی انجام نشد.');
       setData({ fa: clone(siteData.fa), en: clone(siteData.en) });
       setNotice('محتوای سایت به حالت پیش‌فرض بازگشت.');
+      try {
+        localStorage.setItem('azin_site_content_updated', Date.now().toString());
+      } catch {
+        // Ignore localStorage errors
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'بازنشانی انجام نشد.');
     } finally {

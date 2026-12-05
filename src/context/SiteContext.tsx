@@ -73,6 +73,24 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     void refreshSiteContent();
+
+    // Re-fetch CMS content when admin saves (cross-tab) or when tab becomes visible
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === 'azin_site_content_updated') {
+        void refreshSiteContent();
+      }
+    };
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        void refreshSiteContent();
+      }
+    };
+    window.addEventListener('storage', handleStorage);
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      window.removeEventListener('storage', handleStorage);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
   }, [refreshSiteContent]);
 
   useEffect(() => {
