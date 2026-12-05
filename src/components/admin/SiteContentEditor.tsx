@@ -300,7 +300,6 @@ export function SiteContentEditor() {
   const [error, setError] = useState('');
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [groupCollapsed, setGroupCollapsed] = useState<Record<string, boolean>>({});
-
   const load = useCallback(async () => {
     setLoading(true);
     setError('');
@@ -330,7 +329,7 @@ export function SiteContentEditor() {
       initial[key] = true; // all sections start collapsed
     });
     setCollapsed(initial);
-  }, [data, activeLang]);
+  }, []);
 
   const onChange = useCallback((path: Array<string | number>, value: any) => {
     setData((current) => setAtPath(current, path, value));
@@ -398,6 +397,15 @@ export function SiteContentEditor() {
     return GROUP_ORDER.map((g) => ({ group: g, sections: map.get(g) ?? [] }));
   }, []);
 
+  // Initialize group collapsed state so all groups start closed
+  useEffect(() => {
+    const initial: Record<string, boolean> = {};
+    grouped.forEach((g) => {
+      initial[g.group] = true; // all groups start collapsed
+    });
+    setGroupCollapsed(initial);
+  }, [grouped]);
+
   const sectionValue = useMemo(() => data[activeLang]?.[activeSection], [data, activeLang, activeSection]);
   const currentGroupSections = grouped.find((g) => g.group === activeGroup)?.sections ?? [];
 
@@ -438,25 +446,27 @@ export function SiteContentEditor() {
           <p className="px-2.5 py-2 text-[10px] font-black tracking-[.16em] text-slate-400">دسته‌بندی محتوای سایت</p>
           <div className="space-y-1.5">
             {grouped.map((g) => {
-              const isGroupCollapsed = groupCollapsed[g.group] ?? false;
+              const isGroupCollapsed = groupCollapsed[g.group] ?? true;
               return (
                 <div key={g.group} className="rounded-xl border border-slate-100 overflow-hidden">
                   <button
                     type="button"
                     onClick={() => {
-                      setGroupCollapsed((prev) => ({ ...prev, [g.group]: !prev[g.group] }));
-                      if (!groupCollapsed[g.group]) {
+                      const isCurrentlyCollapsed = groupCollapsed[g.group] ?? true;
+                      const willBeOpen = !isCurrentlyCollapsed;
+                      setGroupCollapsed((prev) => ({ ...prev, [g.group]: willBeOpen }));
+                      if (willBeOpen) {
                         setActiveGroup(g.group);
                         if (g.sections[0]) setActiveSection(g.sections[0].key);
                       }
                       setNotice('');
                     }}
-                    className={`w-full flex items-center justify-between px-3 py-2.5 text-right text-xs font-black transition ${groupCollapsed[g.group] ? 'bg-white text-slate-700 hover:bg-slate-50' : 'bg-slate-50 text-[#AB052D]'}`}
+                    className={`w-full flex items-center justify-between px-3 py-2.5 text-right text-xs font-black transition ${isGroupCollapsed ? 'bg-white text-slate-700 hover:bg-slate-50' : 'bg-slate-50 text-[#AB052D]'}`}
                   >
                     <span>{g.group}</span>
-                    {groupCollapsed[g.group] ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
+                    {isGroupCollapsed ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
                   </button>
-                  {!groupCollapsed[g.group] && (
+                  {!isGroupCollapsed && (
                     <div className="space-y-0.5 p-1.5 bg-slate-50/50 border-t border-slate-100">
                       {g.sections.map((section) => (
                         <button key={section.key} type="button" onClick={() => { setActiveGroup(g.group); setActiveSection(section.key); setNotice(''); }} className={`w-full rounded-lg px-2.5 py-2 text-right text-xs font-semibold transition ${activeSection === section.key ? 'bg-[#AB052D]/10 text-[#AB052D] border border-[#AB052D]/30' : 'text-slate-600 hover:bg-white border border-transparent hover:border-slate-200'}`}>
