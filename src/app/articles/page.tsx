@@ -21,6 +21,9 @@ type PublicArticle = {
   coverImage: string;
 };
 
+const loc = (v: any, lang: string) =>
+  typeof v === 'object' && v !== null ? (v[lang] || v.fa || '') : String(v || '');
+
 export default function ArticlesPage() {
   const { lang, dir, t } = useSite();
   const isRtl = dir === 'rtl';
@@ -35,37 +38,30 @@ export default function ArticlesPage() {
   useEffect(() => {
     setSelectedCategory('ALL');
     setSearchQuery('');
-    setLoading(true);
-    setError('');
-    fetch('/azinchapui/api/public/content?type=articles', { cache: 'no-store' })
-      .then((r) => {
-        if (!r.ok) throw new Error('فهرست مقالات در دسترس نیست.');
-        return r.json();
-      })
-      .then((data) => {
-        const items = (data.items || []).map((item: PublicArticle) => {
-          const loc = (v: any) => (typeof v === 'object' && v !== null ? (v[lang] || v.fa || '') : String(v || ''));
-          const catName = item.category;
-          const categoryStr = typeof catName === 'object' && catName !== null
-            ? (catName as any)[lang] || (catName as any).fa || ''
-            : String(catName || '');
-          return {
-            ...item,
-            title: loc(item.title),
-            excerpt: loc(item.excerpt),
-            content: loc(item.content),
-            category: categoryStr,
-            readTime: `${item.readTimeMinutes || 3} دقیقه`,
-            date: new Date(item.publishedAt).toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }),
-          };
-        });
-        setArticles(items.length ? items : t.blog.items as unknown as PublicArticle[]);
-      })
-      .catch((err) => {
-        setError(err instanceof Error ? err.message : 'بارگذاری مقالات ناموفق بود.');
-        setArticles(t.blog.items as unknown as PublicArticle[]);
-      })
-      .finally(() => setLoading(false));
+    try {
+      const items = (t.blog.items || []).map((item: any) => ({
+        id: item.id,
+        slug: item.slug,
+        title: loc(item.title, lang),
+        excerpt: loc(item.excerpt, lang),
+        content: loc(item.content, lang),
+        author: loc(item.author, lang) || 'آذین چاپ',
+        publishedAt: item.publishedAt || item.createdAt || new Date().toISOString(),
+        readTimeMinutes: item.readingMinutes ?? 3,
+        readTime: `${item.readingMinutes ?? 3} دقیقه`,
+        date: new Date(item.publishedAt || item.createdAt || Date.now()).toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }),
+        category: loc(item.category, lang) || 'مقالات',
+        tags: Array.isArray(item.tags) ? item.tags : [],
+        coverImage: item.coverImage || item.cover?.publicUrl || '',
+      }));
+      setArticles(items.length ? items : []);
+      setError('');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'بارگذاری مقالات ناموفق بود.');
+      setArticles([]);
+    } finally {
+      setLoading(false);
+    }
   }, [lang, t.blog.items]);
 
   useEffect(() => {

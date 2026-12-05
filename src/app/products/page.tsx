@@ -21,6 +21,9 @@ type PublicProduct = {
   minOrderQuantity: number;
 };
 
+const loc = (v: any, lang: string) =>
+  typeof v === 'object' && v !== null ? (v[lang] || v.fa || '') : String(v || '');
+
 export default function ProductsCatalogPage() {
   const { lang, dir, t } = useSite();
   const isRtl = dir === 'rtl';
@@ -32,35 +35,28 @@ export default function ProductsCatalogPage() {
 
   useEffect(() => {
     setActiveCategory('ALL');
-    setLoading(true);
-    setError('');
-    fetch('/azinchapui/api/public/content?type=products', { cache: 'no-store' })
-      .then((r) => {
-        if (!r.ok) throw new Error('فهرست محصولات در دسترس نیست.');
-        return r.json();
-      })
-      .then((data) => {
-        const items = (data.items || []).map((item: PublicProduct) => {
-          const loc = (v: any) => (typeof v === 'object' && v !== null ? (v[lang] || v.fa || '') : String(v || ''));
-          const catName = item.categoryName;
-          const categoryStr = typeof catName === 'object' && catName !== null
-            ? (catName as any)[lang] || (catName as any).fa || ''
-            : String(catName || '');
-          return {
-            ...item,
-            title: loc(item.title),
-            shortDescription: loc(item.shortDescription),
-            fullDescription: loc(item.fullDescription),
-            category: categoryStr || item.category,
-          };
-        });
-        setProducts(items.length ? items : t.products.items as unknown as PublicProduct[]);
-      })
-      .catch((err) => {
-        setError(err instanceof Error ? err.message : 'بارگذاری محصولات ناموفق بود.');
-        setProducts(t.products.items as unknown as PublicProduct[]);
-      })
-      .finally(() => setLoading(false));
+    try {
+      const items = (t.products.items || []).map((item: any) => ({
+        id: item.id,
+        slug: item.slug,
+        category: loc(item.category, lang) || loc(item.categoryName, lang) || item.slug,
+        categoryName: loc(item.categoryName, lang) || loc(item.category, lang) || item.slug,
+        title: loc(item.title, lang),
+        shortDescription: loc(item.shortDescription, lang),
+        fullDescription: loc(item.fullDescription, lang),
+        coverImage: item.coverImage || item.cover?.publicUrl || '',
+        gallery: Array.isArray(item.gallery) ? item.gallery : [],
+        featured: Boolean(item.featured),
+        minOrderQuantity: item.minOrderQuantity ?? 0,
+      }));
+      setProducts(items.length ? items : []);
+      setError('');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'بارگذاری محصولات ناموفق بود.');
+      setProducts([]);
+    } finally {
+      setLoading(false);
+    }
   }, [lang, t.products.items]);
 
   const displayProducts =
