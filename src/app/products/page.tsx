@@ -41,12 +41,16 @@ export default function ProductsCatalogPage() {
       })
       .then((data) => {
         const items = (data.items || []).map((item: PublicProduct) => {
+          const loc = (v: any) => (typeof v === 'object' && v !== null ? (v[lang] || v.fa || '') : String(v || ''));
           const catName = item.categoryName;
           const categoryStr = typeof catName === 'object' && catName !== null
             ? (catName as any)[lang] || (catName as any).fa || ''
             : String(catName || '');
           return {
             ...item,
+            title: loc(item.title),
+            shortDescription: loc(item.shortDescription),
+            fullDescription: loc(item.fullDescription),
             category: categoryStr || item.category,
           };
         });

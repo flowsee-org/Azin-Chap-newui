@@ -44,12 +44,16 @@ export default function ArticlesPage() {
       })
       .then((data) => {
         const items = (data.items || []).map((item: PublicArticle) => {
+          const loc = (v: any) => (typeof v === 'object' && v !== null ? (v[lang] || v.fa || '') : String(v || ''));
           const catName = item.category;
           const categoryStr = typeof catName === 'object' && catName !== null
             ? (catName as any)[lang] || (catName as any).fa || ''
             : String(catName || '');
           return {
             ...item,
+            title: loc(item.title),
+            excerpt: loc(item.excerpt),
+            content: loc(item.content),
             category: categoryStr,
             readTime: `${item.readTimeMinutes || 3} دقیقه`,
             date: new Date(item.publishedAt).toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }),
