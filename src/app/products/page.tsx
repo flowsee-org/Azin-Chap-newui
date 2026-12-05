@@ -40,10 +40,16 @@ export default function ProductsCatalogPage() {
         return r.json();
       })
       .then((data) => {
-        const items = (data.items || []).map((item: PublicProduct) => ({
-          ...item,
-          category: item.categoryName || item.category,
-        }));
+        const items = (data.items || []).map((item: PublicProduct) => {
+          const catName = item.categoryName;
+          const categoryStr = typeof catName === 'object' && catName !== null
+            ? (catName as any)[lang] || (catName as any).fa || ''
+            : String(catName || '');
+          return {
+            ...item,
+            category: categoryStr || item.category,
+          };
+        });
         setProducts(items.length ? items : t.products.items as unknown as PublicProduct[]);
       })
       .catch((err) => {

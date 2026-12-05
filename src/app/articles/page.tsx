@@ -43,11 +43,18 @@ export default function ArticlesPage() {
         return r.json();
       })
       .then((data) => {
-        const items = (data.items || []).map((item: PublicArticle) => ({
-          ...item,
-          readTime: `${item.readTimeMinutes || 3} دقیقه`,
-          date: new Date(item.publishedAt).toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }),
-        }));
+        const items = (data.items || []).map((item: PublicArticle) => {
+          const catName = item.category;
+          const categoryStr = typeof catName === 'object' && catName !== null
+            ? (catName as any)[lang] || (catName as any).fa || ''
+            : String(catName || '');
+          return {
+            ...item,
+            category: categoryStr,
+            readTime: `${item.readTimeMinutes || 3} دقیقه`,
+            date: new Date(item.publishedAt).toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }),
+          };
+        });
         setArticles(items.length ? items : t.blog.items as unknown as PublicArticle[]);
       })
       .catch((err) => {
