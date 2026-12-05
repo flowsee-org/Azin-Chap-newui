@@ -169,6 +169,8 @@ export default function ProductsCatalogPage() {
                       src={item.coverImage || item.gallery[0] || ''}
                       alt={item.title}
                       className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                      decoding="async"
                     />
                     <span className="absolute top-3.5 start-3.5 px-3 py-1 rounded-full text-xs font-bold bg-[var(--bg-ash)]/95 text-[var(--text-primary)] border border-[var(--border-subtle)] backdrop-blur-sm">
                       {item.category}

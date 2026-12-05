@@ -178,3 +178,24 @@ a,
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Performance: content-visibility for off-screen content */
+section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 1000px;
+}
+
+/* Critical image: load immediately */
+img.fetch-priority-high {
+  fetch-priority: high;
+}
+
+/* Below-fold images: lazy load */
+img[loading="lazy"] {
+  decode: async;
+}
+
+/* Reduce layout shift for images */
+img {
+  display: block;
+}

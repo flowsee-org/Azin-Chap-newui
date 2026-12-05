@@ -51,7 +51,7 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-6 space-y-6">
               <div className="rounded-3xl overflow-hidden border border-[var(--border-subtle)] bg-white shadow-sm aspect-[4/3] flex items-center justify-center p-6">
-                <img src={project.image} alt={project.title} className="w-full h-full object-contain" />
+                <img src={project.image} alt={project.title} className="w-full h-full object-contain" loading="lazy" decoding="async" />
               </div>
 
               <div className="grid sm:grid-cols-2 gap-4">
@@ -133,7 +133,7 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
                   className="group rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden hover:border-[var(--accent)]/40 hover:shadow-md hover:-translate-y-1 transition"
                 >
                   <div className="aspect-[4/3] bg-white p-4 border-b border-[var(--border-subtle)]">
-                    <img src={item.image} alt={item.title} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" />
+                    <img src={item.image} alt={item.title} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
                   </div>
                   <div className="p-6 space-y-2">
                     <div className="text-xs font-mono text-[var(--accent)] font-bold">{item.category}</div>

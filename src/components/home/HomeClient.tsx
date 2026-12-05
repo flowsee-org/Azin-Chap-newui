@@ -76,6 +76,7 @@ export function HomeClient() {
             src="/azinchapui/images/machine-heliostar.jpg"
             alt={lang === 'fa' ? 'خط چاپ روتوگراور ۷ و ۸ رنگ آذین چاپ البرز' : 'Azin Chap Alborz Rotogravure Line'}
             className="absolute inset-0 w-full h-full object-cover object-center"
+            fetchPriority="high"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/50" />
 
@@ -277,6 +278,8 @@ export function HomeClient() {
                         src={withBasePath(project.image)}
                         alt={project.title}
                         className="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                        decoding="async"
                       />
                       <span className="absolute top-3.5 start-3.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/95 text-slate-900 border border-[var(--border-subtle)] shadow-sm backdrop-blur-sm">
                         {project.category}
@@ -726,11 +729,13 @@ export function HomeClient() {
                 className="group flex flex-col cursor-pointer rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)] hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(171,5,45,0.1)] hover:border-[var(--accent)]/40 transition-all duration-300"
               >
                 <div className="h-56 overflow-hidden">
-                  <img
-                    src={withBasePath(post.image)}
-                    alt={post.title}
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
+                    <img
+                      src={withBasePath(post.image)}
+                      alt={post.title}
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      loading="lazy"
+                      decoding="async"
+                    />
                 </div>
                 <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2.5">
@@ -800,6 +805,8 @@ export function HomeClient() {
                       src={withBasePath(cardImages[idx % cardImages.length])}
                       alt={cert.title}
                       className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                      decoding="async"
                     />
                     <span className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] shadow-sm">
                       <Award className="w-3.5 h-3.5" />

@@ -88,6 +88,8 @@ export default function PortfolioPage() {
                       src={project.image}
                       alt={project.title}
                       className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                      decoding="async"
                     />
                     <span className="absolute top-3.5 start-3.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[var(--bg-ash)]/95 text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-sm backdrop-blur-sm">
                       {project.category}

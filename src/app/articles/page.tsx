@@ -193,6 +193,8 @@ export default function ArticlesPage() {
                         src={post.coverImage || ''}
                         alt={post.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        loading="lazy"
+                        decoding="async"
                       />
                     </div>
                     <div className="p-7 space-y-3">
@@ -249,6 +251,8 @@ export default function ArticlesPage() {
               src={selectedArticle.coverImage || ''}
               alt={selectedArticle.title}
               className="w-full h-72 sm:h-96 object-cover"
+              loading="lazy"
+              decoding="async"
             />
             <div className="p-7 sm:p-8 space-y-4">
               <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-muted)]">
