@@ -35,11 +35,40 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (pointer: coarse) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   background-color: var(--bg-main);
   color: var(--text-primary);
   transition: background-color 0.3s ease, color 0.3s ease;
   overflow-x: hidden;
+  touch-action: manipulation;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Mobile touch fixes: remove 300ms delay, ensure taps register */
+button,
+a,
+input,
+select,
+textarea,
+label,
+[role="button"],
+[role="link"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(171, 5, 45, 0.2);
+}
+
+button,
+a,
+[role="button"],
+[role="link"] {
+  cursor: pointer;
+  pointer-events: auto;
 }
 
 .shell {
