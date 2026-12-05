@@ -12,11 +12,9 @@ type Inquiry = {
   status: string;
   source: string;
   fullName: string;
-  companyName?: string | null;
   phoneNumber: string;
   email?: string | null;
   serviceSlug?: string | null;
-  requestedQuantity?: string | null;
   message: string;
   internalNotes?: string | null;
   locale?: string;
@@ -134,7 +132,7 @@ export function InquiriesInbox() {
   const filtered = useMemo(() => items.filter((item) => {
     if (filter !== 'ALL' && item.status !== filter) return false;
     if (!query.trim()) return true;
-    const haystack = `${item.trackingCode} ${item.fullName} ${item.companyName || ''} ${item.phoneNumber} ${item.email || ''} ${item.message}`.toLowerCase();
+    const haystack = `${item.trackingCode} ${item.fullName} ${item.phoneNumber} ${item.email || ''} ${item.message}`.toLowerCase();
     return haystack.includes(query.trim().toLowerCase());
   }), [items, filter, query]);
 
@@ -202,7 +200,7 @@ export function InquiriesInbox() {
                       <span className="font-mono text-[11px] text-slate-400" dir="ltr">{item.trackingCode}</span>
                       <span className="text-[11px] text-slate-400">{formatDate(item.submittedAt)}</span>
                     </div>
-                    <p className="mt-1.5 truncate text-sm font-bold text-slate-800">{item.fullName}{item.companyName ? ` — ${item.companyName}` : ''}</p>
+                    <p className="mt-1.5 truncate text-sm font-bold text-slate-800">{item.fullName}</p>
                     <p className="mt-0.5 truncate text-xs text-slate-400" dir="ltr">{item.phoneNumber}{item.email ? ` · ${item.email}` : ''}</p>
                   </button>
                   <div className="flex items-center gap-2">
@@ -241,11 +239,9 @@ export function InquiriesInbox() {
             <div className="max-h-[72vh] space-y-4 overflow-y-auto p-5 sm:p-7">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-xl bg-slate-50 p-3.5"><div className="text-[11px] text-slate-400">نام</div><div className="mt-1 text-sm font-bold">{selected.fullName}</div></div>
-                <div className="rounded-xl bg-slate-50 p-3.5"><div className="text-[11px] text-slate-400">شرکت</div><div className="mt-1 text-sm font-bold">{selected.companyName || '—'}</div></div>
                 <div className="rounded-xl bg-slate-50 p-3.5"><div className="text-[11px] text-slate-400">تلفن</div><a href={`tel:${selected.phoneNumber}`} className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold text-[#AB052D]" dir="ltr"><Phone size={13} />{selected.phoneNumber}</a></div>
                 <div className="rounded-xl bg-slate-50 p-3.5"><div className="text-[11px] text-slate-400">ایمیل</div>{selected.email ? <a href={`mailto:${selected.email}`} className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold text-[#AB052D]" dir="ltr"><Mail size={13} />{selected.email}</a> : <div className="mt-1 text-sm font-bold">—</div>}</div>
                 <div className="rounded-xl bg-slate-50 p-3.5"><div className="text-[11px] text-slate-400">محصول / ساختار</div><div className="mt-1 text-sm font-bold">{selected.serviceSlug || '—'}</div></div>
-                <div className="rounded-xl bg-slate-50 p-3.5"><div className="text-[11px] text-slate-400">مقدار درخواستی</div><div className="mt-1 text-sm font-bold">{selected.requestedQuantity || '—'}</div></div>
                 <div className="rounded-xl bg-slate-50 p-3.5"><div className="text-[11px] text-slate-400">منبع</div><div className="mt-1 text-sm font-bold">{SOURCE_LABEL[selected.source] || selected.source}</div></div>
                 <div className="rounded-xl bg-slate-50 p-3.5"><div className="text-[11px] text-slate-400">تاریخ ثبت</div><div className="mt-1 text-sm font-bold">{formatDate(selected.submittedAt)}</div></div>
               </div>

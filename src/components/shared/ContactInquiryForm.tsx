@@ -6,7 +6,6 @@ import { useSite } from '@/context/SiteContext';
 
 type InquiryErrors = {
   name?: string;
-  company?: string;
   phone?: string;
   email?: string;
 };
@@ -31,11 +30,9 @@ export function ContactInquiryForm({
   const isRtl = dir === 'rtl';
 
   const [name, setName] = useState('');
-  const [company, setCompany] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [product, setProduct] = useState(initialProduct);
-  const [quantity, setQuantity] = useState('');
   const [message, setMessage] = useState('');
   const [artworkFile, setArtworkFile] = useState<File | null>(null);
   const [errors, setErrors] = useState<InquiryErrors>({});
@@ -53,9 +50,6 @@ export function ContactInquiryForm({
     const next: InquiryErrors = {};
     if (name.trim().length < 2) {
       next.name = t.errors.name;
-    }
-    if (company.trim().length < 2) {
-      next.company = t.errors.company;
     }
     const normalizedPhone = normalizeDigits(phone).trim();
     const digitsCount = (normalizedPhone.match(/\d/g) ?? []).length;
@@ -88,11 +82,9 @@ export function ContactInquiryForm({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name,
-          company,
           phone,
           email,
           product,
-          quantity,
           message: composedMessage,
           source: extended ? 'CONTACT_PAGE' : 'HOME_CONTACT',
           locale: lang,
@@ -160,33 +152,6 @@ export function ContactInquiryForm({
             </p>
           )}
         </div>
-
-        <div className="space-y-1.5">
-          <label htmlFor="inq-company" className="block text-xs font-semibold text-[var(--text-primary)]">
-            {t.companyLabel}
-          </label>
-          <input
-            id="inq-company"
-            name="company"
-            type="text"
-            value={company}
-            onChange={(e) => {
-              setCompany(e.target.value);
-              if (errors.company) setErrors((p) => ({ ...p, company: undefined }));
-            }}
-            placeholder={t.companyPlaceholder}
-            aria-invalid={Boolean(errors.company)}
-            className={`${inputBase} ${errors.company ? 'ring-1 ring-[#AB052D]' : ''}`}
-          />
-          {errors.company && (
-            <p role="alert" className="text-xs text-[#AB052D] font-medium">
-              {errors.company}
-            </p>
-          )}
-        </div>
-      </div>
-
-      <div className="grid sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
           <label htmlFor="inq-phone" className="block text-xs font-semibold text-[var(--text-primary)]">
             {t.phoneInputLabel}
@@ -270,21 +235,6 @@ export function ContactInquiryForm({
               value={product}
               onChange={(e) => setProduct(e.target.value)}
               placeholder={t.productPlaceholder}
-              className={inputBase}
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor="inq-quantity" className="block text-xs font-semibold text-[var(--text-primary)]">
-              {t.quantityLabel}
-            </label>
-            <input
-              id="inq-quantity"
-              name="quantity"
-              type="text"
-              value={quantity}
-              onChange={(e) => setQuantity(e.target.value)}
-              placeholder={t.quantityPlaceholder}
               className={inputBase}
             />
           </div>
