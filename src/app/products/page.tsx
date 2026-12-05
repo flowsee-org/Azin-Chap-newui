@@ -11,7 +11,6 @@ type PublicProduct = {
   id: string;
   slug: string;
   category: string;
-  categoryName: string;
   title: string;
   shortDescription: string;
   fullDescription: string;
@@ -36,15 +35,15 @@ export default function ProductsCatalogPage() {
   useEffect(() => {
     setActiveCategory('ALL');
     try {
-      const items = (t.products.items || []).map((item: any) => ({
+      const productItems = t.products?.items || [];
+      const items = productItems.map((item: any) => ({
         id: item.id,
         slug: item.slug,
-        category: loc(item.category, lang) || loc(item.categoryName, lang) || item.slug,
-        categoryName: loc(item.categoryName, lang) || loc(item.category, lang) || item.slug,
+        category: loc(item.category, lang) || item.slug,
         title: loc(item.title, lang),
-        shortDescription: loc(item.shortDescription, lang),
-        fullDescription: loc(item.fullDescription, lang),
-        coverImage: item.coverImage || item.cover?.publicUrl || '',
+        shortDescription: loc(item.summary, lang),
+        fullDescription: loc(item.summary, lang),
+        coverImage: item.image || '',
         gallery: Array.isArray(item.gallery) ? item.gallery : [],
         featured: Boolean(item.featured),
         minOrderQuantity: item.minOrderQuantity ?? 0,
@@ -57,7 +56,7 @@ export default function ProductsCatalogPage() {
     } finally {
       setLoading(false);
     }
-  }, [lang, t.products.items]);
+  }, [lang, t.products?.items]);
 
   const displayProducts =
     activeCategory === 'ALL'
