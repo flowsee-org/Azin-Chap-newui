@@ -25,8 +25,8 @@ const MODAL_COPY = {
     phonePlaceholder: '۰۹۱۲۳۴۵۶۷۸۹ یا ۰۲۸۳۲۸۴۸۱۶۴',
     emailLabel: 'پست الکترونیک (اختیاری)',
     emailPlaceholder: 'name@company.com',
-    productLabel: 'نوع محصول یا ساختار فیلم',
-    productPlaceholder: 'مثلاً: لفاف سه‌لایه متالایز / پاکت ایستاده زیپ‌دار',
+    productLabel: 'نوع محصول',
+    productPlaceholder: 'انتخاب نوع محصول',
     submit: 'ارسال درخواست استعلام',
     successMessage:
       'درخواست استعلام شما با موفقیت ثبت شد. کارشناسان فروش در اولین زمان کاری با شما تماس می‌گیرند.',
@@ -50,8 +50,8 @@ const MODAL_COPY = {
     phonePlaceholder: '+98 912 345 6789',
     emailLabel: 'Email Address (Optional)',
     emailPlaceholder: 'name@company.com',
-    productLabel: 'Product / Film Structure',
-    productPlaceholder: 'e.g. 3-Layer Metallized Laminate / Stand-Up Pouch',
+    productLabel: 'Product',
+    productPlaceholder: 'Select product type',
     submit: 'Submit Quotation Request',
     successMessage:
       'Your quotation request has been submitted successfully. Our sales engineers will contact you shortly.',
@@ -103,6 +103,7 @@ function QuoteModalDialog({
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [product, setProduct] = useState(() => preselectedProduct || '');
+  const [productCategories, setProductCategories] = useState<string[]>([]);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -117,6 +118,33 @@ function QuoteModalDialog({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [closeQuote]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/azinchapui/api/public/content?type=products', { cache: 'no-store' })
+      .then((r) => {
+        if (!r.ok) return [];
+        return r.json();
+      })
+      .then((data) => {
+        if (cancelled) return;
+        const items = (data.items || []) as Array<{ category?: string; categoryName?: any }>;
+        const cats = new Set<string>();
+        items.forEach((item) => {
+          const name = item.categoryName ?? item.category;
+          if (typeof name === 'string' && name) cats.add(name);
+          else if (typeof name === 'object' && name !== null) {
+            const fa = (name as any).fa;
+            if (typeof fa === 'string' && fa) cats.add(fa);
+          }
+        });
+        setProductCategories(Array.from(cats).sort());
+      })
+      .catch(() => {
+        // Silently fail - dropdown will just be empty
+      });
+    return () => { cancelled = true; };
+  }, []);
 
   const validate = (): FieldErrors => {
     const next: FieldErrors = {};
@@ -335,15 +363,20 @@ function QuoteModalDialog({
               <label htmlFor="quote-product" className="block text-xs font-semibold">
                 {t.productLabel}
               </label>
-              <input
+              <select
                 id="quote-product"
                 name="product"
-                type="text"
                 value={product}
                 onChange={(e) => setProduct(e.target.value)}
-                placeholder={t.productPlaceholder}
                 className={inputBase}
-              />
+              >
+                <option value="">{t.productPlaceholder}</option>
+                {productCategories.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
             </div>
 
             {submitError && (
