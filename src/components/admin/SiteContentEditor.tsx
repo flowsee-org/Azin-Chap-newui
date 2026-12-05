@@ -257,7 +257,7 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed }: { value:
     return (
       <div className="grid gap-3.5">
         {entries.map(([key, child]) => {
-          const isCollapsed = collapsed[key];
+          const isCollapsed = collapsed[key] ?? true;
           const hasChildren = isObject(child) || Array.isArray(child);
           return (
             <div key={key} className="rounded-2xl border border-slate-200 bg-white shadow-sm">

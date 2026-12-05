@@ -35,6 +35,7 @@ export function HomeClient() {
   const isRtl = dir === 'rtl';
 
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
+  const [mobileExpandedIdx, setMobileExpandedIdx] = useState<number | null>(null);
   const [projectFilter, setProjectFilter] = useState<string>('ALL');
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(-1);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -133,7 +134,8 @@ export function HomeClient() {
       {/* 2. SERVICES */}
       <section id="services" className="section-space bg-[var(--bg-main)]">
         <div className="shell">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          {/* Desktop: side-by-side layout */}
+          <div className="hidden md:flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="flex-1 space-y-2.5">
               <h2 className="text-xl sm:text-3xl font-black tracking-tight">{t.services.title}</h2>
               <p className="text-[var(--text-muted)] leading-8">{t.services.subtitle}</p>
@@ -147,7 +149,7 @@ export function HomeClient() {
             </Link>
           </div>
 
-          <div className="grid lg:grid-cols-12 gap-8 items-stretch">
+          <div className="hidden md:flex gap-8 items-stretch">
             <div className="lg:col-span-5 space-y-3 lg:space-y-0 lg:h-full lg:flex lg:flex-col lg:justify-between gap-3">
               {t.services.items.map((service, idx) => {
                 const selected = idx === activeServiceIdx;
@@ -210,6 +212,74 @@ export function HomeClient() {
                 </motion.div>
               </AnimatePresence>
             </div>
+          </div>
+
+          {/* Mobile: accordion layout */}
+          <div className="md:hidden space-y-3">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6">
+              <div className="flex-1 space-y-2.5">
+                <h2 className="text-xl sm:text-3xl font-black tracking-tight">{t.services.title}</h2>
+                <p className="text-[var(--text-muted)] leading-8">{t.services.subtitle}</p>
+              </div>
+              <Link
+                href="/capabilities/"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline shrink-0"
+              >
+                <span>{lang === 'fa' ? 'مشاهده کل ماشین‌آلات' : 'Explore All Machinery'}</span>
+                {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+              </Link>
+            </div>
+
+            {t.services.items.map((service, idx) => {
+              const isExpanded = mobileExpandedIdx === idx;
+              return (
+                <div key={service.id} className="overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMobileExpandedIdx(mobileExpandedIdx === idx ? null : idx)
+                    }
+                    className="w-full flex items-center justify-between p-6 rounded-3xl bg-[var(--bg-ash)] border border-[var(--border-subtle)] transition-all duration-300 hover:border-[var(--accent)]/40 text-start"
+                  >
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between text-xs font-mono opacity-75 mb-2">
+                        <span>{service.code}</span>
+                        {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+                      </div>
+                      <div className="text-lg font-extrabold">{service.title}</div>
+                      <div className="text-sm mt-1 text-[var(--text-muted)]">{service.subtitle}</div>
+                    </div>
+                    <ChevronDown
+                      className={`w-4 h-4 text-[var(--accent)] transition-transform duration-300 ${
+                        isExpanded ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {isExpanded && (
+                    <div className="mt-4 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 sm:p-8 shadow-[0_12px_40px_rgba(0,0,0,0.04)] overflow-hidden">
+                      <div className="space-y-5">
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--bg-ash)] text-xs font-mono text-[var(--text-muted)] mb-3">
+                          <Layers className="w-3.5 h-3.5 text-[var(--accent)]" />
+                          <span>{service.code}</span>
+                        </div>
+                        <h3 className="text-2xl sm:text-3xl font-black">{service.title}</h3>
+                        <p className="text-[var(--text-muted)] leading-8 mb-6">{service.description}</p>
+
+                        <div className="grid sm:grid-cols-2 gap-4">
+                          {service.specs.map((spec, sidx) => (
+                            <div key={sidx} className="rounded-2xl bg-[var(--bg-ash)] border border-[var(--border-subtle)]/60 p-5">
+                              <div className="text-xs text-[var(--text-muted)] mb-1">{spec.label}</div>
+                              <div className="text-sm font-bold">{spec.value}</div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
