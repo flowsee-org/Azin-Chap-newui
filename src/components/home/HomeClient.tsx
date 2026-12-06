@@ -126,7 +126,7 @@ export function HomeClient() {
               <div className="text-xl sm:text-2xl font-black tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
                 {metric.value}
               </div>
-              <div className="text-xs sm:text-sm text-[var(--text-muted)] mt-1.5 leading-6">{metric.label}</div>
+              <div className="text-xs sm:text-sm text-[var(--text-muted)] mt-1.5 leading-6 text-right">{metric.label}</div>
             </div>
           ))}
         </div>
@@ -253,20 +253,14 @@ export function HomeClient() {
                 <h2 className="text-xl sm:text-3xl font-black tracking-tight">{t.projects.title}</h2>
                 <p className="text-[var(--text-muted)] leading-8">{t.projects.subtitle}</p>
               </div>
-              <Link
-                href="/portfolio/"
-                className="w-full md:w-auto justify-center inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline shrink-0 md:justify-start"
-              >
-                <span>{lang === 'fa' ? 'همه نمونه‌کارها و برندها' : 'Full Portfolio & Clients'}</span>
-                {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
-              </Link>
+ 
             </div>
 
             <div className="flex flex-nowrap gap-2 overflow-x-auto no-scrollbar pb-2 -mx-1 px-1">
               <button
                 type="button"
                 onClick={() => setProjectFilter('ALL')}
-                className={`px-4 py-2.5 rounded-full text-xs font-bold transition min-h-[40px] ${
+                className={`px-4 py-2.5 rounded-md md:rounded-full text-xs font-bold transition min-h-[40px] ${
                   projectFilter === 'ALL'
                     ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                     : 'bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -330,17 +324,22 @@ export function HomeClient() {
                 </Link>
               ))}
             </div>
-            <div className="mt-3 flex justify-start md:justify-end md:-translate-y-2">
-              <button
-                type="button"
-                aria-label={lang === 'fa' ? 'اسکرول به چپ' : 'Scroll Left'}
-                onClick={() => projectsRowRef.current?.scrollBy({ left: -360, behavior: 'smooth' })}
-                className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] hover:bg-[var(--accent)] hover:text-white hover:border-[var(--accent)] shadow-sm transition"
-              >
-                <ArrowLeft className="w-4 h-4" />
-              </button>
-            </div>
+            <button
+              type="button"
+              aria-label={lang === 'fa' ? 'اسکرول به چپ' : 'Scroll Left'}
+              onClick={() => projectsRowRef.current?.scrollBy({ left: -360, behavior: 'smooth' })}
+              className="absolute left-0 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-lg transition hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white md:left-auto md:right-0 md:top-auto md:bottom-0 md:translate-y-0"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </button>
           </div>
+          <Link
+            href="/portfolio/"
+            className="mt-8 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-center text-sm font-bold text-[var(--accent-ink)] shadow-sm transition hover:bg-[var(--accent-hover)]"
+          >
+            <span>{lang === 'fa' ? 'همه نمونه‌کارها و برندها' : 'Full Portfolio & Clients'}</span>
+            {isRtl ? <ArrowUpLeft className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
+          </Link>
         </div>
       </section>
 
@@ -450,7 +449,7 @@ export function HomeClient() {
       <section id="catalog-cta" className="py-12 bg-[var(--bg-main)]">
         <div className="shell">
           <div className="catalog-banner reveal-card rounded-3xl bg-[var(--bg-ash)] p-6 sm:p-12 lg:p-16 flex flex-col lg:grid lg:grid-cols-12 gap-6 lg:gap-10 items-center overflow-hidden">
-            <div className="order-2 lg:order-1 lg:col-span-7 w-full space-y-4 text-right">
+            <div className="order-1 lg:order-1 lg:col-span-7 w-full space-y-4 text-right">
               <h2 className="text-xl sm:text-3xl font-black leading-tight">{t.catalog.title}</h2>
               <p className="text-[var(--text-muted)] leading-8 max-w-xl">{t.catalog.subtitle}</p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -465,7 +464,7 @@ export function HomeClient() {
               </div>
             </div>
 
-            <div className="order-1 lg:order-2 lg:col-span-5 flex items-center justify-center py-2 lg:py-6">
+            <div className="order-2 lg:order-2 lg:col-span-5 flex items-center justify-center py-2 lg:py-6">
               <div
                 className="swatch-stage scale-[0.82] sm:scale-100"
                 role="button"
@@ -556,7 +555,7 @@ export function HomeClient() {
                   className="hidden md:block absolute left-1/2 -translate-x-1/2 top-6 bottom-6 w-0.5 bg-gradient-to-b from-[var(--accent)] via-[var(--accent)]/40 to-[var(--border-subtle)]"
                 />
 
-                <div className="grid grid-cols-3 gap-2 md:space-y-5 md:grid-cols-1 md:gap-0">
+                <div className="grid grid-cols-2 gap-3 md:space-y-5 md:grid-cols-1 md:gap-0">
                   {steps.map((st, idx) => {
                     const IconComp = st.icon;
                     const textOnRight = idx % 2 === 0;
@@ -567,7 +566,7 @@ export function HomeClient() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.2 }}
                         transition={{ duration: 0.4, delay: idx * 0.06 }}
-                        className={"relative grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-16 items-center " + (idx === 6 ? "col-span-3 md:col-span-1" : "")}
+                        className={"relative grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-16 items-center " + (idx === 6 ? "col-span-2 md:col-span-1" : "")}
                       >
                         {/* Center Glowing Node Dot */}
                         <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-[var(--accent)] text-white items-center justify-center text-xs font-black ring-8 ring-[var(--bg-main)] shadow-md shadow-[#AB052D]/25">
@@ -578,7 +577,7 @@ export function HomeClient() {
                         <div
                           className={`${
                             textOnRight ? 'md:order-1 md:text-start' : 'md:order-2 md:text-start'
-                          } rounded-2xl md:rounded-3xl bg-[var(--bg-ash)] border border-[var(--border-subtle)] p-3 sm:p-7 space-y-2 md:space-y-2.5 text-right hover:border-[var(--accent)]/50 hover:shadow-md transition-all`}
+                          } rounded-2xl md:rounded-3xl bg-[var(--bg-ash)] border border-[var(--border-subtle)] p-3 sm:p-7 space-y-2 md:space-y-2.5 text-right hover:border-[var(--accent)]/50 hover:shadow-md transition-all min-h-[210px] h-full`}
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="text-[11px] font-bold text-[var(--accent)]">{st.phase}</span>
@@ -960,7 +959,7 @@ export function HomeClient() {
 
       {/* MOBILE SERVICE DETAIL MODAL */}
       {isMobileServiceModalOpen && activeService && (
-        <div role="presentation" onClick={(e) => { if (e.target === e.currentTarget) setIsMobileServiceModalOpen(false); }} className="md:hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-end justify-center p-3">
+        <div role="presentation" onClick={(e) => { if (e.target === e.currentTarget) setIsMobileServiceModalOpen(false); }} className="md:hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-3">
           <div role="dialog" aria-modal="true" aria-labelledby="mobile-service-title" className="relative w-full max-h-[85vh] overflow-y-auto rounded-3xl bg-[var(--bg-surface)] p-6 shadow-2xl">
             <button type="button" onClick={() => setIsMobileServiceModalOpen(false)} aria-label={t.modal.close} className="absolute top-4 end-4 rounded-full bg-[var(--bg-ash)] p-2 text-[var(--text-primary)]"><X className="h-5 w-5" /></button>
             <div className="mb-4 pe-12 text-xs font-mono text-[var(--accent)]">{activeService.code}</div>
