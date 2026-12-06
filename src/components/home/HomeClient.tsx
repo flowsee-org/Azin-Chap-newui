@@ -35,7 +35,7 @@ export function HomeClient() {
   const isRtl = dir === 'rtl';
 
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
-  const [selectedServiceIdx, setSelectedServiceIdx] = useState<number | null>(null);
+  const [selectedServiceIdx, setSelectedServiceIdx] = useState(null as number | null);
   const [serviceModalOpen, setServiceModalOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState<string>('ALL');
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(-1);
