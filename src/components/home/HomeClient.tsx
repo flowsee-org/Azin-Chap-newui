@@ -120,7 +120,7 @@ export function HomeClient() {
           {t.hero.metrics.map((metric, i) => (
             <div
               key={i}
-              className="group relative overflow-hidden rounded-2xl bg-white/85 backdrop-blur-xl border border-white/70 px-5 py-5 text-center shadow-[0_10px_35px_rgba(0,0,0,0.08)] hover:-translate-y-1.5 hover:bg-white/95 hover:border-[#AB052D]/40 hover:shadow-[0_18px_40px_rgba(171,5,45,0.14)] transition-all duration-300"
+              className="group relative overflow-hidden rounded-2xl bg-white/85 backdrop-blur-xl border border-white/70 px-5 py-5 text-right shadow-[0_10px_35px_rgba(0,0,0,0.08)] hover:-translate-y-1.5 hover:bg-white/95 hover:border-[#AB052D]/40 hover:shadow-[0_18px_40px_rgba(171,5,45,0.14)] transition-all duration-300"
             >
               <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#AB052D]/0 via-[#AB052D]/70 to-[#AB052D]/0 opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="text-xl sm:text-2xl font-black tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
