@@ -10,7 +10,7 @@ function LogoCard({ item, lang }: { item: PartnerLogoItem; lang: LangMode }) {
   return (
     <div
       title={label}
-      className="group/logo shrink-0 w-16 h-10 sm:w-32 sm:h-20 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-1.5 flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:border-[var(--accent)]/50 hover:shadow-[0_10px_28px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300"
+      className="group/logo shrink-0 w-14 h-9 sm:w-32 sm:h-20 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-1.5 flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:border-[var(--accent)]/50 hover:shadow-[0_10px_28px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300"
     >
       <img
         src={withBasePath(item.file)}
@@ -45,7 +45,7 @@ export function PartnerLogosMarquee({
           className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10"
           style={{ background: `linear-gradient(to left, ${fadeFrom}, transparent)` }}
         />
-        <div className="marquee-track items-center gap-4 pr-4">
+        <div className="marquee-track items-center gap-3 sm:gap-4 pr-4">
           {firstHalf.map((item) => (
             <LogoCard key={`r1-a-${item.id}`} item={item} lang={lang} />
           ))}
