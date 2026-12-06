@@ -205,3 +205,11 @@ img[loading="lazy"] {
 img {
   display: block;
 }
+
+/* Mobile: keep directional pointers only in the FAQ accordion controls */
+@media (max-width: 767px) {
+  svg.lucide-arrow-up-left,
+  svg.lucide-arrow-up-right {
+    display: none;
+  }
+}
