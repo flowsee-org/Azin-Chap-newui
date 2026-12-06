@@ -293,7 +293,7 @@ export function HomeClient() {
 
           <div className="relative overflow-visible">
             <div
-              ref={projectsRowRef>
+              ref={projectsRowRef}>
               className="flex flex-nowrap overflow-x-auto gap-6 scroll-smooth snap-x py-5 -my-2 pb-8 no-scrollbar"
             >
               {filteredProjects.map((project) => (
