@@ -260,7 +260,7 @@ export function HomeClient() {
               <button
                 type="button"
                 onClick={() => setProjectFilter('ALL')}
-                className={`px-4 py-2.5 rounded-md md:rounded-full text-xs font-bold transition min-h-[40px] ${
+                className={`px-4 py-2.5 rounded-md md:rounded-md md:rounded-full text-xs font-bold transition min-h-[40px] ${
                   projectFilter === 'ALL'
                     ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                     : 'bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -273,7 +273,7 @@ export function HomeClient() {
                   key={cat}
                   type="button"
                   onClick={() => setProjectFilter(cat)}
-                  className={`px-4 py-2.5 rounded-full text-xs font-bold transition min-h-[40px] ${
+                  className={`px-4 py-2.5 rounded-md md:rounded-full text-xs font-bold transition min-h-[40px] ${
                     projectFilter === cat
                       ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                       : 'bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -577,7 +577,7 @@ export function HomeClient() {
                         <div
                           className={`${
                             textOnRight ? 'md:order-1 md:text-start' : 'md:order-2 md:text-start'
-                          } rounded-2xl md:rounded-3xl bg-[var(--bg-ash)] border border-[var(--border-subtle)] p-3 sm:p-7 space-y-2 md:space-y-2.5 text-right hover:border-[var(--accent)]/50 hover:shadow-md transition-all min-h-[210px] h-full`}
+                          } rounded-2xl md:rounded-3xl bg-[var(--bg-ash)] border border-[var(--border-subtle)] p-3 sm:p-7 space-y-2 md:space-y-2.5 text-right hover:border-[var(--accent)]/50 hover:shadow-md transition-all`}
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="text-[11px] font-bold text-[var(--accent)]">{st.phase}</span>
