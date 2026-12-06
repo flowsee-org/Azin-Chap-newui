@@ -26,12 +26,11 @@ import {
   X,
 } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { type BlogItem, type ProjectItem, siteData } from '@/data/siteData';
+import { type BlogItem, type ProjectItem } from '@/data/siteData';
 import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
 
 export function HomeClient() {
-  const { lang, dir, openQuote } = useSite();
-  const t = siteData[lang];
+  const { lang, dir, openQuote, t } = useSite();
   const isRtl = dir === 'rtl';
 
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
@@ -456,59 +455,33 @@ export function HomeClient() {
       <section id="catalog-cta" className="py-12 bg-[var(--bg-main)]">
         <div className="shell">
           <div className="catalog-banner reveal-card rounded-3xl bg-[var(--bg-ash)] p-6 sm:p-12 lg:p-16 flex flex-col lg:grid lg:grid-cols-12 gap-6 lg:gap-10 items-center overflow-hidden">
-            <div className="order-1 lg:order-1 lg:col-span-7 w-full space-y-4 text-right">
+            <div className="order-1 lg:col-span-7 w-full text-right">
               <h2 className="text-xl sm:text-3xl font-black leading-tight">{t.catalog.title}</h2>
-              <p className="text-[var(--text-muted)] leading-8 max-w-xl">{t.catalog.subtitle}</p>
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <button
-                  type="button"
-                  onClick={() => openQuote(lang === 'fa' ? 'کاتالوگ فنی ۲۰۲۶' : '2026 Technical Spec Book')}
-                  className="w-full lg:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition shadow-md min-h-[44px]"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>{t.catalog.button}</span>
-                </button>
-              </div>
             </div>
-
-            <div className="order-2 lg:order-2 lg:col-span-5 flex items-center justify-center py-2 lg:py-6">
-              <div
-                className="swatch-stage scale-[0.82] sm:scale-100"
-                role="button"
-                tabIndex={0}
-                aria-label={t.catalog.button}
+            <div className="order-2 lg:col-span-5 lg:row-span-2 flex items-center justify-center py-2 lg:py-6">
+              <div className="swatch-stage scale-[0.82] sm:scale-100" role="button" tabIndex={0} aria-label={t.catalog.button}
                 onClick={() => openQuote(lang === 'fa' ? 'کاتالوگ فنی ۲۰۲۶' : '2026 Technical Spec Book')}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    openQuote(lang === 'fa' ? 'کاتالوگ فنی ۲۰۲۶' : '2026 Technical Spec Book');
-                  }
-                }}
-              >
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openQuote(lang === 'fa' ? 'کاتالوگ فنی ۲۰۲۶' : '2026 Technical Spec Book'); } }}>
                 <div className="swatch-card swatch-card-1 bg-[#E5E7EB] p-6 flex flex-col justify-between shadow-md">
-                  <span className="text-[11px] font-mono text-neutral-600">MET-PET 12μ</span>
-                  <span className="text-xs font-mono text-neutral-700">BARRIER FILM</span>
+                  <span className="text-[11px] font-mono text-neutral-600">MET-PET 12μ</span><span className="text-xs font-mono text-neutral-700">BARRIER FILM</span>
                 </div>
                 <div className="swatch-card swatch-card-2 bg-[#AB052D] text-white p-6 flex flex-col justify-between shadow-lg">
-                  <span className="text-[11px] font-mono text-white/75">BOPP PEARL 35μ</span>
-                  <span className="text-xs font-mono text-white/95">ROTOGRAVURE</span>
+                  <span className="text-[11px] font-mono text-white/75">BOPP PEARL 35μ</span><span className="text-xs font-mono text-white/95">ROTOGRAVURE</span>
                 </div>
                 <div className="swatch-card swatch-card-3 bg-white text-[var(--text-primary)] p-7 flex flex-col justify-between shadow-xl border border-[var(--border-subtle)]">
-                  <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
-                    <span>2026</span>
-                    <span>SPEC BOOK</span>
-                  </div>
-                  <div className="space-y-2 text-end">
-                    <div className="w-10 h-1 rounded-full bg-[var(--accent)] ms-auto" />
-                    <div className="text-lg font-black">{t.brandName}</div>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="w-8 h-8 rounded-full bg-[var(--accent-soft)] flex items-center justify-center">
-                      <Download className="w-3.5 h-3.5 text-[var(--accent)]" />
-                    </span>
-                    <span className="text-xs font-mono font-bold text-[var(--text-primary)]">PDF / 4.2MB</span>
-                  </div>
+                  <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]"><span>2026</span><span>SPEC BOOK</span></div>
+                  <div className="space-y-2 text-end"><div className="w-10 h-1 rounded-full bg-[var(--accent)] ms-auto" /><div className="text-lg font-black">{t.brandName}</div></div>
+                  <div className="flex items-center justify-between"><span className="w-8 h-8 rounded-full bg-[var(--accent-soft)] flex items-center justify-center"><Download className="w-3.5 h-3.5 text-[var(--accent)]" /></span><span className="text-xs font-mono font-bold text-[var(--text-primary)]">PDF / 4.2MB</span></div>
                 </div>
+              </div>
+            </div>
+            <div className="order-3 lg:col-span-7 w-full space-y-4 text-right">
+              <p className="text-[var(--text-muted)] leading-8 max-w-xl">{t.catalog.subtitle}</p>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <button type="button" onClick={() => openQuote(lang === 'fa' ? 'کاتالوگ فنی ۲۰۲۶' : '2026 Technical Spec Book')}
+                  className="w-full lg:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition shadow-md min-h-[44px]">
+                  <Download className="w-4 h-4" /><span>{t.catalog.button}</span>
+                </button>
               </div>
             </div>
           </div>
@@ -573,7 +546,7 @@ export function HomeClient() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.2 }}
                         transition={{ duration: 0.4, delay: idx * 0.06 }}
-                        className={"relative grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-16 items-center " + (idx === 6 ? "col-span-2 md:col-span-1" : "")}
+                        className={"relative grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-16 items-stretch " + (idx === 6 ? "col-span-2 md:col-span-1" : "")}
                       >
                         {/* Center Glowing Node Dot */}
                         <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-[var(--accent)] text-white items-center justify-center text-xs font-black ring-8 ring-[var(--bg-main)] shadow-md shadow-[#AB052D]/25">
@@ -584,7 +557,7 @@ export function HomeClient() {
                         <div
                           className={`${
                             textOnRight ? 'md:order-1 md:text-start' : 'md:order-2 md:text-start'
-                          } rounded-2xl md:rounded-3xl bg-[var(--bg-ash)] border border-[var(--border-subtle)] p-3 sm:p-7 space-y-2 md:space-y-2.5 text-right hover:border-[var(--accent)]/50 hover:shadow-md transition-all`}
+                          } rounded-2xl md:rounded-3xl bg-[var(--bg-ash)] border border-[var(--border-subtle)] p-3 sm:p-7 space-y-2 md:space-y-2.5 text-right hover:border-[var(--accent)]/50 hover:shadow-md transition-all ${idx < 6 ? "h-[280px] md:h-auto" : ""}`}
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="text-[11px] font-bold text-[var(--accent)]">{st.phase}</span>
