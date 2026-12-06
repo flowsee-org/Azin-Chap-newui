@@ -213,3 +213,69 @@ img {
     display: none;
   }
 }
+
+/* Mobile visual system: consistent type scale and aligned content */
+@media (max-width: 767px) {
+  body {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .shell {
+    padding-inline: 1rem;
+  }
+
+  section h1 {
+    font-size: clamp(1.65rem, 6vw, 1.95rem) !important;
+    line-height: 1.35 !important;
+    letter-spacing: -0.02em;
+  }
+
+  section h2 {
+    font-size: clamp(1.4rem, 5.2vw, 1.75rem) !important;
+    line-height: 1.4 !important;
+    letter-spacing: -0.015em;
+  }
+
+  section h3 {
+    font-size: clamp(1.05rem, 4.1vw, 1.2rem) !important;
+    line-height: 1.45 !important;
+  }
+
+  section p {
+    font-size: 0.925rem;
+    line-height: 1.8;
+  }
+
+  section button,
+  section a {
+    line-height: 1.5;
+  }
+
+  /* Keep the first six process cards in equal 2-column rows.
+     The seventh card is deliberately left untouched. */
+  #timeline .grid > div:nth-child(-n + 6) > div:nth-child(2) {
+    min-height: 220px;
+    height: 100%;
+  }
+
+  /* Remove decorative directional pointers on mobile.
+     Keep the project carousel control and FAQ accordion indicators. */
+  svg.lucide-arrow-up-left,
+  svg.lucide-arrow-up-right,
+  svg.lucide-arrow-up,
+  svg.lucide-arrow-down,
+  svg.lucide-arrow-right,
+  svg.lucide-arrow-left {
+    display: none !important;
+  }
+
+  #projects button svg.lucide-arrow-left {
+    display: block !important;
+  }
+
+  #faq svg.lucide-chevron-down {
+    display: block !important;
+  }
+}
+
