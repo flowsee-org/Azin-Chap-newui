@@ -84,7 +84,13 @@ a,
 }
 
 .section-space {
-  padding-block: 3rem;
+  padding-block: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-space {
+    padding-block: 3rem;
+  }
 }
 
 @media (min-width: 1024px) {
