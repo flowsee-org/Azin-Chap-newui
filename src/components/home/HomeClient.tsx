@@ -35,8 +35,7 @@ export function HomeClient() {
   const isRtl = dir === 'rtl';
 
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
-  const [selectedServiceIdx, setSelectedServiceIdx] = useState(0);
-  const [serviceModalOpen, setServiceModalOpen] = useState(false);
+  const [mobileExpandedIdx, setMobileExpandedIdx] = useState<number | null>(null);
   const [projectFilter, setProjectFilter] = useState<string>('ALL');
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(-1);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -233,8 +232,8 @@ export function HomeClient() {
                   key={service.id}
                   type="button"
                   onClick={() => {
-                    setSelectedServiceIdx(idx);
-                    setServiceModalOpen(true);
+                    setMobileExpandedIdx(idx);
+                    
                   }}
                   className="w-full flex items-start justify-between p-6 rounded-3xl bg-[var(--bg-ash)] border border-[var(--border-subtle)] transition-all duration-300 hover:border-[var(--accent)]/40 text-start"
                 >
@@ -254,10 +253,10 @@ export function HomeClient() {
           </div>
 
           {/* Service Detail Modal */}
-          {serviceModalOpen && (
+          {mobileExpandedIdx !== null && (
             <div
               onClick={(e) => {
-                if (e.target === e.currentTarget) setServiceModalOpen(false);
+                if (e.target === e.currentTarget) setMobileExpandedIdx(null);
               }}
               className="fixed inset-0 z-50 md:hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
               role="dialog"
@@ -268,7 +267,7 @@ export function HomeClient() {
               >
                 <button
                   type="button"
-                  onClick={() => setServiceModalOpen(false)}
+                  onClick={() => setMobileExpandedIdx(null)}
                   aria-label="بستن"
                   className="p-2.5 rounded-full bg-white/90 text-neutral-900 shadow absolute top-4 end-4 z-10"
                 >
@@ -277,12 +276,12 @@ export function HomeClient() {
                 <div className="p-6 sm:p-8 space-y-6">
                   <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--bg-ash)] text-xs font-mono text-[var(--text-muted)] mb-5">
                     <Layers className="w-3.5 h-3.5 text-[var(--accent)]" />
-                    <span>{t.services.items[selectedServiceIdx]?.code}</span>
+                    <span>{t.services.items[mobileExpandedIdx]?.code}</span>
                   </div>
-                  <h3 className="text-2xl font-black">{t.services.items[selectedServiceIdx]?.title}</h3>
-                  <p className="text-[var(--text-muted)] leading-8 mb-6">{t.services.items[selectedServiceIdx]?.description}</p>
+                  <h3 className="text-2xl font-black">{t.services.items[mobileExpandedIdx]?.title}</h3>
+                  <p className="text-[var(--text-muted)] leading-8 mb-6">{t.services.items[mobileExpandedIdx]?.description}</p>
                   <div className="grid sm:grid-cols-2 gap-4">
-                    {t.services.items[selectedServiceIdx]?.specs.map((spec, sidx) => (
+                    {t.services.items[mobileExpandedIdx]?.specs.map((spec, sidx) => (
                       <div
                         key={sidx}
                         className="rounded-2xl bg-[var(--bg-ash)] border border-[var(--border-subtle)]/60 p-5"
