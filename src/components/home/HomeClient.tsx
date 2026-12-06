@@ -35,7 +35,7 @@ export function HomeClient() {
   const isRtl = dir === 'rtl';
 
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
-  const [selectedServiceIdx, setSelectedServiceIdx] = useState(null as number | null);
+  const [selectedServiceIdx, setSelectedServiceIdx] = useState(0);
   const [serviceModalOpen, setServiceModalOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState<string>('ALL');
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(-1);
@@ -254,7 +254,7 @@ export function HomeClient() {
           </div>
 
           {/* Service Detail Modal */}
-          {serviceModalOpen && selectedServiceIdx !== null && (
+          {serviceModalOpen && (
             <div
               onClick={(e) => {
                 if (e.target === e.currentTarget) setServiceModalOpen(false);
