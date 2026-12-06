@@ -35,7 +35,7 @@ export function HomeClient() {
   const isRtl = dir === 'rtl';
 
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
-  const [mobileServiceModalIdx, setMobileServiceModalIdx] = useState<number | null>(null);
+  const [isMobileServiceModalOpen, setIsMobileServiceModalOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState<string>('ALL');
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(-1);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -49,17 +49,17 @@ export function HomeClient() {
 
   // Close project/blog modal on Escape
   useEffect(() => {
-    if (!selectedProject && !selectedBlog && mobileServiceModalIdx === null) return;
+    if (!selectedProject && !selectedBlog && !isMobileServiceModalOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setSelectedProject(null);
         setSelectedBlog(null);
-        setMobileServiceModalIdx(null);
+        setIsMobileServiceModalOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedProject, selectedBlog, mobileServiceModalIdx]);
+  }, [selectedProject, selectedBlog, isMobileServiceModalOpen]);
 
   const filteredProjects =
     projectFilter === 'ALL'
@@ -233,7 +233,7 @@ export function HomeClient() {
 
             <div className="grid grid-cols-1 gap-3">
               {t.services.items.map((service, idx) => (
-                <button key={service.id} type="button" onClick={() => setMobileServiceModalIdx(idx)} className="w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-5 text-right transition-colors hover:border-[var(--accent)]/50">
+                <button key={service.id} type="button" onClick={() => { setActiveServiceIdx(idx); setIsMobileServiceModalOpen(true); }} className="w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-5 text-right transition-colors hover:border-[var(--accent)]/50">
                   <div className="mb-2 text-[11px] font-mono text-[var(--text-muted)]">{service.code}</div>
                   <div className="text-base font-extrabold">{service.title}</div>
                   <div className="mt-1 text-sm leading-7 text-[var(--text-muted)]">{service.subtitle}</div>
@@ -959,15 +959,15 @@ export function HomeClient() {
       </section>
 
       {/* MOBILE SERVICE DETAIL MODAL */}
-      {mobileServiceModalIdx !== null && t.services.items[mobileServiceModalIdx] && (
-        <div role="presentation" onClick={(e) => { if (e.target === e.currentTarget) setMobileServiceModalIdx(null); }} className="md:hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-end justify-center p-3">
+      {isMobileServiceModalOpen && activeService && (
+        <div role="presentation" onClick={(e) => { if (e.target === e.currentTarget) setIsMobileServiceModalOpen(false); }} className="md:hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-end justify-center p-3">
           <div role="dialog" aria-modal="true" aria-labelledby="mobile-service-title" className="relative w-full max-h-[85vh] overflow-y-auto rounded-3xl bg-[var(--bg-surface)] p-6 shadow-2xl">
             <button type="button" onClick={() => setMobileServiceModalIdx(null)} aria-label={t.modal.close} className="absolute top-4 end-4 rounded-full bg-[var(--bg-ash)] p-2 text-[var(--text-primary)]"><X className="h-5 w-5" /></button>
-            <div className="mb-4 pe-12 text-xs font-mono text-[var(--accent)]">{t.services.items[mobileServiceModalIdx].code}</div>
-            <h3 id="mobile-service-title" className="mb-3 text-xl font-black text-right">{t.services.items[mobileServiceModalIdx].title}</h3>
-            <p className="mb-6 text-right text-sm leading-8 text-[var(--text-muted)]">{t.services.items[mobileServiceModalIdx].description}</p>
+            <div className="mb-4 pe-12 text-xs font-mono text-[var(--accent)]">{activeService.code}</div>
+            <h3 id="mobile-service-title" className="mb-3 text-xl font-black text-right">{activeService.title}</h3>
+            <p className="mb-6 text-right text-sm leading-8 text-[var(--text-muted)]">{activeService.description}</p>
             <div className="grid grid-cols-1 gap-3">
-              {t.services.items[mobileServiceModalIdx].specs.map((spec, idx) => (
+              {activeService.specs.map((spec, idx) => (
                 <div key={idx} className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-4 text-right"><div className="mb-1 text-xs text-[var(--text-muted)]">{spec.label}</div><div className="text-sm font-bold">{spec.value}</div></div>
               ))}
             </div>
