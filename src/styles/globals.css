@@ -632,3 +632,10 @@ textarea:focus-visible {
   }
   #projects .project-carousel { padding-block: 2.5rem; margin-block: -1rem 0; }
 }
+
+
+/* Remove the decorative external-link arrow/pointer everywhere (all breakpoints). */
+svg.lucide-arrow-up-left,
+svg.lucide-arrow-up-right {
+  display: none !important;
+}
