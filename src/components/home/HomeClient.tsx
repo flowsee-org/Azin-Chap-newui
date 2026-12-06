@@ -293,7 +293,7 @@ export function HomeClient() {
 
           <div className="relative overflow-visible">
             <div
-              ref={projectsRowRef}>
+              ref={projectsRowRef}
               className="flex flex-nowrap overflow-x-auto gap-6 scroll-smooth snap-x py-5 -my-2 pb-8 no-scrollbar"
             >
               {filteredProjects.map((project) => (
@@ -962,7 +962,7 @@ export function HomeClient() {
       {isMobileServiceModalOpen && activeService && (
         <div role="presentation" onClick={(e) => { if (e.target === e.currentTarget) setIsMobileServiceModalOpen(false); }} className="md:hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-end justify-center p-3">
           <div role="dialog" aria-modal="true" aria-labelledby="mobile-service-title" className="relative w-full max-h-[85vh] overflow-y-auto rounded-3xl bg-[var(--bg-surface)] p-6 shadow-2xl">
-            <button type="button" onClick={() => setMobileServiceModalIdx(null)} aria-label={t.modal.close} className="absolute top-4 end-4 rounded-full bg-[var(--bg-ash)] p-2 text-[var(--text-primary)]"><X className="h-5 w-5" /></button>
+            <button type="button" onClick={() => setIsMobileServiceModalOpen(false)} aria-label={t.modal.close} className="absolute top-4 end-4 rounded-full bg-[var(--bg-ash)] p-2 text-[var(--text-primary)]"><X className="h-5 w-5" /></button>
             <div className="mb-4 pe-12 text-xs font-mono text-[var(--accent)]">{activeService.code}</div>
             <h3 id="mobile-service-title" className="mb-3 text-xl font-black text-right">{activeService.title}</h3>
             <p className="mb-6 text-right text-sm leading-8 text-[var(--text-muted)]">{activeService.description}</p>
