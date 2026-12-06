@@ -27,8 +27,39 @@ jobs:
           npm run build
           rsync -av --exclude='.git' --exclude='.github' --exclude='.env*' ./ /var/www/azinchapui-live/
 
-      - name: Restart Service
+      - name: Configure and Restart Production Service
         run: |
-          cd /var/www/azinchapui-live
-          npx prisma generate
-          systemctl restart azhin-chap.service
+          cat > /etc/systemd/system/azhin-chap.service <<'EOF'
+          [Unit]
+          Description=Azin Chap Next.js App
+          After=network.target
+
+          [Service]
+          Type=simple
+          WorkingDirectory=/var/www/azinchapui-live
+          Environment=NODE_ENV=production
+          Environment=PORT=3002
+          Environment=HOSTNAME=127.0.0.1
+          ExecStart=/usr/bin/pnpm start
+          Restart=always
+          RestartSec=5
+          User=root
+
+          [Install]
+          WantedBy=multi-user.target
+          EOF
+
+          systemctl daemon-reload
+          systemctl enable azhin-chap.service
+          systemctl stop azhin-chap.service || true
+
+          LISTENER_PIDS="$(ss -ltnp 'sport = :3002' | grep -oE 'pid=[0-9]+' | cut -d= -f2 | sort -u || true)"
+          if [ -n "$LISTENER_PIDS" ]; then
+            kill $LISTENER_PIDS || true
+            sleep 2
+          fi
+
+          systemctl start azhin-chap.service
+          sleep 2
+          systemctl is-active --quiet azhin-chap.service
+          systemctl status azhin-chap.service --no-pager -l
