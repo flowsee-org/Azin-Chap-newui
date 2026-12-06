@@ -253,7 +253,14 @@ export function HomeClient() {
                 <h2 className="text-xl sm:text-3xl font-black tracking-tight">{t.projects.title}</h2>
                 <p className="text-[var(--text-muted)] leading-8">{t.projects.subtitle}</p>
               </div>
- 
+              <Link
+                href="/portfolio/"
+                className="hidden md:inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline"
+              >
+                <span>{lang === 'fa' ? 'همه نمونه‌کارها و برندها' : 'Full Portfolio & Clients'}</span>
+                {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+              </Link>
+
             </div>
 
             <div className="flex flex-nowrap gap-2 overflow-x-auto no-scrollbar pb-2 -mx-1 px-1">
@@ -335,7 +342,7 @@ export function HomeClient() {
           </div>
           <Link
             href="/portfolio/"
-            className="mt-8 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-center text-sm font-bold text-[var(--accent-ink)] shadow-sm transition hover:bg-[var(--accent-hover)]"
+            className="mt-8 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl md:hidden bg-[var(--accent)] px-5 py-3 text-center text-sm font-bold text-[var(--accent-ink)] shadow-sm transition hover:bg-[var(--accent-hover)]"
           >
             <span>{lang === 'fa' ? 'همه نمونه‌کارها و برندها' : 'Full Portfolio & Clients'}</span>
             {isRtl ? <ArrowUpLeft className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
