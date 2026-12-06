@@ -596,3 +596,39 @@ textarea:focus-visible {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+
+/* Mobile-only homepage type scale, alignment and spacing.
+   Desktop styles are intentionally left untouched. */
+@media (max-width: 767px) {
+  .section-space { padding-block: 2.25rem; }
+  #catalog-cta { padding-block: 2rem; }
+  #hero h1 { font-size: clamp(1.35rem, 5.2vw, 1.65rem) !important; line-height: 1.55 !important; }
+  #services h2, #projects h2, #why-us h2, #catalog-cta h2,
+  #timeline h2, #contact h2, #partners h2, #blog h2,
+  #certificates h2, #faq h2 {
+    font-size: clamp(1.2rem, 5vw, 1.55rem) !important;
+    line-height: 1.55 !important;
+    text-align: right !important;
+  }
+  #services h3, #projects h3, #why-us h3, #timeline h3,
+  #contact h3, #blog h3, #certificates h3, #faq h3 {
+    font-size: clamp(0.92rem, 3.8vw, 1.05rem) !important;
+    line-height: 1.65 !important;
+    text-align: right !important;
+  }
+  #services p, #projects p, #why-us p, #catalog-cta p,
+  #timeline p, #contact p, #partners p, #blog p,
+  #certificates p, #faq p {
+    font-size: 0.875rem;
+    line-height: 1.95 !important;
+    text-align: justify !important;
+    text-align-last: right !important;
+  }
+  #services .rounded-3xl, #projects article, #projects a,
+  #why-us a, #timeline .rounded-2xl, #contact .rounded-2xl,
+  #blog article, #certificates .rounded-3xl, #faq .rounded-2xl {
+    text-align: right;
+  }
+  #projects .project-carousel { padding-block: 2.5rem; margin-block: -1rem 0; }
+}
