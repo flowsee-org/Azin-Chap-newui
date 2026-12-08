@@ -5,6 +5,10 @@ on:
     branches:
       - main
 
+concurrency:
+  group: azinchap-production-deploy
+  cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: self-hosted
@@ -13,11 +17,11 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
+      - name: Use preinstalled Node.js
+        run: |
+          echo "/root/.nvm/versions/node/v24.13.0/bin" >> "$GITHUB_PATH"
+          node --version
+          npm --version
 
       - name: Build and Sync to Live
         run: |
