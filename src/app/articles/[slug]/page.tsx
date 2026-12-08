@@ -11,7 +11,7 @@ import { withBasePath } from '@/lib/assets';
 export default function ArticleDetailPage() {
   const params = useParams<{ slug: string }>();
   const { lang, dir, t } = useSite();
-  const article = t.blog.items.find((item: any) => (item.slug || item.id) === params.slug || item.id === params.slug);
+  const article = t.blog.items.find((item) => (((item as any).slug || item.id) === params.slug) || item.id === params.slug);
 
   if (!article) {
     return <section className="section-space shell text-center"><h1 className="text-2xl font-black">{lang === 'fa' ? 'مقاله پیدا نشد' : 'Article not found'}</h1><Link href="/articles/" className="mt-6 inline-flex items-center gap-2 text-[var(--accent)]">{lang === 'fa' ? 'بازگشت به مقالات' : 'Back to articles'}</Link></section>;
