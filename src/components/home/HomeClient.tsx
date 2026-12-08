@@ -74,7 +74,7 @@ export function HomeClient() {
       <section id="hero" className="w-full relative overflow-hidden">
         <div className="relative w-full min-h-[520px] lg:min-h-[600px] flex flex-col justify-center">
           <img
-            src="/azinchapui/images/machine-heliostar.jpg"
+            src={withBasePath(t.hero.image || '/images/machine-heliostar.jpg')}
             alt={lang === 'fa' ? 'خط چاپ روتوگراور ۷ و ۸ رنگ آذین چاپ البرز' : 'Azin Chap Alborz Rotogravure Line'}
             className="absolute inset-0 w-full h-full object-cover object-center"
             fetchPriority="high"
