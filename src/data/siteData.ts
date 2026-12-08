@@ -19,6 +19,9 @@ export interface ProjectItem {
   image: string;
   summary: string;
   featured?: boolean;
+  content?: string;
+  gallery?: string[];
+  videos?: string[];
 }
 
 export interface WhyUsItem {
@@ -422,6 +425,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           client: 'صنایع غذایی ستاره کاسپین',
           material: 'BOPP 20μ + MET-BOPP 20μ + PE',
           image: '/images/rolls-front.png',
+          content: '',
+          gallery: [],
+          videos: [],
           summary:
             'چاپ روتوگراور ۹ رنگ با لاک مات موضعی و مقاومت بالا در برابر نفوذ نور و اکسیژن برای حفظ تردی محصول. این ساختار سه‌لایه متالایز با سد نفوذپذیری تقویت‌شده، ثبات رنگ و چسبندگی لمینت را در خطوط بسته‌بندی پرسرعت تضمین می‌کند.',
           featured: true,
@@ -434,6 +440,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           client: 'گروه نوشیدنی البرز',
           material: 'PVC Shrink Film 45μ',
           image: '/images/product-pvc.png',
+          content: '',
+          gallery: [],
+          videos: [],
           summary:
             'چاپ معکوس با جوهرهای مقاوم در برابر سایش و رطوبت سردخانه به همراه پرفراژ درب بطری و درزگیری دقیق.',
         },
@@ -445,6 +454,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           client: 'رستری آروما',
           material: 'Matte BOPP + Aluminum Foil + LLDPE',
           image: '/images/bottles-front.png',
+          content: '',
+          gallery: [],
+          videos: [],
           summary:
             'ساختار چهارلایه با سوپاپ یک‌طرفه خروج گاز و حس لمس مخملی (Soft-Touch Matte) جهت حفظ عطر دانه قهوه.',
         },
@@ -456,6 +468,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           client: 'پاک‌شوما شیمی',
           material: 'PET 12μ + High-Barrier PE 90μ',
           image: '/images/bottles-front.png',
+          content: '',
+          gallery: [],
+          videos: [],
           summary:
             'مقاومت شیمیایی بالا در برابر مواد قلیایی و دوخت حرارتی تقویت‌شده برای اوزان بالا و خطوط پرکن اتوماتیک.',
         },
@@ -467,6 +482,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           client: 'لبنیات سپید',
           material: 'Pearlized BOPP 35μ + Cold-Seal',
           image: '/images/product-opp.png',
+          content: '',
+          gallery: [],
+          videos: [],
           summary:
             'مجهز به چسب سرد (Cold Seal) جهت بسته‌بندی بدون حرارت و حفظ بافت محصولات منجمد در زنجیره سرد.',
         },
@@ -1338,6 +1356,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           client: 'Caspian Star Foods',
           material: 'BOPP 20μ + MET-BOPP 20μ + PE',
           image: '/images/rolls-front.png',
+          content: '',
+          gallery: [],
+          videos: [],
           summary:
             '9-color rotogravure print with spot matte varnish and high oxygen/UV barrier to preserve crunch and shelf freshness on high-speed VFFS lines.',
           featured: true,
@@ -1350,6 +1371,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           client: 'Alborz Beverage Group',
           material: 'PVC Shrink Film 45μ',
           image: '/images/product-pvc.png',
+          content: '',
+          gallery: [],
+          videos: [],
           summary:
             'Reverse-printed scuff-resistant inks engineered for chilled supply chains with tamper-evident cap perforation.',
         },
@@ -1361,6 +1385,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           client: 'Aroma Roastery',
           material: 'Matte BOPP + Aluminum Foil + LLDPE',
           image: '/images/bottles-front.png',
+          content: '',
+          gallery: [],
+          videos: [],
           summary:
             '4-ply structure with one-way degassing valve and soft-touch matte finish for specialty roasted coffee.',
         },
@@ -1372,6 +1399,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           client: 'Pakshoma Chemical',
           material: 'PET 12μ + High-Barrier PE 90μ',
           image: '/images/bottles-front.png',
+          content: '',
+          gallery: [],
+          videos: [],
           summary:
             'High chemical resistance against alkaline powders with reinforced heat-seal strength for heavy retail packs.',
         },
@@ -1383,6 +1413,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           client: 'Sepid Dairy',
           material: 'Pearlized BOPP 35μ + Cold-Seal',
           image: '/images/product-opp.png',
+          content: '',
+          gallery: [],
+          videos: [],
           summary:
             'Pattern-applied cold-seal adhesive enabling heat-free flow-pack sealing for frozen dairy products.',
         },
