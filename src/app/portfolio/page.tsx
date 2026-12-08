@@ -142,38 +142,4 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="section-space bg-[var(--bg-main)]">
-        <div className="shell">
-          <div className="max-w-2xl mb-12 space-y-3">
-            <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
-              {t.testimonials.eyebrow}
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
-              {t.testimonials.title}
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {t.testimonials.items.map((item) => (
-              <div
-                key={item.id}
-                className="reveal-card rounded-3xl bg-[var(--bg-ash)] p-8 flex flex-col justify-between space-y-6"
-              >
-                <p className="text-sm sm:text-base leading-8 text-[var(--text-primary)]">
-                  “{item.quote}”
-                </p>
-                <div className="pt-4 border-t border-[var(--border-subtle)]">
-                  <div className="font-extrabold text-sm">{item.name}</div>
-                  <div className="text-xs text-[var(--text-muted)] mt-0.5">
-                    {item.role} — {item.company}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
-  );
-}
+    </>\n  );\n}\n
