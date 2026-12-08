@@ -38,7 +38,7 @@ function ContactContent() {
                   <div className="text-xs text-[var(--text-muted)] mb-1">
                     {t.contact.addressLabel}
                   </div>
-                  <div className="text-sm font-bold leading-7">{t.contact.addressValue}</div>
+                  <div className="text-xs sm:text-sm font-bold leading-6 whitespace-nowrap">{t.contact.addressValue}</div>
                 </div>
               </div>
 
@@ -48,19 +48,11 @@ function ContactContent() {
                   <div className="text-xs text-[var(--text-muted)] mb-1">
                     {t.contact.phoneLabel}
                   </div>
-                  <div
-                    className={`text-sm font-bold leading-7 ${lang === 'fa' ? 'text-right' : 'text-left'}`}
-                    dir={lang === 'fa' ? 'rtl' : 'ltr'}
-                  >
-                    {lang === 'fa' ? (
-                      <>
-                        کارخانه: <span dir="ltr" className="inline-block">۰۲۸-۳۲۸۴۸۱۶۴-۷</span> (فاکس:{' '}
-                        <span dir="ltr" className="inline-block">۳۲۸۴۸۱۶۷</span>) | دفتر تهران:{' '}
-                        <span dir="ltr" className="inline-block">۰۲۱-۶۶۰۱۶۹۴۴ / ۶۶۰۴۶۸۵۰</span>
-                      </>
-                    ) : (
-                      t.contact.phoneValue
-                    )}
+                  <div className="space-y-2 text-sm font-bold leading-7" dir="ltr">
+                    <a href="tel:+982832848164" className="block hover:text-[var(--accent)]">{lang === 'fa' ? '۰۲۸-۳۲۸۴۸۱۶۴-۷' : '+98 28 3284 8164-7'}</a>
+                    <a href="tel:+982166016944" className="block hover:text-[var(--accent)]">{lang === 'fa' ? '۰۲۱-۶۶۰۱۶۹۴۴' : '+98 21 6601 6944'}</a>
+                    <a href="tel:+989107513004" className="block hover:text-[var(--accent)]">09107513004</a>
+                    <a href="tel:+989107512005" className="block hover:text-[var(--accent)]">09107512005</a>
                   </div>
                 </div>
               </div>
