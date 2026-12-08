@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Globe, Menu, X } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { NAV_ITEMS, SITE_COPY } from '@/data/navigation';
+import { NAV_ITEMS } from '@/data/navigation';
 
 function normalizePath(path: string | null): string {
   if (!path || path === '/') return '/';
@@ -13,11 +13,11 @@ function normalizePath(path: string | null): string {
 }
 
 export function Header() {
-  const { lang, toggleLang, openQuote } = useSite();
+  const { lang, toggleLang, openQuote, t } = useSite();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const copy = SITE_COPY[lang];
+  const copy = { brandName: t.brandName, brandSub: t.brandSub, langSwitchLabel: t.langSwitchLabel, quoteCta: t.quoteCta };
   const normPath = normalizePath(pathname);
 
   useEffect(() => {
