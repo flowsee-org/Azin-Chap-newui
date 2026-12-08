@@ -242,7 +242,7 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed }: { value:
                 </div>
               </div>
               {primitive ? (
-                <input dir="auto" value={String(item ?? '')} onChange={(e) => onChange([...path, index], e.target.value)} className={`${inputClass} mt-2`} />
+                <div className="mt-2"><ScalarEditor value={item} fieldKey={String(path[path.length - 1] ?? '')} onChange={(next) => onChange([...path, index], next)} /></div>
               ) : isOpen ? (
                 <div className="mt-3 border-t border-slate-100 pt-3">
                   <NodeEditor value={item} path={[...path, index]} onChange={onChange} collapsed={collapsed} setCollapsed={setCollapsed} />
