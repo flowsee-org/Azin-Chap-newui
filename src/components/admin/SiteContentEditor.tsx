@@ -107,6 +107,12 @@ function clone<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
 }
 
+function stableStringify(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
+  if (isObject(value)) return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;
+  return JSON.stringify(value);
+}
+
 function setAtPath(source: any, path: Array<string | number>, value: any): any {
   if (path.length === 0) return value;
   const [head, ...rest] = path;
@@ -348,7 +354,12 @@ export function SiteContentEditor() {
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error || 'ذخیره محتوا انجام نشد.');
-      setNotice('تغییرات محتوا با موفقیت ذخیره شد و در وب‌سایت اعمال می‌شود.');
+      const publicResponse = await fetch('/azinchapui/api/public/site-content', { cache: 'no-store' });
+      const publicPayload = await publicResponse.json().catch(() => ({}));
+      if (!publicResponse.ok || stableStringify(publicPayload.content) !== stableStringify(payload.content)) {
+        throw new Error('اطلاعات ذخیره شد اما نسخه عمومی سایت هنوز همان محتوا را دریافت نمی‌کند. لطفاً دوباره تلاش کنید.');
+      }
+      setNotice('ذخیره‌سازی و بررسی نسخه عمومی سایت با موفقیت انجام شد.');
       // Notify public site to re-fetch CMS content (cross-tab)
       try {
         localStorage.setItem('azin_site_content_updated', Date.now().toString());
