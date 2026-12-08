@@ -7,12 +7,14 @@ import { prisma } from '@/lib/prisma';
 
 export const runtime = 'nodejs';
 
-const MAX_BYTES = 8 * 1024 * 1024;
+const MAX_BYTES = 50 * 1024 * 1024;
 const MIME_EXTENSIONS: Record<string, string> = {
   'image/jpeg': 'jpg',
   'image/png': 'png',
   'image/webp': 'webp',
   'image/avif': 'avif',
+  'video/mp4': 'mp4',
+  'video/webm': 'webm',
 };
 
 function hasValidSignature(type: string, bytes: Buffer) {
@@ -20,6 +22,8 @@ function hasValidSignature(type: string, bytes: Buffer) {
   if (type === 'image/png') return bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
   if (type === 'image/webp') return bytes.length > 12 && bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP';
   if (type === 'image/avif') return bytes.length > 12 && bytes.toString('ascii', 4, 12).includes('ftypavif');
+  if (type === 'video/mp4') return bytes.length > 12 && bytes.toString('ascii', 4, 8) === 'ftyp';
+  if (type === 'video/webm') return bytes.length > 4 && bytes.subarray(0, 4).equals(Buffer.from([0x1a, 0x45, 0xdf, 0xa3]));
   return false;
 }
 
@@ -33,10 +37,10 @@ export async function POST(request: NextRequest) {
     const form = await request.formData();
     const file = form.get('file');
     if (!(file instanceof File)) return NextResponse.json({ error: 'فایلی انتخاب نشده است.' }, { status: 400 });
-    if (file.size <= 0 || file.size > MAX_BYTES) return NextResponse.json({ error: 'حداکثر حجم تصویر ۸ مگابایت است.' }, { status: 413 });
+    if (file.size <= 0 || file.size > MAX_BYTES) return NextResponse.json({ error: 'حداکثر حجم فایل ۵۰ مگابایت است.' }, { status: 413 });
 
     const extension = MIME_EXTENSIONS[file.type];
-    if (!extension) return NextResponse.json({ error: 'فرمت مجاز: JPG، PNG، WebP یا AVIF.' }, { status: 415 });
+    if (!extension) return NextResponse.json({ error: 'فرمت مجاز: JPG، PNG، WebP، AVIF، MP4 یا WebM.' }, { status: 415 });
 
     const bytes = Buffer.from(await file.arrayBuffer());
     if (!hasValidSignature(file.type, bytes)) return NextResponse.json({ error: 'محتوای فایل با فرمت اعلام‌شده مطابقت ندارد.' }, { status: 415 });
@@ -48,7 +52,7 @@ export async function POST(request: NextRequest) {
 
     const media = await prisma.media.create({
       data: {
-        type: 'IMAGE',
+        type: file.type.startsWith('video/') ? 'VIDEO' : 'IMAGE',
         storageProvider: 'local',
         storageKey: filename,
         publicUrl: `/azinchapui/api/media/${filename}`,
