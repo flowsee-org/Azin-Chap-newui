@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowUpLeft, ArrowUpRight, LoaderCircle, Search } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
+import { withBasePath } from '@/lib/assets';
 
 type PublicArticle = {
   id: string;
@@ -181,7 +182,7 @@ export default function ArticlesPage() {
                   <div>
                     <div className="h-60 overflow-hidden">
                       <img
-                        src={post.coverImage || ''}
+                        src={post.coverImage ? withBasePath(post.coverImage) : ''}
                         alt={post.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         loading="lazy"
