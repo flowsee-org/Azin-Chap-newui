@@ -792,7 +792,7 @@ export function HomeClient() {
           </div>
 
           <div className="flex lg:grid lg:grid-cols-4 gap-4 lg:gap-6 overflow-x-auto lg:overflow-visible no-scrollbar pb-3 lg:pb-0 snap-x items-stretch">
-            {t.certificates.items.map((cert, idx) => {
+            {t.certificates.items.filter((cert) => cert.title || cert.code || cert.issuer || cert.scope || cert.image).map((cert, idx) => {
               const cardImage = cert.image;
               return (
                 <div
@@ -800,20 +800,14 @@ export function HomeClient() {
                   className="reveal-card group shrink-0 w-[82%] sm:w-[48%] lg:w-auto snap-start rounded-3xl bg-[var(--bg-surface)] overflow-hidden border border-[var(--border-subtle)] flex flex-col justify-between shadow-[0_8px_28px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(171,5,45,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
                 >
                   <div className="aspect-[4/3] overflow-hidden relative bg-white border-b border-[var(--border-subtle)] flex items-center justify-center p-4">
-                    <img
-                      src={cardImage ? withBasePath(cardImage) : undefined}
-                      alt={cert.title}
-                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    {cardImage && <img src={withBasePath(cardImage)} alt={cert.title || ''} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />}
                     {cert.code && <span className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] shadow-sm"><Award className="w-3.5 h-3.5" /><span>{cert.code}</span></span>}
                   </div>
                   <div className="p-6 space-y-2 text-center flex-1 flex flex-col justify-center">
                     <h3 className="font-extrabold text-base text-[var(--text-primary)] leading-snug">
                       {cert.title}
                     </h3>
-                    <p className="text-xs text-[var(--text-muted)] leading-6">{cert.issuer}</p>
+                    {cert.issuer && <p className="text-xs text-[var(--text-muted)] leading-6">{cert.issuer}</p>}
                   </div>
                 </div>
               );
