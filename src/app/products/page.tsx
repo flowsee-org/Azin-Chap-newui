@@ -96,34 +96,6 @@ export default function ProductsCatalogPage() {
         ]}
       />
 
-      {/* Category Overview Cards */}
-      <section className="py-12 bg-[var(--bg-main)] border-b border-[var(--border-subtle)]">
-        <div className="shell grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {t.categories.items.map((cat) => (
-            <div
-              key={cat.id}
-              id={cat.id}
-              onClick={() => setActiveCategory(cat.id)}
-              className={`cursor-pointer rounded-3xl p-6 space-y-4 transition border ${
-                activeCategory === cat.id
-                  ? 'bg-[var(--bg-surface)] border-[var(--accent)] shadow-md'
-                  : 'bg-[var(--bg-ash)] border-transparent hover:border-[var(--border-subtle)]'
-              }`}
-            >
-              <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
-                <span>{cat.specCode}</span>
-                <span className="text-[var(--accent)] font-bold">{cat.shortLabel}</span>
-              </div>
-              <PackagingArtwork type={cat.id} />
-              <div className="space-y-1">
-                <h2 className="text-sm font-extrabold">{cat.shortLabel}</h2>
-                <p className="text-xs text-[var(--text-muted)] leading-6">{cat.subtitle}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* Filterable Product Grid */}
       <section className="section-space bg-[var(--bg-main)]">
         <div className="shell space-y-8">
