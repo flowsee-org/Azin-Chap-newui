@@ -1906,6 +1906,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       note: '* Certification overview is displayed for structural reference; official valid copies are available during plant audits.',
       items: [
         {
+          image: '/images/awards/trophy-1.jpg',
           code: 'ISO 9001:2015',
           title: 'Quality Management System',
           issuer: 'Process control & customer satisfaction',
@@ -1913,6 +1914,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           scope: 'Covers pre-press, rotogravure printing, lamination & slitting',
         },
         {
+          image: '/images/awards/trophy-2.jpg',
           code: 'ISO 22000:2018',
           title: 'Food Safety Management',
           issuer: 'Hygienic food-contact packaging standard',
@@ -1920,6 +1922,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           scope: 'Full food-contact compliance for inks, films & adhesives',
         },
         {
+          image: '/images/awards/trophy-3.jpg',
           code: 'HACCP',
           title: 'Hazard Analysis & Critical Control Points',
           issuer: 'Hygiene monitoring across print & lamination lines',
@@ -1927,6 +1930,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           scope: 'Continuous monitoring of residual solvents, temp & humidity',
         },
         {
+          image: '/images/awards/trophy-4.jpg',
           code: 'GMP',
           title: 'Good Manufacturing Practice',
           issuer: 'Cleanroom & production hall hygiene standards',
