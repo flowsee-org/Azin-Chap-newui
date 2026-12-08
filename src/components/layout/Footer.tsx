@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSite } from '@/context/SiteContext';
 import { FOOTER_PRODUCT_LINKS, NAV_ITEMS } from '@/data/navigation';
+import { withBasePath } from '@/lib/assets';
 
 export function Footer() {
   const { lang, t } = useSite();
@@ -25,7 +26,7 @@ export function Footer() {
           <div className="col-span-2 lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
               <img
-                src="/azinchapui/images/arm-azin-chap.png"
+                src={withBasePath(t.brandLogo)}
                 alt={copy.brandName}
                 width={44}
                 height={44}
