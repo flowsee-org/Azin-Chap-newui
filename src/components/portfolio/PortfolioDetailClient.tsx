@@ -49,10 +49,12 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
       <section className="section-space bg-[var(--bg-main)]">
         <div className="shell space-y-12">
           <div className="grid lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-6 space-y-6">
+            <div className="lg:col-span-7 space-y-6">
               <div className="rounded-3xl overflow-hidden border border-[var(--border-subtle)] bg-white shadow-sm aspect-[4/3] flex items-center justify-center p-6">
                 <img src={project.image} alt={project.title} className="w-full h-full object-contain" loading="lazy" decoding="async" />
               </div>
+              {project.gallery?.filter(Boolean).length ? <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">{project.gallery.filter(Boolean).map((src, index) => <div key={index} className="aspect-square overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white"><img src={src} alt={project.title} className="h-full w-full object-cover" loading="lazy" /></div>)}</div> : null}
+              {project.videos?.filter(Boolean).length ? <div className="grid gap-4">{project.videos.filter(Boolean).map((src, index) => <div key={index} className="aspect-video overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-black"><video src={src} controls playsInline className="h-full w-full" /></div>)}</div> : null}
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="rounded-2xl bg-[var(--bg-ash)] p-5 space-y-1.5">
@@ -74,7 +76,7 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
               </div>
             </div>
 
-            <div className="lg:col-span-6 space-y-6">
+            <div className="lg:col-span-5 space-y-6">
               <div className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-7 sm:p-9 space-y-6">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--bg-ash)] text-xs font-mono text-[var(--text-muted)]">
                   <PackageCheck className="w-3.5 h-3.5 text-[var(--accent)]" />
@@ -85,9 +87,8 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
                   <h2 className="text-base font-extrabold">
                     {lang === 'fa' ? 'شرح پروژه' : 'Project Overview'}
                   </h2>
-                  <p className="text-sm sm:text-base text-[var(--text-muted)] leading-8">
-                    {project.summary}
-                  </p>
+                  <p className="text-sm sm:text-base text-[var(--text-muted)] leading-9 text-justify">{project.summary}</p>
+                  {project.content && <div className="whitespace-pre-line text-sm sm:text-base text-[var(--text-muted)] leading-9 text-justify">{project.content}</div>}
                 </div>
 
                 <div className="space-y-3 pt-4 border-t border-[var(--border-subtle)]">
