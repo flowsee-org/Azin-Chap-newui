@@ -83,7 +83,7 @@ const LABELS: Record<string, string> = {
 };
 
 const LONG_KEY = /description|summary|content|subtitle|paragraph|quote|scope|detail|note|message|answer|supportText|a$/i;
-const IMAGE_KEY = /image|logo|photo|cover|avatar|favicon|facilityImage/i;
+const IMAGE_KEY = /image|images|gallery|logo|photo|cover|avatar|favicon|facilityImage/i;
 
 function isObject(value: unknown): value is AnyRecord {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -110,7 +110,7 @@ function clone<T>(value: T): T {
 function stableStringify(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
   if (isObject(value)) return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;
-  return JSON.stringify(value);
+  return JSON.stringify(value) ?? String(value);
 }
 
 function setAtPath(source: any, path: Array<string | number>, value: any): any {
