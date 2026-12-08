@@ -793,7 +793,7 @@ export function HomeClient() {
 
           <div className="flex lg:grid lg:grid-cols-4 gap-4 lg:gap-6 overflow-x-auto lg:overflow-visible no-scrollbar pb-3 lg:pb-0 snap-x items-stretch">
             {t.certificates.items.map((cert, idx) => {
-              const cardImage = cert.image || `/images/awards/trophy-${(idx % 8) + 1}.jpg`;
+              const cardImage = cert.image;
               return (
                 <div
                   key={idx}
@@ -801,7 +801,7 @@ export function HomeClient() {
                 >
                   <div className="aspect-[4/3] overflow-hidden relative bg-white border-b border-[var(--border-subtle)] flex items-center justify-center p-4">
                     <img
-                      src={withBasePath(cardImage)}
+                      src={cardImage ? withBasePath(cardImage) : undefined}
                       alt={cert.title}
                       className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
