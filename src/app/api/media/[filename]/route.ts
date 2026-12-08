@@ -5,11 +5,11 @@ import { prisma } from '@/lib/prisma';
 
 export const runtime = 'nodejs';
 
-const allowed = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif']);
+const allowed = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'video/mp4', 'video/webm']);
 
 export async function GET(_request: NextRequest, context: { params: Promise<{ filename: string }> }) {
   const { filename } = await context.params;
-  if (!/^[0-9a-f-]{36}\.(jpg|png|webp|avif)$/.test(filename)) {
+  if (!/^[0-9a-f-]{36}\.(jpg|png|webp|avif|mp4|webm)$/.test(filename)) {
     return NextResponse.json({ error: 'Not found' }, { status: 404 });
   }
 
