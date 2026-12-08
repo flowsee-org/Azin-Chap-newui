@@ -71,7 +71,7 @@ function ContactContent() {
                   <div className="text-xs text-[var(--text-muted)] mb-1">
                     {t.contact.emailLabel}
                   </div>
-                  <div className="text-sm font-bold font-mono">{t.contact.emailValue}</div>
+                  <a href={`mailto:${t.contact.emailValue}`} className="text-sm font-bold font-mono hover:text-[var(--accent)]" dir="ltr">{t.contact.emailValue}</a>
                 </div>
               </div>
 
@@ -127,7 +127,7 @@ function ContactContent() {
                 </span>
               </div>
               <a
-                href="https://maps.google.com/maps?q=%D8%A2%D8%B0%DB%8C%D9%86%20%DA%86%D8%A7%D9%BE%20%D8%A7%D9%84%D8%A8%D8%B1%D8%B2%20%D9%82%D8%B2%D9%88%DB%8C%D9%86"
+                href="https://maps.app.goo.gl/eyqmVhkZWXWiCa399"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs font-bold text-[var(--accent)] hover:underline"
@@ -137,7 +137,7 @@ function ContactContent() {
             </div>
             <iframe
               title={lang === 'fa' ? 'نقشه کارخانه آذین چاپ البرز' : 'Azin Chap Alborz Factory Map'}
-              src="https://maps.google.com/maps?q=%D8%A2%D8%B0%DB%8C%D9%86%20%DA%86%D8%A7%D9%BE%20%D8%A7%D9%84%D8%A8%D8%B1%D8%B2%20%D9%82%D8%B2%D9%88%DB%8C%D9%86&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              src="https://www.google.com/maps?output=embed&q=https%3A%2F%2Fmaps.app.goo.gl%2FeyqmVhkZWXWiCa399"
               className="w-full h-72 sm:h-80 border-0"
               loading="lazy"
             />
