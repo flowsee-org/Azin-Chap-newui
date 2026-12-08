@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- CMS editor walks the schema dynamically. */
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, ChevronUp, ImagePlus, LoaderCircle, Plus, RefreshCw, Trash2, UploadCloud } from 'lucide-react';
 import { siteData } from '@/data/siteData';
 
@@ -175,7 +175,31 @@ function ImageField({ value, onChange }: { value: string; onChange: (next: strin
   );
 }
 
+function RichTextEditor({ value, onChange }: { value: string; onChange: (next: string) => void }) {
+  const editorRef = useRef<HTMLDivElement>(null);
+  const run = (command: string, argument?: string) => {
+    editorRef.current?.focus();
+    document.execCommand(command, false, argument);
+    onChange(editorRef.current?.innerHTML || '');
+  };
+  return (
+    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <div className="flex flex-wrap gap-1 border-b border-slate-200 bg-slate-50 p-2">
+        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => run('bold')} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-black">B</button>
+        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => run('italic')} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs italic">I</button>
+        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => run('formatBlock', 'h2')} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold">عنوان</button>
+        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => run('insertUnorderedList')} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs">فهرست</button>
+        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { const url = window.prompt('آدرس لینک را وارد کنید'); if (url) run('createLink', url); }} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs">لینک</button>
+        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => run('removeFormat')} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs">پاک‌کردن قالب</button>
+      </div>
+      <div ref={editorRef} contentEditable suppressContentEditableWarning dir="auto" onInput={(e) => onChange(e.currentTarget.innerHTML)} dangerouslySetInnerHTML={{ __html: value || '' }} className="min-h-56 p-4 text-sm leading-8 text-slate-800 outline-none [&_h2]:my-3 [&_h2]:text-xl [&_h2]:font-black [&_ul]:list-disc [&_ul]:ps-6 [&_a]:text-[#AB052D] [&_a]:underline" />
+      <div className="border-t border-slate-100 px-4 py-2 text-[11px] text-slate-400">برای افزودن تصاویر از فیلد گالری و برای ویدئو از فیلد ویدئوها استفاده کنید.</div>
+    </div>
+  );
+}
+
 function ScalarEditor({ value, fieldKey, onChange }: { value: any; fieldKey: string; onChange: (next: any) => void }) {
+  if (fieldKey === 'content') return <RichTextEditor value={String(value ?? '')} onChange={onChange} />;
   if (typeof value === 'boolean') {
     return (
       <label className="inline-flex items-center gap-2 text-sm text-slate-600">
