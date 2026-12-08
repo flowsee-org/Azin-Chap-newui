@@ -44,14 +44,14 @@ export default function CertificationsPage() {
                   <div>
                     <div className="aspect-[4/3] overflow-hidden bg-white border-b border-[var(--border-subtle)] relative flex items-center justify-center p-4">
                       <img
-                        src={cardImages[idx % cardImages.length]}
+                        src={item.image || cardImages[idx % cardImages.length]}
                         alt={item.title}
                         className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                       />
-                      <span className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] shadow-sm">
+                      {item.code && <span className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] shadow-sm">
                         <Award className="w-3.5 h-3.5" />
                         <span>{item.code}</span>
-                      </span>
+                      </span>}
                     </div>
                     <div className="p-6 space-y-2.5 text-center">
                       <div className="flex items-center justify-center gap-2">
@@ -60,17 +60,12 @@ export default function CertificationsPage() {
                           {item.title}
                         </h2>
                       </div>
-                      <p className="text-xs text-[var(--text-muted)] leading-6">{item.issuer}</p>
-                      <p className="text-xs text-[var(--text-primary)] leading-6">{item.scope}</p>
+                      {item.issuer && <p className="text-xs text-[var(--text-muted)] leading-6">{item.issuer}</p>}
+                      {item.scope && <p className="text-xs text-[var(--text-primary)] leading-6">{item.scope}</p>}
                     </div>
                   </div>
 
-                  <div className="px-6 pb-6 flex justify-center">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)]">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>{item.status}</span>
-                    </span>
-                  </div>
+                  {item.status && <div className="px-6 pb-6 flex justify-center"><span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)]"><CheckCircle2 className="w-3.5 h-3.5" /><span>{item.status}</span></span></div>}
                 </div>
               );
             })}
