@@ -209,15 +209,10 @@ export function ContactInquiryForm({
             <label htmlFor="inq-product" className="block text-xs font-semibold text-[var(--text-primary)]">
               {t.productLabel}
             </label>
-            <input
-              id="inq-product"
-              name="product"
-              type="text"
-              value={product}
-              onChange={(e) => setProduct(e.target.value)}
-              placeholder={t.productPlaceholder}
-              className={inputBase}
-            />
+            <select id="inq-product" name="product" value={product} onChange={(e) => setProduct(e.target.value)} className={inputBase}>
+              <option value="">{t.productPlaceholder}</option>
+              {site.products.items.map((item) => <option key={item.slug} value={item.title}>{item.title}</option>)}
+            </select>
           </div>
         )}
       </div>
@@ -228,15 +223,10 @@ export function ContactInquiryForm({
             <label htmlFor="inq-product-ext" className="block text-xs font-semibold text-[var(--text-primary)]">
               {t.productLabel}
             </label>
-            <input
-              id="inq-product-ext"
-              name="product"
-              type="text"
-              value={product}
-              onChange={(e) => setProduct(e.target.value)}
-              placeholder={t.productPlaceholder}
-              className={inputBase}
-            />
+            <select id="inq-product-ext" name="product" value={product} onChange={(e) => setProduct(e.target.value)} className={inputBase}>
+              <option value="">{t.productPlaceholder}</option>
+              {site.products.items.map((item) => <option key={item.slug} value={item.title}>{item.title}</option>)}
+            </select>
           </div>
         </div>
       )}
