@@ -82,6 +82,7 @@ export interface BlogItem {
 }
 
 export interface CertificateItem {
+  image?: string;
   code: string;
   title: string;
   issuer: string;
@@ -956,6 +957,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       note: '* اطلاعات گواهینامه‌ها جهت نمایش ساختار طراحی درج شده و نسخه‌های معتبر در بازدید کارخانه قابل ارائه است.',
       items: [
         {
+          image: '/images/awards/trophy-1.jpg',
           code: 'ISO 9001:2015',
           title: 'سیستم مدیریت کیفیت',
           issuer: 'کنترل فرآیندهای تولید و رضایت مشتری',
@@ -963,6 +965,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           scope: 'شامل پیش‌ازچاپ، چاپ روتوگراور، لمینت و برش رول‌های پلیمری',
         },
         {
+          image: '/images/awards/trophy-2.jpg',
           code: 'ISO 22000:2018',
           title: 'مدیریت ایمنی مواد غذایی',
           issuer: 'استاندارد بهداشتی بسته‌بندی صنایع غذایی',
@@ -970,6 +973,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           scope: 'رعایت زنجیره بهداشتی مواد اولیه، مرکب و چسب‌های تماس غذایی',
         },
         {
+          image: '/images/awards/trophy-3.jpg',
           code: 'HACCP',
           title: 'تحلیل خطر و نقاط کنترل بحرانی',
           issuer: 'پایش بهداشتی خطوط چاپ و لمینت',
@@ -977,6 +981,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           scope: 'پایش مداوم حلال باقیمانده، دما و رطوبت سالن‌های تولید',
         },
         {
+          image: '/images/awards/trophy-4.jpg',
           code: 'GMP',
           title: 'اصول بهینه‌سازی تولید',
           issuer: 'استاندارد محیطی و نظافت سالن‌های تولید',
