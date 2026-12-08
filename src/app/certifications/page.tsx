@@ -25,7 +25,7 @@ export default function CertificationsPage() {
       <section className="section-space bg-[var(--bg-main)]">
         <div className="shell space-y-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-            {cert.items.map((item, idx) => {
+            {cert.items.filter((item) => item.title || item.code || item.issuer || item.scope || item.image || item.status).map((item, idx) => {
               const cardImages = [
                 '/images/awards/trophy-1.jpg',
                 '/images/awards/trophy-2.jpg',
