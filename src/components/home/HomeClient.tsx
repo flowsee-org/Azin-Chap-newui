@@ -600,7 +600,7 @@ export function HomeClient() {
                     <MapPin className="w-5 h-5 text-white" />
                   </div>
                   <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <div className="font-semibold text-white">
+                    <div className="font-semibold text-xs sm:text-sm text-white whitespace-nowrap">
                       {lang === 'fa' ? 'قزوین، کاسپین ۱، میدان دهخدا، خیابان نهم' : 'Caspian 1, 9th St., Qazvin'}
                     </div>
                     <div className="text-base font-mono font-bold text-white" dir="ltr">
@@ -610,8 +610,8 @@ export function HomeClient() {
                 </div>
 
                 <a
-                  href="tel:+989107513004"
-                  className="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 px-5 py-4 flex items-center gap-4 transition-colors"
+                  href="tel:+982832848164"
+                  className="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 px-4 py-3 flex items-center gap-3 transition-colors"
                 >
                   <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
                     <Phone className="w-5 h-5 text-white" />
@@ -630,13 +630,13 @@ export function HomeClient() {
                   <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0"><Phone className="w-4 h-4 text-white" /></div>
                   <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
                     <span className="font-bold text-white">{lang === 'fa' ? 'شماره تماس تیم فروش' : 'Sales Team Mobile'}</span>
-                    <span className="font-mono font-bold text-white text-sm" dir="ltr">09107513004 · 09107512005</span>
+                    <span className="font-mono font-bold text-white text-sm" dir="ltr"><a href="tel:+989107513004">09107513004</a> · <a href="tel:+989107512005">09107512005</a></span>
                   </div>
                 </a>
 
                 <a
                   href={`mailto:${t.contact.emailValue}`}
-                  className="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 px-5 py-4 flex items-center gap-4 transition-colors"
+                  className="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 px-4 py-3 flex items-center gap-3 transition-colors"
                 >
                   <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
                     <Mail className="w-5 h-5 text-white" />
