@@ -266,7 +266,7 @@ export function HomeClient() {
               <button
                 type="button"
                 onClick={() => setProjectFilter('ALL')}
-                className={`px-4 py-2.5 rounded-md md:rounded-full text-xs font-bold transition min-h-[40px] ${
+                className={`px-4 py-2.5 rounded-full text-xs font-bold transition min-h-[40px] ${
                   projectFilter === 'ALL'
                     ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                     : 'bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
