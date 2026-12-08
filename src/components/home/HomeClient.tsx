@@ -595,8 +595,8 @@ export function HomeClient() {
               </div>
 
               <div className="space-y-3.5">
-                <div className="rounded-2xl bg-white/10 border border-white/10 px-5 py-4 flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                <div className="rounded-2xl bg-white/10 border border-white/10 px-4 py-3 flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
                     <MapPin className="w-5 h-5 text-white" />
                   </div>
                   <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -613,7 +613,7 @@ export function HomeClient() {
                   href="tel:+989107513004"
                   className="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 px-5 py-4 flex items-center gap-4 transition-colors"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
                     <Phone className="w-5 h-5 text-white" />
                   </div>
                   <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -638,7 +638,7 @@ export function HomeClient() {
                   href={`mailto:${t.contact.emailValue}`}
                   className="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 px-5 py-4 flex items-center gap-4 transition-colors"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
                     <Mail className="w-5 h-5 text-white" />
                   </div>
                   <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -854,14 +854,10 @@ export function HomeClient() {
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     )}
                   </button>
-                  <a
-                    href="tel:+982832848164"
-                    dir="ltr"
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full text-xs font-bold bg-[var(--bg-ash)] text-[var(--text-primary)] hover:text-[var(--accent)] transition min-h-[44px]"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-[var(--accent)]" />
-                    <span>{lang === 'fa' ? '۰۹۱۰۷۵۱۳۰۰۴' : '09107513004'}</span>
-                  </a>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <a href="tel:+989107513004" dir="ltr" className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full text-xs font-bold bg-[var(--bg-ash)] text-[var(--text-primary)] hover:text-[var(--accent)] transition min-h-[44px]"><Phone className="w-3.5 h-3.5 text-[var(--accent)]" /><span>09107513004</span></a>
+                    <a href="tel:+989107512005" dir="ltr" className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full text-xs font-bold bg-[var(--bg-ash)] text-[var(--text-primary)] hover:text-[var(--accent)] transition min-h-[44px]"><Phone className="w-3.5 h-3.5 text-[var(--accent)]" /><span>09107512005</span></a>
+                  </div>
                 </div>
               </div>
             </div>
