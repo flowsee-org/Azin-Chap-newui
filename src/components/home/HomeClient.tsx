@@ -266,7 +266,7 @@ export function HomeClient() {
               <button
                 type="button"
                 onClick={() => setProjectFilter('ALL')}
-                className={`px-4 py-2.5 rounded-md md:rounded-md md:rounded-full text-xs font-bold transition min-h-[40px] ${
+                className={`px-4 py-2.5 rounded-md md:rounded-full text-xs font-bold transition min-h-[40px] ${
                   projectFilter === 'ALL'
                     ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                     : 'bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -279,7 +279,7 @@ export function HomeClient() {
                   key={cat}
                   type="button"
                   onClick={() => setProjectFilter(cat)}
-                  className={`px-4 py-2.5 rounded-md md:rounded-full text-xs font-bold transition min-h-[40px] ${
+                  className={`px-4 py-2.5 rounded-full text-xs font-bold transition min-h-[40px] ${
                     projectFilter === cat
                       ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                       : 'bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -449,9 +449,7 @@ export function HomeClient() {
               <h2 className="text-xl sm:text-3xl font-black leading-tight">{t.catalog.title}</h2>
             </div>
             <div className="order-2 lg:col-span-5 lg:row-span-2 flex items-center justify-center py-2 lg:py-6">
-              <div className="swatch-stage scale-[0.82] sm:scale-100" role="button" tabIndex={0} aria-label={t.catalog.button}
-                onClick={() => openQuote(lang === 'fa' ? 'کاتالوگ فنی ۲۰۲۶' : '2026 Technical Spec Book')}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openQuote(lang === 'fa' ? 'کاتالوگ فنی ۲۰۲۶' : '2026 Technical Spec Book'); } }}>
+              <div className="swatch-stage scale-[0.82] sm:scale-100">
                 <div className="swatch-card swatch-card-1 bg-[#E5E7EB] p-6 flex flex-col justify-between shadow-md">
                   <span className="text-[11px] font-mono text-neutral-600">MET-PET 12μ</span><span className="text-xs font-mono text-neutral-700">BARRIER FILM</span>
                 </div>
