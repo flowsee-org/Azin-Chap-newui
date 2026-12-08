@@ -4,12 +4,12 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSite } from '@/context/SiteContext';
-import { FOOTER_PRODUCT_LINKS, NAV_ITEMS, SITE_COPY } from '@/data/navigation';
+import { FOOTER_PRODUCT_LINKS, NAV_ITEMS } from '@/data/navigation';
 
 export function Footer() {
-  const { lang } = useSite();
+  const { lang, t } = useSite();
   const pathname = usePathname();
-  const copy = SITE_COPY[lang];
+  const copy = { brandName: t.brandName, footer: t.footer, contact: t.contact };
 
   if (pathname?.startsWith('/admin')) return null;
 
@@ -74,7 +74,7 @@ export function Footer() {
             <p className="text-sm font-mono text-white/90 text-right" dir="rtl">
               {copy.contact.phoneValue}
             </p>
-            <p className="text-sm font-mono text-white/75">{copy.contact.emailValue}</p>
+            <a href={`mailto:${copy.contact.emailValue}`} className="block text-sm font-mono text-white/75 hover:text-white" dir="ltr">{copy.contact.emailValue}</a>
           </div>
         </div>
 
