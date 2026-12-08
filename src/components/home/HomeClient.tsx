@@ -375,16 +375,6 @@ export function HomeClient() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
-                href: '/products/shrink-sleeve-pvc-360/',
-                tag: lang === 'fa' ? 'محصول ویژه • لیبل' : 'FEATURED • LABEL',
-                title: lang === 'fa' ? 'تولید فیلم و لیبل PVC شرینک' : 'PVC Shrink Film & Sleeve',
-                desc:
-                  lang === 'fa'
-                    ? 'تنها تولیدکننده فیلم PVC عرض ۱۰۵۰ میلی‌متر در ایران — ۳۰ تا ۵۰ میکرون و شرینک ۵۸٪.'
-                    : 'Iran’s sole 1050mm PVC shrink film producer — 30–50μ & 58% shrink rate.',
-                featured: true,
-              },
-              {
                 href: '/products/ffs-snack-metallized-roll/',
                 tag: lang === 'fa' ? 'لیبل • OPP / BOPP' : 'LABEL • OPP / BOPP',
                 title: lang === 'fa' ? 'چاپ لیبل رول OPP و BOPP' : 'OPP & BOPP Roll Printing',
