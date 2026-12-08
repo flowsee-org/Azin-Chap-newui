@@ -32,7 +32,7 @@ function ContactContent() {
         <div className="shell">
           <div className="grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-4">
-              <div className="reveal-card rounded-3xl bg-[var(--bg-ash)] border border-[var(--border-subtle)] p-6 flex items-start gap-4">
+              <div className="reveal-card rounded-3xl bg-[var(--bg-ash)] border border-[var(--border-subtle)] p-4 sm:p-6 flex items-start gap-3 sm:gap-4">
                 <MapPin className="w-5 h-5 text-[var(--accent)] shrink-0 mt-1" />
                 <div>
                   <div className="text-xs text-[var(--text-muted)] mb-1">
