@@ -7,6 +7,14 @@ import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
 
+function sanitizeRichHtml(value: string): string {
+  return value
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+    .replace(/<(iframe|object|embed|form)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/\s(on\w+|srcdoc)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/(href|src)\s*=\s*("|')\s*javascript:[\s\S]*?\2/gi, '$1="#"');
+}
+
 export function PortfolioDetailClient({ slug }: { slug: string }) {
   const { lang, dir, t, openQuote } = useSite();
   const isRtl = dir === 'rtl';
@@ -88,7 +96,7 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
                     {lang === 'fa' ? 'شرح پروژه' : 'Project Overview'}
                   </h2>
                   <p className="text-sm sm:text-base text-[var(--text-muted)] leading-9 text-justify">{project.summary}</p>
-                  {project.content && <div className="whitespace-pre-line text-sm sm:text-base text-[var(--text-muted)] leading-9 text-justify">{project.content}</div>}
+                  {project.content && <div className="rich-content text-sm sm:text-base text-[var(--text-muted)] leading-9" dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(project.content) }} />}
                 </div>
 
                 <div className="space-y-3 pt-4 border-t border-[var(--border-subtle)]">
