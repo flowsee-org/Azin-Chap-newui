@@ -299,7 +299,7 @@ export function HomeClient() {
               {filteredProjects.map((project) => (
                 <Link
                   key={project.id}
-                  href={`/portfolio/#${project.id}`}
+                  href={`/portfolio/${project.slug}/`}
                   className="reveal-card group flex flex-col justify-between w-[82%] sm:w-[48%] lg:w-[calc((100%-4.5rem)/4)] shrink-0 snap-start rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
                 >
                   <div>
@@ -334,7 +334,7 @@ export function HomeClient() {
               type="button"
               aria-label={lang === 'fa' ? 'اسکرول به چپ' : 'Scroll Left'}
               onClick={() => projectsRowRef.current?.scrollBy({ left: -360, behavior: 'smooth' })}
-              className="absolute left-0 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-lg transition hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white md:left-auto md:right-0 md:top-auto md:bottom-0 md:translate-y-0"
+              className="absolute left-0 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-lg transition hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white md:left-0 md:right-auto md:top-1/2 md:bottom-auto md:-translate-y-1/2"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -478,10 +478,9 @@ export function HomeClient() {
             <div className="order-3 lg:col-span-7 w-full space-y-4 text-right">
               <p className="text-[var(--text-muted)] leading-8 max-w-xl">{t.catalog.subtitle}</p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <button type="button" onClick={() => openQuote(lang === 'fa' ? 'کاتالوگ فنی ۲۰۲۶' : '2026 Technical Spec Book')}
-                  className="w-full lg:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition shadow-md min-h-[44px]">
-                  <Download className="w-4 h-4" /><span>{t.catalog.button}</span>
-                </button>
+                <a href="/azinchapui/docs/azin-chap-catalog-2026.pdf" download className="w-full lg:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition shadow-md min-h-[44px]">
+                  <Download className="w-4 h-4" /><span>{t.catalog.downloadPdfLabel || t.catalog.button}</span>
+                </a>
               </div>
             </div>
           </div>
@@ -497,7 +496,7 @@ export function HomeClient() {
               <p className="text-[var(--text-muted)] leading-8">{t.timeline.subtitle}</p>
             </div>
             <div className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent-border)] text-xs font-extrabold text-[var(--accent)] shrink-0">
-              <span>{lang === 'fa' ? 'جمع کل زمان‌بندی اجرا: ۲۵ تا ۳۵ روز کاری' : 'Total Lead Time: 25–35 Business Days'}</span>
+              <span>{lang === 'fa' ? 'جمع کل زمان‌بندی اجرا: ۲۵ تا ۴۵ روز کاری' : 'Total Lead Time: 25–45 Business Days'}</span>
             </div>
           </div>
 
@@ -623,7 +622,7 @@ export function HomeClient() {
                 </div>
 
                 <a
-                  href="tel:+982832848164"
+                  href="tel:+989107513004"
                   className="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 px-5 py-4 flex items-center gap-4 transition-colors"
                 >
                   <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
@@ -631,11 +630,19 @@ export function HomeClient() {
                   </div>
                   <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
                     <div className="font-bold text-white">
-                      {lang === 'fa' ? 'شماره تماس' : 'Phone Number'}
+                      {lang === 'fa' ? 'شماره تماس شرکت' : 'Company Phone'}
                     </div>
                     <div className="font-mono font-bold text-white text-base" dir="ltr">
                       {lang === 'fa' ? '۰۲۸ - ۳۲ ۸۴ ۸۱۶۴' : '028 - 32 84 8164'}
                     </div>
+                  </div>
+                </a>
+
+                <a href="tel:+989107513004" className="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 px-4 py-3 flex items-center gap-3 transition-colors">
+                  <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0"><Phone className="w-4 h-4 text-white" /></div>
+                  <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <span className="font-bold text-white">{lang === 'fa' ? 'شماره تماس تیم فروش' : 'Sales Team Mobile'}</span>
+                    <span className="font-mono font-bold text-white text-sm" dir="ltr">09107513004 · 09107512005</span>
                   </div>
                 </a>
 
@@ -659,7 +666,7 @@ export function HomeClient() {
             </div>
 
             <a
-              href="https://maps.google.com/maps?q=36.1786,50.3247"
+              href="https://maps.app.goo.gl/eyqmVhkZWXWiCa399"
               target="_blank"
               rel="noopener noreferrer"
               className="lg:col-span-5 min-h-[260px] rounded-2xl overflow-hidden border border-white/15 bg-[#f4f5f7] relative flex flex-col items-center justify-center p-6 text-center group hover:border-white/40 transition-colors"
@@ -734,7 +741,7 @@ export function HomeClient() {
             {homeBlogs.map((post) => (
               <article
                 key={post.id}
-                onClick={() => setSelectedBlog(post)}
+                onClick={() => { window.location.href = `/articles/${(post as any).slug || post.id}/`; }}
                 className="group flex flex-col shrink-0 w-[84%] md:w-auto snap-start cursor-pointer rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)] hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(171,5,45,0.1)] hover:border-[var(--accent)]/40 transition-all duration-300"
               >
                 <div className="h-56 overflow-hidden">
@@ -798,12 +805,7 @@ export function HomeClient() {
 
           <div className="flex lg:grid lg:grid-cols-4 gap-4 lg:gap-6 overflow-x-auto lg:overflow-visible no-scrollbar pb-3 lg:pb-0 snap-x items-stretch">
             {t.certificates.items.map((cert, idx) => {
-              const cardImages = [
-                '/images/awards/trophy-1.jpg',
-                '/images/awards/trophy-2.jpg',
-                '/images/awards/trophy-3.jpg',
-                '/images/awards/trophy-4.jpg',
-              ];
+              const cardImage = cert.image || `/images/awards/trophy-${(idx % 8) + 1}.jpg`;
               return (
                 <div
                   key={idx}
@@ -811,16 +813,13 @@ export function HomeClient() {
                 >
                   <div className="aspect-[4/3] overflow-hidden relative bg-white border-b border-[var(--border-subtle)] flex items-center justify-center p-4">
                     <img
-                      src={withBasePath(cardImages[idx % cardImages.length])}
+                      src={withBasePath(cardImage)}
                       alt={cert.title}
                       className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                       decoding="async"
                     />
-                    <span className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] shadow-sm">
-                      <Award className="w-3.5 h-3.5" />
-                      <span>{cert.code}</span>
-                    </span>
+                    {cert.code && <span className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] shadow-sm"><Award className="w-3.5 h-3.5" /><span>{cert.code}</span></span>}
                   </div>
                   <div className="p-6 space-y-2 text-center flex-1 flex flex-col justify-center">
                     <h3 className="font-extrabold text-base text-[var(--text-primary)] leading-snug">
@@ -860,7 +859,7 @@ export function HomeClient() {
                     onClick={() => openQuote()}
                     className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition shadow-sm min-h-[44px]"
                   >
-                    <span>{t.faq.supportCta}</span>
+                    <span>{lang === 'fa' ? 'استعلام قیمت' : 'Request a Quote'}</span>
                     {isRtl ? (
                       <ArrowUpLeft className="w-3.5 h-3.5" />
                     ) : (
@@ -873,7 +872,7 @@ export function HomeClient() {
                     className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full text-xs font-bold bg-[var(--bg-ash)] text-[var(--text-primary)] hover:text-[var(--accent)] transition min-h-[44px]"
                   >
                     <Phone className="w-3.5 h-3.5 text-[var(--accent)]" />
-                    <span>{lang === 'fa' ? '۰۲۸-۳۲۸۴۸۱۶۴' : '028-32848164'}</span>
+                    <span>{lang === 'fa' ? '۰۹۱۰۷۵۱۳۰۰۴' : '09107513004'}</span>
                   </a>
                 </div>
               </div>
