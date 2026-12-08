@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { Globe, Menu, X } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { NAV_ITEMS } from '@/data/navigation';
+import { withBasePath } from '@/lib/assets';
 
 function normalizePath(path: string | null): string {
   if (!path || path === '/') return '/';
@@ -36,7 +37,7 @@ export function Header() {
       <div className="shell h-20 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-3 shrink-0 group">
           <img
-            src="/azinchapui/images/arm-azin-chap.png"
+            src={withBasePath(t.brandLogo)}
             alt={copy.brandName}
             width={44}
             height={44}
