@@ -163,7 +163,7 @@ export function ContactInquiryForm({
             dir="ltr"
             value={phone}
             onChange={(e) => {
-              setPhone(e.target.value);
+              setPhone(normalizeDigits(e.target.value).replace(/[^0-9+]/g, ''));
               if (errors.phone) setErrors((p) => ({ ...p, phone: undefined }));
             }}
             placeholder={t.phonePlaceholder}
