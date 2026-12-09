@@ -148,9 +148,14 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const openQuote = useCallback((productName?: string) => {
+    const configuredLink = (siteContent[lang] as Record<string, unknown> | undefined)?.quoteCtaLink;
+    if (typeof configuredLink === 'string' && configuredLink.trim() && configuredLink !== 'modal') {
+      window.location.assign(configuredLink.trim());
+      return;
+    }
     setPreselectedProduct(productName ?? '');
     setQuoteOpen(true);
-  }, []);
+  }, [siteContent, lang]);
 
   const closeQuote = useCallback(() => {
     setQuoteOpen(false);
