@@ -46,10 +46,10 @@ export default function AboutPage() {
         <div className="shell space-y-12">
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5 reveal-card">
-              <h2 className="text-2xl sm:text-4xl font-black tracking-tight leading-snug">
+              <h2 className="text-2xl sm:text-4xl font-black tracking-tight leading-[2.4]">
                 {a.storyTitle}
               </h2>
-              <div className="space-y-10 text-[var(--text-muted)] leading-[3] text-justify text-sm sm:text-base">
+              <div className="space-y-20 text-[var(--text-muted)] leading-[6] text-justify text-sm sm:text-base">
                 {a.storyParagraphs.map((p, idx) => (
                   <p key={idx}>{p}</p>
                 ))}
