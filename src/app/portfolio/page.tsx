@@ -142,4 +142,6 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-    </>\n  );\n}\n
+    </>
+  );
+}
