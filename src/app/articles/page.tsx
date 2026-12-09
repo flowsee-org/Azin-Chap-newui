@@ -83,6 +83,7 @@ export default function ArticlesPage() {
     return (
       <>
         <PageHero
+        image={t.blog.heroImage}
           eyebrow={t.blog.eyebrow}
           title={lang === 'fa' ? 'مقالات تخصصی و اخبار صنعت بسته‌بندی' : 'Technical Articles & Packaging News'}
           subtitle={t.blog.subtitle}
