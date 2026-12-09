@@ -69,6 +69,7 @@ export default function ProductsCatalogPage() {
     return (
       <>
         <PageHero
+        image={t.products.heroImage}
           eyebrow={t.products.eyebrow}
           title={t.products.title}
           subtitle={t.products.subtitle}
