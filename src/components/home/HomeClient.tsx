@@ -519,7 +519,7 @@ export function HomeClient() {
               </div>
             </div>
             <div className="order-3 lg:col-span-7 w-full space-y-4 text-right">
-              <p className="text-[var(--text-muted)] leading-8 max-w-xl">{t.catalog.subtitle}</p>
+              <p className={`text-[var(--text-muted)] leading-8 max-w-xl ${lang === 'en' ? 'text-left' : 'text-right'}`}>{t.catalog.subtitle}</p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a href="/azinchapui/docs/azin-chap-catalog-2026.pdf" download className="w-full lg:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition shadow-md min-h-[44px]">
                   <Download className="w-4 h-4" /><span>{t.catalog.downloadPdfLabel || t.catalog.button}</span>
