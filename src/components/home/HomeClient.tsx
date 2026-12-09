@@ -6,6 +6,7 @@ import { withBasePath } from '@/lib/assets';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
+  ArrowRight,
   ArrowUpLeft,
   ArrowUpRight,
   Award,
@@ -40,6 +41,7 @@ export function HomeClient() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedBlog, setSelectedBlog] = useState<BlogItem | null>(null);
   const projectsRowRef = useRef<HTMLDivElement>(null);
+  const [projectScrollEdges, setProjectScrollEdges] = useState({ canScrollLeft: false, canScrollRight: false });
 
   // Reset project filter when language changes so filter labels match
   useEffect(() => {
@@ -67,6 +69,36 @@ export function HomeClient() {
 
   const activeService = t.services.items[activeServiceIdx] ?? t.services.items[0];
   const homeBlogs = t.blog.items.slice(0, 3);
+
+  useEffect(() => {
+    const row = projectsRowRef.current;
+    if (!row) return;
+
+    const updateEdges = () => {
+      const maxScroll = Math.max(0, row.scrollWidth - row.clientWidth);
+      if (dir === 'rtl') {
+        const offset = Math.min(maxScroll, Math.max(0, -row.scrollLeft));
+        setProjectScrollEdges({
+          canScrollLeft: offset < maxScroll - 2,
+          canScrollRight: offset > 2,
+        });
+      } else {
+        const offset = Math.min(maxScroll, Math.max(0, row.scrollLeft));
+        setProjectScrollEdges({
+          canScrollLeft: offset > 2,
+          canScrollRight: offset < maxScroll - 2,
+        });
+      }
+    };
+
+    updateEdges();
+    row.addEventListener('scroll', updateEdges, { passive: true });
+    window.addEventListener('resize', updateEdges);
+    return () => {
+      row.removeEventListener('scroll', updateEdges);
+      window.removeEventListener('resize', updateEdges);
+    };
+  }, [dir, filteredProjects.length, projectFilter, lang]);
 
   return (
     <>
@@ -330,14 +362,26 @@ export function HomeClient() {
                 </Link>
               ))}
             </div>
-            <button
-              type="button"
-              aria-label={lang === 'fa' ? 'اسکرول به چپ' : 'Scroll Left'}
-              onClick={() => projectsRowRef.current?.scrollBy({ left: -360, behavior: 'smooth' })}
-              className="absolute left-0 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-lg transition hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white md:left-0 md:right-auto md:top-1/2 md:bottom-auto md:-translate-y-1/2"
-            >
-              <ArrowLeft className="w-4 h-4" />
-            </button>
+            {projectScrollEdges.canScrollLeft && (
+              <button
+                type="button"
+                aria-label={lang === 'fa' ? 'اسکرول به چپ' : 'Scroll Left'}
+                onClick={() => projectsRowRef.current?.scrollBy({ left: -360, behavior: 'smooth' })}
+                className="absolute left-0 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-lg transition hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+            )}
+            {projectScrollEdges.canScrollRight && (
+              <button
+                type="button"
+                aria-label={lang === 'fa' ? 'اسکرول به راست' : 'Scroll Right'}
+                onClick={() => projectsRowRef.current?.scrollBy({ left: 360, behavior: 'smooth' })}
+                className="absolute right-0 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-lg transition hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+              >
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            )}
           </div>
           <Link
             href="/portfolio/"

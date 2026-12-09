@@ -126,19 +126,6 @@ export default function PortfolioPage() {
 
           <PartnerLogosMarquee lang={lang} fadeFrom="var(--bg-ash)" />
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-            {t.brands.list.map((brand) => (
-              <div
-                key={brand.name}
-                className="reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 space-y-2"
-              >
-                <div className="font-mono font-black text-base tracking-tight text-[var(--text-primary)]">
-                  {brand.name}
-                </div>
-                <div className="text-xs text-[var(--text-muted)]">{brand.sector}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

@@ -1252,6 +1252,12 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           standard: 'CIELAB ΔE < 1.5',
           description: 'کنترل دقیق شید رنگ پنتون و CMYK در ابتدای چاپ، میانه تولید و سفارش‌های تکراری.',
         },
+        {
+          code: 'PVC-05',
+          title: 'تولید فیلم PVC شرینک',
+          standard: 'عرض ۱۰۵۰ میلی‌متر',
+          description: 'تولید فیلم خام PVC شرینک تک‌لایه و دولایه با قابلیت شرینک‌پذیری تا ۵۸٪ برای تولید لیبل و کپ‌سیل.',
+        },
       ],
     },
     modal: {
@@ -2154,6 +2160,12 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           title: 'Digital Spectrophotometer Color Match',
           standard: 'CIELAB ΔE < 1.5',
           description: 'Verifying Pantone and CMYK targets from press startup through repeat runs.',
+        },
+        {
+          code: 'PVC-05',
+          title: 'PVC Shrink Film Production',
+          standard: '1050 mm web width',
+          description: 'In-house single- and double-layer raw PVC shrink film production, with shrinkability up to 58% for sleeve labels and cap seals.',
         },
       ],
     },

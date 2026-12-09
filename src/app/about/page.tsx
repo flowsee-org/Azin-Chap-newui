@@ -49,7 +49,7 @@ export default function AboutPage() {
               <h2 className="text-2xl sm:text-4xl font-black tracking-tight leading-snug">
                 {a.storyTitle}
               </h2>
-              <div className="space-y-4 text-[var(--text-muted)] leading-9 text-justify text-sm sm:text-base">
+              <div className="space-y-6 text-[var(--text-muted)] leading-[2.2] text-justify text-sm sm:text-base">
                 {a.storyParagraphs.map((p, idx) => (
                   <p key={idx}>{p}</p>
                 ))}
