@@ -12,6 +12,7 @@ export default function CertificationsPage() {
   return (
     <>
       <PageHero
+        image={cert.heroImage}
         eyebrow={cert.eyebrow}
         title={lang === 'fa' ? 'افتخارات، استانداردها و گواهینامه‌ها' : 'Honors, Standards & Certifications'}
         subtitle={cert.subtitle}
