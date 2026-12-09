@@ -25,6 +25,7 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
   return (
     <>
       <PageHero
+        image={t.projects.heroImage}
         eyebrow={`${t.projects.eyebrow} // ${project.category}`}
         title={project.title}
         subtitle={project.summary}
