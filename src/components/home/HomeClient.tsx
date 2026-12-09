@@ -67,18 +67,7 @@ export function HomeClient() {
       ? t.projects.items
       : t.projects.items.filter((item) => item.category === projectFilter);
 
-  const pvcCapability = t.capabilities.qcTests.find((item) => item.code === 'PVC-05');
-  const homeServices = [
-    ...t.services.items,
-    {
-      id: 'pvc-shrink-film',
-      code: 'PVC // 05',
-      title: lang === 'fa' ? 'تولید فیلم PVC شرینک' : 'PVC Shrink Film Production',
-      subtitle: lang === 'fa' ? 'تولید فیلم خام PVC شرینک با عرض ۱۰۵۰ میلی‌متر' : 'In-house 1050 mm raw PVC shrink film production',
-      description: pvcCapability?.description || (lang === 'fa' ? 'تولید فیلم خام PVC شرینک تک‌لایه و دولایه برای لیبل و کپ‌سیل.' : 'Single- and double-layer raw PVC shrink film for sleeve labels and cap seals.'),
-      specs: [{ label: lang === 'fa' ? 'عرض فیلم' : 'Web width', value: '1050 mm' }, { label: lang === 'fa' ? 'کاربرد' : 'Applications', value: lang === 'fa' ? 'لیبل و کپ‌سیل' : 'Sleeve labels & cap seals' }],
-    },
-  ];
+  const homeServices = t.services.items;
   const activeService = homeServices[activeServiceIdx] ?? homeServices[0];
   const homeBlogs = t.blog.items.slice(0, 3);
 
@@ -201,7 +190,7 @@ export function HomeClient() {
                   <button
                     key={service.id}
                     type="button"
-                    onClick={() => service.id === 'pvc-shrink-film' ? (window.location.href = '/capabilities/') : setActiveServiceIdx(idx)}
+                    onClick={() => setActiveServiceIdx(idx)}
                     className={`w-full text-start p-6 rounded-3xl transition-all duration-300 ${
                       selected
                         ? 'bg-[var(--accent)] text-[var(--accent-ink)] shadow-md scale-[1.01]'
@@ -276,7 +265,7 @@ export function HomeClient() {
 
             <div className="grid grid-cols-1 gap-3">
               {homeServices.map((service, idx) => (
-                <button key={service.id} type="button" onClick={() => { if (service.id === 'pvc-shrink-film') { window.location.href = '/capabilities/'; return; } setActiveServiceIdx(idx); setIsMobileServiceModalOpen(true); }} className="w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-5 text-right transition-colors hover:border-[var(--accent)]/50">
+                <button key={service.id} type="button" onClick={() => { setActiveServiceIdx(idx); setIsMobileServiceModalOpen(true); }} className="w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-5 text-right transition-colors hover:border-[var(--accent)]/50">
                   <div className="mb-2 text-[11px] font-mono text-[var(--text-muted)]">{service.code}</div>
                   <div className="text-base font-extrabold">{service.title}</div>
                   <div className="mt-1 text-sm leading-7 text-[var(--text-muted)]">{service.subtitle}</div>
@@ -458,6 +447,16 @@ export function HomeClient() {
                   lang === 'fa'
                     ? 'خط کامل سیلندرسازی اروپایی با حداقل ۲۰٪ کاهش قیمت تمام‌شده سیلندر برای مشتریان.'
                     : 'In-house European cylinder engraving line cutting cylinder cost by 20%.',
+                featured: false,
+              },
+              {
+                href: '/capabilities/',
+                tag: lang === 'fa' ? 'فیلم PVC • شرینک' : 'PVC FILM • SHRINK',
+                title: lang === 'fa' ? 'تولید فیلم PVC شرینک' : 'PVC Shrink Film Production',
+                desc:
+                  lang === 'fa'
+                    ? 'تولید فیلم خام PVC شرینک با عرض ۱۰۵۰ میلی‌متر برای تولید لیبل و کپ‌سیل.'
+                    : 'In-house 1050 mm raw PVC shrink film production for sleeve labels and cap seals.',
                 featured: false,
               },
             ].map((card, i) => (
