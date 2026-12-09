@@ -25,6 +25,7 @@ export default function PortfolioPage() {
   return (
     <>
       <PageHero
+        image={t.projects.heroImage}
         eyebrow={t.projects.eyebrow}
         title={lang === 'fa' ? 'نمونه‌کارها و مشتریان صنعتی' : 'Portfolio & Industrial Clients'}
         subtitle={t.projects.subtitle}
