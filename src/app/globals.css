@@ -173,6 +173,46 @@ a,
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.09);
 }
 
+/* Shared card hover treatment across every page (not limited to reveal cards). */
+:where(
+  a[class*="rounded-2xl"][class*="border"],
+  a[class*="rounded-3xl"][class*="border"],
+  button[class*="rounded-2xl"][class*="border"],
+  button[class*="rounded-3xl"][class*="border"],
+  div[class*="rounded-2xl"][class*="border"][class*="bg-"],
+  div[class*="rounded-3xl"][class*="border"][class*="bg-"]
+) {
+  transition-property: transform, box-shadow, border-color, background-color;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:where(
+  a[class*="rounded-2xl"][class*="border"],
+  a[class*="rounded-3xl"][class*="border"],
+  button[class*="rounded-2xl"][class*="border"],
+  button[class*="rounded-3xl"][class*="border"],
+  div[class*="rounded-2xl"][class*="border"][class*="bg-"],
+  div[class*="rounded-3xl"][class*="border"][class*="bg-"]
+):hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.10);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border-subtle));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(
+    a[class*="rounded-2xl"][class*="border"],
+    a[class*="rounded-3xl"][class*="border"],
+    button[class*="rounded-2xl"][class*="border"],
+    button[class*="rounded-3xl"][class*="border"],
+    div[class*="rounded-2xl"][class*="border"][class*="bg-"],
+    div[class*="rounded-3xl"][class*="border"][class*="bg-"]
+  ) {
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-card {
     opacity: 1;
