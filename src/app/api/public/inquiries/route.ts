@@ -84,11 +84,11 @@ export async function POST(request: NextRequest) {
     if (fullName.length < 2) {
       return NextResponse.json({ error: 'نام و نام خانوادگی را وارد کنید.' }, { status: 400 });
     }
-    const digits = (rawPhone.match(/\\d/g) ?? []).length;
+    const digits = (rawPhone.match(/\d/g) ?? []).length;
     if (digits < 7) {
       return NextResponse.json({ error: 'شماره تماس معتبر وارد کنید.' }, { status: 400 });
     }
-    if (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: 'فرمت پست الکترونیک صحیح نیست.' }, { status: 400 });
     }
 
