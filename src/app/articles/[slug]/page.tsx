@@ -21,6 +21,7 @@ export default function ArticleDetailPage() {
   return (
     <>
       <PageHero
+        image={t.blog.heroImage}
         eyebrow={article.category || t.blog.eyebrow}
         title={article.title}
         subtitle={article.excerpt}
