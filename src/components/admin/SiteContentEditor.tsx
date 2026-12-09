@@ -267,7 +267,7 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed }: { value:
       <div className="space-y-3">
         {value.map((item, index) => {
           const itemPath = [...path, index].join('.');
-          const isOpen = collapsed[itemPath] === false;
+          const isOpen = collapsed[itemPath] === false || (path.includes('certificates') && collapsed[itemPath] === undefined);
           const summaryTitle =
             !primitive && item && typeof item === 'object'
               ? item.title || item.name || item.q || item.question || item.label || `مورد #${index + 1}`
