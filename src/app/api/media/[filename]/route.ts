@@ -5,7 +5,7 @@ import { prisma } from '@/lib/prisma';
 
 export const runtime = 'nodejs';
 
-const allowed = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'video/mp4', 'video/webm']);
+const allowed = new Set(['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/avif', 'video/mp4', 'video/webm']);
 
 export async function GET(_request: NextRequest, context: { params: Promise<{ filename: string }> }) {
   const { filename } = await context.params;
