@@ -19,6 +19,7 @@ function ContactContent() {
   return (
     <>
       <PageHero
+        image={t.contact.heroImage}
         eyebrow={t.contact.eyebrow}
         title={t.contact.title}
         subtitle={t.contact.subtitle}
