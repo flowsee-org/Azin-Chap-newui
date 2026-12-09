@@ -105,6 +105,7 @@ function QuoteModalDialog({
   const [product, setProduct] = useState(() => preselectedProduct || '');
   const [productCategories, setProductCategories] = useState<string[]>([]);
   const [attachments, setAttachments] = useState<File[]>([]);
+  const [description, setDescription] = useState('');
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -184,6 +185,7 @@ function QuoteModalDialog({
         phone,
         email,
         product,
+        message: description.trim(),
         source: 'QUOTE_MODAL',
         locale: lang,
       }));
@@ -383,12 +385,20 @@ function QuoteModalDialog({
             </div>
 
             <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-4 space-y-2.5">
-              <h4 className="text-sm font-extrabold">{lang === 'fa' ? 'برای دریافت قیمت دقیق‌تر' : 'For a more accurate quotation'}</h4>
-              <p className="text-xs leading-6 text-[var(--text-muted)]">
-                {lang === 'fa'
-                  ? 'نوع محصول، جنس و ساختار لایه‌ها، ابعاد، ضخامت و تیراژ موردنیاز را مشخص کنید. در صورت داشتن طرح چاپ، نمونه محصول یا مشخصات فنی، فایل آن را هم ضمیمه کنید تا کارشناسان بتوانند درخواست شما را دقیق‌تر بررسی کنند.'
-                  : 'Include the product type, material and layer structure, dimensions, thickness and required quantity. Attach artwork, product samples or technical specifications when available so our team can assess your request accurately.'}
-              </p>
+              <label htmlFor="quote-description" className="block text-sm font-extrabold">
+                {lang === 'fa' ? 'توضیحات درخواست شما' : 'Your request details'}
+              </label>
+              <textarea
+                id="quote-description"
+                name="message"
+                rows={5}
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder={lang === 'fa'
+                  ? 'جزئیات موردنیازتان را اینجا بنویسید؛ مثلاً نوع محصول، جنس، ابعاد، ضخامت، تیراژ یا هر توضیح دیگری...'
+                  : 'Describe what you need, such as product type, material, dimensions, thickness, quantity or any other details...'}
+                className={`${inputBase} min-h-32 resize-y leading-7 ${lang === 'fa' ? 'text-right' : 'text-left'}`}
+              />
               <label htmlFor="quote-attachments" className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs font-bold hover:border-[var(--accent)]">
                 {lang === 'fa' ? 'افزودن فایل یا تصویر' : 'Attach files or images'}
                 <input
