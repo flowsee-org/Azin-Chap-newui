@@ -7,7 +7,7 @@ import { prisma } from '@/lib/prisma';
 
 export const runtime = 'nodejs';
 
-const MAX_BYTES = 50 * 1024 * 1024;
+const MAX_BYTES = 100 * 1024 * 1024;
 const MIME_EXTENSIONS: Record<string, string> = {
   'image/jpeg': 'jpg',
   'image/png': 'png',
@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
     const form = await request.formData();
     const file = form.get('file');
     if (!(file instanceof File)) return NextResponse.json({ error: 'فایلی انتخاب نشده است.' }, { status: 400 });
-    if (file.size <= 0 || file.size > MAX_BYTES) return NextResponse.json({ error: 'حداکثر حجم فایل ۵۰ مگابایت است.' }, { status: 413 });
+    if (file.size <= 0 || file.size > MAX_BYTES) return NextResponse.json({ error: 'حداکثر حجم فایل ۱۰۰ مگابایت است.' }, { status: 413 });
 
     const extension = MIME_EXTENSIONS[file.type];
     if (!extension) return NextResponse.json({ error: 'فرمت مجاز: JPG، PNG، WebP، AVIF، MP4 یا WebM.' }, { status: 415 });
