@@ -841,7 +841,7 @@ export function HomeClient() {
               href="/certifications/"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline shrink-0"
             >
-              <span>{lang === 'fa' ? 'مشاهده افتخارات و ممیزی‌ها' : 'Honors & Audit Scope'}</span>
+              <span>{lang === 'fa' ? 'مشاهده افتخارات و ممیزی‌ها' : 'Honors & Certifications'}</span>
               {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
             </Link>
           </div>
