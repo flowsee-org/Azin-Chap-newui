@@ -260,9 +260,9 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed }: { value:
         onChange(path, [...value, '']);
       } else {
         const isCertificateItems = path.includes('certificates') && path[path.length - 1] === 'items';
-        const template = value.length ? clone(value[value.length - 1]) : isCertificateItems
-          ? { image: '', code: '', title: '', issuer: '', status: '', scope: '' }
-          : {};
+        const template = isCertificateItems
+          ? { image: '', code: '', title: '', issuer: '', status: '', scope: '', ...(value.length ? clone(value[value.length - 1]) : {}) }
+          : value.length ? clone(value[value.length - 1]) : {};
         onChange(path, [...value, template]);
       }
     };
