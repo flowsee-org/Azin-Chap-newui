@@ -489,7 +489,7 @@ export function HomeClient() {
       <section id="catalog-cta" className="py-12 bg-[var(--bg-main)]">
         <div className="shell">
           <div className="catalog-banner reveal-card rounded-3xl bg-[var(--bg-ash)] p-6 sm:p-12 lg:p-16 flex flex-col lg:grid lg:grid-cols-12 gap-6 lg:gap-10 items-center overflow-hidden">
-            <div className="order-1 lg:col-span-7 w-full text-right">
+            <div className={`order-1 lg:col-span-7 w-full ${lang === 'en' ? 'text-left' : 'text-right'}`}>
               <h2 className="text-xl sm:text-3xl font-black leading-tight">{t.catalog.title}</h2>
             </div>
             <div className="order-2 lg:col-span-5 lg:row-span-2 flex items-center justify-center py-2 lg:py-6">
