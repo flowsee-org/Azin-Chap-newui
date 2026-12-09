@@ -3,7 +3,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Check, Inbox, LoaderCircle, Mail, Phone, RefreshCw, Search, Trash2, X,
+  Check, FileText, Inbox, LoaderCircle, Mail, Phone, RefreshCw, Search, Trash2, X,
 } from 'lucide-react';
 
 type Inquiry = {
@@ -19,7 +19,7 @@ type Inquiry = {
   internalNotes?: string | null;
   locale?: string;
   submittedAt: string;
-  attachments?: Array<{ id: string; media?: { publicUrl?: string | null; originalName?: string | null } }>;
+  attachments?: Array<{ id: string; media?: { publicUrl?: string | null; originalName?: string | null; mimeType?: string | null; fileSize?: string | number | null } }>;
 };
 
 const STATUSES = ['NEW', 'REVIEWED', 'CONTACTED', 'CLOSED', 'SPAM'] as const;
@@ -256,7 +256,17 @@ export function InquiriesInbox() {
                   <div className="mb-2 text-[11px] font-bold text-slate-400">فایل‌های ضمیمه</div>
                   <div className="flex flex-wrap gap-2">
                     {selected.attachments.map((attachment) => attachment.media?.publicUrl ? (
-                      <a key={attachment.id} href={attachment.media.publicUrl} target="_blank" rel="noreferrer" className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-[#AB052D]">{attachment.media.originalName || 'دانلود فایل'}</a>
+                      <a key={attachment.id} href={attachment.media.publicUrl} target="_blank" rel="noreferrer" className="flex max-w-full items-center gap-3 rounded-xl border border-slate-200 p-2.5 text-xs font-bold text-[#AB052D] hover:border-[#AB052D]/40">
+                        {attachment.media.mimeType?.startsWith('image/') ? (
+                          <img src={attachment.media.publicUrl} alt={attachment.media.originalName || 'فایل ضمیمه'} className="h-14 w-16 rounded-lg bg-slate-50 object-contain" />
+                        ) : (
+                          <span className="grid h-14 w-16 shrink-0 place-items-center rounded-lg bg-slate-50 text-slate-500"><FileText size={20} /></span>
+                        )}
+                        <span className="min-w-0">
+                          <span className="block truncate">{attachment.media.originalName || 'مشاهده فایل'}</span>
+                          <span className="mt-1 block text-[10px] font-normal text-slate-400">{attachment.media.mimeType || 'فایل ضمیمه'}</span>
+                        </span>
+                      </a>
                     ) : null)}
                   </div>
                 </div>
