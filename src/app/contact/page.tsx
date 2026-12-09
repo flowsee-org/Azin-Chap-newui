@@ -130,7 +130,7 @@ function ContactContent() {
             </div>
             <iframe
               title={lang === 'fa' ? 'نقشه کارخانه آذین چاپ البرز' : 'Azin Chap Alborz Factory Map'}
-              src="https://www.google.com/maps?output=embed&q=https%3A%2F%2Fmaps.app.goo.gl%2FeyqmVhkZWXWiCa399"
+              src="https://www.google.com/maps?q=Caspian%20Industrial%20City%201%2C%20Dehkhoda%20Square%2C%209th%20Street%2C%20Qazvin%2C%20Iran&output=embed"
               className="w-full h-72 sm:h-80 border-0"
               loading="lazy"
             />
