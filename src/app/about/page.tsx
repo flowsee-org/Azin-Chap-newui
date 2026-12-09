@@ -14,6 +14,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        image={a.heroImage}
         eyebrow={a.eyebrow}
         title={a.title}
         subtitle={a.subtitle}
