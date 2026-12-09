@@ -116,10 +116,7 @@ export default function PortfolioPage() {
       {/* Partner Brands */}
       <section className="section-space bg-[var(--bg-ash)]">
         <div className="shell space-y-10">
-          <div className="max-w-2xl space-y-3">
-            <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
-              {t.brands.eyebrow}
-            </div>
+          <div className="mb-8 md:mb-10 space-y-2.5 text-right md:text-center max-w-3xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight">{t.brands.title}</h2>
             <p className="text-[var(--text-muted)] leading-8">{t.brands.subtitle}</p>
           </div>
