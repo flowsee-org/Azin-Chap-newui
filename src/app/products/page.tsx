@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { ArrowUpLeft, ArrowUpRight, LoaderCircle } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
@@ -131,9 +132,9 @@ export default function ProductsCatalogPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-7 items-stretch">
             {displayProducts.map((item) => (
-              <a
+              <Link
                 key={item.slug}
-                href={`/azinchapui/products/${item.slug}/`}
+                href={`/products/${item.slug}/`}
                 className="reveal-card group rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden flex flex-col justify-between h-full shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300 text-inherit no-underline"
               >
                 <div>
@@ -170,7 +171,7 @@ export default function ProductsCatalogPage() {
                     {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
                   </div>
                 </div>
-              </a>
+              </Link>
             ))}
             {displayProducts.length === 0 && <p className="py-8 text-center text-sm text-slate-400">محصولی در این دسته‌بندی پیدا نشد.</p>}
           </div>
