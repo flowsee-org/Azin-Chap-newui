@@ -771,9 +771,9 @@ export function HomeClient() {
 
           <div className="flex md:grid md:grid-cols-3 gap-4 md:gap-7 overflow-x-auto md:overflow-visible no-scrollbar pb-3 md:pb-0 snap-x">
             {homeBlogs.map((post) => (
-              <article
+              <Link
                 key={post.id}
-                onClick={() => { window.location.href = `/articles/${(post as any).slug || post.id}/`; }}
+                href={`/articles/${(post as any).slug || post.id}/`}
                 className="group flex flex-col shrink-0 w-[84%] md:w-auto snap-start cursor-pointer rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)] hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(171,5,45,0.1)] hover:border-[var(--accent)]/40 transition-all duration-300"
               >
                 <div className="h-56 overflow-hidden">
@@ -810,7 +810,7 @@ export function HomeClient() {
                     </span>
                   </div>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>
