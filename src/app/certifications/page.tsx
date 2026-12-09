@@ -66,9 +66,6 @@ export default function CertificationsPage() {
       <section className="section-space bg-[var(--bg-ash)]">
         <div className="shell">
           <div className="max-w-2xl mb-12 space-y-3">
-            <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
-              {cert.auditEyebrow}
-            </div>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight">{cert.auditTitle}</h2>
           </div>
 
