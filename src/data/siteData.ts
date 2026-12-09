@@ -265,7 +265,6 @@ export interface SiteDataDictionary {
     subtitle: string;
     note: string;
     items: CertificateItem[];
-    auditEyebrow: string;
     auditTitle: string;
     auditItems: { title: string; detail: string }[];
     milestonesEyebrow: string;
@@ -1021,7 +1020,6 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           scope: 'فشار مثبت سالن، کنترل حشرات، ردیابی بچ تولید (Traceability)',
         },
       ],
-      auditEyebrow: 'AUDIT SCOPE // دامنه ممیزی و انطباق',
       auditTitle: 'پروتکل‌های کنترل و ممیزی سالانه کارخانه',
       auditItems: [
         {
@@ -1966,7 +1964,6 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           scope: 'Positive hall pressure, pest control & full lot traceability',
         },
       ],
-      auditEyebrow: 'AUDIT SCOPE // ANNUAL COMPLIANCE',
       auditTitle: 'Plant Audit & Quality Verification Protocols',
       auditItems: [
         {
