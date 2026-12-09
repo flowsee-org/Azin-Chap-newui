@@ -74,21 +74,21 @@ export function ContactInquiryForm({
     setSubmitError('');
     setSubmitting(true);
     try {
-      const composedMessage = artworkFile
-        ? `${message}\n\n[${lang === 'fa' ? 'فایل ضمیمه' : 'Attached file'}: ${artworkFile.name}]`
-        : message;
+      const payload = {
+        name,
+        phone,
+        email,
+        product,
+        message,
+        source: extended ? 'CONTACT_PAGE' : 'HOME_CONTACT',
+        locale: lang,
+      };
+      const form = new FormData();
+      form.append('payload', JSON.stringify(payload));
+      if (artworkFile) form.append('attachments', artworkFile);
       const response = await fetch('/azinchapui/api/public/inquiries', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name,
-          phone,
-          email,
-          product,
-          message: composedMessage,
-          source: extended ? 'CONTACT_PAGE' : 'HOME_CONTACT',
-          locale: lang,
-        }),
+        body: form,
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
@@ -248,7 +248,7 @@ export function ContactInquiryForm({
               id="inq-artwork"
               name="artwork"
               type="file"
-              accept=".pdf,image/*"
+              accept="application/pdf,image/jpeg,image/png,image/webp,image/avif"
               onChange={(e) => setArtworkFile(e.target.files?.[0] ?? null)}
               className="sr-only"
             />
@@ -266,7 +266,7 @@ export function ContactInquiryForm({
               </div>
             ) : (
               <span className="text-xs text-[var(--text-muted)]">
-                {lang === 'fa' ? 'اختیاری — حداکثر ۲۰ مگابایت' : 'Optional — PDF, JPG, PNG'}
+                {lang === 'fa' ? 'اختیاری — PDF یا تصویر، حداکثر ۲۰ مگابایت' : 'Optional — PDF, JPG, PNG'}
               </span>
             )}
           </div>
