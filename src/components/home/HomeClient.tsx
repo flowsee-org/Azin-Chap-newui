@@ -67,7 +67,19 @@ export function HomeClient() {
       ? t.projects.items
       : t.projects.items.filter((item) => item.category === projectFilter);
 
-  const activeService = t.services.items[activeServiceIdx] ?? t.services.items[0];
+  const pvcCapability = t.capabilities.qcTests.find((item) => item.code === 'PVC-05');
+  const homeServices = [
+    ...t.services.items,
+    {
+      id: 'pvc-shrink-film',
+      code: 'PVC // 05',
+      title: lang === 'fa' ? 'تولید فیلم PVC شرینک' : 'PVC Shrink Film Production',
+      subtitle: lang === 'fa' ? 'تولید فیلم خام PVC شرینک با عرض ۱۰۵۰ میلی‌متر' : 'In-house 1050 mm raw PVC shrink film production',
+      description: pvcCapability?.description || (lang === 'fa' ? 'تولید فیلم خام PVC شرینک تک‌لایه و دولایه برای لیبل و کپ‌سیل.' : 'Single- and double-layer raw PVC shrink film for sleeve labels and cap seals.'),
+      specs: [{ label: lang === 'fa' ? 'عرض فیلم' : 'Web width', value: '1050 mm' }, { label: lang === 'fa' ? 'کاربرد' : 'Applications', value: lang === 'fa' ? 'لیبل و کپ‌سیل' : 'Sleeve labels & cap seals' }],
+    },
+  ];
+  const activeService = homeServices[activeServiceIdx] ?? homeServices[0];
   const homeBlogs = t.blog.items.slice(0, 3);
 
   useEffect(() => {
@@ -183,13 +195,13 @@ export function HomeClient() {
 
           <div className="hidden md:flex gap-8 items-stretch">
             <div className="lg:col-span-5 space-y-3 lg:space-y-0 lg:h-full lg:flex lg:flex-col lg:justify-between gap-3">
-              {t.services.items.map((service, idx) => {
+              {homeServices.map((service, idx) => {
                 const selected = idx === activeServiceIdx;
                 return (
                   <button
                     key={service.id}
                     type="button"
-                    onClick={() => setActiveServiceIdx(idx)}
+                    onClick={() => service.id === 'pvc-shrink-film' ? (window.location.href = '/capabilities/') : setActiveServiceIdx(idx)}
                     className={`w-full text-start p-6 rounded-3xl transition-all duration-300 ${
                       selected
                         ? 'bg-[var(--accent)] text-[var(--accent-ink)] shadow-md scale-[1.01]'
@@ -263,8 +275,8 @@ export function HomeClient() {
             </div>
 
             <div className="grid grid-cols-1 gap-3">
-              {t.services.items.map((service, idx) => (
-                <button key={service.id} type="button" onClick={() => { setActiveServiceIdx(idx); setIsMobileServiceModalOpen(true); }} className="w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-5 text-right transition-colors hover:border-[var(--accent)]/50">
+              {homeServices.map((service, idx) => (
+                <button key={service.id} type="button" onClick={() => { if (service.id === 'pvc-shrink-film') { window.location.href = '/capabilities/'; return; } setActiveServiceIdx(idx); setIsMobileServiceModalOpen(true); }} className="w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-5 text-right transition-colors hover:border-[var(--accent)]/50">
                   <div className="mb-2 text-[11px] font-mono text-[var(--text-muted)]">{service.code}</div>
                   <div className="text-base font-extrabold">{service.title}</div>
                   <div className="mt-1 text-sm leading-7 text-[var(--text-muted)]">{service.subtitle}</div>
