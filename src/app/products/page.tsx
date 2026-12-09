@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { ArrowUpLeft, ArrowUpRight, LoaderCircle } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
@@ -132,9 +131,10 @@ export default function ProductsCatalogPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-7 items-stretch">
             {displayProducts.map((item) => (
-              <article
+              <a
                 key={item.slug}
-                className="reveal-card group rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden flex flex-col justify-between h-full shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
+                href={`/azinchapui/products/${item.slug}/`}
+                className="reveal-card group rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden flex flex-col justify-between h-full shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300 text-inherit no-underline"
               >
                 <div>
                   <div className="relative aspect-[4/3] overflow-hidden bg-white border-b border-[var(--border-subtle)]">
@@ -165,19 +165,12 @@ export default function ProductsCatalogPage() {
                 </div>
 
                 <div className="px-6 pb-6 pt-2">
-                  <Link
-                    href={`/products/${item.slug}/`}
-                    className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-full text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition min-h-[44px]"
-                  >
+                  <div className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-full text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] min-h-[44px]">
                     <span>{t.products.viewDetailLabel}</span>
-                    {isRtl ? (
-                      <ArrowUpLeft className="w-4 h-4" />
-                    ) : (
-                      <ArrowUpRight className="w-4 h-4" />
-                    )}
-                  </Link>
+                    {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+                  </div>
                 </div>
-              </article>
+              </a>
             ))}
             {displayProducts.length === 0 && <p className="py-8 text-center text-sm text-slate-400">محصولی در این دسته‌بندی پیدا نشد.</p>}
           </div>
