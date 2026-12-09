@@ -145,7 +145,8 @@ export interface SiteDataDictionary {
     items: ServiceItem[];
   };
   projects: {
-    heroImage?: string;\n    eyebrow: string;
+    heroImage?: string;
+    eyebrow: string;
     title: string;
     subtitle: string;
     filterAll: string;
@@ -176,7 +177,8 @@ export interface SiteDataDictionary {
     steps: TimelineStep[];
   };
   contact: {
-    heroImage?: string;\n    eyebrow: string;
+    heroImage?: string;
+    eyebrow: string;
     title: string;
     subtitle: string;
     addressLabel: string;
@@ -225,7 +227,8 @@ export interface SiteDataDictionary {
     items: ProductCategoryItem[];
   };
   products: {
-    heroImage?: string;\n    eyebrow: string;
+    heroImage?: string;
+    eyebrow: string;
     title: string;
     subtitle: string;
     viewDetailLabel: string;
@@ -245,7 +248,8 @@ export interface SiteDataDictionary {
     list: { name: string; sector: string }[];
   };
   blog: {
-    heroImage?: string;\n    eyebrow: string;
+    heroImage?: string;
+    eyebrow: string;
     title: string;
     subtitle: string;
     readMore: string;
@@ -255,7 +259,8 @@ export interface SiteDataDictionary {
     items: BlogItem[];
   };
   certificates: {
-    heroImage?: string;\n    eyebrow: string;
+    heroImage?: string;
+    eyebrow: string;
     title: string;
     subtitle: string;
     note: string;
@@ -277,7 +282,8 @@ export interface SiteDataDictionary {
     items: FaqItem[];
   };
   about: {
-    heroImage?: string;\n    eyebrow: string;
+    heroImage?: string;
+    eyebrow: string;
     title: string;
     subtitle: string;
     storyEyebrow: string;
@@ -293,7 +299,8 @@ export interface SiteDataDictionary {
     values: { num: string; title: string; description: string }[];
   };
   capabilities: {
-    heroImage?: string;\n    eyebrow: string;
+    heroImage?: string;
+    eyebrow: string;
     title: string;
     subtitle: string;
     allLinesLabel: string;
@@ -409,7 +416,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     projects: {
-      heroImage: '/images/factory-header.jpg',\n      eyebrow: 'PORTFOLIO // نمونه‌کارهای منتخب',
+      heroImage: '/images/factory-header.jpg',
+      eyebrow: 'PORTFOLIO // نمونه‌کارهای منتخب',
       title: 'پروژه‌های اجرا شده برای صنایع مختلف',
       subtitle:
         'نمونه‌هایی از تولیدات چاپی و بسته‌بندی انعطاف‌پذیر اجرا شده با تمرکز بر دقت رنگ، کیفیت لمینت و عملکرد در قفسه فروشگاه.',
@@ -582,7 +590,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     contact: {
-      heroImage: '/images/factory-header.jpg',\n      eyebrow: 'CONTACT US // ارتباط مستقیم',
+      heroImage: '/images/factory-header.jpg',
+      eyebrow: 'CONTACT US // ارتباط مستقیم',
       title: 'ثبت درخواست استعلام قیمت و مشاوره فنی',
       subtitle:
         'کارشناسان فنی و فروش آذین چاپ البرز آماده بررسی مشخصات بسته‌بندی شما و ارائه پیش‌فاکتور دقیق هستند.',
@@ -701,7 +710,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     products: {
-      heroImage: '/images/catalog-cover.jpg',\n      eyebrow: 'PRODUCT CATALOG // کاتالوگ محصولات',
+      heroImage: '/images/catalog-cover.jpg',
+      eyebrow: 'PRODUCT CATALOG // کاتالوگ محصولات',
       title: 'محصولات و ساختارهای مهندسی بسته‌بندی',
       subtitle:
         'انتخاب و بررسی مشخصات فنی پاکت‌ها، لیبل‌های شرینک اسلیو، رول‌های FFS و لفاف‌های چندلایه با مانعیت بالا.',
@@ -909,7 +919,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     blog: {
-      heroImage: '/images/blog-rotogravure.jpg',\n      eyebrow: 'JOURNAL // دانشنامه چاپ و بسته‌بندی',
+      heroImage: '/images/blog-rotogravure.jpg',
+      eyebrow: 'JOURNAL // دانشنامه چاپ و بسته‌بندی',
       title: 'مقالات تخصصی مهندسی چاپ و فیلم‌های پلیمری',
       subtitle:
         'بررسی فنی تکنولوژی‌های چاپ، انتخاب ساختار فیلم و استانداردهای روز صنعت بسته‌بندی انعطاف‌پذیر.',
@@ -970,7 +981,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     certificates: {
-      heroImage: '/images/award-1.jpg',\n      eyebrow: 'CERTIFICATIONS // گواهینامه‌ها و استانداردها',
+      heroImage: '/images/award-1.jpg',
+      eyebrow: 'CERTIFICATIONS // گواهینامه‌ها و استانداردها',
       title: 'تضمین کیفیت و انطباق با استانداردهای بین‌المللی',
       subtitle:
         'نظام مدیریت کیفیت و ایمنی بهداشتی در تمامی مراحل تأمین مواد اولیه، چاپ، لمینت و انبارش.',
@@ -1063,7 +1075,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     about: {
-      heroImage: '/images/factory-header.jpg',\n      eyebrow: 'ABOUT COMPANY // درباره شرکت',
+      heroImage: '/images/factory-header.jpg',
+      eyebrow: 'ABOUT COMPANY // درباره شرکت',
       title: 'درباره مجتمع چاپ و بسته‌بندی آذین چاپ البرز',
       subtitle:
         'بیش از ۱۸ سال تجربه تخصصی در مهندسی چاپ و تولید لفاف‌های بسته‌بندی انعطاف‌پذیر در شهرک صنعتی کاسپین قزوین.',
@@ -1115,7 +1128,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     capabilities: {
-      heroImage: '/images/machine-heliostar.jpg',\n      eyebrow: 'CAPABILITIES & MACHINERY // توانمندی‌ها و ماشین‌آلات',
+      heroImage: '/images/machine-heliostar.jpg',
+      eyebrow: 'CAPABILITIES & MACHINERY // توانمندی‌ها و ماشین‌آلات',
       title: 'توانمندی‌های تولیدی و ناوگان ماشین‌آلات',
       subtitle:
         'آشنایی با خطوط چاپ روتوگراور ۷ و ۸ رنگ و خط کامل سیلندرسازی، واحد لمینت بدون حلال و حلالی، تولید شرینک اسلیو، برش و پاکت‌سازی و آزمایشگاه کنترل کیفیت.',
@@ -1347,7 +1361,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     projects: {
-      heroImage: '/images/factory-header.jpg',\n      eyebrow: 'PORTFOLIO // SELECTED CASE STUDIES',
+      heroImage: '/images/factory-header.jpg',
+      eyebrow: 'PORTFOLIO // SELECTED CASE STUDIES',
       title: 'Industrial Packaging Delivered Across Key Sectors',
       subtitle:
         'A selection of flexible packaging and print runs focused on color accuracy, lamination bond strength, and shelf impact.',
@@ -1520,7 +1535,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     contact: {
-      heroImage: '/images/factory-header.jpg',\n      eyebrow: 'CONTACT US // DIRECT INQUIRY',
+      heroImage: '/images/factory-header.jpg',
+      eyebrow: 'CONTACT US // DIRECT INQUIRY',
       title: 'Request a Packaging Quotation & Technical Consultation',
       subtitle:
         'Our technical sales engineers at Azin Chap Alborz are ready to review your packaging specs and issue a detailed quote.',
@@ -1639,7 +1655,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     products: {
-      heroImage: '/images/catalog-cover.jpg',\n      eyebrow: 'PRODUCT CATALOG // ENGINEERED PACKAGING',
+      heroImage: '/images/catalog-cover.jpg',
+      eyebrow: 'PRODUCT CATALOG // ENGINEERED PACKAGING',
       title: 'Flexible Packaging Products & Film Structures',
       subtitle:
         'Explore technical specifications for custom pouches, 70% shrink sleeves, FFS rolls, and high-barrier foil laminates.',
@@ -1847,7 +1864,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     blog: {
-      heroImage: '/images/blog-rotogravure.jpg',\n      eyebrow: 'JOURNAL // PACKAGING INSIGHTS',
+      heroImage: '/images/blog-rotogravure.jpg',
+      eyebrow: 'JOURNAL // PACKAGING INSIGHTS',
       title: 'Technical Articles on Printing & Polymer Engineering',
       subtitle:
         'Deep dives into rotogravure printing, laminate selection, and modern flexible packaging standards.',
@@ -1908,7 +1926,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     certificates: {
-      heroImage: '/images/award-1.jpg',\n      eyebrow: 'CERTIFICATIONS // QUALITY & STANDARDS',
+      heroImage: '/images/award-1.jpg',
+      eyebrow: 'CERTIFICATIONS // QUALITY & STANDARDS',
       title: 'Quality Assurance & International Compliance',
       subtitle:
         'Certified quality management and food-safety hygiene across raw material sourcing, printing, lamination, and storage.',
@@ -2001,7 +2020,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     about: {
-      heroImage: '/images/factory-header.jpg',\n      eyebrow: 'ABOUT COMPANY // AZIN CHAP ALBORZ',
+      heroImage: '/images/factory-header.jpg',
+      eyebrow: 'ABOUT COMPANY // AZIN CHAP ALBORZ',
       title: 'About Azin Chap Alborz Flexible Packaging',
       subtitle:
         'Over 18 years of industrial printing and multi-layer flexible packaging engineering in Caspian Industrial Park, Qazvin.',
@@ -2053,7 +2073,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     capabilities: {
-      heroImage: '/images/machine-heliostar.jpg',\n      eyebrow: 'CAPABILITIES & MACHINERY // PLANT FLEET',
+      heroImage: '/images/machine-heliostar.jpg',
+      eyebrow: 'CAPABILITIES & MACHINERY // PLANT FLEET',
       title: 'Production Lines, Machinery & QC Laboratory',
       subtitle:
         'Explore our 8-color rotogravure, CI flexo, solventless lamination, shrink sleeve seaming, slitting, and QC testing capabilities.',
