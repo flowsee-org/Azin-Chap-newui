@@ -24,17 +24,7 @@ export default function CapabilitiesPage() {
 
   // Keep the PVC shrink-film capability visible even when an older CMS override
   // still contains only the original four laboratory cards.
-  const qcTests = [
-    ...cap.qcTests.filter((qc) => qc.code !== 'PVC-05'),
-    {
-      code: 'PVC-05',
-      title: lang === 'fa' ? 'تولید فیلم PVC شرینک' : 'PVC Shrink Film Production',
-      standard: lang === 'fa' ? 'عرض ۱۰۵۰ میلی‌متر' : '1050 mm web width',
-      description: lang === 'fa'
-        ? 'تولید فیلم خام PVC شرینک تک‌لایه و دولایه با قابلیت شرینک‌پذیری تا ۵۸٪ برای تولید لیبل و کپ‌سیل.'
-        : 'In-house single- and double-layer raw PVC shrink film production, with shrinkability up to 58% for sleeve labels and cap seals.',
-    },
-  ];
+  const qcTests = cap.qcTests.filter((qc) => qc.code !== 'PVC-05');
 
   return (
     <>
