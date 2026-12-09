@@ -39,6 +39,7 @@ export default function CapabilitiesPage() {
   return (
     <>
       <PageHero
+        image={cap.heroImage}
         eyebrow={cap.eyebrow}
         title={cap.title}
         subtitle={cap.subtitle}
