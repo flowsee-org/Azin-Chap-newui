@@ -139,8 +139,8 @@ export default function CapabilitiesPage() {
             <p className="text-[var(--text-muted)] leading-8">{cap.qcSubtitle}</p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {cap.qcTests.map((qc) => (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
+            {qcTests.map((qc) => (
               <div
                 key={qc.code}
                 className="reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-7 space-y-4"
