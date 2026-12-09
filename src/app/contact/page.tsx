@@ -57,15 +57,15 @@ function ContactContent() {
                 </div>
               </div>
 
-              <div className="reveal-card rounded-3xl bg-[var(--bg-ash)] border border-[var(--border-subtle)] p-6 flex items-start gap-4">
+              <a href={`mailto:${t.contact.emailValue}`} className="reveal-card rounded-3xl bg-[var(--bg-ash)] border border-[var(--border-subtle)] p-6 flex items-start gap-4 hover:border-[var(--accent)]/50 transition-colors">
                 <Mail className="w-5 h-5 text-[var(--accent)] shrink-0 mt-1" />
                 <div>
                   <div className="text-xs text-[var(--text-muted)] mb-1">
                     {t.contact.emailLabel}
                   </div>
-                  <a href={`mailto:${t.contact.emailValue}`} className="text-sm font-bold font-mono hover:text-[var(--accent)]" dir="ltr">{t.contact.emailValue}</a>
+                  <div className="text-sm font-bold font-mono" dir="ltr">{t.contact.emailValue}</div>
                 </div>
-              </div>
+              </a>
 
               <div className="reveal-card rounded-3xl bg-[var(--bg-ash)] border border-[var(--border-subtle)] p-6 flex items-start gap-4">
                 <Clock className="w-5 h-5 text-[var(--accent)] shrink-0 mt-1" />
