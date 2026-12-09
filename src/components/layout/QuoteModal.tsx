@@ -103,7 +103,7 @@ function QuoteModalDialog({
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [product, setProduct] = useState(() => preselectedProduct || '');
-  const [productCategories, setProductCategories] = useState<string[]>([]);
+  const [productCategories, setProductCategories] = useState<string[]>([]);\n  const [attachments, setAttachments] = useState<File[]>([]);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -177,17 +177,19 @@ function QuoteModalDialog({
     setSubmitError('');
     setSubmitting(true);
     try {
+      const form = new FormData();
+      form.append('payload', JSON.stringify({
+        name: `${firstName.trim()} ${lastName.trim()}`.trim(),
+        phone,
+        email,
+        product,
+        source: 'QUOTE_MODAL',
+        locale: lang,
+      }));
+      attachments.forEach((file) => form.append('attachments', file));
       const response = await fetch('/azinchapui/api/public/inquiries', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: `${firstName.trim()} ${lastName.trim()}`.trim(),
-          phone,
-          email,
-          product,
-          source: 'QUOTE_MODAL',
-          locale: lang,
-        }),
+        body: form,
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
@@ -377,6 +379,41 @@ function QuoteModalDialog({
                   </option>
                 ))}
               </select>
+            </div>
+
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-4 space-y-2.5">
+              <h4 className="text-sm font-extrabold">{lang === 'fa' ? 'برای دریافت قیمت دقیق‌تر' : 'For a more accurate quotation'}</h4>
+              <p className="text-xs leading-6 text-[var(--text-muted)]">
+                {lang === 'fa'
+                  ? 'نوع محصول، جنس و ساختار لایه‌ها، ابعاد، ضخامت و تیراژ موردنیاز را مشخص کنید. در صورت داشتن طرح چاپ، نمونه محصول یا مشخصات فنی، فایل آن را هم ضمیمه کنید تا کارشناسان بتوانند درخواست شما را دقیق‌تر بررسی کنند.'
+                  : 'Include the product type, material and layer structure, dimensions, thickness and required quantity. Attach artwork, product samples or technical specifications when available so our team can assess your request accurately.'}
+              </p>
+              <label htmlFor="quote-attachments" className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs font-bold hover:border-[var(--accent)]">
+                {lang === 'fa' ? 'افزودن فایل یا تصویر' : 'Attach files or images'}
+                <input
+                  id="quote-attachments"
+                  type="file"
+                  multiple
+                  accept="application/pdf,image/jpeg,image/png,image/webp,image/avif"
+                  className="sr-only"
+                  onChange={(e) => setAttachments(Array.from(e.target.files || []).slice(0, 5))}
+                />
+              </label>
+              <p className="text-[11px] text-[var(--text-muted)]">
+                {lang === 'fa' ? 'حداکثر ۵ فایل؛ هر فایل تا ۲۰ مگابایت (PDF، JPG، PNG، WebP یا AVIF).' : 'Up to 5 files; 20 MB each (PDF, JPG, PNG, WebP or AVIF).'}
+              </p>
+              {attachments.length > 0 && (
+                <ul className="space-y-1 text-xs">
+                  {attachments.map((file, index) => (
+                    <li key={`${file.name}-${index}`} className="flex items-center justify-between gap-3 rounded-lg bg-[var(--bg-surface)] px-3 py-2">
+                      <span className="truncate">{file.name}</span>
+                      <button type="button" onClick={() => setAttachments((current) => current.filter((_, i) => i !== index))} className="shrink-0 text-[var(--accent)]">
+                        {lang === 'fa' ? 'حذف' : 'Remove'}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
 
             {submitError && (
