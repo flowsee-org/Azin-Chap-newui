@@ -158,8 +158,9 @@ a,
   opacity: 0;
   transform: translateY(26px) scale(0.985);
   transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s ease;
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -168,9 +169,11 @@ a,
   transform: translateY(0) scale(1);
 }
 
+.reveal-card:hover,
 .reveal-card.is-visible:hover {
   transform: translateY(-6px) scale(1.005);
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.09);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border-subtle));
 }
 
 /* Shared card hover treatment across every page (not limited to reveal cards). */
