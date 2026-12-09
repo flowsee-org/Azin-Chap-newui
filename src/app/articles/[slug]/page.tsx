@@ -17,7 +17,7 @@ export default function ArticleDetailPage() {
     return <section className="section-space shell text-center"><h1 className="text-2xl font-black">{lang === 'fa' ? 'مقاله پیدا نشد' : 'Article not found'}</h1><Link href="/articles/" className="mt-6 inline-flex items-center gap-2 text-[var(--accent)]">{lang === 'fa' ? 'بازگشت به مقالات' : 'Back to articles'}</Link></section>;
   }
 
-  const image = article.image || article.coverImage || '';
+  const image = article.image || '';
   return (
     <>
       <PageHero
