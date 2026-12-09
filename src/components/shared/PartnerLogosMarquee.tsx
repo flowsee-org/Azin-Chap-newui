@@ -10,7 +10,7 @@ function LogoCard({ item, lang }: { item: PartnerLogoItem; lang: LangMode }) {
   return (
     <div
       title={label}
-      className="group/logo shrink-0 w-[64px] h-[41px] sm:w-32 sm:h-20 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-1.5 flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:border-[var(--accent)]/50 hover:shadow-[0_10px_28px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300"
+      className="group/logo shrink-0 w-[74px] h-[47px] sm:w-32 sm:h-20 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-1.5 flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:border-[var(--accent)]/50 hover:shadow-[0_10px_28px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300"
     >
       <img
         src={withBasePath(item.file)}
