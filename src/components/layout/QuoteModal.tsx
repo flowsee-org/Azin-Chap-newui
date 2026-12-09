@@ -103,7 +103,8 @@ function QuoteModalDialog({
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [product, setProduct] = useState(() => preselectedProduct || '');
-  const [productCategories, setProductCategories] = useState<string[]>([]);\n  const [attachments, setAttachments] = useState<File[]>([]);
+  const [productCategories, setProductCategories] = useState<string[]>([]);
+  const [attachments, setAttachments] = useState<File[]>([]);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
