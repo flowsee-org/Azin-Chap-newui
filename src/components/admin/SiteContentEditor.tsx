@@ -29,14 +29,14 @@ const SECTIONS: SectionGroup[] = [
   { group: 'کاربران و مقالات', key: 'testimonials', label: 'نظرات مشتریان' },
   { group: 'کاربران و مقالات', key: 'brands', label: 'برندها و مشتریان' },
   { group: 'کاربران و مقالات', key: 'blog', label: 'مقالات' },
-  { group: 'گوناگون', key: 'certificates', label: 'گواهینامه‌ها' },
+  { group: 'گواهینامه‌ها', key: 'certificates', label: 'مدیریت گواهینامه‌ها' },
   { group: 'گوناگون', key: 'faq', label: 'سوالات متداول' },
   { group: 'گوناگون', key: 'about', label: 'درباره ما' },
   { group: 'گوناگون', key: 'capabilities', label: 'توانمندی‌ها و ماشین‌آلات' },
   { group: 'گوناگون', key: 'modal', label: 'متن پنجره‌ها' },
 ];
 
-const GROUP_ORDER = ['برند و هویت', 'فوتر', 'صفحه اصلی', 'نمونه‌کار', 'کاتالوگ و محصول', 'مراحل و تماس', 'کاربران و مقالات', 'گوناگون'];
+const GROUP_ORDER = ['برند و هویت', 'فوتر', 'صفحه اصلی', 'نمونه‌کار', 'کاتالوگ و محصول', 'مراحل و تماس', 'کاربران و مقالات', 'گواهینامه‌ها', 'گوناگون'];
 
 const LABELS: Record<string, string> = {
   brandName: 'نام برند', brandSub: 'زیرعنوان برند', brandLogo: 'لوگوی برند', quoteCta: 'متن دکمه استعلام',
@@ -259,7 +259,10 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed }: { value:
       if (primitive) {
         onChange(path, [...value, '']);
       } else {
-        const template = value.length ? clone(value[value.length - 1]) : {};
+        const isCertificateItems = path.includes('certificates') && path[path.length - 1] === 'items';
+        const template = value.length ? clone(value[value.length - 1]) : isCertificateItems
+          ? { image: '', code: '', title: '', issuer: '', status: '', scope: '' }
+          : {};
         onChange(path, [...value, template]);
       }
     };
