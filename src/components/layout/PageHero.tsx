@@ -16,7 +16,7 @@ export interface PageHeroProps {
 export function PageHero({ title, subtitle, action }: PageHeroProps) {
   const { t } = useSite();
   return (
-    <section className="relative isolate min-h-[420px] lg:min-h-[500px] overflow-hidden flex items-center">
+    <section className="relative isolate min-h-[520px] lg:min-h-[600px] overflow-hidden flex items-center">
       <img src={withBasePath(t.hero.image || '/images/machine-heliostar.jpg')} alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/95 via-black/75 to-black/55" />
       <div className="shell relative z-10 w-full py-14 lg:py-20 space-y-5 text-white">
