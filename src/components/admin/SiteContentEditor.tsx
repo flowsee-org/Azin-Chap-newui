@@ -15,6 +15,7 @@ const SECTIONS: SectionGroup[] = [
   { group: 'برند و هویت', key: 'brandSub', label: 'زیرعنوان برند' },
   { group: 'برند و هویت', key: 'brandLogo', label: 'لوگوی برند' },
   { group: 'برند و هویت', key: 'quoteCta', label: 'متن دکمه استعلام' },
+  { group: 'برند و هویت', key: 'quoteCtaLink', label: 'لینک دکمه استعلام (modal برای پنجره استعلام)' },
   { group: 'برند و هویت', key: 'langSwitchLabel', label: 'متن دکمه تغییر زبان' },
   { group: 'فوتر', key: 'footer', label: 'فوتر سایت' },
   { group: 'صفحه اصلی', key: 'hero', label: 'بخش اصلی صفحه اول (Hero)' },
@@ -39,7 +40,7 @@ const SECTIONS: SectionGroup[] = [
 const GROUP_ORDER = ['برند و هویت', 'فوتر', 'صفحه اصلی', 'نمونه‌کار', 'کاتالوگ و محصول', 'مراحل و تماس', 'کاربران و مقالات', 'گواهینامه‌ها', 'گوناگون'];
 
 const LABELS: Record<string, string> = {
-  brandName: 'نام برند', brandSub: 'زیرعنوان برند', brandLogo: 'لوگوی برند', quoteCta: 'متن دکمه استعلام',
+  brandName: 'نام برند', brandSub: 'زیرعنوان برند', brandLogo: 'لوگوی برند', quoteCta: 'متن دکمه استعلام', quoteCtaLink: 'لینک دکمه استعلام', heroImage: 'تصویر پس‌زمینه هدر صفحه',
   eyebrow: 'برچسب بالای عنوان', title: 'عنوان', subtitle: 'زیرعنوان', summary: 'خلاصه',
   description: 'توضیحات', image: 'تصویر', images: 'تصاویر', icon: 'آیکون', logo: 'لوگو',
   name: 'نام', role: 'سمت', company: 'شرکت', quote: 'نقل‌قول', category: 'دسته‌بندی',
@@ -372,9 +373,13 @@ export function SiteContentEditor() {
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error || 'دریافت محتوا انجام نشد.');
       const overrides = isObject(payload.content) ? payload.content : {};
+      const normalizePortfolio = (source: AnyRecord): AnyRecord => ({
+        ...source,
+        projects: { ...source.projects, items: (source.projects?.items || []).map((item: AnyRecord) => ({ content: '', gallery: [], videos: [], ...item })) },
+      });
       setData({
-        fa: mergeDeep(clone(siteData.fa), overrides.fa || {}) as AnyRecord,
-        en: mergeDeep(clone(siteData.en), overrides.en || {}) as AnyRecord,
+        fa: normalizePortfolio(mergeDeep(clone(siteData.fa), overrides.fa || {}) as AnyRecord),
+        en: normalizePortfolio(mergeDeep(clone(siteData.en), overrides.en || {}) as AnyRecord),
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'دریافت محتوا انجام نشد.');
