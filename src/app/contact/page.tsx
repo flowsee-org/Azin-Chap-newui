@@ -8,7 +8,7 @@ import { PageHero } from '@/components/layout/PageHero';
 import { ContactInquiryForm } from '@/components/shared/ContactInquiryForm';
 
 function ContactContent() {
-  const { lang, t } = useSite();
+  const { lang, t, buttonUrl } = useSite();
   const searchParams = useSearchParams();
   const productSlug = searchParams.get('product') ?? '';
 
@@ -120,7 +120,7 @@ function ContactContent() {
                 </span>
               </div>
               <a
-                href="https://maps.app.goo.gl/eyqmVhkZWXWiCa399"
+                href={buttonUrl("contactMap", "https://maps.app.goo.gl/eyqmVhkZWXWiCa399")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs font-bold text-[var(--accent)] hover:underline"
