@@ -32,12 +32,19 @@ const SECTIONS: SectionGroup[] = [
   { group: 'کاربران و مقالات', key: 'blog', label: 'مقالات' },
   { group: 'گواهینامه‌ها', key: 'certificates', label: 'مدیریت گواهینامه‌ها' },
   { group: 'گوناگون', key: 'faq', label: 'سوالات متداول' },
-  { group: 'گوناگون', key: 'about', label: 'درباره ما' },
+  { group: 'هدر صفحات', key: 'hero', label: 'هدر صفحه اصلی' },
+  { group: 'هدر صفحات', key: 'about', label: 'هدر صفحه درباره ما' },
+  { group: 'هدر صفحات', key: 'capabilities', label: 'هدر صفحه توانمندی‌ها' },
+  { group: 'هدر صفحات', key: 'projects', label: 'هدر صفحه نمونه‌کارها' },
+  { group: 'هدر صفحات', key: 'products', label: 'هدر صفحه محصولات' },
+  { group: 'هدر صفحات', key: 'blog', label: 'هدر صفحه مقالات' },
+  { group: 'هدر صفحات', key: 'certificates', label: 'هدر صفحه گواهینامه‌ها' },
+  { group: 'هدر صفحات', key: 'contact', label: 'هدر صفحه تماس با ما' },
   { group: 'گوناگون', key: 'capabilities', label: 'توانمندی‌ها و ماشین‌آلات' },
   { group: 'گوناگون', key: 'modal', label: 'متن پنجره‌ها' },
 ];
 
-const GROUP_ORDER = ['برند و هویت', 'فوتر', 'صفحه اصلی', 'نمونه‌کار', 'کاتالوگ و محصول', 'مراحل و تماس', 'کاربران و مقالات', 'گواهینامه‌ها', 'گوناگون'];
+const GROUP_ORDER = ['هدر صفحات', 'برند و هویت', 'فوتر', 'صفحه اصلی', 'نمونه‌کار', 'کاتالوگ و محصول', 'مراحل و تماس', 'کاربران و مقالات', 'گواهینامه‌ها', 'گوناگون'];
 
 const LABELS: Record<string, string> = {
   brandName: 'نام برند', brandSub: 'زیرعنوان برند', brandLogo: 'لوگوی برند', quoteCta: 'متن دکمه استعلام', quoteCtaLink: 'لینک دکمه استعلام', heroImage: 'تصویر پس‌زمینه هدر صفحه',
