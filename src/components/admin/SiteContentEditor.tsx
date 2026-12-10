@@ -16,6 +16,7 @@ const SECTIONS: SectionGroup[] = [
   { group: 'برند و هویت', key: 'brandLogo', label: 'لوگوی برند' },
   { group: 'برند و هویت', key: 'quoteCta', label: 'متن دکمه استعلام' },
   { group: 'برند و هویت', key: 'quoteCtaLink', label: 'لینک دکمه استعلام (modal برای پنجره استعلام)' },
+  { group: 'دکمه‌ها و لینک‌ها', key: 'buttonLinks', label: 'آدرس تمام دکمه‌های سایت' },
   { group: 'برند و هویت', key: 'langSwitchLabel', label: 'متن دکمه تغییر زبان' },
   { group: 'فوتر', key: 'footer', label: 'فوتر سایت' },
   { group: 'صفحه اصلی', key: 'hero', label: 'بخش اصلی صفحه اول (Hero)' },
@@ -44,10 +45,10 @@ const SECTIONS: SectionGroup[] = [
   { group: 'گوناگون', key: 'modal', label: 'متن پنجره‌ها' },
 ];
 
-const GROUP_ORDER = ['هدر صفحات', 'برند و هویت', 'فوتر', 'صفحه اصلی', 'نمونه‌کار', 'کاتالوگ و محصول', 'مراحل و تماس', 'کاربران و مقالات', 'گواهینامه‌ها', 'گوناگون'];
+const GROUP_ORDER = ['هدر صفحات', 'برند و هویت', 'دکمه‌ها و لینک‌ها', 'فوتر', 'صفحه اصلی', 'نمونه‌کار', 'کاتالوگ و محصول', 'مراحل و تماس', 'کاربران و مقالات', 'گواهینامه‌ها', 'گوناگون'];
 
 const LABELS: Record<string, string> = {
-  brandName: 'نام برند', brandSub: 'زیرعنوان برند', brandLogo: 'لوگوی برند', quoteCta: 'متن دکمه استعلام', quoteCtaLink: 'لینک دکمه استعلام', heroImage: 'تصویر پس‌زمینه هدر صفحه',
+  brandName: 'نام برند', brandSub: 'زیرعنوان برند', brandLogo: 'لوگوی برند', quoteCta: 'متن دکمه استعلام', quoteCtaLink: 'لینک دکمه استعلام', buttonLinks: 'آدرس دکمه‌ها و لینک‌ها', heroImage: 'تصویر پس‌زمینه هدر صفحه',
   eyebrow: 'برچسب بالای عنوان', title: 'عنوان', subtitle: 'زیرعنوان', summary: 'خلاصه',
   description: 'توضیحات', image: 'تصویر', images: 'تصاویر', icon: 'آیکون', logo: 'لوگو',
   name: 'نام', role: 'سمت', company: 'شرکت', quote: 'نقل‌قول', category: 'دسته‌بندی',
