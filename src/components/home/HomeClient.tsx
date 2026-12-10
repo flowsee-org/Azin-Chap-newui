@@ -31,7 +31,7 @@ import { type BlogItem, type ProjectItem } from '@/data/siteData';
 import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
 
 export function HomeClient() {
-  const { lang, dir, openQuote, t } = useSite();
+  const { lang, dir, openQuote, t, buttonUrl } = useSite();
   const isRtl = dir === 'rtl';
 
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
@@ -135,7 +135,7 @@ export function HomeClient() {
                 </button>
 
                 <a
-                  href="#projects"
+                  href={buttonUrl("homeSecondaryHero", "#projects")}
                   className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-white/15 hover:bg-white/25 text-white backdrop-blur-md transition min-h-[44px]"
                 >
                   <span>{t.hero.secondaryCta}</span>
@@ -174,7 +174,7 @@ export function HomeClient() {
               <p className="text-[var(--text-muted)] leading-8">{t.services.subtitle}</p>
             </div>
             <Link
-              href="/capabilities/"
+              href={buttonUrl("homeCapabilities", "/capabilities/")}
               className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline shrink-0"
             >
               <span>{lang === 'fa' ? 'مشاهده کل ماشین‌آلات' : 'Explore All Machinery'}</span>
@@ -286,7 +286,7 @@ export function HomeClient() {
                 <p className="text-[var(--text-muted)] leading-8">{t.projects.subtitle}</p>
               </div>
               <Link
-                href="/portfolio/"
+                href={buttonUrl("homePortfolio", "/portfolio/")}
                 className="hidden md:inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline"
               >
                 <span>{lang === 'fa' ? 'همه نمونه‌کارها و برندها' : 'Full Portfolio & Clients'}</span>
@@ -409,7 +409,7 @@ export function HomeClient() {
               </p>
             </div>
             <Link
-              href="/products/"
+              href={buttonUrl("homeProducts", "/products/")}
               className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline shrink-0"
             >
               <span>{lang === 'fa' ? 'مشاهده کاتالوگ کامل محصولات' : 'Full Product Catalog'}</span>
