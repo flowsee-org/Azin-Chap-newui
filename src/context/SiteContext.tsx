@@ -21,6 +21,7 @@ export interface SiteContentValue {
   siteContent: SiteContentOverrides;
   /** Re-fetch the CMS content (used after admin edits). */
   refreshSiteContent: () => Promise<void>;
+  buttonUrl: (key: string, fallback: string) => string;
 }
 
 const SiteContext = createContext<SiteContentValue | undefined>(undefined);
@@ -157,6 +158,12 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
     setQuoteOpen(true);
   }, [siteContent, lang]);
 
+  const buttonUrl = useCallback((key: string, fallback: string) => {
+    const overrides = siteContent[lang] as Record<string, any> | undefined;
+    const configured = overrides?.buttonLinks?.[key];
+    return typeof configured === 'string' && configured.trim() ? configured.trim() : fallback;
+  }, [siteContent, lang]);
+
   const closeQuote = useCallback(() => {
     setQuoteOpen(false);
   }, []);
@@ -179,6 +186,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
         t,
         siteContent,
         refreshSiteContent,
+        buttonUrl,
       }}
     >
       {children}
