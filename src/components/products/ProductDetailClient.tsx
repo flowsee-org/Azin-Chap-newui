@@ -8,11 +8,33 @@ import { PageHero } from '@/components/layout/PageHero';
 import { PackagingArtwork } from '@/components/shared/PackagingArtwork';
 
 export function ProductDetailClient({ slug }: { slug: string }) {
-  const { lang, dir, t, buttonUrl } = useSite();
+  const { lang, dir, t, siteContent, buttonUrl } = useSite();
   const isRtl = dir === 'rtl';
 
   const product = t.products.items.find((p) => p.slug === slug) ?? t.products.items[0];
-  const galleryImages = Array.from(new Set([product.image, ...(product.gallery ?? [])].filter(Boolean)));
+  // Product galleries are shared content. Older admin saves may have stored them
+  // under only one language, so collect the matching slug from both CMS locales.
+  const collectImageUrls = (value: unknown): string[] => {
+    if (!Array.isArray(value)) return [];
+    return value.flatMap((entry) => {
+      if (typeof entry === 'string') return [entry];
+      if (entry && typeof entry === 'object' && 'url' in entry && typeof entry.url === 'string') return [entry.url];
+      if (entry && typeof entry === 'object' && 'publicUrl' in entry && typeof entry.publicUrl === 'string') return [entry.publicUrl];
+      return [];
+    });
+  };
+  const localeGalleries = (['fa', 'en'] as const).flatMap((locale) => {
+    const localeContent = siteContent[locale] as {
+      products?: { items?: Array<{ slug?: string; gallery?: unknown; images?: unknown }> };
+    } | undefined;
+    const localeProduct = localeContent?.products?.items?.find((item) => item.slug === slug);
+    return [...collectImageUrls(localeProduct?.gallery), ...collectImageUrls(localeProduct?.images)];
+  });
+  const galleryImages = Array.from(new Set([
+    product.image,
+    ...collectImageUrls(product.gallery),
+    ...localeGalleries,
+  ].filter((src): src is string => typeof src === 'string' && src.trim().length > 0).map((src) => src.trim())));
   const related = t.products.items.filter((p) => p.slug !== product.slug).slice(0, 3);
 
   return (

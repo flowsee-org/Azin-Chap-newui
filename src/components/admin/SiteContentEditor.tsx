@@ -50,7 +50,7 @@ const GROUP_ORDER = ['هدر صفحات', 'برند و هویت', 'دکمه‌ه
 const LABELS: Record<string, string> = {
   brandName: 'نام برند', brandSub: 'زیرعنوان برند', brandLogo: 'لوگوی برند', quoteCta: 'متن دکمه استعلام', quoteCtaLink: 'لینک دکمه استعلام', buttonLinks: 'آدرس دکمه‌ها و لینک‌ها', heroImage: 'تصویر پس‌زمینه هدر صفحه',
   eyebrow: 'برچسب بالای عنوان', title: 'عنوان', subtitle: 'زیرعنوان', summary: 'خلاصه',
-  description: 'توضیحات', image: 'تصویر', images: 'تصاویر', icon: 'آیکون', logo: 'لوگو',
+  description: 'توضیحات', image: 'تصویر', images: 'تصاویر', gallery: 'گالری تصاویر محصول', icon: 'آیکون', logo: 'لوگو',
   name: 'نام', role: 'سمت', company: 'شرکت', quote: 'نقل‌قول', category: 'دسته‌بندی',
   client: 'کارفرما', material: 'ساختار فیلم', slug: 'شناسه لاتین (Slug)', code: 'کد',
   specs: 'مشخصات', label: 'برچسب', value: 'مقدار', items: 'آیتم‌ها', list: 'فهرست',
