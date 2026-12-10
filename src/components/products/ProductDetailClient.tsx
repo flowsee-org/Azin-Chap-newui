@@ -55,7 +55,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                 <div className="rounded-3xl overflow-hidden border border-[var(--border-subtle)] bg-white shadow-sm aspect-[4/3] flex items-center justify-center p-4">
                   <img src={product.gallery?.[0] || product.image} alt={product.title} className="w-full h-full object-contain" />
                 </div>
-                {product.gallery?.length > 1 && (
+                {(product.gallery?.length ?? 0) > 1 && (
                   <div className="grid grid-cols-4 gap-2">
                     {product.gallery.map((src, index) => (
                       <div key={index} className="aspect-square overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-white p-1">
