@@ -51,12 +51,19 @@ export function ProductDetailClient({ slug }: { slug: string }) {
         <div className="shell space-y-12">
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 space-y-6">
-              <div className="rounded-3xl overflow-hidden border border-[var(--border-subtle)] bg-white shadow-sm aspect-[4/3] flex items-center justify-center p-4">
-                <img
-                  src={product.image}
-                  alt={product.title}
-                  className="w-full h-full object-contain"
-                />
+              <div className="space-y-3">
+                <div className="rounded-3xl overflow-hidden border border-[var(--border-subtle)] bg-white shadow-sm aspect-[4/3] flex items-center justify-center p-4">
+                  <img src={product.gallery?.[0] || product.image} alt={product.title} className="w-full h-full object-contain" />
+                </div>
+                {product.gallery?.length > 1 && (
+                  <div className="grid grid-cols-4 gap-2">
+                    {product.gallery.map((src, index) => (
+                      <div key={index} className="aspect-square overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-white p-1">
+                        <img src={src} alt={product.title} className="h-full w-full object-contain" loading="lazy" />
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div className="rounded-3xl bg-[var(--bg-ash)] p-6 flex items-center justify-between gap-4">
