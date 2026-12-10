@@ -327,3 +327,37 @@ img {
   }
 }
 
+
+
+/* Match the homepage's four metric-card hover interaction on CMS/content cards. */
+.home-metric-hover {
+  position: relative;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms ease, border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+.home-metric-hover::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+  z-index: 2;
+}
+.home-metric-hover:hover {
+  transform: translateY(-6px);
+  background-color: var(--bg-surface);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border-subtle));
+  box-shadow: 0 18px 40px rgba(171, 5, 45, 0.14);
+}
+.home-metric-hover:hover::before { opacity: 1; }
+.home-metric-hover:hover h2,
+.home-metric-hover:hover h3 { color: var(--accent); transition: color 300ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  .home-metric-hover, .home-metric-hover::before { transition: none; }
+}
