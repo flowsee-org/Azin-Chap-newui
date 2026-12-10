@@ -1304,6 +1304,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     brandLogo: '/images/arm-azin-chap.png',
     quoteCta: 'Quick Quote',
     quoteCtaLink: 'modal',
+    buttonLinks: {
+      homeSecondaryHero: '#projects', homeCapabilities: '/capabilities/', homePortfolio: '/portfolio/', homeProducts: '/products/', aboutCapabilities: '/capabilities/', productQuote: '/contact/', productBack: '/products/', articleBack: '/articles/', contactMap: 'https://maps.app.goo.gl/eyqmVhkZWXWiCa399',
+    },
     langSwitchLabel: 'FA',
     footer: {
       description:
