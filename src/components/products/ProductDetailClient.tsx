@@ -8,7 +8,7 @@ import { PageHero } from '@/components/layout/PageHero';
 import { PackagingArtwork } from '@/components/shared/PackagingArtwork';
 
 export function ProductDetailClient({ slug }: { slug: string }) {
-  const { lang, dir, t } = useSite();
+  const { lang, dir, t, buttonUrl } = useSite();
   const isRtl = dir === 'rtl';
 
   const product = t.products.items.find((p) => p.slug === slug) ?? t.products.items[0];
@@ -29,14 +29,14 @@ export function ProductDetailClient({ slug }: { slug: string }) {
         action={
           <div className="flex flex-wrap gap-3">
             <Link
-              href={`/contact/?product=${encodeURIComponent(product.slug)}`}
+              href={`${buttonUrl("productQuote", "/contact/")}?product=${encodeURIComponent(product.slug)}`}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition min-h-[44px]"
             >
               <span>{t.products.requestQuoteLabel}</span>
               {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
             </Link>
             <Link
-              href="/products/"
+              href={buttonUrl("productBack", "/products/")}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:opacity-85 transition min-h-[44px]"
             >
               {isRtl ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
