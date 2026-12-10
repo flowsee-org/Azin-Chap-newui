@@ -30,7 +30,7 @@ export default function CertificationsPage() {
               return (
                 <div
                   key={item.code}
-                  className="reveal-card group rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden flex flex-col justify-between shadow-[0_8px_28px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(171,5,45,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
+                  className="home-metric-hover reveal-card group rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden flex flex-col justify-between shadow-[0_8px_28px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(171,5,45,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
                 >
                   <div>
                     <div className="aspect-[4/3] overflow-hidden bg-white border-b border-[var(--border-subtle)] relative flex items-center justify-center p-4">
@@ -73,7 +73,7 @@ export default function CertificationsPage() {
             {cert.auditItems.map((au, idx) => (
               <div
                 key={idx}
-                className="reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-7 space-y-3"
+                className="home-metric-hover reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-7 space-y-3"
               >
                 <div className="w-10 h-10 rounded-2xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center font-mono text-xs font-black">
                   0{idx + 1}
@@ -102,7 +102,7 @@ export default function CertificationsPage() {
             {cert.milestones.map((ms) => (
               <div
                 key={ms.year}
-                className="reveal-card rounded-3xl bg-[var(--bg-ash)] p-7 space-y-3"
+                className="home-metric-hover reveal-card rounded-3xl bg-[var(--bg-ash)] p-7 space-y-3"
               >
                 <div className="flex items-center justify-between">
                   <span className="px-3.5 py-1 rounded-full text-xs font-mono font-bold bg-[var(--accent)] text-[var(--accent-ink)]">
