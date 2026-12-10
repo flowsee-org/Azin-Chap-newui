@@ -50,7 +50,7 @@ export default function AboutPage() {
               <h2 className="text-2xl sm:text-4xl font-black tracking-tight leading-[1.4]">
                 {a.storyTitle}
               </h2>
-              <div className="space-y-10 text-[var(--text-muted)] leading-8 text-justify text-sm sm:text-base">
+              <div className="space-y-4 text-[var(--text-muted)] leading-[2.2] text-justify text-sm sm:text-base">
                 {a.storyParagraphs.map((p, idx) => (
                   <p key={idx}>{p}</p>
                 ))}
@@ -70,7 +70,7 @@ export default function AboutPage() {
             {a.stats.map((st, idx) => (
               <div
                 key={idx}
-                className="reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 sm:p-7 space-y-2 shadow-[0_6px_20px_rgba(0,0,0,0.02)]"
+                className="home-metric-hover reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 sm:p-7 space-y-2 shadow-[0_6px_20px_rgba(0,0,0,0.02)]"
               >
                 <div className="text-2xl sm:text-3xl font-black text-[var(--accent)]">
                   {st.value}
@@ -93,7 +93,7 @@ export default function AboutPage() {
             {a.missionCards.map((card, idx) => (
               <div
                 key={idx}
-                className="reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-8 sm:p-10 space-y-4"
+                className="home-metric-hover reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-8 sm:p-10 space-y-4"
               >
                 <div className="w-11 h-11 rounded-2xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center">
                   {idx === 0 ? <Factory className="w-5 h-5" /> : <ShieldCheck className="w-5 h-5" />}
@@ -119,7 +119,7 @@ export default function AboutPage() {
             {a.values.map((val) => (
               <div
                 key={val.num}
-                className="reveal-card rounded-3xl bg-[var(--bg-ash)] p-8 space-y-4"
+                className="home-metric-hover reveal-card rounded-3xl bg-[var(--bg-ash)] p-8 space-y-4"
               >
                 <div className="w-11 h-11 rounded-2xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center font-mono text-sm font-black">
                   {val.num}
