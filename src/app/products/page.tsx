@@ -11,6 +11,7 @@ type PublicProduct = {
   id: string;
   slug: string;
   category: string;
+  categoryLabel?: string;
   title: string;
   shortDescription: string;
   fullDescription: string;
@@ -39,7 +40,8 @@ export default function ProductsCatalogPage() {
       const items = productItems.map((item: any) => ({
         id: item.id,
         slug: item.slug,
-        category: loc(item.category, lang) || item.slug,
+        category: item.category,
+        categoryLabel: loc(item.categoryLabel, lang) || item.categoryLabel || item.category,
         title: loc(item.title, lang),
         shortDescription: loc(item.summary, lang),
         fullDescription: loc(item.summary, lang),
@@ -88,6 +90,7 @@ export default function ProductsCatalogPage() {
   return (
     <>
       <PageHero
+        image={t.products.heroImage}
         eyebrow={t.products.eyebrow}
         title={t.products.title}
         subtitle={t.products.subtitle}
@@ -100,7 +103,7 @@ export default function ProductsCatalogPage() {
       {/* Filterable Product Grid */}
       <section className="section-space bg-[var(--bg-main)]">
         <div className="shell space-y-8">
-          <div className="flex flex-wrap gap-2">
+          <div className={`flex flex-wrap gap-2 ${isRtl ? "justify-end" : "justify-start"}`} dir={isRtl ? "rtl" : "ltr"}>
             <button
               type="button"
               onClick={() => setActiveCategory('ALL')}
@@ -123,7 +126,7 @@ export default function ProductsCatalogPage() {
                     : 'bg-[var(--bg-ash)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                {cat}
+                {products.find((product) => product.category === cat)?.categoryLabel || t.products.items.find((product: any) => product.category === cat)?.categoryLabel || cat}
               </button>
             ))}
           </div>
