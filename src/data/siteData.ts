@@ -733,6 +733,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           summary:
             'طراحی‌شده برای حفظ حداکثری عطر و تردی محصول در قفسه فروشگاه با ایستایی دقیق کف کاست‌دار و چاپ روتوگراور ۷ و ۸ رنگ.',
           image: '/images/bottles-front.png',
+          gallery: [],
           layerStructure: 'Matte BOPP 20μ + AL 7μ / MET-PET 12μ + LLDPE 80μ',
           thickness: '۱۰۰ الی ۱۳۵ میکرون (μ)',
           barrierSpec: 'OTR < 1.0 cc/m²·day | WVTR < 0.8 g/m²·day',
@@ -755,6 +756,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           summary:
             'ساختار PA/PE و PET/PA/PE با شفافیت یا چاپ معکوس جهت بسته‌بندی فرآورده‌های پروتئینی، ترشیجات و مواد غذایی آماده.',
           image: '/images/rolls-front.png',
+          gallery: [],
           layerStructure: 'PET 12μ + Nylon (BOPA) 15μ + Cast PP / LLDPE 70μ',
           thickness: '۹۰ الی ۱۲۰ میکرون (μ)',
           barrierSpec: 'OTR < 18 cc/m²·day | مقاومت حرارتی تا ۱۲۱°C (در مدل ریتورت)',
@@ -777,6 +779,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           summary:
             'چاپ معکوس روتوگراور با مرکب‌های مقاوم در برابر رطوبت و سایش، درزگیری لیزری یکنواخت و جمع‌شوندگی عرضی ۵۲ تا ۶۰ درصد.',
           image: '/images/product-pvc.png',
+          gallery: [],
           layerStructure: 'PVC Cast Shrink Film (TD Shrink 55-60%)',
           thickness: '۳۰، ۳۵ الی ۵۰ میکرون (μ)',
           barrierSpec: 'مقاومت کامل در برابر بخار آب و زنجیره سرد ۴°C',
@@ -799,6 +802,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           summary:
             'فیلم PETG دوستدار محیط زیست و قابل بازیافت با شفافیت کریستالی و تطابق کامل روی ظروف آرایشی، بهداشتی و نوشیدنی‌های لوکس.',
           image: '/images/product-opp.png',
+          gallery: [],
           layerStructure: 'High-Shrink PETG Film (TD Shrink up to 78%)',
           thickness: '۴۵ الی ۵۰ میکرون (μ)',
           barrierSpec: 'مقاومت شیمیایی بالا در برابر الکل و مواد شوینده',
@@ -821,6 +825,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           summary:
             'لفاف دولایه یا سه‌لایه متالایز مخصوص خطوط پرسرعت چیپس، پفک، بیسکویت و غلات صبحانه با دوخت حرارتی سریع.',
           image: '/images/rolls-front.png',
+          gallery: [],
           layerStructure: 'BOPP 20μ + MET-BOPP 20μ / MET-PET 12μ + CPP 25μ',
           thickness: '۴۰ الی ۶۵ میکرون (μ)',
           barrierSpec: 'OTR < 1.5 cc/m²·day | ممانعت ۹۹.۸٪ از نور UV',
@@ -843,6 +848,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           summary:
             'تولیدشده روی فیلم BOPP صدفی حباب‌دار با پوشش رجیستر چسب سرد لاتکس/آکریلیک و لاک رهایی‌دهنده (Release Lacquer).',
           image: '/images/product-opp.png',
+          gallery: [],
           layerStructure: 'Pearlized BOPP 35μ + Pattern Cold-Seal Coating',
           thickness: '۳۵ الی ۴۵ میکرون (μ)',
           barrierSpec: 'چسبندگی آنی در دمای محیط و پایداری در ۱۸- درجه سانتی‌گراد',
@@ -865,6 +871,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           summary:
             'ترکیب فویل آلومینیوم خالص با لایه‌های پلی‌استر و پلی‌اتیلن جهت بسته‌بندی ساشه‌های دارویی، پودرهای فوری و مکمل‌های ورزشی.',
           image: '/images/bottles-front.png',
+          gallery: [],
           layerStructure: 'PET 12μ + PE 15μ + AL Foil 9μ + LLDPE 50μ',
           thickness: '۸۵ الی ۱۱۵ میکرون (μ)',
           barrierSpec: 'OTR ≈ 0.00 cc/m²·day | WVTR ≈ 0.00 g/m²·day',
@@ -887,6 +894,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           summary:
             'ساختار تقویت‌شده PET/PE و BOPP/PE با ضخامت دوخت بالا برای بسته‌بندی پودرهای ماشین لباسشویی و محصولات بهداشتی سنگین.',
           image: '/images/bottles-front.png',
+          gallery: [],
           layerStructure: 'PET 12μ + High-Tensile Co-Ex PE 90μ',
           thickness: '۱۰۰ الی ۱۳۰ میکرون (μ)',
           barrierSpec: 'مقاوم در برابر مهاجرت اسانس و پارگی در حمل‌ونقل',
