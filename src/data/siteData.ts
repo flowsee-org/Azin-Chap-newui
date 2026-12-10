@@ -121,6 +121,7 @@ export interface SiteDataDictionary {
   brandLogo: string;
   quoteCta: string;
   quoteCtaLink?: string;
+  buttonLinks: Record<string, string>;
   langSwitchLabel: string;
   footer: {
     description: string;
@@ -340,6 +341,17 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     brandLogo: '/images/arm-azin-chap.png',
     quoteCta: 'استعلام قیمت',
     quoteCtaLink: 'modal',
+    buttonLinks: {
+      homeSecondaryHero: '#projects',
+      homeCapabilities: '/capabilities/',
+      homePortfolio: '/portfolio/',
+      homeProducts: '/products/',
+      aboutCapabilities: '/capabilities/',
+      productQuote: '/contact/',
+      productBack: '/products/',
+      articleBack: '/articles/',
+      contactMap: 'https://maps.app.goo.gl/eyqmVhkZWXWiCa399',
+    },
     langSwitchLabel: 'EN',
     footer: {
       description:
