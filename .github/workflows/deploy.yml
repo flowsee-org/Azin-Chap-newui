@@ -27,6 +27,7 @@ jobs:
         run: |
           cp /var/www/azinchapui-live/.env .env || true
           npm ci
+          npm install --no-save --package-lock=false eslint@^8.57.1 eslint-config-next@14.2.15
           npx prisma generate
           npm run build
           rsync -av --exclude='.git' --exclude='.github' --exclude='.env*' ./ /var/www/azinchapui-live/
