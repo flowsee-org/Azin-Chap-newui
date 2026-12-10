@@ -70,7 +70,7 @@ export default function AboutPage() {
             {a.stats.map((st, idx) => (
               <div
                 key={idx}
-                className="home-metric-hover reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 sm:p-7 space-y-2 shadow-[0_6px_20px_rgba(0,0,0,0.02)]"
+                className="hover-lift-card reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 sm:p-7 space-y-2 shadow-[0_6px_20px_rgba(0,0,0,0.02)]"
               >
                 <div className="text-2xl sm:text-3xl font-black text-[var(--accent)]">
                   {st.value}
@@ -93,7 +93,7 @@ export default function AboutPage() {
             {a.missionCards.map((card, idx) => (
               <div
                 key={idx}
-                className="home-metric-hover reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-8 sm:p-10 space-y-4"
+                className="hover-lift-card reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-8 sm:p-10 space-y-4"
               >
                 <div className="w-11 h-11 rounded-2xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center">
                   {idx === 0 ? <Factory className="w-5 h-5" /> : <ShieldCheck className="w-5 h-5" />}
@@ -119,7 +119,7 @@ export default function AboutPage() {
             {a.values.map((val) => (
               <div
                 key={val.num}
-                className="home-metric-hover reveal-card rounded-3xl bg-[var(--bg-ash)] p-8 space-y-4"
+                className="hover-lift-card reveal-card rounded-3xl bg-[var(--bg-ash)] p-8 space-y-4"
               >
                 <div className="w-11 h-11 rounded-2xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center font-mono text-sm font-black">
                   {val.num}

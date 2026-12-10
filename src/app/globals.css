@@ -364,3 +364,48 @@ img {
 @media (prefers-reduced-motion: reduce) {
   .home-metric-hover, .home-metric-hover::before { transition: none; }
 }
+
+
+/* Dedicated product/content card hover treatment. Higher specificity intentionally
+   overrides the scroll-reveal transform so the hover remains visible on every page. */
+.hover-lift-card {
+  position: relative;
+  isolation: isolate;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms ease, border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+.hover-lift-card::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+  z-index: 2;
+}
+html body .hover-lift-card.reveal-card:hover,
+html body .hover-lift-card:hover {
+  transform: translate3d(0, -9px, 0) scale(1.012) !important;
+  background-color: #fff !important;
+  border-color: color-mix(in srgb, var(--accent) 58%, transparent) !important;
+  box-shadow: 0 22px 48px rgba(171, 5, 45, 0.22) !important;
+}
+html body .hover-lift-card:hover::before {
+  opacity: 1 !important;
+}
+html body .hover-lift-card:hover h2,
+html body .hover-lift-card:hover h3 {
+  color: var(--accent) !important;
+  transition: color 300ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hover-lift-card,
+  .hover-lift-card::before {
+    transition: none;
+  }
+}

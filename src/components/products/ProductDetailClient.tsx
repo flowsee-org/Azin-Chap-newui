@@ -12,7 +12,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
   const isRtl = dir === 'rtl';
 
   const product = t.products.items.find((p) => p.slug === slug) ?? t.products.items[0];
-  const gallery = product.gallery ?? [];
+  const galleryImages = Array.from(new Set([product.image, ...(product.gallery ?? [])].filter(Boolean)));
   const related = t.products.items.filter((p) => p.slug !== product.slug).slice(0, 3);
 
   return (
@@ -51,31 +51,39 @@ export function ProductDetailClient({ slug }: { slug: string }) {
       <section className="section-space bg-[var(--bg-main)]">
         <div className="shell space-y-12">
           <div className="grid lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 space-y-6">
-              <div className="space-y-3">
-                <div className="rounded-3xl overflow-hidden border border-[var(--border-subtle)] bg-white shadow-sm aspect-[4/3] flex items-center justify-center p-4">
-                  <img src={gallery[0] || product.image} alt={product.title} className="w-full h-full object-contain" />
-                </div>
-                {gallery.length > 1 && (
-                  <div className="grid grid-cols-4 gap-2">
-                    {gallery.map((src, index) => (
-                      <div key={index} className="aspect-square overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-white p-1">
-                        <img src={src} alt={product.title} className="h-full w-full object-contain" loading="lazy" />
-                      </div>
-                    ))}
-                  </div>
-                )}
+            <div className="lg:col-span-5 space-y-4 min-w-0">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-lg font-black">{lang === 'fa' ? 'گالری تصاویر' : 'Product Gallery'}</h2>
+                <span className="text-xs font-mono text-[var(--text-muted)]" dir="ltr">
+                  {galleryImages.length} {lang === 'fa' ? 'تصویر' : 'images'}
+                </span>
               </div>
-
-              <div className="rounded-3xl bg-[var(--bg-ash)] p-6 flex items-center justify-between gap-4">
-                <div className="space-y-1">
-                  <div className="text-xs font-mono text-[var(--text-muted)]">
-                    {product.specCode}
-                  </div>
-                  <div className="text-sm font-extrabold">{product.categoryLabel}</div>
-                </div>
-                <PackagingArtwork type={product.category} />
+              <div
+                aria-label={lang === 'fa' ? 'گالری تصاویر محصول؛ برای دیدن تصاویر بیشتر پیمایش کنید' : 'Product image gallery; scroll to view more images'}
+                className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4"
+              >
+                {galleryImages.map((src, index) => (
+                  <figure
+                    key={`${src}-${index}`}
+                    className="shrink-0 w-[88%] sm:w-[92%] snap-center rounded-3xl overflow-hidden border border-[var(--border-subtle)] bg-white shadow-sm"
+                  >
+                    <div className="aspect-[4/3] flex items-center justify-center p-4">
+                      <img
+                        src={src}
+                        alt={`${product.title} — ${index + 1}`}
+                        className="w-full h-full object-contain"
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                      />
+                    </div>
+                    <figcaption className="border-t border-[var(--border-subtle)] px-4 py-2 text-xs text-[var(--text-muted)] text-center" dir="ltr">
+                      {index + 1} / {galleryImages.length}
+                    </figcaption>
+                  </figure>
+                ))}
               </div>
+              <p className="text-xs text-[var(--text-muted)]">
+                {lang === 'fa' ? 'برای مشاهده تصاویر دیگر، گالری را به چپ یا راست بکشید.' : 'Scroll horizontally to view every product image.'}
+              </p>
             </div>
 
             <div className="lg:col-span-7 space-y-6">

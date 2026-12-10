@@ -84,7 +84,7 @@ export default function CapabilitiesPage() {
             {visibleLines.map((line) => (
               <div
                 key={line.id}
-                className="home-metric-hover reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]"
+                className="hover-lift-card reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-end gap-3">
@@ -134,7 +134,7 @@ export default function CapabilitiesPage() {
             {qcTests.map((qc) => (
               <div
                 key={qc.code}
-                className="home-metric-hover reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-7 space-y-4"
+                className="hover-lift-card reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-7 space-y-4"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-bold text-[var(--accent)]">{qc.code}</span>
