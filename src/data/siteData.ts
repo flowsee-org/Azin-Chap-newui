@@ -64,6 +64,7 @@ export interface ProductDetailItem {
   subtitle: string;
   summary: string;
   image: string;
+  gallery?: string[];
   layerStructure: string;
   thickness: string;
   barrierSpec: string;
