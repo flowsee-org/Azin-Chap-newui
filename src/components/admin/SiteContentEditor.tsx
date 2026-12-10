@@ -383,6 +383,7 @@ export function SiteContentEditor() {
       const normalizePortfolio = (source: AnyRecord): AnyRecord => ({
         ...source,
         projects: { ...source.projects, items: (source.projects?.items || []).map((item: AnyRecord) => ({ content: '', gallery: [], videos: [], ...item })) },
+        products: { ...source.products, items: (source.products?.items || []).map((item: AnyRecord) => ({ gallery: [], ...item })) },
       });
       setData({
         fa: normalizePortfolio(mergeDeep(clone(siteData.fa), overrides.fa || {}) as AnyRecord),
