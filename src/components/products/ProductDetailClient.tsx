@@ -12,6 +12,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
   const isRtl = dir === 'rtl';
 
   const product = t.products.items.find((p) => p.slug === slug) ?? t.products.items[0];
+  const gallery = product.gallery ?? [];
   const related = t.products.items.filter((p) => p.slug !== product.slug).slice(0, 3);
 
   return (
@@ -53,11 +54,11 @@ export function ProductDetailClient({ slug }: { slug: string }) {
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-3">
                 <div className="rounded-3xl overflow-hidden border border-[var(--border-subtle)] bg-white shadow-sm aspect-[4/3] flex items-center justify-center p-4">
-                  <img src={product.gallery?.[0] || product.image} alt={product.title} className="w-full h-full object-contain" />
+                  <img src={gallery[0] || product.image} alt={product.title} className="w-full h-full object-contain" />
                 </div>
-                {(product.gallery?.length ?? 0) > 1 && (
+                {gallery.length > 1 && (
                   <div className="grid grid-cols-4 gap-2">
-                    {product.gallery.map((src, index) => (
+                    {gallery.map((src, index) => (
                       <div key={index} className="aspect-square overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-white p-1">
                         <img src={src} alt={product.title} className="h-full w-full object-contain" loading="lazy" />
                       </div>
@@ -84,16 +85,12 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                   <span>{product.specCode}</span>
                 </div>
 
-                <p className="text-sm sm:text-base text-[var(--text-muted)] leading-8">
-                  {product.summary}
-                </p>
+                <p className="text-sm sm:text-base text-[var(--text-muted)] leading-8">{product.summary}</p>
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="rounded-2xl bg-[var(--bg-ash)] p-5 space-y-1">
                     <div className="text-xs text-[var(--text-muted)]">{t.products.structureLabel}</div>
-                    <div className="text-sm font-bold font-mono" dir="ltr">
-                      {product.layerStructure}
-                    </div>
+                    <div className="text-sm font-bold font-mono" dir="ltr">{product.layerStructure}</div>
                   </div>
                   <div className="rounded-2xl bg-[var(--bg-ash)] p-5 space-y-1">
                     <div className="text-xs text-[var(--text-muted)]">{t.products.thicknessLabel}</div>
@@ -135,9 +132,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
 
           {/* Related Products */}
           <div className="pt-6 space-y-6">
-            <h2 className="text-2xl font-black">
-              {lang === 'fa' ? 'سایر محصولات مرتبط' : 'Related Packaging Products'}
-            </h2>
+            <h2 className="text-2xl font-black">{lang === 'fa' ? 'سایر محصولات مرتبط' : 'Related Packaging Products'}</h2>
             <div className="grid md:grid-cols-3 gap-6">
               {related.map((item) => (
                 <Link
@@ -145,9 +140,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                   href={`/products/${item.slug}/`}
                   className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 space-y-2 hover:border-[var(--accent)]/40 hover:shadow-md transition"
                 >
-                  <div className="text-xs font-mono text-[var(--accent)] font-bold">
-                    {item.specCode} · {item.categoryLabel}
-                  </div>
+                  <div className="text-xs font-mono text-[var(--accent)] font-bold">{item.specCode} · {item.categoryLabel}</div>
                   <div className="text-base font-extrabold">{item.title}</div>
                   <div className="text-xs text-[var(--text-muted)] leading-6">{item.thickness}</div>
                 </Link>
