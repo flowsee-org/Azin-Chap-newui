@@ -227,7 +227,7 @@ export async function PATCH(request: NextRequest) {
         return tx.product.findUnique({ where: { id }, include: { category: { include: { texts: true } }, texts: true, cover: true, images: { include: { media: true } } } });
       });
       await prisma.auditLog.create({ data: { userId: admin.id, action: 'UPDATE', entityType: 'Product', entityId: id, summary: `Updated product: ${titleFa}` } });
-      return NextResponse.json({ item });
+      return NextResponse.json({ item: jsonSafe(item) });
     }
 
     if (type === 'article') {
