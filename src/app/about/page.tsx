@@ -7,7 +7,7 @@ import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 
 export default function AboutPage() {
-  const { lang, dir, openQuote, t } = useSite();
+  const { lang, dir, openQuote, t, buttonUrl } = useSite();
   const a = t.about;
   const isRtl = dir === 'rtl';
 
@@ -33,7 +33,7 @@ export default function AboutPage() {
               {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
             </button>
             <Link
-              href="/capabilities/"
+              href={buttonUrl("aboutCapabilities", "/capabilities/")}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:opacity-85 transition min-h-[44px]"
             >
               <span>{lang === 'fa' ? 'ماشین‌آلات و توانمندی‌ها' : 'Capabilities & Machinery'}</span>
