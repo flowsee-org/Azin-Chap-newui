@@ -11,51 +11,38 @@ export function ProductDetailClient({ slug }: { slug: string }) {
   const { lang, dir, t, siteContent, buttonUrl } = useSite();
   const isRtl = dir === 'rtl';
 
-  const product = t.products.items.find((p) => p.slug === slug) ?? t.products.items[0];
+  const productIndex = t.products.items.findIndex((item) => item.slug === slug);
+  const product = t.products.items[productIndex] ?? t.products.items[0];
 
-  // Admin content has existed in more than one shape over time. Match the CMS
-  // record by stable product identity, not slug alone: older records may have
-  // a missing/edited slug while retaining the product title or technical code.
-  const normalizeIdentity = (value: unknown) =>
-    typeof value === 'string'
-      ? value.normalize('NFKC').trim().toLocaleLowerCase().replace(/\\s+/g, ' ')
-      : '';
-  const matchesProduct = (item: Record<string, unknown>) => {
-    const itemSlug = normalizeIdentity(item.slug);
-    const itemCode = normalizeIdentity(item.specCode);
-    const itemTitle = normalizeIdentity(item.title);
-    return itemSlug === normalizeIdentity(slug)
-      || (!!product.specCode && itemCode === normalizeIdentity(product.specCode))
-      || (!!product.title && itemTitle === normalizeIdentity(product.title));
-  };
+  // The admin editor saves the complete products.items array in its original
+  // order. Read the gallery from that exact saved record, using the same index
+  // as the product catalogue; slug matching is only a fallback for older data.
+  const localeContent = siteContent[lang] as {
+    products?: { items?: Array<Record<string, unknown>> };
+  } | undefined;
+  const savedProducts = localeContent?.products?.items ?? [];
+  const savedProduct =
+    savedProducts.find((item) => item.slug === slug) ??
+    (productIndex >= 0 ? savedProducts[productIndex] : undefined);
+
   const collectImageUrls = (value: unknown): string[] => {
     if (!Array.isArray(value)) return [];
     return value.flatMap((entry) => {
       if (typeof entry === 'string') return [entry];
       if (!entry || typeof entry !== 'object') return [];
       const image = entry as Record<string, unknown>;
-      return ['url', 'publicUrl', 'src', 'path', 'image'].flatMap((key) =>
-        typeof image[key] === 'string' ? [image[key] as string] : [],
-      );
+      for (const key of ['url', 'publicUrl', 'src', 'path', 'image']) {
+        if (typeof image[key] === 'string') return [image[key] as string];
+      }
+      return [];
     });
   };
-  const cmsProducts = (['fa', 'en'] as const).flatMap((locale) => {
-    const localeContent = siteContent[locale] as {
-      products?: { items?: Array<Record<string, unknown>> };
-    } | undefined;
-    return (localeContent?.products?.items ?? []).filter(matchesProduct);
-  });
-  const mergedProducts = t.products.items.filter((item) =>
-    item.slug === slug || item.specCode === product.specCode || item.title === product.title,
-  );
+
   const galleryImages = Array.from(new Set([
     product.image,
+    ...collectImageUrls(savedProduct?.gallery),
+    ...collectImageUrls(savedProduct?.images),
     ...collectImageUrls(product.gallery),
-    ...mergedProducts.flatMap((item) => collectImageUrls(item.gallery)),
-    ...cmsProducts.flatMap((item) => [
-      ...collectImageUrls(item.gallery),
-      ...collectImageUrls(item.images),
-    ]),
   ].filter((src): src is string => typeof src === 'string' && src.trim().length > 0).map((src) => src.trim())));
   const related = t.products.items.filter((p) => p.slug !== product.slug).slice(0, 3);
 
