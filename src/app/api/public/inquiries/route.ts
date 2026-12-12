@@ -161,9 +161,17 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('[public/inquiries] submission failed:', error);
     await Promise.all(writtenFiles.map((filePath) => unlink(filePath).catch(() => undefined)));
-    return NextResponse.json(
-      { error: 'ثبت درخواست انجام نشد. لطفاً حجم و فرمت فایل‌ها را بررسی کنید یا بدون فایل دوباره تلاش کنید.' },
-      { status: 500 },
-    );
+
+    const failure = error as NodeJS.ErrnoException & { code?: string };
+    let message = 'خطای غیرمنتظره هنگام ثبت درخواست رخ داد. لطفاً چند دقیقه بعد دوباره تلاش کنید.';
+    if (failure.code === 'ENOSPC' || failure.code === 'EACCES' || failure.code === 'EROFS') {
+      message = 'فضای ذخیره‌سازی فایل‌ها در دسترس نیست. لطفاً بدون فایل تلاش کنید یا با پشتیبانی تماس بگیرید.';
+    } else if (failure.code?.startsWith('P')) {
+      message = `پایگاه داده نتوانست درخواست را ذخیره کند (کد ${failure.code}). اطلاعات فرم ثبت نشده است.`;
+    } else if (error instanceof Error && /formdata|multipart|body/i.test(error.message)) {
+      message = 'دریافت فایل‌ها ناموفق بود؛ احتمالاً حجم مجموع فایل‌ها از محدودیت سرور بیشتر است.';
+    }
+
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
