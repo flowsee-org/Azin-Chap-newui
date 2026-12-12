@@ -121,7 +121,7 @@ export async function POST(request: NextRequest) {
 
     const trackingCode = `AC-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
     const inquiry = await prisma.$transaction(async (tx) => {
-      const mediaRecords = [];
+      const mediaRecords: Array<{ id: string }> = [];
       for (const { file, filename } of preparedFiles) {
         const media = await tx.media.create({
           data: {
