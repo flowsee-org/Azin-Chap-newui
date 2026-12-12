@@ -92,12 +92,14 @@ export function ContactInquiryForm({
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        throw new Error(
-          data.error ||
-            (lang === 'fa'
-              ? 'ثبت درخواست انجام نشد. لطفاً دوباره تلاش کنید.'
-              : 'Could not submit your request. Please try again.'),
-        );
+        const statusMessage = response.status === 413
+          ? (lang === 'fa' ? 'حجم فایل ارسالی بیش از حد مجاز است.' : 'The uploaded file exceeds the allowed request size.')
+          : response.status === 415
+            ? (lang === 'fa' ? 'فرمت فایل پشتیبانی نمی‌شود.' : 'This file format is not supported.')
+            : response.status >= 500
+              ? (lang === 'fa' ? 'خطای سرور هنگام ثبت درخواست رخ داد.' : 'The server failed while saving the request.')
+              : '';
+        throw new Error(data.error || statusMessage || (lang === 'fa' ? `ثبت درخواست انجام نشد (کد ${response.status}).` : `Request failed (HTTP ${response.status}).`));
       }
       setSubmitted(true);
     } catch (error) {
