@@ -25,6 +25,17 @@ type PublicProduct = {
 const loc = (v: any, lang: string) =>
   typeof v === 'object' && v !== null ? (v[lang] || v.fa || '') : String(v || '');
 
+const LABEL_SUBCATEGORIES = [
+  { slug: 'bopp-bopp-label', fa: 'لیبل BOPP - BOPP', en: 'BOPP - BOPP Label' },
+  { slug: 'bopp-cpp-label', fa: 'لیبل BOPP - CPP', en: 'BOPP - CPP Label' },
+  { slug: 'pe-ps-label', fa: 'لیبل PE - PS', en: 'PE - PS Label' },
+  { slug: '3-layer-aluminum-laminate', fa: 'لفاف ۳ لایه با آلومینیوم', en: '3-Layer Aluminum Laminate' },
+  { slug: '2-layer-laminate-with-product', fa: 'لفاف ۲ لایه با محصول داخلی', en: '2-Layer Laminate with Product' },
+  { slug: 'opp-paper-laminate', fa: 'لفاف OPP - PAPER', en: 'OPP - Paper Laminate' },
+  { slug: 'pvc-shrink-sleeve-label', fa: 'لیبل شرینک PVC (اسلیو)', en: 'PVC Shrink Sleeve Label' },
+  { slug: 'pet-shrink-sleeve-label', fa: 'لیبل شرینک PET (اسلیو)', en: 'PET Shrink Sleeve Label' },
+];
+
 export default function ProductsCatalogPage() {
   const { lang, dir, t } = useSite();
   const isRtl = dir === 'rtl';
@@ -84,9 +95,7 @@ export default function ProductsCatalogPage() {
     return true;
   });
 
-  const labelSubcategories = Array.from(new Map(
-    products.filter((item) => item.categoryGroup === 'label').map((item) => [item.category, item.categoryLabel || item.category]),
-  ).entries());
+  const labelSubcategories = LABEL_SUBCATEGORIES;
 
   if (loading) {
     return (
@@ -143,9 +152,9 @@ export default function ProductsCatalogPage() {
                   className={`px-3 py-2 rounded-full text-[11px] font-bold transition ${activeSubCategory === 'ALL' ? 'bg-slate-800 text-white' : 'bg-[var(--bg-ash)] text-[var(--text-muted)]'}`}>
                   {lang === 'fa' ? 'همه لیبل‌ها' : 'All labels'}
                 </button>
-                {labelSubcategories.map(([slug, label]) => (
-                  <button key={slug} type="button" onClick={() => setActiveSubCategory(slug)}
-                    className={`px-3 py-2 rounded-full text-[11px] font-bold transition ${activeSubCategory === slug ? 'bg-slate-800 text-white' : 'bg-[var(--bg-ash)] text-[var(--text-muted)]'}`}>
+                {labelSubcategories.map((subcategory) => (
+                  <button key={subcategory.slug} type="button" onClick={() => setActiveSubCategory(subcategory.slug)}
+                    className={`px-3 py-2 rounded-full text-[11px] font-bold transition ${activeSubCategory === subcategory.slug ? 'bg-slate-800 text-white' : 'bg-[var(--bg-ash)] text-[var(--text-muted)]'}`}>
                     {label}
                   </button>
                 ))}
