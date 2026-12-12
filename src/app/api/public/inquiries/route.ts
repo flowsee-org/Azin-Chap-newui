@@ -158,6 +158,7 @@ export async function POST(request: NextRequest) {
       });
     });
 
+    console.info('[public/inquiries] saved', { id: inquiry.id, trackingCode: inquiry.trackingCode, source });
     return NextResponse.json({ ok: true, trackingCode: inquiry.trackingCode }, { status: 201 });
   } catch (error) {
     console.error('[public/inquiries] submission failed:', error);
