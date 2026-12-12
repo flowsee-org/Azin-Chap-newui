@@ -171,6 +171,29 @@ async function migrateLegacyProductGalleries() {
   }
 }
 
+const PRODUCT_CATEGORY_MIGRATION: Record<string, { fa: string; en: string }> = {
+  'stand-up-zipper-pouch': { fa: 'لفاف ۳ لایه با آلومینیوم', en: '3-Layer Aluminum Laminate' },
+  'three-side-seal-vacuum-pouch': { fa: 'لفاف ۲ لایه با محصول داخلی', en: '2-Layer Laminate with Product' },
+  'shrink-sleeve-pvc-360': { fa: 'لیبل شرینک PVC (اسلیو)', en: 'PVC Shrink Sleeve Label' },
+  'shrink-sleeve-petg-high-contour': { fa: 'لیبل شرینک PET (اسلیو)', en: 'PET Shrink Sleeve Label' },
+  'ffs-snack-metallized-roll': { fa: 'لیبل BOPP - CPP', en: 'BOPP - CPP Label' },
+  'ffs-pearlized-cold-seal-roll': { fa: 'لیبل BOPP - BOPP', en: 'BOPP - BOPP Label' },
+  'high-barrier-alu-laminate': { fa: 'لفاف ۳ لایه با آلومینیوم', en: '3-Layer Aluminum Laminate' },
+  'high-barrier-detergent-laminate': { fa: 'لفاف ۲ لایه با محصول داخلی', en: '2-Layer Laminate with Product' },
+};
+
+/** Idempotently move the existing catalog products onto the new approved taxonomy. */
+async function migrateProductCategories() {
+  for (const [slug, names] of Object.entries(PRODUCT_CATEGORY_MIGRATION)) {
+    const product = await prisma.product.findUnique({ where: { slug }, select: { id: true, categoryId: true } });
+    if (!product) continue;
+    const category = await ensureProductCategory(names.fa, names.en);
+    if (product.categoryId !== category.id) {
+      await prisma.product.update({ where: { id: product.id }, data: { categoryId: category.id } });
+    }
+  }
+}
+
 async function ensureArticleCategory(nameFa: string, nameEn: string) {
   const labelFa = nameFa || nameEn;
   if (!labelFa) return null;
@@ -203,6 +226,7 @@ export async function GET(request: NextRequest) {
     const type = request.nextUrl.searchParams.get('type');
     if (type === 'products') {
       await migrateLegacyProductGalleries();
+      await migrateProductCategories();
       const [items, categories] = await Promise.all([
         prisma.product.findMany({
           orderBy: [{ sortOrder: 'asc' }, { updatedAt: 'desc' }],
