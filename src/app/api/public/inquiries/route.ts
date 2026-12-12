@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
@@ -37,18 +37,31 @@ function validFile(type: string, bytes: Buffer) {
 const isLikelySpam = (body: Record<string, unknown>) => Boolean(text(body.website ?? body.honeypot, 200));
 
 export async function POST(request: NextRequest) {
+  const writtenFiles: string[] = [];
+  const uploadDirectory = path.resolve(process.env.UPLOAD_DIR || path.join(process.cwd(), 'public', 'uploads'));
+
   try {
     let body: Record<string, unknown>;
     let files: File[] = [];
     const contentType = request.headers.get('content-type') || '';
 
     if (contentType.includes('multipart/form-data')) {
-      const form = await request.formData();
+      let form: FormData;
+      try {
+        form = await request.formData();
+      } catch (error) {
+        console.error('[public/inquiries] multipart parsing failed:', error);
+        return NextResponse.json({ error: 'دریافت فایل ناموفق بود. حجم فایل‌ها را بررسی کنید و دوباره تلاش کنید.' }, { status: 400 });
+      }
       const payload = form.get('payload');
       if (typeof payload !== 'string') {
         return NextResponse.json({ error: 'اطلاعات درخواست نامعتبر است.' }, { status: 400 });
       }
-      body = JSON.parse(payload) as Record<string, unknown>;
+      try {
+        body = JSON.parse(payload) as Record<string, unknown>;
+      } catch {
+        return NextResponse.json({ error: 'اطلاعات فرم قابل خواندن نیست.' }, { status: 400 });
+      }
       files = form.getAll('attachments').filter((entry): entry is File => entry instanceof File);
     } else {
       const parsed = await request.json();
@@ -81,69 +94,76 @@ export async function POST(request: NextRequest) {
     const source = text(body.source, 40) || 'CONTACT_PAGE';
     const locale = body.locale === 'en' ? 'en' : 'fa';
 
-    if (fullName.length < 2) {
-      return NextResponse.json({ error: 'نام و نام خانوادگی را وارد کنید.' }, { status: 400 });
-    }
-    const digits = (rawPhone.match(/\d/g) ?? []).length;
-    if (digits < 7) {
-      return NextResponse.json({ error: 'شماره تماس معتبر وارد کنید.' }, { status: 400 });
-    }
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (fullName.length < 2) return NextResponse.json({ error: 'نام و نام خانوادگی را وارد کنید.' }, { status: 400 });
+    const digits = (rawPhone.match(/\\d/g) ?? []).length;
+    if (digits < 7) return NextResponse.json({ error: 'شماره تماس معتبر وارد کنید.' }, { status: 400 });
+    if (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
       return NextResponse.json({ error: 'فرمت پست الکترونیک صحیح نیست.' }, { status: 400 });
     }
 
-    const uploadDirectory = path.resolve(process.env.UPLOAD_DIR || path.join(process.cwd(), 'public', 'uploads'));
-    await mkdir(uploadDirectory, { recursive: true });
-    const mediaRecords = [];
+    // Validate every attachment before writing any file or creating database rows.
+    const preparedFiles: Array<{ file: File; extension: string; bytes: Buffer; filename: string }> = [];
     for (const file of files) {
       const extension = FILE_TYPES[file.type];
-      if (!extension) {
-        return NextResponse.json({ error: 'فرمت مجاز فایل‌ها PDF، JPG، PNG، WebP و AVIF است.' }, { status: 415 });
-      }
+      if (!extension) return NextResponse.json({ error: 'فرمت مجاز فایل‌ها PDF، JPG، PNG، WebP و AVIF است.' }, { status: 415 });
       const bytes = Buffer.from(await file.arrayBuffer());
       if (!validFile(file.type, bytes)) {
         return NextResponse.json({ error: 'محتوای یکی از فایل‌ها با فرمت اعلام‌شده مطابقت ندارد.' }, { status: 415 });
       }
-      const filename = `${randomUUID()}.${extension}`;
-      await writeFile(path.join(uploadDirectory, filename), bytes, { flag: 'wx' });
-      const media = await prisma.media.create({
-        data: {
-          type: file.type.startsWith('image/') ? 'IMAGE' : 'DOCUMENT',
-          storageProvider: 'local',
-          storageKey: filename,
-          publicUrl: `/azinchapui/api/media/${filename}`,
-          originalName: file.name.slice(0, 255),
-          mimeType: file.type,
-          fileSize: BigInt(file.size),
-        },
-        select: { id: true },
-      });
-      mediaRecords.push(media);
+      preparedFiles.push({ file, extension, bytes, filename: `${randomUUID()}.${extension}` });
+    }
+
+    await mkdir(uploadDirectory, { recursive: true });
+    for (const entry of preparedFiles) {
+      await writeFile(path.join(uploadDirectory, entry.filename), entry.bytes, { flag: 'wx' });
+      writtenFiles.push(path.join(uploadDirectory, entry.filename));
     }
 
     const trackingCode = `AC-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
-    const inquiry = await prisma.contactInquiry.create({
-      data: {
-        trackingCode,
-        status: 'NEW',
-        source,
-        fullName,
-        companyName: companyName || null,
-        phoneNumber: rawPhone,
-        email: email || null,
-        serviceSlug: product || null,
-        requestedQuantity: quantity || null,
-        message: message || `درخواست استعلام${product ? ` برای ${product}` : ''}`,
-        locale,
-        attachments: {
-          create: mediaRecords.map((media) => ({ mediaId: media.id })),
+    const inquiry = await prisma.$transaction(async (tx) => {
+      const mediaRecords = [];
+      for (const { file, filename } of preparedFiles) {
+        const media = await tx.media.create({
+          data: {
+            type: file.type.startsWith('image/') ? 'IMAGE' : 'DOCUMENT',
+            storageProvider: 'local',
+            storageKey: filename,
+            publicUrl: `/azinchapui/api/media/${filename}`,
+            originalName: file.name.slice(0, 255),
+            mimeType: file.type,
+            fileSize: BigInt(file.size),
+          },
+          select: { id: true },
+        });
+        mediaRecords.push(media);
+      }
+
+      return tx.contactInquiry.create({
+        data: {
+          trackingCode,
+          status: 'NEW',
+          source,
+          fullName,
+          companyName: companyName || null,
+          phoneNumber: rawPhone,
+          email: email || null,
+          serviceSlug: product || null,
+          requestedQuantity: quantity || null,
+          message: message || `درخواست استعلام${product ? ` برای ${product}` : ''}`,
+          locale,
+          attachments: { create: mediaRecords.map((media) => ({ mediaId: media.id })) },
         },
-      },
-      select: { trackingCode: true },
+        select: { id: true, trackingCode: true },
+      });
     });
 
     return NextResponse.json({ ok: true, trackingCode: inquiry.trackingCode }, { status: 201 });
-  } catch {
-    return NextResponse.json({ error: 'ثبت درخواست انجام نشد. لطفاً دوباره تلاش کنید.' }, { status: 500 });
+  } catch (error) {
+    console.error('[public/inquiries] submission failed:', error);
+    await Promise.all(writtenFiles.map((filePath) => unlink(filePath).catch(() => undefined)));
+    return NextResponse.json(
+      { error: 'ثبت درخواست انجام نشد. لطفاً حجم و فرمت فایل‌ها را بررسی کنید یا بدون فایل دوباره تلاش کنید.' },
+      { status: 500 },
+    );
   }
 }
