@@ -49,6 +49,7 @@ function formatDate(value: string) {
 export function InquiriesInbox() {
   const [items, setItems] = useState<Inquiry[]>([]);
   const [counts, setCounts] = useState<Record<string, number>>({});
+  const [totalCount, setTotalCount] = useState(0);
   const [filter, setFilter] = useState<string>('ALL');
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
@@ -67,6 +68,7 @@ export function InquiriesInbox() {
       if (!response.ok) throw new Error(payload.error || 'دریافت درخواست‌ها انجام نشد.');
       setItems(payload.items || []);
       setCounts(payload.counts || {});
+      setTotalCount(Number(payload.totalCount ?? (payload.items || []).length));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'دریافت درخواست‌ها انجام نشد.');
     } finally {
@@ -135,7 +137,7 @@ export function InquiriesInbox() {
     }
   };
 
-  const total = Object.values(counts).reduce((sum, value) => sum + value, 0);
+  const total = totalCount;
 
   const filtered = useMemo(() => items.filter((item) => {
     if (filter !== 'ALL' && item.status !== filter) return false;
