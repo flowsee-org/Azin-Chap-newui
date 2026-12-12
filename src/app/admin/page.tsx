@@ -26,10 +26,14 @@ const emptyArticle = {
   metaTitleFa: '', metaTitleEn: '', metaDescriptionFa: '', metaDescriptionEn: '',
 };
 const labelCategories = [
-  { fa: 'پلی‌استر (PET) و CPP', en: 'Polyester (PET) & CPP' },
-  { fa: 'لیبل شرینک اسلیو', en: 'Shrink Sleeve Labels' },
-  { fa: 'رول‌های FFS', en: 'FFS Packaging Rolls' },
-  { fa: 'لفاف‌های با مانعیت بالا', en: 'High-Barrier Laminates' },
+  { fa: 'لیبل BOPP - BOPP', en: 'BOPP - BOPP Label' },
+  { fa: 'لیبل BOPP - CPP', en: 'BOPP - CPP Label' },
+  { fa: 'لیبل PE - PS', en: 'PE - PS Label' },
+  { fa: 'لفاف ۳ لایه با آلومینیوم', en: '3-Layer Aluminum Laminate' },
+  { fa: 'لفاف ۲ لایه با محصول داخلی', en: '2-Layer Laminate with Product' },
+  { fa: 'لفاف OPP - PAPER', en: 'OPP - Paper Laminate' },
+  { fa: 'لیبل شرینک PVC (اسلیو)', en: 'PVC Shrink Sleeve Label' },
+  { fa: 'لیبل شرینک PET (اسلیو)', en: 'PET Shrink Sleeve Label' },
 ];
 
 const emptyClient = {
