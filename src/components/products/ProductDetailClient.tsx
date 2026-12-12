@@ -7,7 +7,7 @@ import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 
 export function ProductDetailClient({ slug }: { slug: string }) {
-  const { lang, dir, t, siteContent, buttonUrl } = useSite();
+  const { lang, dir, t, buttonUrl } = useSite();
   const isRtl = dir === 'rtl';
 
   const productIndex = t.products.items.findIndex((item) => item.slug === slug);
