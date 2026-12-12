@@ -41,6 +41,8 @@ jobs:
             nginx -t
             systemctl reload nginx
             echo "Nginx request body limit set to 60 MB."
+            echo "Effective Nginx virtual-host upload directives:"
+            nginx -T 2>&1 | grep -n -B 4 -A 8 -E "server_name|client_max_body_size" || true
           else
             echo "Nginx is not active on this host; upload limit must be configured on the active reverse proxy."
           fi
