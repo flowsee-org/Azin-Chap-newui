@@ -244,7 +244,9 @@ export default function AdminPage() {
       });
 
       if (section === 'products') {
-        const expectedIds = Array.isArray(payload.imageIds) ? [...new Set(payload.imageIds)] : [];
+        const expectedIds = Array.isArray(payload.imageIds)
+          ? payload.imageIds.filter((id: string, index: number, ids: string[]) => ids.indexOf(id) === index)
+          : [];
         const persistedIds = Array.isArray(response.item?.images)
           ? response.item.images.map((image: ContentItem) => image.mediaId)
           : [];
