@@ -155,7 +155,7 @@ export default function ProductsCatalogPage() {
                 {labelSubcategories.map((subcategory) => (
                   <button key={subcategory.slug} type="button" onClick={() => setActiveSubCategory(subcategory.slug)}
                     className={`px-3 py-2 rounded-full text-[11px] font-bold transition ${activeSubCategory === subcategory.slug ? 'bg-slate-800 text-white' : 'bg-[var(--bg-ash)] text-[var(--text-muted)]'}`}>
-                    {label}
+                    {lang === 'fa' ? subcategory.fa : subcategory.en}
                   </button>
                 ))}
               </div>
