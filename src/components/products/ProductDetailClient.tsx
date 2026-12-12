@@ -39,7 +39,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
       if (depth > 3 || entry == null) return;
       if (typeof entry === 'string') {
         const candidate = entry.trim();
-        if (candidate.startsWith('/') || /^https?:\\/\\//i.test(candidate)) urls.push(candidate);
+        if (candidate.startsWith('/') || /^https?:\/\//i.test(candidate)) urls.push(candidate);
         return;
       }
       if (Array.isArray(entry)) {
@@ -59,7 +59,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
 
   const normalizeGalleryUrl = (value: string): string => {
     const src = value.trim();
-    if (/^https?:\\/\\//i.test(src)) return src;
+    if (/^https?:\/\//i.test(src)) return src;
     if (src.startsWith('/azinchapui/')) return src;
     if (src.startsWith('/api/')) return `/azinchapui${src}`;
     if (src.startsWith('api/')) return `/azinchapui/${src}`;
