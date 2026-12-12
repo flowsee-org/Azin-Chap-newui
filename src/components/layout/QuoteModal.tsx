@@ -196,12 +196,14 @@ function QuoteModalDialog({
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        throw new Error(
-          data.error ||
-            (lang === 'fa'
-              ? 'ثبت درخواست انجام نشد. لطفاً دوباره تلاش کنید.'
-              : 'Could not submit your request. Please try again.'),
-        );
+        const statusMessage = response.status === 413
+          ? (lang === 'fa' ? 'حجم فایل‌های ارسالی بیش از حد مجاز است.' : 'The uploaded files exceed the allowed request size.')
+          : response.status === 415
+            ? (lang === 'fa' ? 'فرمت یکی از فایل‌ها پشتیبانی نمی‌شود.' : 'One of the file formats is not supported.')
+            : response.status >= 500
+              ? (lang === 'fa' ? 'خطای سرور هنگام ثبت درخواست رخ داد. لطفاً بدون فایل هم امتحان کنید.' : 'The server failed while saving the request. Please try once without attachments.')
+              : '';
+        throw new Error(data.error || statusMessage || (lang === 'fa' ? `ثبت درخواست انجام نشد (کد ${response.status}).` : `Request failed (HTTP ${response.status}).`));
       }
       setSubmitted(true);
     } catch (error) {
