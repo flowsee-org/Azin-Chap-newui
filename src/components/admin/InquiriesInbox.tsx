@@ -220,8 +220,8 @@ export function InquiriesInbox() {
                     >
                       {STATUSES.map((status) => <option key={status} value={status}>{STATUS_META[status].label}</option>)}
                     </select>
-                    <button type="button" onClick={() => void archive(item)} disabled={busyId === item.id} className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-400 hover:border-[#AB052D]/30 hover:bg-[#AB052D]/5 hover:text-[#AB052D]" aria-label="حذف">
-                      <Trash2 size={15} />
+                    <button type="button" onClick={() => void archive(item)} disabled={busyId === item.id} className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-400 hover:border-[#AB052D]/30 hover:bg-[#AB052D]/5 hover:text-[#AB052D]" aria-label="بایگانی" title="بایگانی؛ حذف نمی‌شود">
+                      <Archive size={15} />
                     </button>
                   </div>
                 </div>
