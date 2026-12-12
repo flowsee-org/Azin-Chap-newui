@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
       ? { status: status as InquiryStatusValue }
       : {};
 
-    const [items, counts] = await Promise.all([
+    const [items, counts, totalCount] = await Promise.all([
       prisma.contactInquiry.findMany({
         where,
         orderBy: { submittedAt: 'desc' },
@@ -29,10 +29,12 @@ export async function GET(request: NextRequest) {
         },
       }),
       prisma.contactInquiry.groupBy({ by: ['status'], _count: { _all: true } }),
+      prisma.contactInquiry.count(),
     ]);
 
     return NextResponse.json({
       items,
+      totalCount,
       counts: counts.reduce<Record<string, number>>((acc, row) => {
         acc[row.status] = row._count._all;
         return acc;
