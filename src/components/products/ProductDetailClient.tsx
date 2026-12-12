@@ -1,11 +1,10 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, CheckCircle2, Layers } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
-import { PackagingArtwork } from '@/components/shared/PackagingArtwork';
 
 export function ProductDetailClient({ slug }: { slug: string }) {
   const { lang, dir, t, siteContent, buttonUrl } = useSite();
@@ -14,67 +13,34 @@ export function ProductDetailClient({ slug }: { slug: string }) {
   const productIndex = t.products.items.findIndex((item) => item.slug === slug);
   const product = t.products.items[productIndex] ?? t.products.items[0];
 
-  // Resolve the CMS record by stable product identity, not by array position.
-  // The admin editor stores overrides separately for fa/en; collect both so a
-  // language-specific edit can never silently hide uploaded gallery images.
-  const cmsProducts = (['fa', 'en'] as const).flatMap((locale) => {
-    const content = siteContent[locale] as {
-      products?: { items?: Array<Record<string, unknown>> };
-    } | undefined;
-    return content?.products?.items ?? [];
-  });
-  const exactCmsProducts = cmsProducts.filter((item) => item.slug === slug);
-  const codeCmsProducts = cmsProducts.filter((item) =>
-    item.specCode === product.specCode && item.slug !== slug
-  );
-  const titleCmsProducts = cmsProducts.filter((item) =>
-    item.title === product.title && item.slug !== slug && item.specCode !== product.specCode
-  );
-  const matchingCmsProducts = [...exactCmsProducts, ...codeCmsProducts, ...titleCmsProducts];
+  // ProductImage rows are the canonical gallery source managed by the admin Products screen.
+  type PublicProductRecord = { slug: string; coverImage?: string; gallery?: string[] };
+  const [publicProduct, setPublicProduct] = useState<PublicProductRecord | null>(null);
 
-  const extractGalleryUrls = (value: unknown): string[] => {
-    if (!Array.isArray(value)) return [];
-    const urls: string[] = [];
-    const visit = (entry: unknown, depth = 0) => {
-      if (depth > 3 || entry == null) return;
-      if (typeof entry === 'string') {
-        const candidate = entry.trim();
-        if (candidate.startsWith('/') || /^https?:\/\//i.test(candidate)) urls.push(candidate);
-        return;
-      }
-      if (Array.isArray(entry)) {
-        entry.forEach((child) => visit(child, depth + 1));
-        return;
-      }
-      if (typeof entry === 'object') {
-        const record = entry as Record<string, unknown>;
-        for (const key of ['publicUrl', 'url', 'src', 'path', 'image', 'media']) {
-          if (record[key] !== undefined) visit(record[key], depth + 1);
-        }
-      }
-    };
-    visit(value);
-    return urls;
-  };
+  useEffect(() => {
+    let cancelled = false;
+    setPublicProduct(null);
+    fetch('/azinchapui/api/public/content?type=products', { cache: 'no-store' })
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Could not load published product galleries');
+        return response.json();
+      })
+      .then((payload) => {
+        if (cancelled) return;
+        const records = Array.isArray(payload?.items) ? payload.items as PublicProductRecord[] : [];
+        setPublicProduct(records.find((item) => item.slug === slug) ?? null);
+      })
+      .catch(() => { if (!cancelled) setPublicProduct(null); });
+    return () => { cancelled = true; };
+  }, [slug]);
 
-  const normalizeGalleryUrl = (value: string): string => {
-    const src = value.trim();
-    if (/^https?:\/\//i.test(src)) return src;
-    if (src.startsWith('/azinchapui/')) return src;
-    if (src.startsWith('/api/')) return `/azinchapui${src}`;
-    if (src.startsWith('api/')) return `/azinchapui/${src}`;
-    return src;
-  };
-
-  const galleryImages = Array.from(new Set([
-    product.image,
-    ...matchingCmsProducts.flatMap((item) => [
-      ...extractGalleryUrls(item.gallery),
-      ...extractGalleryUrls(item.images),
-    ]),
-    ...extractGalleryUrls(product.gallery),
-  ].filter((src): src is string => typeof src === 'string' && src.trim().length > 0)
-    .map(normalizeGalleryUrl)));
+  const galleryImages = useMemo(() => {
+    const cover = publicProduct?.coverImage || product.image;
+    const gallery = Array.isArray(publicProduct?.gallery) ? publicProduct.gallery : [];
+    return Array.from(new Set([cover, ...gallery].filter(
+      (src): src is string => typeof src === 'string' && src.trim().length > 0
+    )));
+  }, [publicProduct, product.image]);
   const related = t.products.items.filter((p) => p.slug !== product.slug).slice(0, 3);
 
   return (

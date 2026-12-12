@@ -171,32 +171,61 @@ export default function AdminPage() {
     setModalOpen(true);
   };
 
-  const upload = async (file: File) => {
-    setUploading(true);
-    setError('');
-    try {
-      const data = new FormData();
-      data.append('file', file);
-      const response = await fetch('/azinchapui/api/admin/upload', { method: 'POST', body: data });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'بارگذاری تصویر ناموفق بود.');
-      return result.media;
-    } finally {
-      setUploading(false);
+  const upload = async (file: File): Promise<MediaItem> => {
+    const data = new FormData();
+    data.append('file', file);
+    const response = await fetch('/azinchapui/api/admin/upload', { method: 'POST', body: data });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || typeof result.media?.id !== 'string' || typeof result.media?.publicUrl !== 'string') {
+      throw new Error(result.error || `بارگذاری «${file.name}» ناموفق بود.`);
     }
+    const media = result.media as MediaItem;
+    const verification = await fetch(media.publicUrl, { method: 'GET', cache: 'no-store' });
+    if (!verification.ok) throw new Error(`فایل «${file.name}» ذخیره شد اما از مسیر عمومی قابل دریافت نیست (HTTP ${verification.status}).`);
+    return media;
   };
 
   const handleImage = async (file?: File, gallery = false) => {
     if (!file) return;
+    setUploading(true);
+    setError('');
     try {
       const media = await upload(file);
-      setForm((current) => gallery
-        ? { ...current, imageIds: [...current.imageIds, media.id], imagePreviews: [...(current.imagePreviews || []), media.publicUrl] }
-        : { ...current, coverId: media.id, coverPreview: media.publicUrl, logoId: media.id, logoPreview: media.publicUrl });
-      setNotice('تصویر با موفقیت بارگذاری شد.');
+      setForm((current) => {
+        if (gallery) return { ...current, imageIds: [...(current.imageIds || []), media.id], imagePreviews: [...(current.imagePreviews || []), media.publicUrl] };
+        if (section === 'clients') return { ...current, logoId: media.id, logoPreview: media.publicUrl };
+        return { ...current, coverId: media.id, coverPreview: media.publicUrl };
+      });
+      setNotice('تصویر بارگذاری و مسیر عمومی آن بررسی شد.');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'بارگذاری تصویر ناموفق بود.');
+    } finally { setUploading(false); }
+  };
+
+  const handleGalleryImages = async (files: FileList | null) => {
+    const selected = Array.from(files || []);
+    if (!selected.length) return;
+    if ((form.imageIds?.length || 0) + selected.length > 100) {
+      setError('حداکثر ۱۰۰ تصویر برای هر محصول قابل ثبت است.');
+      return;
     }
+    setUploading(true);
+    setError('');
+    const uploaded: MediaItem[] = [];
+    const failures: string[] = [];
+    try {
+      for (const file of selected) {
+        try { uploaded.push(await upload(file)); }
+        catch (err) { failures.push(err instanceof Error ? err.message : `بارگذاری «${file.name}» ناموفق بود.`); }
+      }
+      if (uploaded.length) setForm((current) => ({
+        ...current,
+        imageIds: [...(current.imageIds || []), ...uploaded.map((media) => media.id)],
+        imagePreviews: [...(current.imagePreviews || []), ...uploaded.map((media) => media.publicUrl)],
+      }));
+      if (failures.length) setError(failures.join(' '));
+      else setNotice(`${uploaded.length} تصویر بارگذاری و بررسی شد. برای نمایش در سایت، تغییرات محصول را ذخیره کنید.`);
+    } finally { setUploading(false); }
   };
 
   const save = async (event: FormEvent) => {
@@ -424,7 +453,36 @@ export default function AdminPage() {
                 <div className="grid gap-4 sm:grid-cols-2"><Field label="توضیح کوتاه (فارسی) *"><TextArea required rows={3} maxLength={220} value={form.summaryFa} onChange={(e) => setForm({ ...form, summaryFa: e.target.value })} /></Field><Field label="Short description (English) *"><TextArea dir="ltr" required rows={3} maxLength={220} value={form.summaryEn} onChange={(e) => setForm({ ...form, summaryEn: e.target.value })} /></Field></div>
                 <div className="grid gap-4 sm:grid-cols-2"><Field label="درباره محصول (فارسی)"><TextArea rows={6} value={form.descriptionFa} onChange={(e) => setForm({ ...form, descriptionFa: e.target.value })} /></Field><Field label="About this product (English)"><TextArea dir="ltr" rows={6} value={form.descriptionEn} onChange={(e) => setForm({ ...form, descriptionEn: e.target.value })} /></Field></div>
                 <Field label="تصویر اصلی محصول"><div className="flex flex-wrap items-center gap-4"><label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 px-4 py-3 text-xs font-bold text-slate-600 hover:border-[#AB052D]/[0.550] hover:bg-[#AB052D]/[0.060]"><ImagePlus size={17} /> انتخاب تصویر<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" onChange={(e) => void handleImage(e.target.files?.[0])} /></label>{form.coverPreview && <div className="relative"><img src={form.coverPreview} alt="پیش‌نمایش" className="h-16 w-24 rounded-lg border object-cover" /><button type="button" onClick={() => setForm({ ...form, coverId: '', coverPreview: '' })} className="absolute -left-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-[#AB052D] text-white" aria-label="حذف تصویر"><X size={12} /></button></div>}{uploading && <LoaderCircle className="animate-spin text-[#AB052D]" size={18} />}</div></Field>
-                <Field label="گالری تصاویر"><div className="flex flex-wrap items-center gap-3"><label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 px-4 py-3 text-xs font-bold text-slate-600 hover:border-[#AB052D]/[0.550] hover:bg-[#AB052D]/[0.060]"><UploadCloud size={16} /> افزودن تصویر<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple className="hidden" onChange={(e) => Array.from(e.target.files || []).forEach((file) => void handleImage(file, true))} /></label><span className="text-xs text-slate-400">{form.imageIds?.length || 0} تصویر انتخاب شده</span>{(form.imagePreviews || []).map((src: string, index: number) => <div key={form.imageIds?.[index] || src} className="relative"><img src={src} alt={`تصویر محصول ${index + 1}`} className="h-16 w-20 rounded-lg border object-cover" /><button type="button" onClick={() => setForm((current) => ({ ...current, imageIds: current.imageIds.filter((_: string, i: number) => i !== index), imagePreviews: current.imagePreviews.filter((_: string, i: number) => i !== index) }))} className="absolute -left-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-[#AB052D] text-white" aria-label="حذف تصویر"><X size={12} /></button></div>)}</div></Field>
+                <Field label="گالری تصاویر محصول">
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <label className={cx("inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed px-4 py-3 text-xs font-bold", uploading ? "cursor-not-allowed border-slate-200 text-slate-400" : "border-slate-300 text-slate-600 hover:border-[#AB052D]/[0.550] hover:bg-[#AB052D]/[0.060]")}>
+                        {uploading ? <LoaderCircle size={16} className="animate-spin" /> : <UploadCloud size={16} />}
+                        {uploading ? 'در حال بارگذاری و بررسی...' : 'افزودن چند تصویر'}
+                        <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple disabled={uploading} className="hidden" onChange={(e) => { void handleGalleryImages(e.target.files); e.currentTarget.value = ''; }} />
+                      </label>
+                      <span className="text-xs text-slate-500">{form.imageIds?.length || 0} / ۱۰۰ تصویر</span>
+                    </div>
+                    {(form.imagePreviews || []).length ? (
+                      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                        {(form.imagePreviews || []).map((src: string, index: number) => (
+                          <div key={form.imageIds?.[index] || src} className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+                            <img src={src} alt={`تصویر محصول ${index + 1}`} className="h-28 w-full bg-white object-contain" />
+                            <div className="flex items-center justify-between gap-2 border-t border-slate-200 px-2 py-2">
+                              <span className="text-[10px] text-slate-500">تصویر {index + 1}</span>
+                              <button type="button" disabled={uploading} onClick={() => setForm((current) => ({
+                                ...current,
+                                imageIds: (current.imageIds || []).filter((_: string, i: number) => i !== index),
+                                imagePreviews: (current.imagePreviews || []).filter((_: string, i: number) => i !== index),
+                              }))} className="text-xs font-bold text-[#AB052D] disabled:opacity-40">حذف</button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : <p className="rounded-xl border border-dashed border-slate-200 p-5 text-center text-xs text-slate-400">هنوز تصویری به گالری اضافه نشده است.</p>}
+                    <p className="text-[11px] leading-6 text-slate-500">تصاویر پس از ذخیره محصول در گالری صفحه عمومی همان محصول نمایش داده می‌شوند.</p>
+                  </div>
+                </Field>
                 <div className="flex flex-wrap gap-5"><label className="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} className="accent-[#AB052D]" /> محصول منتخب</label><Field label="وضعیت انتشار"><select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"><option value="DRAFT">پیش‌نویس</option><option value="PUBLISHED">منتشر شود</option></select></Field></div>
               </>}
               {section === 'articles' && <>

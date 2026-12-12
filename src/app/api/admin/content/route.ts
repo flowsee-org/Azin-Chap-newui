@@ -13,6 +13,19 @@ const slugify = (value: string) =>
 const text = (value: unknown, max = 10000) => String(value ?? '').trim().slice(0, max);
 const optionalId = (value: unknown) => text(value, 100) || null;
 
+function parseImageIds(value: unknown): string[] | null {
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || value.length > 100) return null;
+  if (value.some((id) => typeof id !== 'string' || !id.trim())) return null;
+  return Array.from(new Set((value as string[]).map((id) => id.trim())));
+}
+
+async function allImageMediaExist(ids: string[]) {
+  if (!ids.length) return true;
+  const count = await prisma.media.count({ where: { id: { in: ids }, type: 'IMAGE' } });
+  return count === ids.length;
+}
+
 /** Recursively convert BigInt values to Numbers so JSON.stringify works. */
 const jsonSafe = (value: unknown): unknown => {
   if (typeof value === 'bigint') return Number(value);
@@ -125,6 +138,9 @@ export async function POST(request: NextRequest) {
     if (type === 'product') {
       const titleFa = text(body.titleFa, 180);
       if (!titleFa) return NextResponse.json({ error: 'عنوان فارسی محصول الزامی است.' }, { status: 400 });
+      const imageIds = parseImageIds(body.imageIds);
+      if (!imageIds) return NextResponse.json({ error: 'فهرست تصاویر گالری نامعتبر است یا بیش از ۱۰۰ تصویر دارد.' }, { status: 400 });
+      if (!(await allImageMediaExist(imageIds))) return NextResponse.json({ error: 'یکی از تصاویر گالری در فضای رسانه‌ای وجود ندارد.' }, { status: 400 });
       const category = await ensureProductCategory(text(body.categoryFa, 100), text(body.categoryEn, 100));
       const slug = slugify(text(body.slug, 120) || text(body.titleEn, 180) || titleFa);
       const product = await prisma.product.create({
@@ -135,7 +151,7 @@ export async function POST(request: NextRequest) {
             { locale: 'fa', title: titleFa, summary: text(body.summaryFa, 500), description: text(body.descriptionFa, 12000) },
             ...(text(body.titleEn, 180) ? [{ locale: 'en' as const, title: text(body.titleEn, 180), summary: text(body.summaryEn, 500), description: text(body.descriptionEn, 12000) }] : []),
           ] },
-          images: { create: Array.isArray(body.imageIds) ? body.imageIds.filter((id: unknown) => typeof id === 'string').slice(0, 20).map((mediaId: string, index: number) => ({ mediaId, sortOrder: index })) : [] },
+          images: { create: imageIds.map((mediaId, index) => ({ mediaId, sortOrder: index })) },
           publishedAt: body.status === 'PUBLISHED' ? new Date() : null,
         },
         include: { category: { include: { texts: true } }, texts: true, cover: true, images: { include: { media: true } } },
@@ -205,6 +221,9 @@ export async function PATCH(request: NextRequest) {
     if (type === 'product') {
       const titleFa = text(body.titleFa, 180);
       if (!titleFa) return NextResponse.json({ error: 'عنوان فارسی الزامی است.' }, { status: 400 });
+      const imageIds = parseImageIds(body.imageIds);
+      if (!imageIds) return NextResponse.json({ error: 'فهرست تصاویر گالری نامعتبر است یا بیش از ۱۰۰ تصویر دارد.' }, { status: 400 });
+      if (!(await allImageMediaExist(imageIds))) return NextResponse.json({ error: 'یکی از تصاویر گالری در فضای رسانه‌ای وجود ندارد.' }, { status: 400 });
       const category = await ensureProductCategory(text(body.categoryFa, 100), text(body.categoryEn, 100));
       const status = body.status === 'PUBLISHED' ? 'PUBLISHED' : 'DRAFT';
       const item = await prisma.$transaction(async (tx) => {
@@ -221,8 +240,8 @@ export async function PATCH(request: NextRequest) {
           },
         });
         await tx.productImage.deleteMany({ where: { productId: id } });
-        if (Array.isArray(body.imageIds) && body.imageIds.length) {
-          await tx.productImage.createMany({ data: body.imageIds.filter((mediaId: unknown) => typeof mediaId === 'string').slice(0, 20).map((mediaId: string, index: number) => ({ productId: id, mediaId, sortOrder: index })) });
+        if (imageIds.length) {
+          await tx.productImage.createMany({ data: imageIds.map((mediaId, index) => ({ productId: id, mediaId, sortOrder: index })) });
         }
         return tx.product.findUnique({ where: { id }, include: { category: { include: { texts: true } }, texts: true, cover: true, images: { include: { media: true } } } });
       });

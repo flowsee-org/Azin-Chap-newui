@@ -185,63 +185,6 @@ function ImageField({ value, onChange }: { value: string; onChange: (next: strin
 }
 
 
-function ProductGalleryEditor({ value, onChange }: { value: unknown[]; onChange: (next: unknown[]) => void }) {
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-  const images = value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0);
-
-  const uploadFiles = async (files: FileList | null) => {
-    if (!files?.length) return;
-    setBusy(true);
-    setError('');
-    try {
-      const uploaded: string[] = [];
-      for (const file of Array.from(files)) {
-        const form = new FormData();
-        form.append('file', file);
-        const response = await fetch('/azinchapui/api/admin/upload', { method: 'POST', body: form });
-        const payload = await response.json().catch(() => ({}));
-        if (!response.ok || typeof payload.media?.publicUrl !== 'string') {
-          throw new Error(payload.error || `بارگذاری «${file.name}» ناموفق بود.`);
-        }
-        const imageUrl = payload.media.publicUrl as string;
-        const verification = await fetch(imageUrl, { method: 'GET', cache: 'no-store' });
-        if (!verification.ok) {
-          throw new Error(`تصویر «${file.name}» بارگذاری شد اما از مسیر عمومی قابل دریافت نیست (HTTP ${verification.status}).`);
-        }
-        uploaded.push(imageUrl);
-      }
-      onChange([...images, ...uploaded]);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'بارگذاری تصاویر گالری ناموفق بود.');
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <div className="space-y-3">
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-        {images.map((src, index) => (
-          <div key={src + index} className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
-            <img src={src} alt={`تصویر گالری ${index + 1}`} className="h-28 w-full object-contain bg-white" />
-            <div className="flex items-center justify-between gap-2 px-2 py-1.5">
-              <span className="text-[10px] text-slate-500 truncate" dir="ltr">{index + 1}. {src.split('/').pop()}</span>
-              <button type="button" onClick={() => onChange(images.filter((_, i) => i !== index))} className="shrink-0 text-xs font-bold text-[#AB052D]">حذف</button>
-            </div>
-          </div>
-        ))}
-      </div>
-      <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[#AB052D]/40 bg-[#AB052D]/5 px-4 py-3 text-xs font-bold text-[#AB052D]">
-        {busy ? <LoaderCircle size={15} className="animate-spin" /> : <UploadCloud size={15} />}
-        {busy ? 'در حال بارگذاری و بررسی تصاویر...' : 'افزودن تصاویر به گالری'}
-        <input type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" disabled={busy} onChange={(e) => { void uploadFiles(e.target.files); e.currentTarget.value = ''; }} />
-      </label>
-      <p className="text-[11px] text-slate-500">تمام تصاویر انتخاب‌شده پس از بارگذاری و بررسی مسیر عمومی به گالری این محصول اضافه می‌شوند.</p>
-      {error && <p className="text-xs font-semibold text-[#AB052D]">{error}</p>}
-    </div>
-  );
-}
 
 function RichTextEditor({ value, onChange }: { value: string; onChange: (next: string) => void }) {
   const editorRef = useRef<HTMLDivElement>(null);
@@ -323,7 +266,7 @@ function ScalarEditor({ value, fieldKey, onChange }: { value: any; fieldKey: str
 function NodeEditor({ value, path, onChange, collapsed, setCollapsed }: { value: any; path: Array<string | number>; onChange: (path: Array<string | number>, value: any) => void; collapsed: Record<string, boolean>; setCollapsed: (next: (prev: Record<string, boolean>) => Record<string, boolean>) => void }) {
   if (Array.isArray(value)) {
     if (path[path.length - 1] === 'gallery' && path.includes('products')) {
-      return <ProductGalleryEditor value={value} onChange={(next) => onChange(path, next)} />;
+      return <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-6 text-amber-800">مدیریت تصاویر محصولات از بخش «محصولات» انجام می‌شود تا تصاویر در پایگاه داده محصول ذخیره و مستقیماً در صفحه عمومی همان محصول نمایش داده شوند.</p>;
     }
     const primitive = value.every((item) => typeof item !== 'object' || item === null);
     const addItem = () => {
@@ -446,7 +389,7 @@ export function SiteContentEditor() {
       const normalizePortfolio = (source: AnyRecord): AnyRecord => ({
         ...source,
         projects: { ...source.projects, items: (source.projects?.items || []).map((item: AnyRecord) => ({ content: '', gallery: [], videos: [], ...item })) },
-        products: { ...source.products, items: (source.products?.items || []).map((item: AnyRecord) => ({ gallery: [], ...item })) },
+        products: { ...source.products, items: (source.products?.items || []).map((item: AnyRecord) => ({ ...item })) },
       });
       setData({
         fa: normalizePortfolio(mergeDeep(clone(siteData.fa), overrides.fa || {}) as AnyRecord),
