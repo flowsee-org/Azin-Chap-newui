@@ -103,7 +103,9 @@ function QuoteModalDialog({
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [product, setProduct] = useState(() => preselectedProduct || '');
-  const [productCategories, setProductCategories] = useState<string[]>([]);
+  const productCategories = lang === 'fa'
+    ? ['سیلندر', 'لیبل BOPP - BOPP', 'لیبل BOPP - CPP', 'لیبل PE - PS', 'لفاف ۳ لایه با آلومینیوم', 'لفاف ۲ لایه با محصول داخلی', 'لفاف OPP - PAPER', 'لیبل شرینک PVC (اسلیو)', 'لیبل شرینک PET (اسلیو)']
+    : ['Cylinder', 'BOPP - BOPP Label', 'BOPP - CPP Label', 'PE - PS Label', '3-Layer Aluminum Laminate', '2-Layer Laminate with Product', 'OPP - Paper Laminate', 'PVC Shrink Sleeve Label', 'PET Shrink Sleeve Label'];
   const [attachments, setAttachments] = useState<File[]>([]);
   const [description, setDescription] = useState('');
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -120,33 +122,6 @@ function QuoteModalDialog({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [closeQuote]);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch('/azinchapui/api/public/content?type=products', { cache: 'no-store' })
-      .then((r) => {
-        if (!r.ok) return [];
-        return r.json();
-      })
-      .then((data) => {
-        if (cancelled) return;
-        const items = (data.items || []) as Array<{ category?: string; categoryName?: any }>;
-        const cats = new Set<string>();
-        items.forEach((item) => {
-          const name = item.categoryName ?? item.category;
-          if (typeof name === 'string' && name) cats.add(name);
-          else if (typeof name === 'object' && name !== null) {
-            const fa = (name as any).fa;
-            if (typeof fa === 'string' && fa) cats.add(fa);
-          }
-        });
-        setProductCategories(Array.from(cats).sort());
-      })
-      .catch(() => {
-        // Silently fail - dropdown will just be empty
-      });
-    return () => { cancelled = true; };
-  }, []);
 
   const validate = (): FieldErrors => {
     const next: FieldErrors = {};
@@ -378,11 +353,12 @@ function QuoteModalDialog({
                 className={inputBase}
               >
                 <option value="">{t.productPlaceholder}</option>
-                {productCategories.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
+                <optgroup label={lang === 'fa' ? 'سیلندر' : 'Cylinder'}>
+                  <option value={productCategories[0]}>{productCategories[0]}</option>
+                </optgroup>
+                <optgroup label={lang === 'fa' ? 'لیبل' : 'Labels'}>
+                  {productCategories.slice(1).map((cat) => <option key={cat} value={cat}>{cat}</option>)}
+                </optgroup>
               </select>
             </div>
 
