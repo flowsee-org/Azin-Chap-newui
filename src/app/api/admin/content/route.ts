@@ -101,18 +101,21 @@ async function migrateLegacyProductGalleries() {
     where: { key: 'site-overrides' },
     select: { data: true },
   });
-  const root = content?.data as Record<string, any> | undefined;
+  const root = content?.data as Record<string, unknown> | undefined;
   if (!root) return;
 
   const records = (['fa', 'en'] as const).flatMap((locale) => {
-    const items = root[locale]?.products?.items;
-    return Array.isArray(items) ? items : [];
+    const localized = root[locale] as Record<string, unknown> | undefined;
+    const products = localized?.products as Record<string, unknown> | undefined;
+    const items = products?.items;
+    return Array.isArray(items) ? items.filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === 'object') : [];
   });
 
   for (const record of records) {
-    if (typeof record?.slug !== 'string' || !record.slug.trim()) continue;
+    const slug = typeof record.slug === 'string' ? record.slug.trim() : '';
+    if (!slug) continue;
     const product = await prisma.product.findUnique({
-      where: { slug: record.slug },
+      where: { slug },
       select: { id: true },
     });
     if (!product) continue;
