@@ -72,7 +72,8 @@ export async function POST(request: NextRequest) {
     }
 
     if (isLikelySpam(body)) {
-      return NextResponse.json({ ok: true, trackingCode: null });
+      console.warn('[public/inquiries] rejected submission: honeypot field was populated');
+      return NextResponse.json({ ok: false, error: 'ارسال درخواست تأیید نشد. صفحه را تازه‌سازی کنید و دوباره تلاش کنید.' }, { status: 400 });
     }
 
     if (files.length > MAX_FILES) {
