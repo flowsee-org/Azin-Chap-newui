@@ -111,15 +111,46 @@ export async function DELETE(request: NextRequest) {
     const { id } = await request.json();
     const inquiryId = text(id, 100);
     if (!inquiryId) return NextResponse.json({ error: 'شناسه نامعتبر است.' }, { status: 400 });
-    await prisma.contactInquiry.delete({ where: { id: inquiryId } });
-    await prisma.auditLog.create({
-      data: { userId: admin.id, action: 'DELETE', entityType: 'ContactInquiry', entityId: inquiryId, summary: 'Deleted inquiry' },
+
+    // Inquiries are business records: never physically delete them from the admin inbox.
+    const previous = await prisma.contactInquiry.findUnique({
+      where: { id: inquiryId },
+      select: { status: true, trackingCode: true },
     });
-    return NextResponse.json({ ok: true });
+    if (!previous) return NextResponse.json({ error: 'درخواست موردنظر پیدا نشد.' }, { status: 404 });
+
+    const item = await prisma.contactInquiry.update({
+      where: { id: inquiryId },
+      data: { status: 'CLOSED' },
+    });
+
+    if (previous.status !== 'CLOSED') {
+      await prisma.inquiryStatusHistory.create({
+        data: {
+          inquiryId,
+          fromStatus: previous.status,
+          toStatus: 'CLOSED',
+          changedById: admin.id,
+          note: 'بایگانی از پنل مدیریت؛ رکورد حذف نشده است.',
+        },
+      });
+    }
+
+    await prisma.auditLog.create({
+      data: {
+        userId: admin.id,
+        action: 'ARCHIVE',
+        entityType: 'ContactInquiry',
+        entityId: inquiryId,
+        summary: `Archived inquiry ${previous.trackingCode}; record retained`,
+      },
+    });
+    return NextResponse.json({ ok: true, item });
   } catch (error) {
     if (error instanceof Error && error.message === 'UNAUTHORIZED') {
       return NextResponse.json({ error: 'برای ادامه وارد شوید.' }, { status: 401 });
     }
-    return NextResponse.json({ error: 'حذف درخواست انجام نشد.' }, { status: 500 });
+    console.error('[admin/inquiries] archive failed:', error);
+    return NextResponse.json({ error: 'بایگانی درخواست انجام نشد.' }, { status: 500 });
   }
 }
