@@ -231,12 +231,12 @@ export default function AzinChapApp() {
             />
 
             <div className="relative z-10 shell w-full pt-16 pb-10 lg:pt-24 lg:pb-14 flex-1 flex flex-col justify-start">
-              <div className="max-w-3xl space-y-6 text-white">
+              <div className="max-w-3xl space-y-6 text-black">
                 <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black leading-[1.2] tracking-tight">
                   {t.hero.title}
                 </h1>
 
-                <p className="text-base sm:text-lg text-white/85 leading-8 max-w-2xl">
+                <p className="text-base sm:text-lg text-black/90 leading-8 max-w-2xl">
                   {t.hero.subtitle}
                 </p>
 
@@ -255,7 +255,7 @@ export default function AzinChapApp() {
 
                   <a
                     href="#projects"
-                    className="inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-white/15 hover:bg-white/25 text-white backdrop-blur-md transition"
+                    className="inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-white/15 hover:bg-white/65 hover:bg-white/80 text-black backdrop-blur-md transition"
                   >
                     <span>{t.hero.secondaryCta}</span>
                   </a>
