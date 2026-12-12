@@ -32,6 +32,19 @@ jobs:
           npm run build
           rsync -av --exclude='.git' --exclude='.github' --exclude='.env*' ./ /var/www/azinchapui-live/
 
+      - name: Raise reverse-proxy upload limit
+        run: |
+          if command -v nginx >/dev/null 2>&1 && systemctl is-active --quiet nginx; then
+            cat > /etc/nginx/conf.d/azinchap-upload-limits.conf <<'EOF'
+          client_max_body_size 60m;
+          EOF
+            nginx -t
+            systemctl reload nginx
+            echo "Nginx request body limit set to 60 MB."
+          else
+            echo "Nginx is not active on this host; upload limit must be configured on the active reverse proxy."
+          fi
+
       - name: Configure and Restart Production Service
         run: |
           cat > /etc/systemd/system/azhin-chap.service <<'EOF'
