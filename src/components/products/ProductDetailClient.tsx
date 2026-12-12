@@ -14,45 +14,65 @@ export function ProductDetailClient({ slug }: { slug: string }) {
   const productIndex = t.products.items.findIndex((item) => item.slug === slug);
   const product = t.products.items[productIndex] ?? t.products.items[0];
 
-  // Admin content is stored per language. Product gallery uploads may exist in
-  // either locale, so resolve the matching CMS record across both before rendering.
+  // Resolve the CMS record by stable product identity, not by array position.
+  // The admin editor stores overrides separately for fa/en; collect both so a
+  // language-specific edit can never silently hide uploaded gallery images.
   const cmsProducts = (['fa', 'en'] as const).flatMap((locale) => {
     const content = siteContent[locale] as {
       products?: { items?: Array<Record<string, unknown>> };
     } | undefined;
     return content?.products?.items ?? [];
   });
-  const matchesProduct = (item: Record<string, unknown>) =>
-    item.slug === slug ||
-    (typeof item.specCode === 'string' && item.specCode === product.specCode) ||
-    (typeof item.title === 'string' && item.title === product.title);
-  const savedProduct = cmsProducts.find(matchesProduct);
+  const exactCmsProducts = cmsProducts.filter((item) => item.slug === slug);
+  const codeCmsProducts = cmsProducts.filter((item) =>
+    item.specCode === product.specCode && item.slug !== slug
+  );
+  const titleCmsProducts = cmsProducts.filter((item) =>
+    item.title === product.title && item.slug !== slug && item.specCode !== product.specCode
+  );
+  const matchingCmsProducts = [...exactCmsProducts, ...codeCmsProducts, ...titleCmsProducts];
 
-  const collectImageUrls = (value: unknown): string[] => {
+  const extractGalleryUrls = (value: unknown): string[] => {
     if (!Array.isArray(value)) return [];
-    return value.flatMap((entry) => {
-      if (typeof entry === 'string') return [entry];
-      if (!entry || typeof entry !== 'object') return [];
-      const image = entry as Record<string, unknown>;
-      for (const key of ['url', 'publicUrl', 'src', 'path', 'image']) {
-        if (typeof image[key] === 'string') return [image[key] as string];
+    const urls: string[] = [];
+    const visit = (entry: unknown, depth = 0) => {
+      if (depth > 3 || entry == null) return;
+      if (typeof entry === 'string') {
+        const candidate = entry.trim();
+        if (candidate.startsWith('/') || /^https?:\\/\\//i.test(candidate)) urls.push(candidate);
+        return;
       }
-      return [];
-    });
+      if (Array.isArray(entry)) {
+        entry.forEach((child) => visit(child, depth + 1));
+        return;
+      }
+      if (typeof entry === 'object') {
+        const record = entry as Record<string, unknown>;
+        for (const key of ['publicUrl', 'url', 'src', 'path', 'image', 'media']) {
+          if (record[key] !== undefined) visit(record[key], depth + 1);
+        }
+      }
+    };
+    visit(value);
+    return urls;
   };
 
   const normalizeGalleryUrl = (value: string): string => {
     const src = value.trim();
-    if (src.startsWith('/api/media/')) return `/azinchapui${src}`;
-    if (src.startsWith('api/media/')) return `/azinchapui/${src}`;
+    if (/^https?:\\/\\//i.test(src)) return src;
+    if (src.startsWith('/azinchapui/')) return src;
+    if (src.startsWith('/api/')) return `/azinchapui${src}`;
+    if (src.startsWith('api/')) return `/azinchapui/${src}`;
     return src;
   };
 
   const galleryImages = Array.from(new Set([
     product.image,
-    ...collectImageUrls(savedProduct?.gallery),
-    ...collectImageUrls(savedProduct?.images),
-    ...collectImageUrls(product.gallery),
+    ...matchingCmsProducts.flatMap((item) => [
+      ...extractGalleryUrls(item.gallery),
+      ...extractGalleryUrls(item.images),
+    ]),
+    ...extractGalleryUrls(product.gallery),
   ].filter((src): src is string => typeof src === 'string' && src.trim().length > 0)
     .map(normalizeGalleryUrl)));
   const related = t.products.items.filter((p) => p.slug !== product.slug).slice(0, 3);
@@ -114,7 +134,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                         src={src}
                         alt={`${product.title} — ${index + 1}`}
                         className="w-full h-full object-contain"
-                        loading={index === 0 ? 'eager' : 'lazy'}
+                        loading="eager"
                       />
                     </div>
                     <figcaption className="border-t border-[var(--border-subtle)] px-4 py-2 text-xs text-[var(--text-muted)] text-center" dir="ltr">
