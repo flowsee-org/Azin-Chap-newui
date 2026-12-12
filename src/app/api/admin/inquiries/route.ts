@@ -32,8 +32,13 @@ export async function GET(request: NextRequest) {
       prisma.contactInquiry.count(),
     ]);
 
+    // Prisma BigInt fields (e.g. attachment file sizes) must be converted before JSON serialization.
+    const serializedItems = JSON.parse(JSON.stringify(items, (_key, value) =>
+      typeof value === 'bigint' ? value.toString() : value,
+    ));
+
     return NextResponse.json({
-      items,
+      items: serializedItems,
       totalCount,
       counts: counts.reduce<Record<string, number>>((acc, row) => {
         acc[row.status] = row._count._all;
@@ -41,6 +46,7 @@ export async function GET(request: NextRequest) {
       }, {}),
     });
   } catch (error) {
+    console.error('[admin/inquiries] list failed:', error);
     if (error instanceof Error && error.message === 'UNAUTHORIZED') {
       return NextResponse.json({ error: 'برای ادامه وارد شوید.' }, { status: 401 });
     }
