@@ -229,7 +229,6 @@ export default function AzinChapApp() {
               alt={t.brandName}
               className="absolute inset-0 w-full h-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
 
             <div className="relative z-10 shell w-full pt-16 pb-10 lg:pt-24 lg:pb-14 flex-1 flex flex-col justify-start">
               <div className="max-w-3xl space-y-6 text-white">
