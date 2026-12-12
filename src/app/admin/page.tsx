@@ -202,7 +202,7 @@ export default function AdminPage() {
     } finally { setUploading(false); }
   };
 
-  const handleGalleryImages = async (files: FileList | null) => {
+  const handleGalleryImages = async (files: File[] | null) => {
     const selected = Array.from(files || []);
     if (!selected.length) return;
     if ((form.imageIds?.length || 0) + selected.length > 100) {
@@ -242,15 +242,26 @@ export default function AdminPage() {
         method: editing ? 'PATCH' : 'POST',
         body: JSON.stringify({ ...payload, ...(editing ? { id: editing.id } : {}) }),
       });
-      const key = section as keyof typeof items;
-      setItems((current) => ({
-        ...current,
-        [key]: editing
-          ? current[key].map((item) => item.id === editing.id ? response.item : item)
-          : [response.item, ...current[key]],
-      }));
-      if (section === 'products' || section === 'articles') {
-        void loadSection(section);
+
+      if (section === 'products') {
+        const expectedIds = Array.isArray(payload.imageIds) ? [...new Set(payload.imageIds)] : [];
+        const persistedIds = Array.isArray(response.item?.images)
+          ? response.item.images.map((image: ContentItem) => image.mediaId)
+          : [];
+        if (expectedIds.length !== persistedIds.length || expectedIds.some((id: string) => !persistedIds.includes(id))) {
+          throw new Error('محصول ذخیره شد اما گالری کامل در پایگاه داده ثبت نشد. پنجره را نبندید و دوباره ذخیره کنید.');
+        }
+        await loadSection('products');
+      } else if (section === 'articles') {
+        await loadSection('articles');
+      } else {
+        const key = section as keyof typeof items;
+        setItems((current) => ({
+          ...current,
+          [key]: editing
+            ? current[key].map((item) => item.id === editing.id ? response.item : item)
+            : [response.item, ...current[key]],
+        }));
       }
       setModalOpen(false);
       setEditing(null);
@@ -459,7 +470,7 @@ export default function AdminPage() {
                       <label className={cx("inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed px-4 py-3 text-xs font-bold", uploading ? "cursor-not-allowed border-slate-200 text-slate-400" : "border-slate-300 text-slate-600 hover:border-[#AB052D]/[0.550] hover:bg-[#AB052D]/[0.060]")}>
                         {uploading ? <LoaderCircle size={16} className="animate-spin" /> : <UploadCloud size={16} />}
                         {uploading ? 'در حال بارگذاری و بررسی...' : 'افزودن چند تصویر'}
-                        <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple disabled={uploading} className="hidden" onChange={(e) => { void handleGalleryImages(e.target.files); e.currentTarget.value = ''; }} />
+                        <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple disabled={uploading} className="hidden" onChange={(e) => { const selected = Array.from(e.currentTarget.files || []); e.currentTarget.value = ''; void handleGalleryImages(selected); }} />
                       </label>
                       <span className="text-xs text-slate-500">{form.imageIds?.length || 0} / ۱۰۰ تصویر</span>
                     </div>
