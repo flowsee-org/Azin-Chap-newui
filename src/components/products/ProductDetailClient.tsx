@@ -14,16 +14,19 @@ export function ProductDetailClient({ slug }: { slug: string }) {
   const productIndex = t.products.items.findIndex((item) => item.slug === slug);
   const product = t.products.items[productIndex] ?? t.products.items[0];
 
-  // The admin editor saves the complete products.items array in its original
-  // order. Read the gallery from that exact saved record, using the same index
-  // as the product catalogue; slug matching is only a fallback for older data.
-  const localeContent = siteContent[lang] as {
-    products?: { items?: Array<Record<string, unknown>> };
-  } | undefined;
-  const savedProducts = localeContent?.products?.items ?? [];
-  const savedProduct =
-    savedProducts.find((item) => item.slug === slug) ??
-    (productIndex >= 0 ? savedProducts[productIndex] : undefined);
+  // Admin content is stored per language. Product gallery uploads may exist in
+  // either locale, so resolve the matching CMS record across both before rendering.
+  const cmsProducts = (['fa', 'en'] as const).flatMap((locale) => {
+    const content = siteContent[locale] as {
+      products?: { items?: Array<Record<string, unknown>> };
+    } | undefined;
+    return content?.products?.items ?? [];
+  });
+  const matchesProduct = (item: Record<string, unknown>) =>
+    item.slug === slug ||
+    (typeof item.specCode === 'string' && item.specCode === product.specCode) ||
+    (typeof item.title === 'string' && item.title === product.title);
+  const savedProduct = cmsProducts.find(matchesProduct);
 
   const collectImageUrls = (value: unknown): string[] => {
     if (!Array.isArray(value)) return [];
@@ -38,12 +41,20 @@ export function ProductDetailClient({ slug }: { slug: string }) {
     });
   };
 
+  const normalizeGalleryUrl = (value: string): string => {
+    const src = value.trim();
+    if (src.startsWith('/api/media/')) return `/azinchapui${src}`;
+    if (src.startsWith('api/media/')) return `/azinchapui/${src}`;
+    return src;
+  };
+
   const galleryImages = Array.from(new Set([
     product.image,
     ...collectImageUrls(savedProduct?.gallery),
     ...collectImageUrls(savedProduct?.images),
     ...collectImageUrls(product.gallery),
-  ].filter((src): src is string => typeof src === 'string' && src.trim().length > 0).map((src) => src.trim())));
+  ].filter((src): src is string => typeof src === 'string' && src.trim().length > 0)
+    .map(normalizeGalleryUrl)));
   const related = t.products.items.filter((p) => p.slug !== product.slug).slice(0, 3);
 
   return (
