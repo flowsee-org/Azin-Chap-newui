@@ -230,35 +230,15 @@ export default function AzinChapApp() {
               className="absolute inset-0 w-full h-full object-cover object-center"
             />
 
-            <div className="relative z-10 shell w-full pt-16 pb-10 lg:pt-24 lg:pb-14 flex-1 flex flex-col justify-start">
-              <div className="max-w-3xl space-y-6 text-black">
-                <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black leading-[1.2] tracking-tight">
-                  {t.hero.title}
-                </h1>
-
-                <p className="text-base sm:text-lg text-black/90 leading-8 max-w-2xl">
-                  {t.hero.subtitle}
-                </p>
-
-                <div className="flex flex-wrap items-center gap-3.5 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setQuoteSubmitted(false);
-                      setQuoteModalOpen(true);
-                    }}
-                    className="inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition shadow-lg"
-                  >
-                    <span>{t.hero.primaryCta}</span>
-                    {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
-                  </button>
-
-                  <a
-                    href="#projects"
-                    className="inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-white/15 hover:bg-white/65 hover:bg-white/80 text-black backdrop-blur-md transition"
-                  >
-                    <span>{t.hero.secondaryCta}</span>
-                  </a>
+            <div className="relative z-10 shell w-full py-14 lg:py-20 flex-1 flex items-center justify-center">
+              <div className="w-full max-w-4xl rounded-2xl border border-white/25 bg-black/60 px-6 py-8 text-center text-white shadow-2xl backdrop-blur-md sm:px-10 sm:py-10">
+                <div className="space-y-5">
+                  <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-black leading-[1.4] tracking-tight">
+                    {t.hero.title}
+                  </h1>
+                  <p className="mx-auto max-w-3xl text-sm sm:text-lg text-white/90 leading-8">
+                    {t.hero.subtitle}
+                  </p>
                 </div>
               </div>
             </div>
