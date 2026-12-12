@@ -12,6 +12,7 @@ type PublicProduct = {
   slug: string;
   category: string;
   categoryLabel?: string;
+  categoryGroup: 'cylinder' | 'label';
   title: string;
   shortDescription: string;
   fullDescription: string;
@@ -28,44 +29,64 @@ export default function ProductsCatalogPage() {
   const { lang, dir, t } = useSite();
   const isRtl = dir === 'rtl';
 
-  const [activeCategory, setActiveCategory] = useState<string>('ALL');
+  const [activeMainCategory, setActiveMainCategory] = useState<string>('ALL');
+  const [activeSubCategory, setActiveSubCategory] = useState<string>('ALL');
   const [products, setProducts] = useState<PublicProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   useEffect(() => {
-    setActiveCategory('ALL');
-    try {
-      const productItems = t.products?.items || [];
-      const items = productItems.map((item: any) => ({
-        id: item.id,
-        slug: item.slug,
-        category: item.category,
-        categoryLabel: loc(item.categoryLabel, lang) || item.categoryLabel || item.category,
-        title: loc(item.title, lang),
-        shortDescription: loc(item.summary, lang),
-        fullDescription: loc(item.summary, lang),
-        coverImage: item.image || '',
-        gallery: Array.isArray(item.gallery) ? item.gallery : [],
-        featured: Boolean(item.featured),
-        minOrderQuantity: item.minOrderQuantity ?? 0,
-      }));
-      setProducts(items.length ? items : []);
-      setError('');
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'بارگذاری محصولات ناموفق بود.');
-      setProducts([]);
-    } finally {
-      setLoading(false);
-    }
-  }, [lang, t.products?.items]);
+    let cancelled = false;
+    setLoading(true);
+    setActiveMainCategory('ALL');
+    setActiveSubCategory('ALL');
+    fetch('/azinchapui/api/public/content?type=products', { cache: 'no-store' })
+      .then(async (response) => {
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(payload.error || 'بارگذاری محصولات ناموفق بود.');
+        return payload;
+      })
+      .then((payload) => {
+        if (cancelled) return;
+        const items: PublicProduct[] = (payload.items || []).map((item: any) => {
+          const categoryLabel = loc(item.categoryName, lang) || item.category;
+          return {
+            id: item.id,
+            slug: item.slug,
+            category: item.category,
+            categoryLabel,
+            categoryGroup: categoryLabel === 'سیلندر' || item.category === 'cylinder' ? 'cylinder' : 'label',
+            title: loc(item.title, lang),
+            shortDescription: loc(item.shortDescription, lang),
+            fullDescription: loc(item.fullDescription, lang),
+            coverImage: item.coverImage || '',
+            gallery: Array.isArray(item.gallery) ? item.gallery : [],
+            featured: Boolean(item.featured),
+            minOrderQuantity: item.minOrderQuantity ?? 0,
+          };
+        });
+        setProducts(items);
+        setError('');
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : 'بارگذاری محصولات ناموفق بود.');
+          setProducts([]);
+        }
+      })
+      .finally(() => { if (!cancelled) setLoading(false); });
+    return () => { cancelled = true; };
+  }, [lang]);
 
-  const displayProducts =
-    activeCategory === 'ALL'
-      ? products
-      : products.filter((item) => item.category === activeCategory);
+  const displayProducts = products.filter((item) => {
+    if (activeMainCategory !== 'ALL' && item.categoryGroup !== activeMainCategory) return false;
+    if (activeMainCategory === 'label' && activeSubCategory !== 'ALL' && item.category !== activeSubCategory) return false;
+    return true;
+  });
 
-  const categories = Array.from(new Set(products.map((p) => p.category).filter(Boolean)));
+  const labelSubcategories = Array.from(new Map(
+    products.filter((item) => item.categoryGroup === 'label').map((item) => [item.category, item.categoryLabel || item.category]),
+  ).entries());
 
   if (loading) {
     return (
@@ -103,32 +124,33 @@ export default function ProductsCatalogPage() {
       {/* Filterable Product Grid */}
       <section className="section-space bg-[var(--bg-main)]">
         <div className="shell space-y-8">
-          <div className={`flex flex-wrap gap-2 ${isRtl ? "justify-end" : "justify-start"}`} dir={isRtl ? "rtl" : "ltr"}>
-            <button
-              type="button"
-              onClick={() => setActiveCategory('ALL')}
-              className={`px-4 py-2.5 rounded-full text-xs font-bold transition min-h-[40px] ${
-                activeCategory === 'ALL'
-                  ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                  : 'bg-[var(--bg-ash)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              {t.categories.allLabel}
-            </button>
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2.5 rounded-full text-xs font-bold transition min-h-[40px] ${
-                  activeCategory === cat
-                    ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                    : 'bg-[var(--bg-ash)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                {products.find((product) => product.category === cat)?.categoryLabel || t.products.items.find((product: any) => product.category === cat)?.categoryLabel || cat}
-              </button>
-            ))}
+          <div className="space-y-3" dir={isRtl ? "rtl" : "ltr"}>
+            <div className={`flex flex-wrap gap-2 ${isRtl ? "justify-end" : "justify-start"}`}>
+              {[
+                { key: 'ALL', label: t.categories.allLabel },
+                { key: 'cylinder', label: lang === 'fa' ? 'سیلندر' : 'Cylinder' },
+                { key: 'label', label: lang === 'fa' ? 'لیبل' : 'Labels' },
+              ].map((category) => (
+                <button key={category.key} type="button" onClick={() => { setActiveMainCategory(category.key); setActiveSubCategory('ALL'); }}
+                  className={`px-4 py-2.5 rounded-full text-xs font-bold transition min-h-[40px] ${activeMainCategory === category.key ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--bg-ash)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'}`}>
+                  {category.label}
+                </button>
+              ))}
+            </div>
+            {activeMainCategory === 'label' && (
+              <div className={`flex flex-wrap gap-2 ${isRtl ? "justify-end" : "justify-start"}`}>
+                <button type="button" onClick={() => setActiveSubCategory('ALL')}
+                  className={`px-3 py-2 rounded-full text-[11px] font-bold transition ${activeSubCategory === 'ALL' ? 'bg-slate-800 text-white' : 'bg-[var(--bg-ash)] text-[var(--text-muted)]'}`}>
+                  {lang === 'fa' ? 'همه لیبل‌ها' : 'All labels'}
+                </button>
+                {labelSubcategories.map(([slug, label]) => (
+                  <button key={slug} type="button" onClick={() => setActiveSubCategory(slug)}
+                    className={`px-3 py-2 rounded-full text-[11px] font-bold transition ${activeSubCategory === slug ? 'bg-slate-800 text-white' : 'bg-[var(--bg-ash)] text-[var(--text-muted)]'}`}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {error && <p className="rounded-xl border border-[#AB052D]/20 bg-[#AB052D]/5 px-4 py-3 text-sm text-[#AB052D]">{error}</p>}
