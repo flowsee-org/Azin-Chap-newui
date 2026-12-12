@@ -67,6 +67,107 @@ async function ensureProductCategory(nameFa: string, nameEn: string) {
   return category;
 }
 
+function legacyGalleryUrls(value: unknown): string[] {
+  const urls: string[] = [];
+  const visit = (entry: unknown, depth = 0) => {
+    if (depth > 3 || entry == null) return;
+    if (typeof entry === 'string') {
+      const url = entry.trim();
+      if (url.startsWith('/') || /^https?:\/\//i.test(url)) urls.push(url);
+      return;
+    }
+    if (Array.isArray(entry)) {
+      entry.forEach((child) => visit(child, depth + 1));
+      return;
+    }
+    if (typeof entry === 'object') {
+      const record = entry as Record<string, unknown>;
+      for (const key of ['publicUrl', 'url', 'src', 'path', 'image', 'media']) {
+        if (record[key] !== undefined) visit(record[key], depth + 1);
+      }
+    }
+  };
+  visit(value);
+  return Array.from(new Set(urls));
+}
+
+/**
+ * One-time bridge for galleries saved by the retired JSON-based editor.
+ * Their Media rows are linked to ProductImage so the relational gallery becomes
+ * the only source used by the public product pages.
+ */
+async function migrateLegacyProductGalleries() {
+  const content = await prisma.siteContent.findUnique({
+    where: { key: 'site-overrides' },
+    select: { data: true },
+  });
+  const root = content?.data as Record<string, any> | undefined;
+  if (!root) return;
+
+  const records = (['fa', 'en'] as const).flatMap((locale) => {
+    const items = root[locale]?.products?.items;
+    return Array.isArray(items) ? items : [];
+  });
+
+  for (const record of records) {
+    if (typeof record?.slug !== 'string' || !record.slug.trim()) continue;
+    const product = await prisma.product.findUnique({
+      where: { slug: record.slug },
+      select: { id: true },
+    });
+    if (!product) continue;
+
+    const urls = [
+      ...legacyGalleryUrls(record.gallery),
+      ...legacyGalleryUrls(record.images),
+    ];
+    if (!urls.length) continue;
+
+    const normalized = urls.map((url) => {
+      if (/^https?:\/\//i.test(url)) {
+        try { return new URL(url).pathname; } catch { return url; }
+      }
+      if (url.startsWith('/api/media/')) return `/azinchapui${url}`;
+      return url;
+    });
+    const filenames = normalized.map((url) => url.split('/').pop() || '').filter(Boolean);
+    const media = await prisma.media.findMany({
+      where: {
+        type: 'IMAGE',
+        OR: [
+          { publicUrl: { in: [...urls, ...normalized] } },
+          { storageKey: { in: filenames } },
+        ],
+      },
+      select: { id: true, publicUrl: true, storageKey: true },
+    });
+    if (!media.length) continue;
+
+    const existing = await prisma.productImage.findMany({
+      where: { productId: product.id },
+      select: { mediaId: true, sortOrder: true },
+    });
+    const linked = new Set(existing.map((item) => item.mediaId));
+    const orderedMedia = media.sort((a, b) => {
+      const ai = normalized.findIndex((url) => url === a.publicUrl || url.endsWith(`/${a.storageKey}`));
+      const bi = normalized.findIndex((url) => url === b.publicUrl || url.endsWith(`/${b.storageKey}`));
+      return ai - bi;
+    });
+    const additions = orderedMedia.filter((item) => !linked.has(item.id));
+    if (additions.length) {
+      const nextOrder = existing.reduce((max, item) => Math.max(max, item.sortOrder), -1) + 1;
+      await prisma.productImage.createMany({
+        data: additions.map((item, index) => ({
+          productId: product.id,
+          mediaId: item.id,
+          sortOrder: nextOrder + index,
+        })),
+        skipDuplicates: true,
+      });
+    }
+  }
+}
+
 async function ensureArticleCategory(nameFa: string, nameEn: string) {
   const labelFa = nameFa || nameEn;
   if (!labelFa) return null;
@@ -98,6 +199,7 @@ export async function GET(request: NextRequest) {
     await requireAdmin();
     const type = request.nextUrl.searchParams.get('type');
     if (type === 'products') {
+      await migrateLegacyProductGalleries();
       const [items, categories] = await Promise.all([
         prisma.product.findMany({
           orderBy: [{ sortOrder: 'asc' }, { updatedAt: 'desc' }],
