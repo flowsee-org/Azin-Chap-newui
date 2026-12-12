@@ -180,6 +180,9 @@ function QuoteModalDialog({
               : '';
         throw new Error(data.error || statusMessage || (lang === 'fa' ? `ثبت درخواست انجام نشد (کد ${response.status}).` : `Request failed (HTTP ${response.status}).`));
       }
+      if (data.ok !== true || typeof data.trackingCode !== 'string' || !data.trackingCode.trim()) {
+        throw new Error(lang === 'fa' ? 'درخواست در سرور ثبت نشد. لطفاً دوباره تلاش کنید.' : 'The server did not confirm that your request was saved. Please try again.');
+      }
       setSubmitted(true);
     } catch (error) {
       setSubmitError(
