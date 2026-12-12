@@ -5,7 +5,7 @@ export const runtime = 'nodejs';
 export const revalidate = 0;
 
 const slugify = (value: string) => value.normalize('NFKD').trim().toLowerCase()
-  .replace(/[^a-z0-9\\u0600-\\u06ff]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90);
+  .replace(/[^a-z0-9\u0600-\u06ff]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90);
 
 const PRODUCT_CATEGORY_LABELS: Record<string, { fa: string; en: string }> = {
   'stand-up-zipper-pouch': { fa: 'لفاف ۳ لایه با آلومینیوم', en: '3-Layer Aluminum Laminate' },
