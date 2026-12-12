@@ -115,12 +115,12 @@ export function HomeClient() {
           
 
           <div className="relative z-10 shell w-full pt-24 pb-16 lg:pt-32 lg:pb-24 flex-1 flex flex-col items-center justify-center text-center">
-            <div className="w-full max-w-4xl mx-auto space-y-6 text-white">
+            <div className="w-full max-w-4xl mx-auto space-y-6 text-black">
               <h1 className="text-xl sm:text-3xl lg:text-[34px] lg:whitespace-nowrap font-black leading-[1.4] tracking-tight text-right sm:text-center">
                 {t.hero.title}
               </h1>
 
-              <p className="text-sm sm:text-lg text-white/90 leading-8 text-justify [text-align-last:right] sm:[text-align-last:center] max-w-3xl mx-auto">
+              <p className="text-sm sm:text-lg text-black/90 leading-8 text-justify [text-align-last:right] sm:[text-align-last:center] max-w-3xl mx-auto">
                 {t.hero.subtitle}
               </p>
 
@@ -136,7 +136,7 @@ export function HomeClient() {
 
                 <a
                   href={buttonUrl("homeSecondaryHero", "#projects")}
-                  className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-white/15 hover:bg-white/25 text-white backdrop-blur-md transition min-h-[44px]"
+                  className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-white/15 hover:bg-white/65 hover:bg-white/80 text-black backdrop-blur-md transition min-h-[44px]"
                 >
                   <span>{t.hero.secondaryCta}</span>
                 </a>
