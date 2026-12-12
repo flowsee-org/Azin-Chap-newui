@@ -3,7 +3,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Check, FileText, Inbox, LoaderCircle, Mail, Phone, RefreshCw, Search, Trash2, X,
+  Archive, Check, FileText, Inbox, LoaderCircle, Mail, Phone, RefreshCw, Search, X,
 } from 'lucide-react';
 
 type Inquiry = {
@@ -107,21 +107,29 @@ export function InquiriesInbox() {
     }
   };
 
-  const remove = async (item: Inquiry) => {
-    if (!window.confirm(`درخواست «${item.trackingCode}» حذف شود؟`)) return;
+  const archive = async (item: Inquiry) => {
+    if (!window.confirm(`درخواست «${item.trackingCode}» بایگانی شود؟ این درخواست حذف نخواهد شد.`)) return;
     setBusyId(item.id);
+    setError('');
     try {
       const response = await fetch('/azinchapui/api/admin/inquiries', {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: item.id }),
       });
-      if (!response.ok) throw new Error('حذف انجام نشد.');
-      setItems((current) => current.filter((entry) => entry.id !== item.id));
-      setSelected(null);
-      setNotice('درخواست حذف شد.');
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || 'بایگانی انجام نشد.');
+      setItems((current) => current.map((entry) => entry.id === item.id ? { ...entry, status: 'CLOSED' } : entry));
+      setSelected((current) => current?.id === item.id ? { ...current, status: 'CLOSED' } : current);
+      setCounts((current) => {
+        const updated = { ...current };
+        if (item.status !== 'CLOSED') updated[item.status] = Math.max(0, (updated[item.status] || 0) - 1);
+        updated.CLOSED = (updated.CLOSED || 0) + (item.status === 'CLOSED' ? 0 : 1);
+        return updated;
+      });
+      setNotice('درخواست بایگانی شد و در فهرست همه درخواست‌ها باقی می‌ماند.');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'حذف انجام نشد.');
+      setError(err instanceof Error ? err.message : 'بایگانی انجام نشد.');
     } finally {
       setBusyId('');
     }
@@ -212,7 +220,7 @@ export function InquiriesInbox() {
                     >
                       {STATUSES.map((status) => <option key={status} value={status}>{STATUS_META[status].label}</option>)}
                     </select>
-                    <button type="button" onClick={() => void remove(item)} disabled={busyId === item.id} className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-400 hover:border-[#AB052D]/30 hover:bg-[#AB052D]/5 hover:text-[#AB052D]" aria-label="حذف">
+                    <button type="button" onClick={() => void archive(item)} disabled={busyId === item.id} className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-400 hover:border-[#AB052D]/30 hover:bg-[#AB052D]/5 hover:text-[#AB052D]" aria-label="حذف">
                       <Trash2 size={15} />
                     </button>
                   </div>
