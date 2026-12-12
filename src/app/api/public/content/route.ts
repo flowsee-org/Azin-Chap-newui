@@ -4,6 +4,20 @@ import { prisma } from '@/lib/prisma';
 export const runtime = 'nodejs';
 export const revalidate = 0;
 
+const slugify = (value: string) => value.normalize('NFKD').trim().toLowerCase()
+  .replace(/[^a-z0-9\\u0600-\\u06ff]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90);
+
+const PRODUCT_CATEGORY_LABELS: Record<string, { fa: string; en: string }> = {
+  'stand-up-zipper-pouch': { fa: 'لفاف ۳ لایه با آلومینیوم', en: '3-Layer Aluminum Laminate' },
+  'three-side-seal-vacuum-pouch': { fa: 'لفاف ۲ لایه با محصول داخلی', en: '2-Layer Laminate with Product' },
+  'shrink-sleeve-pvc-360': { fa: 'لیبل شرینک PVC (اسلیو)', en: 'PVC Shrink Sleeve Label' },
+  'shrink-sleeve-petg-high-contour': { fa: 'لیبل شرینک PET (اسلیو)', en: 'PET Shrink Sleeve Label' },
+  'ffs-snack-metallized-roll': { fa: 'لیبل BOPP - CPP', en: 'BOPP - CPP Label' },
+  'ffs-pearlized-cold-seal-roll': { fa: 'لیبل BOPP - BOPP', en: 'BOPP - BOPP Label' },
+  'high-barrier-alu-laminate': { fa: 'لفاف ۳ لایه با آلومینیوم', en: '3-Layer Aluminum Laminate' },
+  'high-barrier-detergent-laminate': { fa: 'لفاف ۲ لایه با محصول داخلی', en: '2-Layer Laminate with Product' },
+};
+
 const localized = <T extends { locale: 'fa' | 'en' }>(rows: T[], field: keyof T, fallback = '') => ({
   fa: String(rows.find((row) => row.locale === 'fa')?.[field] ?? fallback),
   en: String(rows.find((row) => row.locale === 'en')?.[field] ?? rows.find((row) => row.locale === 'fa')?.[field] ?? fallback),
@@ -51,8 +65,8 @@ export async function GET(request: NextRequest) {
       });
       return NextResponse.json({ items: rows.map((item) => ({
         id: item.id, slug: item.slug,
-        category: item.category.slug,
-        categoryName: localized(item.category.texts, 'name'),
+        category: PRODUCT_CATEGORY_LABELS[item.slug] ? slugify(PRODUCT_CATEGORY_LABELS[item.slug].en) : item.category.slug,
+        categoryName: PRODUCT_CATEGORY_LABELS[item.slug] ?? localized(item.category.texts, 'name'),
         title: localized(item.texts, 'title'),
         shortDescription: localized(item.texts, 'summary'),
         fullDescription: localized(item.texts, 'description'),
