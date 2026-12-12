@@ -55,7 +55,7 @@ export default function ProductsCatalogPage() {
             slug: item.slug,
             category: item.category,
             categoryLabel,
-            categoryGroup: categoryLabel === 'سیلندر' || item.category === 'cylinder' ? 'cylinder' : 'label',
+            categoryGroup: categoryLabel === 'سیلندر' || item.category === 'cylinder' ? 'cylinder' as const : 'label' as const,
             title: loc(item.title, lang),
             shortDescription: loc(item.shortDescription, lang),
             fullDescription: loc(item.fullDescription, lang),
