@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Globe, Menu, X } from 'lucide-react';
+import { ChevronDown, Globe, Menu, X } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { NAV_ITEMS } from '@/data/navigation';
 import { withBasePath } from '@/lib/assets';
@@ -61,20 +61,16 @@ export function Header() {
         >
           {NAV_ITEMS.map((item) => {
             const isActive = checkActive(item.href);
-            return (
-              <Link
-                key={item.id}
-                href={item.href}
-                aria-current={isActive ? 'page' : undefined}
-                className={`py-1 whitespace-nowrap shrink-0 transition-colors relative ${
-                  isActive
-                    ? "text-[var(--text-primary)] font-bold after:content-[''] after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-[var(--accent)]"
-                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                {lang === 'fa' ? item.labelFa : item.labelEn}
-              </Link>
-            );
+            return item.children?.length ? (
+              <details key={item.id} className="relative group py-2">
+                <summary className="flex cursor-pointer list-none items-center gap-1 py-1 whitespace-nowrap text-[var(--text-muted)] hover:text-[var(--text-primary)]">
+                  {lang === 'fa' ? item.labelFa : item.labelEn}<ChevronDown className="h-3.5 w-3.5" />
+                </summary>
+                <div className="invisible absolute top-full start-0 z-50 min-w-56 translate-y-2 rounded-2xl border border-[var(--border-subtle)] bg-white p-2 opacity-0 shadow-xl transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-open:visible group-open:translate-y-0 group-open:opacity-100">
+                  {item.children.map((child) => <Link key={child.href + child.labelFa} href={child.href} className="block rounded-xl px-4 py-2.5 text-sm text-[var(--text-primary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]">{lang === 'fa' ? child.labelFa : child.labelEn}</Link>)}
+                </div>
+              </details>
+            ) : <Link key={item.id} href={item.href} aria-current={isActive ? 'page' : undefined} className={`py-1 whitespace-nowrap shrink-0 transition-colors relative ${isActive ? "text-[var(--text-primary)] font-bold after:content-[''] after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-[var(--accent)]" : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'}`}>{lang === 'fa' ? item.labelFa : item.labelEn}</Link>;
           })}
         </nav>
 
@@ -117,21 +113,12 @@ export function Header() {
         >
           {NAV_ITEMS.map((item) => {
             const isActive = checkActive(item.href);
-            return (
-              <Link
-                key={item.id}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                aria-current={isActive ? 'page' : undefined}
-                className={`block px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
-                  isActive
-                    ? 'bg-[var(--bg-ash)] text-[var(--accent)] font-bold'
-                    : 'text-[var(--text-primary)] hover:bg-[var(--bg-ash)]/60'
-                }`}
-              >
-                {lang === 'fa' ? item.fullLabelFa : item.fullLabelEn}
-              </Link>
-            );
+            return <div key={item.id}>
+              <div className="flex items-center gap-2">
+                <Link href={item.href} onClick={() => setMobileOpen(false)} aria-current={isActive ? 'page' : undefined} className={`flex-1 block px-3 py-2.5 rounded-xl text-sm font-semibold ${isActive ? 'bg-[var(--bg-ash)] text-[var(--accent)] font-bold' : 'text-[var(--text-primary)] hover:bg-[var(--bg-ash)]/60'}`}>{lang === 'fa' ? item.fullLabelFa : item.fullLabelEn}</Link>
+                {item.children?.length ? <details className="group"><summary className="grid h-10 w-10 cursor-pointer list-none place-items-center rounded-xl bg-[var(--bg-ash)]"><ChevronDown className="h-4 w-4" /></summary><div className="absolute inset-x-6 z-50 mt-1 rounded-xl border border-[var(--border-subtle)] bg-white p-2 shadow-lg">{item.children.map((child) => <Link key={child.href + child.labelFa} href={child.href} onClick={() => setMobileOpen(false)} className="block rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] hover:bg-[var(--bg-ash)]">{lang === 'fa' ? child.labelFa : child.labelEn}</Link>)}</div></details> : null}
+              </div>
+            </div>;
           })}
 
           <button
