@@ -138,6 +138,7 @@ export interface SiteDataDictionary {
     primaryCta: string;
     secondaryCta: string;
     image: string;
+    images?: string[];
     metrics: { value: string; label: string }[];
   };
   services: {
@@ -148,6 +149,7 @@ export interface SiteDataDictionary {
   };
   projects: {
     heroImage?: string;
+    heroImages?: string[];
     eyebrow: string;
     title: string;
     subtitle: string;
@@ -180,6 +182,7 @@ export interface SiteDataDictionary {
   };
   contact: {
     heroImage?: string;
+    heroImages?: string[];
     eyebrow: string;
     title: string;
     subtitle: string;
@@ -230,6 +233,7 @@ export interface SiteDataDictionary {
   };
   products: {
     heroImage?: string;
+    heroImages?: string[];
     eyebrow: string;
     title: string;
     subtitle: string;
@@ -251,6 +255,7 @@ export interface SiteDataDictionary {
   };
   blog: {
     heroImage?: string;
+    heroImages?: string[];
     eyebrow: string;
     title: string;
     subtitle: string;
@@ -262,6 +267,7 @@ export interface SiteDataDictionary {
   };
   certificates: {
     heroImage?: string;
+    heroImages?: string[];
     eyebrow: string;
     title: string;
     subtitle: string;
@@ -283,6 +289,7 @@ export interface SiteDataDictionary {
   };
   about: {
     heroImage?: string;
+    heroImages?: string[];
     eyebrow: string;
     title: string;
     subtitle: string;
@@ -300,6 +307,7 @@ export interface SiteDataDictionary {
   };
   capabilities: {
     heroImage?: string;
+    heroImages?: string[];
     eyebrow: string;
     title: string;
     subtitle: string;
@@ -369,6 +377,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       primaryCta: 'درخواست استعلام قیمت',
       secondaryCta: 'مشاهده نمونه‌کارها',
       image: '/images/hero.jpg',
+      images: [],
       metrics: [
         { value: 'تاسیس ۱۳۸۳', label: 'بیش از ۲۲ سال تجربه تخصصی در صنعت چاپ و بسته‌بندی' },
         { value: '۱۰۵۰ mm', label: 'تنها تولیدکننده فیلم PVC شرینک با عرض ۱۰۵۰ میلی‌متر در ایران' },
@@ -428,6 +437,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     projects: {
       heroImage: '/images/factory-header.jpg',
+      heroImages: [],
       eyebrow: 'PORTFOLIO // نمونه‌کارهای منتخب',
       title: 'پروژه‌های اجرا شده برای صنایع مختلف',
       subtitle:
@@ -602,6 +612,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     contact: {
       heroImage: '/images/factory-header.jpg',
+      heroImages: [],
       eyebrow: 'CONTACT US // ارتباط مستقیم',
       title: 'ثبت درخواست استعلام قیمت و مشاوره فنی',
       subtitle:
@@ -722,6 +733,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     products: {
       heroImage: '/images/catalog-cover.jpg',
+      heroImages: [],
       eyebrow: 'PRODUCT CATALOG // کاتالوگ محصولات',
       title: 'محصولات و ساختارهای مهندسی بسته‌بندی',
       subtitle:
@@ -939,6 +951,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     blog: {
       heroImage: '/images/blog-rotogravure.jpg',
+      heroImages: [],
       eyebrow: 'JOURNAL // دانشنامه چاپ و بسته‌بندی',
       title: 'مقالات تخصصی مهندسی چاپ و فیلم‌های پلیمری',
       subtitle:
@@ -1001,6 +1014,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     certificates: {
       heroImage: '/images/award-1.jpg',
+      heroImages: [],
       eyebrow: 'CERTIFICATIONS // گواهینامه‌ها و استانداردها',
       title: 'تضمین کیفیت و انطباق با استانداردهای بین‌المللی',
       subtitle:
@@ -1093,6 +1107,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     about: {
       heroImage: '/images/factory-header.jpg',
+      heroImages: [],
       eyebrow: 'ABOUT COMPANY // درباره شرکت',
       title: 'درباره مجتمع چاپ و بسته‌بندی آذین چاپ البرز',
       subtitle:
@@ -1146,6 +1161,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     capabilities: {
       heroImage: '/images/machine-heliostar.jpg',
+      heroImages: [],
       eyebrow: 'CAPABILITIES & MACHINERY // توانمندی‌ها و ماشین‌آلات',
       title: 'توانمندی‌های تولیدی و ناوگان ماشین‌آلات',
       subtitle:
@@ -1323,6 +1339,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       primaryCta: 'Request a Quote',
       secondaryCta: 'Explore Projects',
       image: '/images/hero.jpg',
+      images: [],
       metrics: [
         { value: 'Est. 2004', label: '22+ Years of Industrial Print & Packaging Expertise' },
         { value: '1050 mm', label: 'Iran’s Sole Producer of 1050mm PVC Shrink Film' },
@@ -1382,6 +1399,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     projects: {
       heroImage: '/images/factory-header.jpg',
+      heroImages: [],
       eyebrow: 'PORTFOLIO // SELECTED CASE STUDIES',
       title: 'Industrial Packaging Delivered Across Key Sectors',
       subtitle:
@@ -1556,6 +1574,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     contact: {
       heroImage: '/images/factory-header.jpg',
+      heroImages: [],
       eyebrow: 'CONTACT US // DIRECT INQUIRY',
       title: 'Request a Packaging Quotation & Technical Consultation',
       subtitle:
@@ -1676,6 +1695,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     products: {
       heroImage: '/images/catalog-cover.jpg',
+      heroImages: [],
       eyebrow: 'PRODUCT CATALOG // ENGINEERED PACKAGING',
       title: 'Flexible Packaging Products & Film Structures',
       subtitle:
@@ -1885,6 +1905,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     blog: {
       heroImage: '/images/blog-rotogravure.jpg',
+      heroImages: [],
       eyebrow: 'JOURNAL // PACKAGING INSIGHTS',
       title: 'Technical Articles on Printing & Polymer Engineering',
       subtitle:
@@ -1947,6 +1968,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     certificates: {
       heroImage: '/images/award-1.jpg',
+      heroImages: [],
       eyebrow: 'CERTIFICATIONS // QUALITY & STANDARDS',
       title: 'Quality Assurance & International Compliance',
       subtitle:
@@ -2039,6 +2061,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     about: {
       heroImage: '/images/factory-header.jpg',
+      heroImages: [],
       eyebrow: 'ABOUT COMPANY // AZIN CHAP ALBORZ',
       title: 'About Azin Chap Alborz Flexible Packaging',
       subtitle:
@@ -2092,6 +2115,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     capabilities: {
       heroImage: '/images/machine-heliostar.jpg',
+      heroImages: [],
       eyebrow: 'CAPABILITIES & MACHINERY // PLANT FLEET',
       title: 'Production Lines, Machinery & QC Laboratory',
       subtitle:
