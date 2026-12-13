@@ -35,6 +35,7 @@ export function HomeClient() {
   const isRtl = dir === 'rtl';
 
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
+  const [heroSlide, setHeroSlide] = useState(0);
   const [isMobileServiceModalOpen, setIsMobileServiceModalOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState<string>('ALL');
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(-1);
@@ -106,12 +107,8 @@ export function HomeClient() {
       {/* 1. HERO */}
       <section id="hero" className="w-full relative overflow-hidden">
         <div className="relative w-full min-h-[520px] lg:min-h-[600px] flex flex-col justify-center">
-          <img
-            src={withBasePath(t.hero.image || '/images/machine-heliostar.jpg')}
-            alt={lang === 'fa' ? 'خط چاپ روتوگراور ۷ و ۸ رنگ آذین چاپ البرز' : 'Azin Chap Alborz Rotogravure Line'}
-            className="absolute inset-0 w-full h-full object-cover object-center"
-            fetchPriority="high"
-          />
+          {heroSources.map((src, index) => <img key={src + index} src={withBasePath(src)} alt={lang === 'fa' ? 'خط چاپ روتوگراور ۷ و ۸ رنگ آذین چاپ البرز' : 'Azin Chap Alborz Rotogravure Line'} className={'absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ' + (index === heroSlide ? 'opacity-100' : 'opacity-0')} fetchPriority={index === 0 ? 'high' : 'auto'} />)}
+          {heroSources.length > 1 && <div className="absolute z-20 bottom-5 inset-x-0 flex justify-center gap-2">{heroSources.map((_, index) => <button key={index} type="button" aria-label={'Go to hero image ' + (index + 1)} onClick={() => setHeroSlide(index)} className={'h-2 rounded-full transition-all ' + (index === heroSlide ? 'w-7 bg-white' : 'w-2 bg-white/55')} />)}</div>}
           
 
           <div className="relative z-10 shell w-full py-14 lg:py-20 flex-1 flex items-center justify-center text-center">
