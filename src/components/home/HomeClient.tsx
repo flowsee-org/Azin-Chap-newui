@@ -72,6 +72,11 @@ export function HomeClient() {
   const activeService = homeServices[activeServiceIdx] ?? homeServices[0];
   const homeBlogs = t.blog.items.slice(0, 3);
 
+  const heroImages = (t.hero.images || []).filter((src) => typeof src === 'string' && src.trim());
+  const heroSources = heroImages.length ? heroImages : [t.hero.image || '/images/machine-heliostar.jpg'];
+  useEffect(() => { setHeroSlide(0); }, [heroSources.join('|')]);
+  useEffect(() => { if (heroSources.length < 2) return; const timer = window.setInterval(() => setHeroSlide((v) => (v + 1) % heroSources.length), 5000); return () => window.clearInterval(timer); }, [heroSources.length]);
+
   useEffect(() => {
     const row = projectsRowRef.current;
     if (!row) return;
@@ -96,11 +101,6 @@ export function HomeClient() {
     updateEdges();
     row.addEventListener('scroll', updateEdges, { passive: true });
     window.addEventListener('resize', updateEdges);
-    const heroImages = (t.hero.images || []).filter((src) => typeof src === 'string' && src.trim());
-  const heroSources = heroImages.length ? heroImages : [t.hero.image || '/images/machine-heliostar.jpg'];
-  useEffect(() => { setHeroSlide(0); }, [heroSources.join('|')]);
-  useEffect(() => { if (heroSources.length < 2) return; const timer = window.setInterval(() => setHeroSlide((v) => (v + 1) % heroSources.length), 5000); return () => window.clearInterval(timer); }, [heroSources.length]);
-
   return () => {
       row.removeEventListener('scroll', updateEdges);
       window.removeEventListener('resize', updateEdges);
