@@ -96,7 +96,12 @@ export function HomeClient() {
     updateEdges();
     row.addEventListener('scroll', updateEdges, { passive: true });
     window.addEventListener('resize', updateEdges);
-    return () => {
+    const heroImages = (t.hero.images || []).filter((src) => typeof src === 'string' && src.trim());
+  const heroSources = heroImages.length ? heroImages : [t.hero.image || '/images/machine-heliostar.jpg'];
+  useEffect(() => { setHeroSlide(0); }, [heroSources.join('|')]);
+  useEffect(() => { if (heroSources.length < 2) return; const timer = window.setInterval(() => setHeroSlide((v) => (v + 1) % heroSources.length), 5000); return () => window.clearInterval(timer); }, [heroSources.length]);
+
+  return () => {
       row.removeEventListener('scroll', updateEdges);
       window.removeEventListener('resize', updateEdges);
     };

@@ -14,7 +14,8 @@ export default function PortfolioPage() {
   const [filter, setFilter] = useState<string>('ALL');
 
   useEffect(() => {
-    const requestedFilter = new URLSearchParams(window.location.search).get('filter');\n    setFilter(requestedFilter && t.projects.filters.includes(requestedFilter) ? requestedFilter : 'ALL');
+    const requestedFilter = new URLSearchParams(window.location.search).get('filter');
+    setFilter(requestedFilter && t.projects.filters.includes(requestedFilter) ? requestedFilter : 'ALL');
   }, [lang, t.projects.filters]);
 
   const filtered =
