@@ -49,7 +49,8 @@ export default function ProductsCatalogPage() {
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    setActiveMainCategory('ALL');
+    const requestedCategory = new URLSearchParams(window.location.search).get('category');
+    setActiveMainCategory(requestedCategory === 'cylinder' || requestedCategory === 'label' ? requestedCategory : 'ALL');
     setActiveSubCategory('ALL');
     fetch('/azinchapui/api/public/content?type=products', { cache: 'no-store' })
       .then(async (response) => {

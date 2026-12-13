@@ -12,9 +12,7 @@ export default function CapabilitiesPage() {
 
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
 
-  useEffect(() => {
-    setSelectedCategory('ALL');
-  }, [lang]);
+  useEffect(() => { const fa: Record<string, string> = { '#printing': 'چاپ', '#lamination': 'لمینت', '#shrink-sleeve': 'شرینک اسلیو', '#slitting-pouching': 'برش و پاکت‌سازی' }; const en: Record<string, string> = { '#printing': 'Printing', '#lamination': 'Lamination', '#shrink-sleeve': 'Shrink Sleeve', '#slitting-pouching': 'Slitting & Pouching' }; setSelectedCategory((lang === 'fa' ? fa : en)[window.location.hash] || 'ALL'); }, [lang]);
 
   const categories = Array.from(new Set(cap.lines.map((l) => l.category)));
   const visibleLines =
