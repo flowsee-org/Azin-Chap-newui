@@ -392,7 +392,7 @@ function QuoteModalDialog({
                 />
               </label>
               <p className="text-[11px] text-[var(--text-muted)]">
-                {lang === 'fa' ? 'حداکثر ۵ فایل؛ هر فایل تا ۲۰ مگابایت (PDF، JPG، PNG، WebP یا AVIF).' : 'Up to 5 files; 20 MB each (PDF, JPG, PNG, WebP or AVIF).'}
+                {lang === 'fa' ? 'حداکثر ۵ فایل؛ هر فایل تا ۵ مگابایت (PDF، JPG، PNG، WebP یا AVIF).' : 'Up to 5 files; 5 MB each (PDF, JPG, PNG, WebP or AVIF).'}
               </p>
               {attachments.length > 0 && (
                 <ul className="space-y-1 text-xs">

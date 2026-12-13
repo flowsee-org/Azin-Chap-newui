@@ -271,7 +271,7 @@ export function ContactInquiryForm({
               </div>
             ) : (
               <span className="text-xs text-[var(--text-muted)]">
-                {lang === 'fa' ? 'اختیاری — PDF یا تصویر، حداکثر ۲۰ مگابایت' : 'Optional — PDF, JPG, PNG'}
+                {lang === 'fa' ? 'اختیاری — PDF یا تصویر، حداکثر ۵ مگابایت' : 'Optional — PDF, JPG, PNG'}
               </span>
             )}
           </div>

@@ -279,7 +279,6 @@ export interface SiteDataDictionary {
     subtitle: string;
     supportTitle: string;
     supportText: string;
-    supportCta: string;
     items: FaqItem[];
   };
   about: {
@@ -1073,7 +1072,6 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       supportTitle: 'سوال فنی دیگری دارید؟',
       supportText:
         'تیم پیش‌ازچاپ و مهندسی فروش ما آماده بررسی فایل طراحی یا نمونه بسته‌بندی فعلی شما هستند.',
-      supportCta: 'گفت‌وگو با کارشناس فنی',
       items: [
         {
           q: 'حداقل تیراژ سفارش برای چاپ روتوگراور و پاکت‌سازی چقدر است؟',
@@ -2020,7 +2018,6 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       supportTitle: 'Have a Specific Technical Question?',
       supportText:
         'Our pre-press and sales engineering specialists are ready to inspect your artwork or current packaging sample.',
-      supportCta: 'Speak with an Engineer',
       items: [
         {
           q: 'What is the minimum order quantity (MOQ) for rotogravure printing and pouches?',

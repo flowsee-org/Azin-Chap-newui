@@ -873,23 +873,9 @@ export function HomeClient() {
                 <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-7">
                   {t.faq.supportText}
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => openQuote()}
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition shadow-sm min-h-[44px]"
-                  >
-                    <span>{lang === 'fa' ? 'استعلام قیمت' : 'Request a Quote'}</span>
-                    {isRtl ? (
-                      <ArrowUpLeft className="w-3.5 h-3.5" />
-                    ) : (
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    )}
-                  </button>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <a href="tel:+989107513004" dir="ltr" className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full text-xs font-bold bg-[var(--bg-ash)] text-[var(--text-primary)] hover:text-[var(--accent)] transition min-h-[44px]"><Phone className="w-3.5 h-3.5 text-[var(--accent)]" /><span>09107513004</span></a>
-                    <a href="tel:+989107512005" dir="ltr" className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full text-xs font-bold bg-[var(--bg-ash)] text-[var(--text-primary)] hover:text-[var(--accent)] transition min-h-[44px]"><Phone className="w-3.5 h-3.5 text-[var(--accent)]" /><span>09107512005</span></a>
-                  </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <a href="tel:+989107513004" dir="ltr" className="w-full min-h-[58px] inline-flex items-center justify-center gap-2 px-4 py-4 rounded-2xl text-sm font-extrabold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition shadow-sm"><Phone className="w-4 h-4" /><span>09107513004</span></a>
+                  <a href="tel:+989107512005" dir="ltr" className="w-full min-h-[58px] inline-flex items-center justify-center gap-2 px-4 py-4 rounded-2xl text-sm font-extrabold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition shadow-sm"><Phone className="w-4 h-4" /><span>09107512005</span></a>
                 </div>
               </div>
             </div>

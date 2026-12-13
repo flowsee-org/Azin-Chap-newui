@@ -79,7 +79,7 @@ const LABELS: Record<string, string> = {
   issuer: 'صادرکننده', status: 'وضعیت', scope: 'دامنه', note: 'یادداشت', auditEyebrow: 'برچسب ممیزی',
   auditTitle: 'عنوان ممیزی', auditItems: 'موارد ممیزی', milestonesEyebrow: 'برچسب افتخارات',
   milestonesTitle: 'عنوان افتخارات', milestones: 'افتخارات', year: 'سال', desc: 'توضیح',
-  supportTitle: 'عنوان پشتیبانی', supportText: 'متن پشتیبانی', supportCta: 'دکمه پشتیبانی',
+  supportTitle: 'عنوان پشتیبانی', supportText: 'متن پشتیبانی',
   storyEyebrow: 'برچسب داستان', storyTitle: 'عنوان داستان', storyParagraphs: 'پاراگراف‌های داستان',
   facilityImage: 'تصویر کارخانه', stats: 'آمار', missionEyebrow: 'برچسب مأموریت',
   missionTitle: 'عنوان مأموریت', missionCards: 'کارت‌های مأموریت', valuesEyebrow: 'برچسب ارزش‌ها',
@@ -331,7 +331,7 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed }: { value:
   }
 
   if (isObject(value)) {
-    const entries = Object.entries(value);
+    const entries = Object.entries(value).filter(([key]) => key !== 'supportCta');
     return (
       <div className="grid gap-3.5">
         {entries.map(([key, child]) => {

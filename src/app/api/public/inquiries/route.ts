@@ -13,7 +13,7 @@ const normalizeDigits = (value: string) =>
     .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660));
 
 const text = (value: unknown, max = 5000) => String(value ?? '').trim().slice(0, max);
-const MAX_FILE_BYTES = 20 * 1024 * 1024;
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const MAX_TOTAL_BYTES = 50 * 1024 * 1024;
 const MAX_FILES = 5;
 const FILE_TYPES: Record<string, string> = {
@@ -82,7 +82,7 @@ export async function POST(request: NextRequest) {
 
     const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
     if (totalBytes > MAX_TOTAL_BYTES || files.some((file) => file.size <= 0 || file.size > MAX_FILE_BYTES)) {
-      return NextResponse.json({ error: 'حجم هر فایل حداکثر ۲۰ مگابایت و مجموع فایل‌ها حداکثر ۵۰ مگابایت است.' }, { status: 413 });
+      return NextResponse.json({ error: 'حجم هر فایل حداکثر ۵ مگابایت و مجموع فایل‌ها حداکثر ۵۰ مگابایت است.' }, { status: 413 });
     }
 
     const fullName = text(body.name, 160);
