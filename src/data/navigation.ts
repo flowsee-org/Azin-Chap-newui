@@ -41,7 +41,7 @@ export const NAV_ITEMS: NavItem[] = [
     labelEn: 'Capabilities',
     fullLabelFa: 'توانمندی‌ها و ماشین‌آلات',
     fullLabelEn: 'Capabilities & Machinery',
-    children: [{ href: '/capabilities/#printing', labelFa: 'چاپ', labelEn: 'Printing' }, { href: '/capabilities/#lamination', labelFa: 'لمینت', labelEn: 'Lamination' }, { href: '/capabilities/#shrink-sleeve', labelFa: 'شرینک اسلیو', labelEn: 'Shrink Sleeve' }, { href: '/capabilities/#slitting-pouching', labelFa: 'برش و پاکت‌سازی', labelEn: 'Slitting & Pouching' }],
+    children: [{ href: '/capabilities/?category=printing#capability-lines', labelFa: 'چاپ', labelEn: 'Printing' }, { href: '/capabilities/?category=lamination#capability-lines', labelFa: 'لمینت', labelEn: 'Lamination' }, { href: '/capabilities/?category=shrink-sleeve#capability-lines', labelFa: 'شرینک اسلیو', labelEn: 'Shrink Sleeve' }, { href: '/capabilities/?category=slitting-pouching#capability-lines', labelFa: 'برش و پاکت‌سازی', labelEn: 'Slitting & Pouching' }],
   },
   {
     id: 'products',
@@ -50,7 +50,7 @@ export const NAV_ITEMS: NavItem[] = [
     labelEn: 'Products',
     fullLabelFa: 'کاتالوگ محصولات',
     fullLabelEn: 'Product Catalog',
-    children: [{ href: '/products/?category=cylinder', labelFa: 'سیلندر', labelEn: 'Cylinder' }, { href: '/products/?category=label', labelFa: 'لیبل', labelEn: 'Labels' }],
+    children: [{ href: '/products/?category=cylinder#product-catalog', labelFa: 'سیلندر', labelEn: 'Cylinder' }, { href: '/products/?category=label#product-catalog', labelFa: 'لیبل', labelEn: 'Labels' }],
   },
   {
     id: 'portfolio',
@@ -59,7 +59,7 @@ export const NAV_ITEMS: NavItem[] = [
     labelEn: 'Portfolio',
     fullLabelFa: 'نمونه‌کارها و مشتریان',
     fullLabelEn: 'Portfolio & Clients',
-    children: [ { href: '/portfolio/?filter=بسته‌بندی%20غذایی', labelFa: 'بسته‌بندی غذایی', labelEn: 'Food Packaging' }, { href: '/portfolio/?filter=شرینک%20اسلیو', labelFa: 'شرینک اسلیو', labelEn: 'Shrink Sleeve' }, { href: '/portfolio/?filter=پاکت%20قهوه%20و%20خشکبار', labelFa: 'پاکت قهوه و خشکبار', labelEn: 'Coffee & Nuts' }, { href: '/portfolio/?filter=شوینده%20و%20بهداشتی', labelFa: 'شوینده و بهداشتی', labelEn: 'Home & Personal Care' }],
+    children: [ { href: '/portfolio/?filter=بسته‌بندی%20غذایی#portfolio-cases', labelFa: 'بسته‌بندی غذایی', labelEn: 'Food Packaging' }, { href: '/portfolio/?filter=شرینک%20اسلیو#portfolio-cases', labelFa: 'شرینک اسلیو', labelEn: 'Shrink Sleeve' }, { href: '/portfolio/?filter=پاکت%20قهوه%20و%20خشکبار#portfolio-cases', labelFa: 'پاکت قهوه و خشکبار', labelEn: 'Coffee & Nuts' }, { href: '/portfolio/?filter=شوینده%20و%20بهداشتی#portfolio-cases', labelFa: 'شوینده و بهداشتی', labelEn: 'Home & Personal Care' }],
   },
   {
     id: 'certifications',
