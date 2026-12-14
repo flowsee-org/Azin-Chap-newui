@@ -93,7 +93,7 @@ export default function CapabilitiesPage() {
             {visibleLines.map((line) => (
               <div
                 key={line.id + line.category}
-                id={line.category === 'چاپ' || line.category === 'Printing' ? 'printing' : line.category === 'لمینت' || line.category === 'Lamination' ? 'lamination' : line.category === 'شرینک اسلیو' || line.category === 'Shrink Sleeve' ? 'shrink-sleeve' : line.category === 'برش و پاکت‌سازی' || line.category === 'Slitting & Pouching' ? 'slitting-pouching' : undefined}
+                id={cap.lines.findIndex((candidate) => candidate.category === line.category) === cap.lines.indexOf(line) ? (line.category === 'چاپ' || line.category === 'Printing' ? 'printing' : line.category === 'لمینت' || line.category === 'Lamination' ? 'lamination' : line.category === 'شرینک اسلیو' || line.category === 'Shrink Sleeve' ? 'shrink-sleeve' : line.category === 'برش و پاکت‌سازی' || line.category === 'Slitting & Pouching' ? 'slitting-pouching' : undefined) : undefined}
                 className="scroll-mt-24 hover-lift-card reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]"
               >
                 <div className="space-y-4">
