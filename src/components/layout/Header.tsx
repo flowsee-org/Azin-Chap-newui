@@ -17,12 +17,14 @@ export function Header() {
   const { lang, toggleLang, openQuote, t } = useSite();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openDesktopDropdown, setOpenDesktopDropdown] = useState<string | null>(null);
 
   const copy = { brandName: t.brandName, brandSub: t.brandSub, langSwitchLabel: t.langSwitchLabel, quoteCta: t.quoteCta };
   const normPath = normalizePath(pathname);
 
   useEffect(() => {
     setMobileOpen(false);
+    setOpenDesktopDropdown(null);
   }, [pathname]);
 
   if (pathname?.startsWith('/admin')) return null;
@@ -62,15 +64,21 @@ export function Header() {
           {NAV_ITEMS.map((item) => {
             const isActive = checkActive(item.href);
             return item.children?.length ? (
-              <div key={item.id} className="relative group py-2">
+              <div
+                key={item.id}
+                className="relative py-2"
+                onMouseEnter={() => setOpenDesktopDropdown(item.id)}
+                onMouseLeave={() => setOpenDesktopDropdown((current) => current === item.id ? null : current)}
+                onFocusCapture={() => setOpenDesktopDropdown(item.id)}
+              >
                 <div className="flex items-center gap-1">
-                  <Link href={item.href} aria-current={isActive ? 'page' : undefined} className={`py-1 whitespace-nowrap shrink-0 transition-colors relative ${isActive ? "text-[var(--text-primary)] font-bold after:content-[''] after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-[var(--accent)]" : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'}`}>
+                  <Link href={item.href} onClick={() => setOpenDesktopDropdown(null)} aria-current={isActive ? 'page' : undefined} className={`py-1 whitespace-nowrap shrink-0 transition-colors relative ${isActive ? "text-[var(--text-primary)] font-bold after:content-[''] after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-[var(--accent)]" : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'}`}>
                     {lang === 'fa' ? item.labelFa : item.labelEn}
                   </Link>
-                  <ChevronDown aria-hidden="true" className="h-3.5 w-3.5 text-[var(--text-muted)] transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
+                  <ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 text-[var(--text-muted)] transition-transform ${openDesktopDropdown === item.id ? 'rotate-180' : ''}`} />
                 </div>
-                <div className="invisible pointer-events-none absolute top-full start-0 z-50 min-w-56 translate-y-2 rounded-2xl border border-[var(--border-subtle)] bg-white p-2 opacity-0 shadow-xl transition-all duration-150 group-hover:visible group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                  {item.children.map((child) => <Link key={child.href + child.labelFa} href={child.href} className="block rounded-xl px-4 py-2.5 text-sm text-[var(--text-primary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]">{lang === 'fa' ? child.labelFa : child.labelEn}</Link>)}
+                <div className={`absolute top-full start-0 z-50 min-w-56 rounded-2xl border border-[var(--border-subtle)] bg-white p-2 shadow-xl transition-all duration-150 ${openDesktopDropdown === item.id ? 'visible pointer-events-auto translate-y-0 opacity-100' : 'invisible pointer-events-none translate-y-2 opacity-0'}`}>
+                  {item.children.map((child) => <Link key={child.href + child.labelFa} href={child.href} onClick={() => setOpenDesktopDropdown(null)} className="block rounded-xl px-4 py-2.5 text-sm text-[var(--text-primary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]">{lang === 'fa' ? child.labelFa : child.labelEn}</Link>)}
                 </div>
               </div>
             ) : <Link key={item.id} href={item.href} aria-current={isActive ? 'page' : undefined} className={`py-1 whitespace-nowrap shrink-0 transition-colors relative ${isActive ? "text-[var(--text-primary)] font-bold after:content-[''] after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-[var(--accent)]" : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'}`}>{lang === 'fa' ? item.labelFa : item.labelEn}</Link>;
