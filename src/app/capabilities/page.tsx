@@ -1,29 +1,34 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { ArrowUpLeft, ArrowUpRight, FlaskConical, Layers } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 
-export default function CapabilitiesPage() {
+function CapabilitiesContent() {
   const { lang, dir, openQuote, t } = useSite();
   const cap = t.capabilities;
+  const searchParams = useSearchParams();
   const isRtl = dir === 'rtl';
 
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
 
   useEffect(() => {
-    const syncHash = () => {
-      const fa: Record<string, string> = { '#printing': 'چاپ', '#lamination': 'لمینت', '#shrink-sleeve': 'شرینک اسلیو', '#slitting-pouching': 'برش و پاکت‌سازی' };
-      const en: Record<string, string> = { '#printing': 'Printing', '#lamination': 'Lamination', '#shrink-sleeve': 'Shrink Sleeve', '#slitting-pouching': 'Slitting & Pouching' };
-      const category = (lang === 'fa' ? fa : en)[window.location.hash] || 'ALL';
-      setSelectedCategory(category);
-      if (category !== 'ALL') window.requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-    };
-    syncHash();
-    window.addEventListener('hashchange', syncHash);
-    return () => window.removeEventListener('hashchange', syncHash);
-  }, [lang]);
+    const requested = searchParams.get('category');
+    const fa: Record<string, string> = { printing: 'چاپ', lamination: 'لمینت', 'shrink-sleeve': 'شرینک اسلیو', 'slitting-pouching': 'برش و پاکت‌سازی' };
+    const en: Record<string, string> = { printing: 'Printing', lamination: 'Lamination', 'shrink-sleeve': 'Shrink Sleeve', 'slitting-pouching': 'Slitting & Pouching' };
+    setSelectedCategory(requested ? (lang === 'fa' ? fa : en)[requested] || 'ALL' : 'ALL');
+  }, [lang, searchParams]);
+
+  useEffect(() => {
+    if (selectedCategory === 'ALL') return;
+    const frame = window.requestAnimationFrame(() => {
+      const target = document.querySelector('[data-capability-category="selected"]');
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [selectedCategory]);
 
   const categories = Array.from(new Set(cap.lines.map((l) => l.category)));
   const visibleLines =
@@ -59,7 +64,7 @@ export default function CapabilitiesPage() {
       />
 
       {/* Production Lines */}
-      <section className="section-space bg-[var(--bg-main)]">
+      <section id="capability-lines" className="section-space bg-[var(--bg-main)]">
         <div className="shell space-y-10">
           <div className="flex flex-wrap gap-2">
             <button
@@ -94,6 +99,7 @@ export default function CapabilitiesPage() {
               <div
                 key={line.id + line.category}
                 id={cap.lines.findIndex((candidate) => candidate.category === line.category) === cap.lines.indexOf(line) ? (line.category === 'چاپ' || line.category === 'Printing' ? 'printing' : line.category === 'لمینت' || line.category === 'Lamination' ? 'lamination' : line.category === 'شرینک اسلیو' || line.category === 'Shrink Sleeve' ? 'shrink-sleeve' : line.category === 'برش و پاکت‌سازی' || line.category === 'Slitting & Pouching' ? 'slitting-pouching' : undefined) : undefined}
+                data-capability-category={cap.lines.findIndex((candidate) => candidate.category === line.category) === cap.lines.indexOf(line) ? "selected" : undefined}
                 className="scroll-mt-24 hover-lift-card reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]"
               >
                 <div className="space-y-4">
@@ -164,4 +170,8 @@ export default function CapabilitiesPage() {
       </section>
     </>
   );
+}
+
+export default function CapabilitiesPage() {
+  return <Suspense fallback={<div className="min-h-[40vh]" />}><CapabilitiesContent /></Suspense>;
 }
