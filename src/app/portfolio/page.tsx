@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { ArrowUpLeft, ArrowUpRight } from 'lucide-react';
@@ -8,7 +8,7 @@ import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
 
-export default function PortfolioPage() {
+function PortfolioContent() {
   const { lang, dir, openQuote, t } = useSite();
   const searchParams = useSearchParams();
   const isRtl = dir === 'rtl';
@@ -132,4 +132,9 @@ export default function PortfolioPage() {
 
     </>
   );
+}
+
+
+export default function PortfolioPage() {
+  return <Suspense fallback={<div className="min-h-[40vh]" />}><PortfolioContent /></Suspense>;
 }

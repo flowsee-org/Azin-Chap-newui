@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { ArrowUpLeft, ArrowUpRight, LoaderCircle } from 'lucide-react';
@@ -37,7 +37,7 @@ const LABEL_SUBCATEGORIES = [
   { slug: 'pet-shrink-sleeve-label', fa: 'لیبل شرینک PET (اسلیو)', en: 'PET Shrink Sleeve Label' },
 ];
 
-export default function ProductsCatalogPage() {
+function ProductsCatalogContent() {
   const { lang, dir, t } = useSite();
   const searchParams = useSearchParams();
   const isRtl = dir === 'rtl';
@@ -216,4 +216,9 @@ export default function ProductsCatalogPage() {
       </section>
     </>
   );
+}
+
+
+export default function ProductsCatalogPage() {
+  return <Suspense fallback={<div className="min-h-[40vh]" />}><ProductsCatalogContent /></Suspense>;
 }
