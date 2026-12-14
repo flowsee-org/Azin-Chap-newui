@@ -85,8 +85,11 @@ export async function PATCH(request: NextRequest) {
       },
     });
 
+    // Logging is secondary to saving the inquiry. A logging failure must not
+    // return a false 500 after the status has already been updated.
+    const loggingTasks: Promise<unknown>[] = [];
     if (data.status && previous && previous.status !== data.status) {
-      await prisma.inquiryStatusHistory.create({
+      loggingTasks.push(prisma.inquiryStatusHistory.create({
         data: {
           inquiryId: id,
           fromStatus: previous.status,
@@ -94,14 +97,21 @@ export async function PATCH(request: NextRequest) {
           changedById: admin.id,
           note: 'به‌روزرسانی از پنل مدیریت',
         },
-      });
+      }));
+    }
+    loggingTasks.push(prisma.auditLog.create({
+      data: { userId: admin.id, action: 'UPDATE', entityType: 'ContactInquiry', entityId: id, summary: `Updated inquiry ${item.trackingCode}` },
+    }));
+    const logResults = await Promise.allSettled(loggingTasks);
+    for (const result of logResults) {
+      if (result.status === 'rejected') console.error('[admin/inquiries] update logging failed:', result.reason);
     }
 
-    await prisma.auditLog.create({
-      data: { userId: admin.id, action: 'UPDATE', entityType: 'ContactInquiry', entityId: id, summary: `Updated inquiry ${item.trackingCode}` },
-    });
-
-    return NextResponse.json({ item });
+    // Attachment metadata may contain BigInt file sizes. Serialize before JSON.
+    const serializedItem = JSON.parse(JSON.stringify(item, (_key, value) =>
+      typeof value === 'bigint' ? value.toString() : value,
+    ));
+    return NextResponse.json({ item: serializedItem });
   } catch (error) {
     if (error instanceof Error && error.message === 'UNAUTHORIZED') {
       return NextResponse.json({ error: 'برای ادامه وارد شوید.' }, { status: 401 });

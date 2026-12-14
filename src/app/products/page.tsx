@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { ArrowUpLeft, ArrowUpRight, LoaderCircle } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
@@ -38,6 +39,7 @@ const LABEL_SUBCATEGORIES = [
 
 export default function ProductsCatalogPage() {
   const { lang, dir, t } = useSite();
+  const searchParams = useSearchParams();
   const isRtl = dir === 'rtl';
 
   const [activeMainCategory, setActiveMainCategory] = useState<string>('ALL');
@@ -49,7 +51,7 @@ export default function ProductsCatalogPage() {
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    const requestedCategory = new URLSearchParams(window.location.search).get('category');
+    const requestedCategory = searchParams.get('category');
     setActiveMainCategory(requestedCategory === 'cylinder' || requestedCategory === 'label' ? requestedCategory : 'ALL');
     setActiveSubCategory('ALL');
     fetch('/azinchapui/api/public/content?type=products', { cache: 'no-store' })
@@ -88,7 +90,7 @@ export default function ProductsCatalogPage() {
       })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [lang]);
+  }, [lang, searchParams]);
 
   const displayProducts = products.filter((item) => {
     if (activeMainCategory !== 'ALL' && item.categoryGroup !== activeMainCategory) return false;

@@ -86,7 +86,7 @@ export function Header() {
                   </button>
                 </div>
                 <div className={`absolute top-full start-0 z-50 min-w-56 rounded-2xl border border-[var(--border-subtle)] bg-white p-2 shadow-xl transition-all duration-150 ${openDesktopDropdown === item.id ? 'visible pointer-events-auto translate-y-0 opacity-100' : 'invisible pointer-events-none translate-y-2 opacity-0'}`}>
-                  {item.children.map((child) => <Link key={child.href + child.labelFa} href={child.href} onClick={() => setOpenDesktopDropdown(null)} className="block rounded-xl px-4 py-2.5 text-sm text-[var(--text-primary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]">{lang === 'fa' ? child.labelFa : child.labelEn}</Link>)}
+                  {item.children.map((child) => <Link key={child.href + child.labelFa} href={child.href} className="block rounded-xl px-4 py-2.5 text-sm text-[var(--text-primary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]">{lang === 'fa' ? child.labelFa : child.labelEn}</Link>)}
                 </div>
               </div>
             ) : <Link key={item.id} href={item.href} aria-current={isActive ? 'page' : undefined} className={`py-1 whitespace-nowrap shrink-0 transition-colors relative ${isActive ? "text-[var(--text-primary)] font-bold after:content-[''] after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-[var(--accent)]" : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'}`}>{lang === 'fa' ? item.labelFa : item.labelEn}</Link>;

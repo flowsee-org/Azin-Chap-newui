@@ -12,7 +12,18 @@ export default function CapabilitiesPage() {
 
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
 
-  useEffect(() => { const fa: Record<string, string> = { '#printing': 'چاپ', '#lamination': 'لمینت', '#shrink-sleeve': 'شرینک اسلیو', '#slitting-pouching': 'برش و پاکت‌سازی' }; const en: Record<string, string> = { '#printing': 'Printing', '#lamination': 'Lamination', '#shrink-sleeve': 'Shrink Sleeve', '#slitting-pouching': 'Slitting & Pouching' }; setSelectedCategory((lang === 'fa' ? fa : en)[window.location.hash] || 'ALL'); }, [lang]);
+  useEffect(() => {
+    const syncHash = () => {
+      const fa: Record<string, string> = { '#printing': 'چاپ', '#lamination': 'لمینت', '#shrink-sleeve': 'شرینک اسلیو', '#slitting-pouching': 'برش و پاکت‌سازی' };
+      const en: Record<string, string> = { '#printing': 'Printing', '#lamination': 'Lamination', '#shrink-sleeve': 'Shrink Sleeve', '#slitting-pouching': 'Slitting & Pouching' };
+      const category = (lang === 'fa' ? fa : en)[window.location.hash] || 'ALL';
+      setSelectedCategory(category);
+      if (category !== 'ALL') window.requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    };
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, [lang]);
 
   const categories = Array.from(new Set(cap.lines.map((l) => l.category)));
   const visibleLines =
@@ -81,8 +92,9 @@ export default function CapabilitiesPage() {
           <div className="grid lg:grid-cols-2 gap-7 items-stretch">
             {visibleLines.map((line) => (
               <div
-                key={line.id}
-                className="hover-lift-card reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]"
+                key={line.id + line.category}
+                id={line.category === 'چاپ' || line.category === 'Printing' ? 'printing' : line.category === 'لمینت' || line.category === 'Lamination' ? 'lamination' : line.category === 'شرینک اسلیو' || line.category === 'Shrink Sleeve' ? 'shrink-sleeve' : line.category === 'برش و پاکت‌سازی' || line.category === 'Slitting & Pouching' ? 'slitting-pouching' : undefined}
+                className="scroll-mt-24 hover-lift-card reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-end gap-3">

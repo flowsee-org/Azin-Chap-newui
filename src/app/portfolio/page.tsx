@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { ArrowUpLeft, ArrowUpRight } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
@@ -9,14 +10,15 @@ import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
 
 export default function PortfolioPage() {
   const { lang, dir, openQuote, t } = useSite();
+  const searchParams = useSearchParams();
   const isRtl = dir === 'rtl';
 
   const [filter, setFilter] = useState<string>('ALL');
 
   useEffect(() => {
-    const requestedFilter = new URLSearchParams(window.location.search).get('filter');
+    const requestedFilter = searchParams.get('filter');
     setFilter(requestedFilter && t.projects.filters.includes(requestedFilter) ? requestedFilter : 'ALL');
-  }, [lang, t.projects.filters]);
+  }, [lang, t.projects.filters, searchParams]);
 
   const filtered =
     filter === 'ALL'
