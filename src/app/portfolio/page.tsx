@@ -20,6 +20,12 @@ function PortfolioContent() {
     setFilter(requestedFilter && t.projects.filters.includes(requestedFilter) ? requestedFilter : 'ALL');
   }, [lang, t.projects.filters, searchParams]);
 
+  useEffect(() => {
+    if (!searchParams.get('filter')) return;
+    const frame = window.requestAnimationFrame(() => document.getElementById('portfolio-cases')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    return () => window.cancelAnimationFrame(frame);
+  }, [filter, searchParams]);
+
   const filtered =
     filter === 'ALL'
       ? t.projects.items
@@ -49,7 +55,7 @@ function PortfolioContent() {
       />
 
       {/* Case Studies */}
-      <section className="section-space bg-[var(--bg-main)]">
+      <section id="portfolio-cases" className="section-space bg-[var(--bg-main)]">
         <div className="shell space-y-10">
           <div className="flex flex-wrap gap-2">
             <button
