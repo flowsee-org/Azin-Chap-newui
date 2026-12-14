@@ -42,6 +42,7 @@ export function HomeClient() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedBlog, setSelectedBlog] = useState<BlogItem | null>(null);
   const projectsRowRef = useRef<HTMLDivElement>(null);
+  const heroTouchStartX = useRef<number | null>(null);
   const [projectScrollEdges, setProjectScrollEdges] = useState({ canScrollLeft: false, canScrollRight: false });
 
   // Reset project filter when language changes so filter labels match
@@ -75,6 +76,14 @@ export function HomeClient() {
   const heroImages = (t.hero.images || []).filter((src) => typeof src === 'string' && src.trim());
   const heroSources = Array.from(new Set([t.hero.image || '/images/machine-heliostar.jpg', ...heroImages]));
   useEffect(() => { setHeroSlide(0); }, [heroSources.join('|')]);
+  const onHeroTouchStart = (event: React.TouchEvent<HTMLElement>) => { heroTouchStartX.current = event.changedTouches[0]?.clientX ?? null; };
+  const onHeroTouchEnd = (event: React.TouchEvent<HTMLElement>) => {
+    if (heroTouchStartX.current === null) return;
+    const delta = event.changedTouches[0].clientX - heroTouchStartX.current;
+    heroTouchStartX.current = null;
+    if (Math.abs(delta) < 40 || heroSources.length < 2) return;
+    setHeroSlide((v) => (v + (delta < 0 ? 1 : -1) + heroSources.length) % heroSources.length);
+  };
 
   useEffect(() => {
     const row = projectsRowRef.current;
@@ -109,13 +118,13 @@ export function HomeClient() {
   return (
     <>
       {/* 1. HERO */}
-      <section id="hero" className="w-full relative overflow-hidden">
+      <section id="hero" onTouchStart={onHeroTouchStart} onTouchEnd={onHeroTouchEnd} className="w-full relative overflow-hidden touch-pan-y">
         <div className="relative w-full min-h-[520px] lg:min-h-[600px] flex flex-col justify-center">
           {heroSources.map((src, index) => <img key={src + index} src={withBasePath(src)} alt={lang === 'fa' ? 'خط چاپ روتوگراور ۷ و ۸ رنگ آذین چاپ البرز' : 'Azin Chap Alborz Rotogravure Line'} className={'absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ' + (siteContentReady && index === heroSlide ? 'opacity-100' : 'opacity-0')} fetchPriority={index === 0 ? 'high' : 'auto'} />)}
           {heroSources.length > 1 && <>
-            <button type="button" onClick={() => setHeroSlide((v) => (v - 1 + heroSources.length) % heroSources.length)} aria-label={lang === 'fa' ? 'تصویر قبلی' : 'Previous image'} className="absolute z-20 right-5 top-1/2 -translate-y-1/2 grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-black/40 text-white backdrop-blur-sm hover:bg-black/60 transition"><ArrowLeft className="h-5 w-5" /></button>
-            <button type="button" onClick={() => setHeroSlide((v) => (v + 1) % heroSources.length)} aria-label={lang === 'fa' ? 'تصویر بعدی' : 'Next image'} className="absolute z-20 left-5 top-1/2 -translate-y-1/2 grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-black/40 text-white backdrop-blur-sm hover:bg-black/60 transition"><ArrowRight className="h-5 w-5" /></button>
-            <div className="absolute z-20 bottom-5 inset-x-0 flex justify-center gap-2">{heroSources.map((_, index) => <button key={index} type="button" aria-label={'Go to hero image ' + (index + 1)} onClick={() => setHeroSlide(index)} className={'h-2 rounded-full transition-all ' + (index === heroSlide ? 'w-7 bg-white' : 'w-2 bg-white/55')} />)}</div>
+            <button type="button" onClick={() => setHeroSlide((v) => (v + 1) % heroSources.length)} aria-label={lang === 'fa' ? 'تصویر بعدی' : 'Next image'} className="absolute z-20 right-5 top-1/2 -translate-y-1/2 hidden md:grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-black/40 text-white backdrop-blur-sm hover:bg-black/60 transition"><ArrowRight className="h-5 w-5" /></button>
+            <button type="button" onClick={() => setHeroSlide((v) => (v - 1 + heroSources.length) % heroSources.length)} aria-label={lang === 'fa' ? 'تصویر قبلی' : 'Previous image'} className="absolute z-20 left-5 top-1/2 -translate-y-1/2 hidden md:grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-black/40 text-white backdrop-blur-sm hover:bg-black/60 transition"><ArrowLeft className="h-5 w-5" /></button>
+            <div className="absolute z-20 bottom-5 inset-x-0 hidden md:flex justify-center gap-2">{heroSources.map((_, index) => <button key={index} type="button" aria-label={'Go to hero image ' + (index + 1)} onClick={() => setHeroSlide(index)} className={'h-2 rounded-full transition-all ' + (index === heroSlide ? 'w-7 bg-white' : 'w-2 bg-white/55')} />)}</div>
           </>}
           
 
