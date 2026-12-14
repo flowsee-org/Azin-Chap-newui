@@ -31,7 +31,7 @@ import { type BlogItem, type ProjectItem } from '@/data/siteData';
 import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
 
 export function HomeClient() {
-  const { lang, dir, openQuote, t, buttonUrl } = useSite();
+  const { lang, dir, openQuote, t, buttonUrl, siteContentReady } = useSite();
   const isRtl = dir === 'rtl';
 
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
@@ -73,9 +73,8 @@ export function HomeClient() {
   const homeBlogs = t.blog.items.slice(0, 3);
 
   const heroImages = (t.hero.images || []).filter((src) => typeof src === 'string' && src.trim());
-  const heroSources = heroImages.length ? heroImages : [t.hero.image || '/images/machine-heliostar.jpg'];
+  const heroSources = Array.from(new Set([t.hero.image || '/images/machine-heliostar.jpg', ...heroImages]));
   useEffect(() => { setHeroSlide(0); }, [heroSources.join('|')]);
-  useEffect(() => { if (heroSources.length < 2) return; const timer = window.setInterval(() => setHeroSlide((v) => (v + 1) % heroSources.length), 5000); return () => window.clearInterval(timer); }, [heroSources.length]);
 
   useEffect(() => {
     const row = projectsRowRef.current;
@@ -112,8 +111,12 @@ export function HomeClient() {
       {/* 1. HERO */}
       <section id="hero" className="w-full relative overflow-hidden">
         <div className="relative w-full min-h-[520px] lg:min-h-[600px] flex flex-col justify-center">
-          {heroSources.map((src, index) => <img key={src + index} src={withBasePath(src)} alt={lang === 'fa' ? 'خط چاپ روتوگراور ۷ و ۸ رنگ آذین چاپ البرز' : 'Azin Chap Alborz Rotogravure Line'} className={'absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ' + (index === heroSlide ? 'opacity-100' : 'opacity-0')} fetchPriority={index === 0 ? 'high' : 'auto'} />)}
-          {heroSources.length > 1 && <div className="absolute z-20 bottom-5 inset-x-0 flex justify-center gap-2">{heroSources.map((_, index) => <button key={index} type="button" aria-label={'Go to hero image ' + (index + 1)} onClick={() => setHeroSlide(index)} className={'h-2 rounded-full transition-all ' + (index === heroSlide ? 'w-7 bg-white' : 'w-2 bg-white/55')} />)}</div>}
+          {heroSources.map((src, index) => <img key={src + index} src={withBasePath(src)} alt={lang === 'fa' ? 'خط چاپ روتوگراور ۷ و ۸ رنگ آذین چاپ البرز' : 'Azin Chap Alborz Rotogravure Line'} className={'absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ' + (siteContentReady && index === heroSlide ? 'opacity-100' : 'opacity-0')} fetchPriority={index === 0 ? 'high' : 'auto'} />)}
+          {heroSources.length > 1 && <>
+            <button type="button" onClick={() => setHeroSlide((v) => (v - 1 + heroSources.length) % heroSources.length)} aria-label={lang === 'fa' ? 'تصویر قبلی' : 'Previous image'} className="absolute z-20 start-5 top-1/2 -translate-y-1/2 grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-black/40 text-white backdrop-blur-sm hover:bg-black/60 transition"><ArrowLeft className="h-5 w-5" /></button>
+            <button type="button" onClick={() => setHeroSlide((v) => (v + 1) % heroSources.length)} aria-label={lang === 'fa' ? 'تصویر بعدی' : 'Next image'} className="absolute z-20 end-5 top-1/2 -translate-y-1/2 grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-black/40 text-white backdrop-blur-sm hover:bg-black/60 transition"><ArrowRight className="h-5 w-5" /></button>
+            <div className="absolute z-20 bottom-5 inset-x-0 flex justify-center gap-2">{heroSources.map((_, index) => <button key={index} type="button" aria-label={'Go to hero image ' + (index + 1)} onClick={() => setHeroSlide(index)} className={'h-2 rounded-full transition-all ' + (index === heroSlide ? 'w-7 bg-white' : 'w-2 bg-white/55')} />)}</div>
+          </>}
           
 
           <div className="relative z-10 shell w-full py-14 lg:py-20 flex-1 flex items-center justify-center text-center">

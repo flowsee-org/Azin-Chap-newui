@@ -186,6 +186,49 @@ function ImageField({ value, onChange }: { value: string; onChange: (next: strin
 
 
 
+function HeroImagesField({ value, images, onChange }: { value: string; images: string[]; onChange: (primary: string, additional: string[]) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const sources = Array.from(new Set([value, ...images].filter((item) => typeof item === 'string' && item.trim())));
+  const upload = async (files: FileList | null) => {
+    if (!files?.length) return;
+    setBusy(true); setError('');
+    try {
+      const uploaded = await Promise.all(Array.from(files).map(async (file) => {
+        const form = new FormData(); form.append('file', file);
+        const response = await fetch('/azinchapui/api/admin/upload', { method: 'POST', body: form });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || 'بارگذاری تصویر ناموفق بود.');
+        return String(data.media.publicUrl);
+      }));
+      const next = [...sources, ...uploaded]; onChange(next[0] || '', next.slice(1));
+    } catch (err) { setError(err instanceof Error ? err.message : 'بارگذاری تصویر ناموفق بود.'); }
+    finally { setBusy(false); }
+  };
+  const remove = (index: number) => { const next = sources.filter((_, itemIndex) => itemIndex !== index); onChange(next[0] || '', next.slice(1)); };
+  const updateUrl = (index: number, url: string) => { const next = [...sources]; next[index] = url; const cleaned = next.filter((item) => item.trim()); onChange(cleaned[0] || '', cleaned.slice(1)); };
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 px-3.5 py-2.5 text-xs font-bold text-slate-600 transition hover:border-[#AB052D]/50 hover:bg-[#AB052D]/5">
+          {busy ? <LoaderCircle size={15} className="animate-spin" /> : <UploadCloud size={15} />}
+          {busy ? 'در حال بارگذاری تصاویر...' : 'افزودن تصویر (امکان انتخاب چند تصویر)'}
+          <input type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" disabled={busy} onChange={(event) => { void upload(event.target.files); event.currentTarget.value = ''; }} />
+        </label>
+        <span className="text-[11px] text-slate-400">{sources.length} تصویر</span>
+      </div>
+      {sources.length ? <div className="grid gap-3 sm:grid-cols-2">{sources.map((src, index) => (
+        <div key={index} className="rounded-xl border border-slate-200 bg-slate-50 p-2.5">
+          <div className="mb-2 flex items-center justify-between gap-2"><span className="text-[11px] font-bold text-slate-500">{index === 0 ? 'تصویر اصلی' : `تصویر ${index + 1}`}</span><button type="button" onClick={() => remove(index)} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-500 hover:bg-[#AB052D]/5 hover:text-[#AB052D]"><Trash2 size={12} /> حذف</button></div>
+          <img src={src} alt="" className="mb-2 h-28 w-full rounded-lg bg-white object-cover" />
+          <input dir="ltr" value={src} onChange={(event) => updateUrl(index, event.target.value)} className={inputClass} />
+        </div>
+      ))}</div> : <p className="rounded-xl border border-dashed border-slate-200 p-4 text-xs text-slate-400">هنوز تصویری انتخاب نشده است.</p>}
+      {error && <p className="text-xs font-semibold text-[#AB052D]">{error}</p>}
+    </div>
+  );
+}
+
 function RichTextEditor({ value, onChange }: { value: string; onChange: (next: string) => void }) {
   const editorRef = useRef<HTMLDivElement>(null);
   const run = (command: string, argument?: string) => {
@@ -331,12 +374,24 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed }: { value:
   }
 
   if (isObject(value)) {
-    const entries = Object.entries(value).filter(([key]) => key !== 'supportCta');
+    const sectionKey = String(path[path.length - 1] ?? '');
+    const isHomeHero = sectionKey === 'hero';
+    const isPageHero = ['about', 'capabilities', 'projects', 'products', 'blog', 'certificates', 'contact'].includes(sectionKey);
+    const primaryHeroKey = isHomeHero ? 'image' : 'heroImage';
+    const additionalHeroKey = isHomeHero ? 'images' : 'heroImages';
+    const entries = Object.entries(value).filter(([key]) => key !== 'supportCta' && !(isHomeHero && key === 'images') && !(isPageHero && key === 'heroImages'));
     return (
       <div className="grid gap-3.5">
         {entries.map(([key, child]) => {
+          const isHeroImageField = (isHomeHero || isPageHero) && key === primaryHeroKey;
           const isCollapsed = collapsed[key] ?? (path.includes('certificates') ? key !== 'items' && key !== 'image' : true);
           const hasChildren = isObject(child) || Array.isArray(child);
+          if (isHeroImageField) return (
+            <div key={key} className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <div className="border-b border-slate-100 bg-slate-50 px-4 py-3"><span className="text-[11px] font-black text-slate-500">تصویر</span></div>
+              <div className="p-4"><HeroImagesField value={String(child ?? '')} images={Array.isArray(value[additionalHeroKey]) ? value[additionalHeroKey].filter((item: unknown): item is string => typeof item === 'string') : []} onChange={(primary, additional) => { onChange([...path, primaryHeroKey], primary); onChange([...path, additionalHeroKey], additional); }} /></div>
+            </div>
+          );
           return (
             <div key={key} className="rounded-2xl border border-slate-200 bg-white shadow-sm">
               <div className="flex items-center justify-between px-4 py-3 cursor-pointer bg-slate-50 rounded-xl border-b border-slate-200" onClick={(e) => { e.stopPropagation(); setCollapsed((prev) => ({ ...prev, [key]: !prev[key] })); }}>

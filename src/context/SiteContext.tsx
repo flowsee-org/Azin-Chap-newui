@@ -22,6 +22,8 @@ export interface SiteContentValue {
   /** Re-fetch the CMS content (used after admin edits). */
   refreshSiteContent: () => Promise<void>;
   buttonUrl: (key: string, fallback: string) => string;
+  /** True after the first CMS request has resolved, preventing stale default hero images from flashing. */
+  siteContentReady: boolean;
 }
 
 const SiteContext = createContext<SiteContentValue | undefined>(undefined);
@@ -58,6 +60,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
   const [preselectedProduct, setPreselectedProduct] = useState('');
   const [siteContent, setSiteContent] = useState<SiteContentOverrides>({});
   const [lastUpdatedAt, setLastUpdatedAt] = useState<string | null>(null);
+  const [siteContentReady, setSiteContentReady] = useState(false);
   const pollIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const dir: 'rtl' | 'ltr' = lang === 'fa' ? 'rtl' : 'ltr';
@@ -77,6 +80,8 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
       }
     } catch {
       // Static defaults remain in place if the CMS endpoint is unavailable.
+    } finally {
+      setSiteContentReady(true);
     }
   }, [lastUpdatedAt]);
 
@@ -187,6 +192,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
         siteContent,
         refreshSiteContent,
         buttonUrl,
+        siteContentReady,
       }}
     >
       {children}
