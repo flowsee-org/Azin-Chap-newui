@@ -177,14 +177,14 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
     const overrides = siteContent[lang];
     const active = (overrides ? mergeDeep(siteData[lang], overrides) : siteData[lang]) as SiteDataDictionary;
 
-    // English CMS media is the shared source of truth for hero galleries in both locales.
-    // Keep each language's copy independent while using the same hero image order and controls.
-    if (lang === 'fa') {
-      const englishOverrides = siteContent.en;
-      const english = (englishOverrides ? mergeDeep(siteData.en, englishOverrides) : siteData.en) as SiteDataDictionary;
+    // Persian CMS media is the shared source of truth for hero galleries in both locales.
+    // Keep English copy independent while using the Persian hero images and image order.
+    if (lang === 'en') {
+      const persianOverrides = siteContent.fa;
+      const persian = (persianOverrides ? mergeDeep(siteData.fa, persianOverrides) : siteData.fa) as SiteDataDictionary;
       const mediaSections = ['hero', 'about', 'capabilities', 'products', 'projects', 'blog', 'certificates', 'contact'] as const;
       for (const section of mediaSections) {
-        const source = english[section] as unknown as Record<string, unknown>;
+        const source = persian[section] as unknown as Record<string, unknown>;
         const target = active[section] as unknown as Record<string, unknown>;
         const media: Record<string, unknown> = {};
         for (const key of ['image', 'images', 'heroImage', 'heroImages']) {

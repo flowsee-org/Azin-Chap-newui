@@ -75,7 +75,15 @@ export function Header() {
                   <Link href={item.href} onClick={() => setOpenDesktopDropdown(null)} aria-current={isActive ? 'page' : undefined} className={`py-1 whitespace-nowrap shrink-0 transition-colors relative ${isActive ? "text-[var(--text-primary)] font-bold after:content-[''] after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-[var(--accent)]" : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'}`}>
                     {lang === 'fa' ? item.labelFa : item.labelEn}
                   </Link>
-                  <ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 text-[var(--text-muted)] transition-transform ${openDesktopDropdown === item.id ? 'rotate-180' : ''}`} />
+                  <button
+                    type="button"
+                    aria-label={lang === 'fa' ? `باز کردن زیرمنوی ${item.labelFa}` : `Toggle ${item.labelEn} submenu`}
+                    aria-expanded={openDesktopDropdown === item.id}
+                    onClick={() => setOpenDesktopDropdown((current) => current === item.id ? null : item.id)}
+                    className="grid h-7 w-7 place-items-center rounded-md text-[var(--text-muted)] hover:bg-[var(--bg-ash)]"
+                  >
+                    <ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 transition-transform ${openDesktopDropdown === item.id ? 'rotate-180' : ''}`} />
+                  </button>
                 </div>
                 <div className={`absolute top-full start-0 z-50 min-w-56 rounded-2xl border border-[var(--border-subtle)] bg-white p-2 shadow-xl transition-all duration-150 ${openDesktopDropdown === item.id ? 'visible pointer-events-auto translate-y-0 opacity-100' : 'invisible pointer-events-none translate-y-2 opacity-0'}`}>
                   {item.children.map((child) => <Link key={child.href + child.labelFa} href={child.href} onClick={() => setOpenDesktopDropdown(null)} className="block rounded-xl px-4 py-2.5 text-sm text-[var(--text-primary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]">{lang === 'fa' ? child.labelFa : child.labelEn}</Link>)}
