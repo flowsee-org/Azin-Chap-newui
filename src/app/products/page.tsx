@@ -92,6 +92,12 @@ function ProductsCatalogContent() {
     return () => { cancelled = true; };
   }, [lang, searchParams]);
 
+  useEffect(() => {
+    if (!searchParams.get('category')) return;
+    const frame = window.requestAnimationFrame(() => document.getElementById('product-catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    return () => window.cancelAnimationFrame(frame);
+  }, [activeMainCategory, searchParams]);
+
   const displayProducts = products.filter((item) => {
     if (activeMainCategory !== 'ALL' && item.categoryGroup !== activeMainCategory) return false;
     if (activeMainCategory === 'label' && activeSubCategory !== 'ALL' && item.category !== activeSubCategory) return false;
@@ -113,7 +119,7 @@ function ProductsCatalogContent() {
             { label: lang === 'fa' ? 'کاتالوگ محصولات' : 'Product Catalog' },
           ]}
         />
-        <section className="section-space bg-[var(--bg-main)]">
+        <section id="product-catalog" className="section-space bg-[var(--bg-main)]">
           <div className="shell"><div className="grid min-h-64 place-items-center"><LoaderCircle className="h-7 w-7 animate-spin text-[#AB052D]" /></div></div>
         </section>
       </>
