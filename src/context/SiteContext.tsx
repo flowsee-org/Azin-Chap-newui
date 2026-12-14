@@ -184,8 +184,8 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
       const english = (englishOverrides ? mergeDeep(siteData.en, englishOverrides) : siteData.en) as SiteDataDictionary;
       const mediaSections = ['hero', 'about', 'capabilities', 'products', 'projects', 'blog', 'certificates', 'contact'] as const;
       for (const section of mediaSections) {
-        const source = english[section] as Record<string, unknown>;
-        const target = active[section] as Record<string, unknown>;
+        const source = english[section] as unknown as Record<string, unknown>;
+        const target = active[section] as unknown as Record<string, unknown>;
         const media: Record<string, unknown> = {};
         for (const key of ['image', 'images', 'heroImage', 'heroImages']) {
           if (source[key] !== undefined && source[key] !== null) media[key] = source[key];
