@@ -307,7 +307,7 @@ function ScalarEditor({ value, fieldKey, onChange }: { value: any; fieldKey: str
   return <input dir="auto" value={stringValue} onChange={(e) => onChange(e.target.value)} className={inputClass} />;
 }
 
-function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }: { value: any; path: Array<string | number>; onChange: (path: Array<string | number>, value: any) => void; collapsed: Record<string, boolean>; setCollapsed: (next: (prev: Record<string, boolean>) => Record<string, boolean>) => Record<string, boolean>; onlyKeys?: string[] }) {
+function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }: { value: any; path: Array<string | number>; onChange: (path: Array<string | number>, value: any) => void; collapsed: Record<string, boolean>; setCollapsed: (next: (prev: Record<string, boolean>) => Record<string, boolean>) => void; onlyKeys?: string[] }) {
   if (Array.isArray(value)) {
     if (path[path.length - 1] === 'gallery' && path.includes('products')) {
       return <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-6 text-amber-800">مدیریت تصاویر محصولات از بخش «محصولات» انجام می‌شود تا تصاویر در پایگاه داده محصول ذخیره و مستقیماً در صفحه عمومی همان محصول نمایش داده شوند.</p>;
