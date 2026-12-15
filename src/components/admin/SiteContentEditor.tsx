@@ -12,6 +12,7 @@ type SectionGroup = { group: string; id: string; key: string; label: string };
 
 const SECTIONS: SectionGroup[] = [
   // Shared page headers and footer
+  { group: 'هدر صفحات و فوتر', id: 'homeHero', key: 'hero', label: 'هدر و اسلایدر صفحه اصلی' },
   { group: 'هدر صفحات و فوتر', id: 'aboutHero', key: 'about', label: 'هدر صفحه درباره ما' },
   { group: 'هدر صفحات و فوتر', id: 'capabilitiesHero', key: 'capabilities', label: 'هدر صفحه توانمندی‌ها' },
   { group: 'هدر صفحات و فوتر', id: 'productsHero', key: 'products', label: 'هدر صفحه محصولات' },
@@ -30,7 +31,6 @@ const SECTIONS: SectionGroup[] = [
   { group: 'متفرقه', id: 'buttonLinks', key: 'buttonLinks', label: 'لینک دکمه‌های سایت' },
   { group: 'متفرقه', id: 'langSwitchLabel', key: 'langSwitchLabel', label: 'متن تغییر زبان' },
 
-  { group: 'صفحه اصلی', id: 'homeHero', key: 'hero', label: 'هدر و اسلایدر صفحه اصلی' },
   { group: 'صفحه اصلی', id: 'homeServices', key: 'services', label: 'خدمات صفحه اصلی' },
   { group: 'صفحه اصلی', id: 'homeFaq', key: 'faq', label: 'سوالات متداول' },
 
@@ -46,6 +46,8 @@ const GROUP_ORDER = ['هدر صفحات و فوتر', 'صفحه اصلی', 'در
 
 const SECTION_ALLOWED_KEYS: Record<string, string[]> = {
   hero: ['title', 'subtitle', 'image'],
+  services: ['title', 'subtitle', 'items'],
+  faq: ['title', 'subtitle', 'supportTitle', 'supportText', 'items'],
   about: ['title', 'subtitle', 'facilityImage', 'missionTitle', 'missionCards', 'valuesTitle', 'values'],
   capabilities: ['heroImage', 'heroImages', 'title', 'subtitle'],
   products: ['items'],
