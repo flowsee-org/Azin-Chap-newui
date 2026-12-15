@@ -11,42 +11,49 @@ type AnyRecord = Record<string, any>;
 type SectionGroup = { group: string; id: string; key: string; label: string };
 
 const SECTIONS: SectionGroup[] = [
-  // هدر صفحات: تنظیمات مشترک سربرگ، دکمه‌ها، فوتر و هدر داخلی صفحات
-  { group: 'هدر صفحات', id: 'brandName', key: 'brandName', label: 'نام برند' },
-  { group: 'هدر صفحات', id: 'brandSub', key: 'brandSub', label: 'زیرعنوان برند' },
-  { group: 'هدر صفحات', id: 'brandLogo', key: 'brandLogo', label: 'لوگوی برند' },
-  { group: 'هدر صفحات', id: 'quoteCta', key: 'quoteCta', label: 'متن دکمه استعلام' },
-  { group: 'هدر صفحات', id: 'quoteCtaLink', key: 'quoteCtaLink', label: 'لینک دکمه استعلام' },
-  { group: 'هدر صفحات', id: 'buttonLinks', key: 'buttonLinks', label: 'لینک دکمه‌های سایت' },
-  { group: 'هدر صفحات', id: 'langSwitchLabel', key: 'langSwitchLabel', label: 'متن تغییر زبان' },
-  { group: 'هدر صفحات', id: 'footer', key: 'footer', label: 'فوتر سایت' },
-  { group: 'هدر صفحات', id: 'aboutHero', key: 'about', label: 'هدر صفحه درباره ما' },
-  { group: 'هدر صفحات', id: 'capabilitiesHero', key: 'capabilities', label: 'هدر صفحه توانمندی‌ها' },
-  { group: 'هدر صفحات', id: 'productsHero', key: 'products', label: 'هدر صفحه محصولات' },
-  { group: 'هدر صفحات', id: 'projectsHero', key: 'projects', label: 'هدر صفحه نمونه‌کارها' },
-  { group: 'هدر صفحات', id: 'certificatesHero', key: 'certificates', label: 'هدر صفحه گواهینامه‌ها' },
-  { group: 'هدر صفحات', id: 'blogHero', key: 'blog', label: 'هدر صفحه مقالات' },
-  { group: 'هدر صفحات', id: 'contactHero', key: 'contact', label: 'هدر صفحه تماس با ما' },
+  // Shared page headers and footer
+  { group: 'هدر صفحات و فوتر', id: 'aboutHero', key: 'about', label: 'هدر صفحه درباره ما' },
+  { group: 'هدر صفحات و فوتر', id: 'capabilitiesHero', key: 'capabilities', label: 'هدر صفحه توانمندی‌ها' },
+  { group: 'هدر صفحات و فوتر', id: 'productsHero', key: 'products', label: 'هدر صفحه محصولات' },
+  { group: 'هدر صفحات و فوتر', id: 'projectsHero', key: 'projects', label: 'هدر صفحه نمونه‌کارها' },
+  { group: 'هدر صفحات و فوتر', id: 'certificatesHero', key: 'certificates', label: 'هدر صفحه گواهینامه‌ها' },
+  { group: 'هدر صفحات و فوتر', id: 'blogHero', key: 'blog', label: 'هدر صفحه مقالات' },
+  { group: 'هدر صفحات و فوتر', id: 'contactHero', key: 'contact', label: 'هدر صفحه تماس با ما' },
+  { group: 'هدر صفحات و فوتر', id: 'footer', key: 'footer', label: 'فوتر سایت' },
+
+  // Miscellaneous global identity and navigation settings
+  { group: 'متفرقه', id: 'brandName', key: 'brandName', label: 'نام برند' },
+  { group: 'متفرقه', id: 'brandSub', key: 'brandSub', label: 'زیرعنوان برند' },
+  { group: 'متفرقه', id: 'brandLogo', key: 'brandLogo', label: 'لوگوی برند' },
+  { group: 'متفرقه', id: 'quoteCta', key: 'quoteCta', label: 'متن دکمه استعلام' },
+  { group: 'متفرقه', id: 'quoteCtaLink', key: 'quoteCtaLink', label: 'لینک دکمه استعلام' },
+  { group: 'متفرقه', id: 'buttonLinks', key: 'buttonLinks', label: 'لینک دکمه‌های سایت' },
+  { group: 'متفرقه', id: 'langSwitchLabel', key: 'langSwitchLabel', label: 'متن تغییر زبان' },
 
   { group: 'صفحه اصلی', id: 'homeHero', key: 'hero', label: 'هدر و اسلایدر صفحه اصلی' },
   { group: 'صفحه اصلی', id: 'homeServices', key: 'services', label: 'خدمات صفحه اصلی' },
-  { group: 'صفحه اصلی', id: 'homeWhyUs', key: 'whyUs', label: 'مزیت‌های رقابتی' },
-  { group: 'صفحه اصلی', id: 'homeTimeline', key: 'timeline', label: 'مراحل اجرای سفارش' },
-  { group: 'صفحه اصلی', id: 'homeTestimonials', key: 'testimonials', label: 'نظرات مشتریان' },
-  { group: 'صفحه اصلی', id: 'homeBrands', key: 'brands', label: 'برندها و مشتریان' },
   { group: 'صفحه اصلی', id: 'homeFaq', key: 'faq', label: 'سوالات متداول' },
 
   { group: 'درباره ما', id: 'about', key: 'about', label: 'محتوای صفحه درباره ما' },
-  { group: 'توانمندی‌ها', id: 'capabilities', key: 'capabilities', label: 'محتوای صفحه توانمندی‌ها' },
   { group: 'محصولات', id: 'products', key: 'products', label: 'محتوا و دسته‌بندی محصولات' },
-  { group: 'محصولات', id: 'catalog', key: 'catalog', label: 'کاتالوگ فنی' },
   { group: 'نمونه‌کارها', id: 'projects', key: 'projects', label: 'نمونه‌کارها و پروژه‌ها' },
   { group: 'گواهینامه‌ها', id: 'certificates', key: 'certificates', label: 'گواهینامه‌ها و افتخارات' },
   { group: 'مقالات', id: 'blog', key: 'blog', label: 'محتوای صفحه مقالات' },
-  { group: 'تماس با ما', id: 'contact', key: 'contact', label: 'اطلاعات تماس و فرم استعلام' },
+  { group: 'تماس با ما', id: 'contact', key: 'contact', label: 'اطلاعات تماس' },
 ];
 
-const GROUP_ORDER = ['هدر صفحات', 'صفحه اصلی', 'درباره ما', 'توانمندی‌ها', 'محصولات', 'نمونه‌کارها', 'گواهینامه‌ها', 'مقالات', 'تماس با ما'];
+const GROUP_ORDER = ['هدر صفحات و فوتر', 'صفحه اصلی', 'درباره ما', 'محصولات', 'نمونه‌کارها', 'گواهینامه‌ها', 'مقالات', 'تماس با ما', 'متفرقه'];
+
+const SECTION_ALLOWED_KEYS: Record<string, string[]> = {
+  hero: ['title', 'subtitle', 'image'],
+  about: ['heroImage', 'heroImages', 'title', 'subtitle', 'facilityImage', 'missionTitle', 'missionCards', 'valuesTitle', 'values'],
+  capabilities: ['heroImage', 'heroImages', 'title', 'subtitle'],
+  products: ['items'],
+  projects: ['title', 'subtitle', 'filters', 'items'],
+  certificates: ['title', 'subtitle', 'items', 'auditTitle', 'auditItems', 'milestonesTitle', 'milestones'],
+  blog: ['items'],
+  contact: ['addressValue', 'phoneValue', 'emailValue', 'hoursValue', 'messageLabel'],
+};
 
 const LABELS: Record<string, string> = {
   brandName: 'نام برند', brandSub: 'زیرعنوان برند', brandLogo: 'لوگوی برند', quoteCta: 'متن دکمه استعلام', quoteCtaLink: 'لینک دکمه استعلام', buttonLinks: 'آدرس دکمه‌ها و لینک‌ها', heroImage: 'تصویر پس‌زمینه هدر صفحه', heroImages: 'تصاویر اسلایدی هدر صفحه',
@@ -426,7 +433,7 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }
 export function SiteContentEditor() {
   const [data, setData] = useState<Record<LangKey, AnyRecord>>({ fa: {}, en: {} });
   const [activeLang, setActiveLang] = useState<LangKey>('fa');
-  const [activeGroup, setActiveGroup] = useState<string>('هدر صفحات');
+  const [activeGroup, setActiveGroup] = useState<string>('متفرقه');
   const [activeSection, setActiveSection] = useState<string>('brandName');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -635,7 +642,7 @@ export function SiteContentEditor() {
               <p className="mt-1 font-mono text-[11px] text-slate-400" dir="ltr">{activeLang}.{selectedSection.key}</p>
             </div>
           </div>
-          <NodeEditor value={sectionValue} path={[activeLang, selectedSection.key]} onChange={onChange} collapsed={collapsed} setCollapsed={setCollapsed} onlyKeys={['about', 'capabilities', 'products', 'projects', 'certificates', 'blog', 'contact'].includes(selectedSection.key) && selectedSection.group === 'هدر صفحات' ? ['heroImage', 'heroImages', 'eyebrow', 'title', 'subtitle', 'summary', 'description', 'image', 'images', 'primaryCta', 'secondaryCta', 'cta', 'ctaLabel'] : undefined} />
+          <NodeEditor value={sectionValue} path={[activeLang, selectedSection.key]} onChange={onChange} collapsed={collapsed} setCollapsed={setCollapsed} onlyKeys={selectedSection.group === 'هدر صفحات و فوتر' && selectedSection.key !== 'footer' ? ['heroImage', 'heroImages', 'title', 'subtitle', 'image'] : SECTION_ALLOWED_KEYS[selectedSection.key]} />
         </div>
       </div>
     </div>
