@@ -8,44 +8,45 @@ import { siteData } from '@/data/siteData';
 type LangKey = 'fa' | 'en';
 type AnyRecord = Record<string, any>;
 
-type SectionGroup = { group: string; key: string; label: string };
+type SectionGroup = { group: string; id: string; key: string; label: string };
 
 const SECTIONS: SectionGroup[] = [
-  { group: 'برند و هویت', key: 'brandName', label: 'نام برند' },
-  { group: 'برند و هویت', key: 'brandSub', label: 'زیرعنوان برند' },
-  { group: 'برند و هویت', key: 'brandLogo', label: 'لوگوی برند' },
-  { group: 'برند و هویت', key: 'quoteCta', label: 'متن دکمه استعلام' },
-  { group: 'برند و هویت', key: 'quoteCtaLink', label: 'لینک دکمه استعلام (modal برای پنجره استعلام)' },
-  { group: 'دکمه‌ها و لینک‌ها', key: 'buttonLinks', label: 'آدرس تمام دکمه‌های سایت' },
-  { group: 'برند و هویت', key: 'langSwitchLabel', label: 'متن دکمه تغییر زبان' },
-  { group: 'فوتر', key: 'footer', label: 'فوتر سایت' },
-  { group: 'صفحه اصلی', key: 'hero', label: 'بخش اصلی صفحه اول (Hero)' },
-  { group: 'صفحه اصلی', key: 'services', label: 'خدمات' },
-  { group: 'نمونه‌کار', key: 'projects', label: 'نمونه‌کارها' },
-  { group: 'نمونه‌کار', key: 'whyUs', label: 'مزیت‌های رقابتی' },
-  { group: 'کاتالوگ و محصول', key: 'catalog', label: 'کاتالوگ فنی' },
-  { group: 'کاتالوگ و محصول', key: 'categories', label: 'دسته‌بندی محصولات' },
-  { group: 'کاتالوگ و محصول', key: 'products', label: 'محصولات و صفحات محصول' },
-  { group: 'مراحل و تماس', key: 'timeline', label: 'مراحل اجرای سفارش' },
-  { group: 'مراحل و تماس', key: 'contact', label: 'تماس، آدرس و فرم استعلام' },
-  { group: 'کاربران و مقالات', key: 'testimonials', label: 'نظرات مشتریان' },
-  { group: 'کاربران و مقالات', key: 'brands', label: 'برندها و مشتریان' },
-  { group: 'کاربران و مقالات', key: 'blog', label: 'مقالات' },
-  { group: 'گواهینامه‌ها', key: 'certificates', label: 'مدیریت گواهینامه‌ها' },
-  { group: 'گوناگون', key: 'faq', label: 'سوالات متداول' },
-  { group: 'هدر صفحات', key: 'hero', label: 'هدر صفحه اصلی' },
-  { group: 'هدر صفحات', key: 'about', label: 'هدر صفحه درباره ما' },
-  { group: 'هدر صفحات', key: 'capabilities', label: 'هدر صفحه توانمندی‌ها' },
-  { group: 'هدر صفحات', key: 'projects', label: 'هدر صفحه نمونه‌کارها' },
-  { group: 'هدر صفحات', key: 'products', label: 'هدر صفحه محصولات' },
-  { group: 'هدر صفحات', key: 'blog', label: 'هدر صفحه مقالات' },
-  { group: 'هدر صفحات', key: 'certificates', label: 'هدر صفحه گواهینامه‌ها' },
-  { group: 'هدر صفحات', key: 'contact', label: 'هدر صفحه تماس با ما' },
-  { group: 'گوناگون', key: 'capabilities', label: 'توانمندی‌ها و ماشین‌آلات' },
-  { group: 'گوناگون', key: 'modal', label: 'متن پنجره‌ها' },
+  // هدر صفحات: تنظیمات مشترک سربرگ، دکمه‌ها، فوتر و هدر داخلی صفحات
+  { group: 'هدر صفحات', id: 'brandName', key: 'brandName', label: 'نام برند' },
+  { group: 'هدر صفحات', id: 'brandSub', key: 'brandSub', label: 'زیرعنوان برند' },
+  { group: 'هدر صفحات', id: 'brandLogo', key: 'brandLogo', label: 'لوگوی برند' },
+  { group: 'هدر صفحات', id: 'quoteCta', key: 'quoteCta', label: 'متن دکمه استعلام' },
+  { group: 'هدر صفحات', id: 'quoteCtaLink', key: 'quoteCtaLink', label: 'لینک دکمه استعلام' },
+  { group: 'هدر صفحات', id: 'buttonLinks', key: 'buttonLinks', label: 'لینک دکمه‌های سایت' },
+  { group: 'هدر صفحات', id: 'langSwitchLabel', key: 'langSwitchLabel', label: 'متن تغییر زبان' },
+  { group: 'هدر صفحات', id: 'footer', key: 'footer', label: 'فوتر سایت' },
+  { group: 'هدر صفحات', id: 'aboutHero', key: 'about', label: 'هدر صفحه درباره ما' },
+  { group: 'هدر صفحات', id: 'capabilitiesHero', key: 'capabilities', label: 'هدر صفحه توانمندی‌ها' },
+  { group: 'هدر صفحات', id: 'productsHero', key: 'products', label: 'هدر صفحه محصولات' },
+  { group: 'هدر صفحات', id: 'projectsHero', key: 'projects', label: 'هدر صفحه نمونه‌کارها' },
+  { group: 'هدر صفحات', id: 'certificatesHero', key: 'certificates', label: 'هدر صفحه گواهینامه‌ها' },
+  { group: 'هدر صفحات', id: 'blogHero', key: 'blog', label: 'هدر صفحه مقالات' },
+  { group: 'هدر صفحات', id: 'contactHero', key: 'contact', label: 'هدر صفحه تماس با ما' },
+
+  { group: 'صفحه اصلی', id: 'homeHero', key: 'hero', label: 'هدر و اسلایدر صفحه اصلی' },
+  { group: 'صفحه اصلی', id: 'homeServices', key: 'services', label: 'خدمات صفحه اصلی' },
+  { group: 'صفحه اصلی', id: 'homeWhyUs', key: 'whyUs', label: 'مزیت‌های رقابتی' },
+  { group: 'صفحه اصلی', id: 'homeTimeline', key: 'timeline', label: 'مراحل اجرای سفارش' },
+  { group: 'صفحه اصلی', id: 'homeTestimonials', key: 'testimonials', label: 'نظرات مشتریان' },
+  { group: 'صفحه اصلی', id: 'homeBrands', key: 'brands', label: 'برندها و مشتریان' },
+  { group: 'صفحه اصلی', id: 'homeFaq', key: 'faq', label: 'سوالات متداول' },
+
+  { group: 'درباره ما', id: 'about', key: 'about', label: 'محتوای صفحه درباره ما' },
+  { group: 'توانمندی‌ها', id: 'capabilities', key: 'capabilities', label: 'محتوای صفحه توانمندی‌ها' },
+  { group: 'محصولات', id: 'products', key: 'products', label: 'محتوا و دسته‌بندی محصولات' },
+  { group: 'محصولات', id: 'catalog', key: 'catalog', label: 'کاتالوگ فنی' },
+  { group: 'نمونه‌کارها', id: 'projects', key: 'projects', label: 'نمونه‌کارها و پروژه‌ها' },
+  { group: 'گواهینامه‌ها', id: 'certificates', key: 'certificates', label: 'گواهینامه‌ها و افتخارات' },
+  { group: 'مقالات', id: 'blog', key: 'blog', label: 'محتوای صفحه مقالات' },
+  { group: 'تماس با ما', id: 'contact', key: 'contact', label: 'اطلاعات تماس و فرم استعلام' },
 ];
 
-const GROUP_ORDER = ['هدر صفحات', 'برند و هویت', 'دکمه‌ها و لینک‌ها', 'فوتر', 'صفحه اصلی', 'نمونه‌کار', 'کاتالوگ و محصول', 'مراحل و تماس', 'کاربران و مقالات', 'گواهینامه‌ها', 'گوناگون'];
+const GROUP_ORDER = ['هدر صفحات', 'صفحه اصلی', 'درباره ما', 'توانمندی‌ها', 'محصولات', 'نمونه‌کارها', 'گواهینامه‌ها', 'مقالات', 'تماس با ما'];
 
 const LABELS: Record<string, string> = {
   brandName: 'نام برند', brandSub: 'زیرعنوان برند', brandLogo: 'لوگوی برند', quoteCta: 'متن دکمه استعلام', quoteCtaLink: 'لینک دکمه استعلام', buttonLinks: 'آدرس دکمه‌ها و لینک‌ها', heroImage: 'تصویر پس‌زمینه هدر صفحه', heroImages: 'تصاویر اسلایدی هدر صفحه',
@@ -425,7 +426,7 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed }: { value:
 export function SiteContentEditor() {
   const [data, setData] = useState<Record<LangKey, AnyRecord>>({ fa: {}, en: {} });
   const [activeLang, setActiveLang] = useState<LangKey>('fa');
-  const [activeGroup, setActiveGroup] = useState<string>('برند و هویت');
+  const [activeGroup, setActiveGroup] = useState<string>('هدر صفحات');
   const [activeSection, setActiveSection] = useState<string>('brandName');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -549,7 +550,8 @@ export function SiteContentEditor() {
     setGroupCollapsed(initial);
   }, [grouped]);
 
-  const sectionValue = useMemo(() => data[activeLang]?.[activeSection], [data, activeLang, activeSection]);
+  const selectedSection = SECTIONS.find((item) => item.id === activeSection) || SECTIONS[0];
+  const sectionValue = useMemo(() => data[activeLang]?.[selectedSection.key], [data, activeLang, selectedSection.key]);
   const currentGroupSections = grouped.find((g) => g.group === activeGroup)?.sections ?? [];
 
   if (loading) {
@@ -586,52 +588,54 @@ export function SiteContentEditor() {
 
       <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
         <aside className="rounded-2xl border border-slate-200 bg-white p-2.5">
-          <p className="px-2.5 py-2 text-[10px] font-black tracking-[.16em] text-slate-400">دسته‌بندی محتوای سایت</p>
-          <div className="space-y-1.5">
+          <p className="px-2.5 py-2 text-[10px] font-black tracking-[.12em] text-slate-400">صفحات و بخش‌های سایت</p>
+          <div className="space-y-1">
             {grouped.map((g) => {
-              const isGroupCollapsed = groupCollapsed[g.group] ?? true;
+              const active = activeGroup === g.group;
               return (
-                <div key={g.group} className="rounded-xl border border-slate-100 overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const isCurrentlyCollapsed = groupCollapsed[g.group] ?? true;
-                      const willBeOpen = !isCurrentlyCollapsed;
-                      setGroupCollapsed((prev) => ({ ...prev, [g.group]: willBeOpen }));
-                      if (willBeOpen) {
-                        setActiveGroup(g.group);
-                        if (g.sections[0]) setActiveSection(g.sections[0].key);
-                      }
-                      setNotice('');
-                    }}
-                    className={`w-full flex items-center justify-between px-3 py-2.5 text-right text-xs font-black transition ${isGroupCollapsed ? 'bg-white text-slate-700 hover:bg-slate-50' : 'bg-slate-50 text-[#AB052D]'}`}
-                  >
-                    <span>{g.group}</span>
-                    {isGroupCollapsed ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
-                  </button>
-                  {!isGroupCollapsed && (
-                    <div className="space-y-0.5 p-1.5 bg-slate-50/50 border-t border-slate-100">
-                      {g.sections.map((section) => (
-                        <button key={section.key} type="button" onClick={() => { setActiveGroup(g.group); setActiveSection(section.key); setNotice(''); }} className={`w-full rounded-lg px-2.5 py-2 text-right text-xs font-semibold transition ${activeSection === section.key ? 'bg-[#AB052D]/10 text-[#AB052D] border border-[#AB052D]/30' : 'text-slate-600 hover:bg-white border border-transparent hover:border-slate-200'}`}>
-                          {section.label}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                <button
+                  key={g.group}
+                  type="button"
+                  onClick={() => {
+                    setActiveGroup(g.group);
+                    if (g.sections[0]) setActiveSection(g.sections[0].id);
+                    setNotice('');
+                    setError('');
+                  }}
+                  className={`w-full rounded-xl px-3.5 py-3 text-right text-sm font-bold transition ${active ? 'bg-[#AB052D] text-white shadow-sm' : 'text-slate-700 hover:bg-slate-50'}`}
+                >
+                  {g.group}
+                  <span className={`float-left text-[11px] ${active ? 'text-white/75' : 'text-slate-400'}`}>{g.sections.length}</span>
+                </button>
               );
             })}
           </div>
         </aside>
 
         <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <div className="mb-5 border-b border-slate-100 pb-4">
+            <h3 className="font-black text-slate-900">{activeGroup}</h3>
+            <p className="mt-1 text-xs text-slate-400">محتوای مربوط به این صفحه را از گزینه‌های زیر انتخاب و ویرایش کنید.</p>
+          </div>
+          <div className="mb-5 flex flex-wrap gap-2">
+            {currentGroupSections.map((section) => (
+              <button
+                key={section.id}
+                type="button"
+                onClick={() => { setActiveSection(section.id); setNotice(''); setError(''); }}
+                className={`rounded-xl border px-3.5 py-2 text-xs font-bold transition ${activeSection === section.id ? 'border-[#AB052D]/30 bg-[#AB052D]/[0.07] text-[#AB052D]' : 'border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50'}`}
+              >
+                {section.label}
+              </button>
+            ))}
+          </div>
           <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
-              <h3 className="font-black text-slate-900">{currentGroupSections.find((item) => item.key === activeSection)?.label || activeSection}</h3>
-              <p className="mt-1 font-mono text-[11px] text-slate-400" dir="ltr">{activeLang}.{activeSection}</p>
+              <h4 className="font-bold text-slate-800">{selectedSection.label}</h4>
+              <p className="mt-1 font-mono text-[11px] text-slate-400" dir="ltr">{activeLang}.{selectedSection.key}</p>
             </div>
           </div>
-          <NodeEditor value={sectionValue} path={[activeLang, activeSection]} onChange={onChange} collapsed={collapsed} setCollapsed={setCollapsed} />
+          <NodeEditor value={sectionValue} path={[activeLang, selectedSection.key]} onChange={onChange} collapsed={collapsed} setCollapsed={setCollapsed} />
         </div>
       </div>
     </div>
