@@ -104,6 +104,21 @@ const LABELS: Record<string, string> = {
 const LONG_KEY = /description|summary|content|subtitle|paragraph|quote|scope|detail|note|message|answer|supportText|a$/i;
 const IMAGE_KEY = /image|images|gallery|logo|photo|cover|avatar|favicon|facilityImage/i;
 
+function isHiddenAdminField(key: string): boolean {
+  const normalized = key.toLowerCase();
+  // Keep all phone-related fields editable; hide generic IDs, codes and numbering fields.
+  if (normalized.includes('phone') || normalized.includes('tel')) return false;
+  return normalized === 'id'
+    || normalized === 'code'
+    || normalized === 'specCode'.toLowerCase()
+    || normalized === 'num'
+    || normalized === 'number'
+    || normalized === 'step'
+    || normalized.endsWith('code')
+    || normalized.endsWith('number')
+    || normalized.endsWith('num');
+}
+
 function isObject(value: unknown): value is AnyRecord {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -389,7 +404,7 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }
     const isPageHero = ['about', 'capabilities', 'projects', 'products', 'blog', 'certificates', 'contact'].includes(sectionKey);
     const primaryHeroKey = isHomeHero ? 'image' : 'heroImage';
     const additionalHeroKey = isHomeHero ? 'images' : 'heroImages';
-    const entries = Object.entries(value).filter(([key]) => (!onlyKeys || onlyKeys.includes(key)) && key !== 'supportCta' && !(isHomeHero && key === 'images') && !(isPageHero && key === 'heroImages'));
+    const entries = Object.entries(value).filter(([key]) => (!onlyKeys || onlyKeys.includes(key)) && !isHiddenAdminField(key) && key !== 'supportCta' && !(isHomeHero && key === 'images') && !(isPageHero && key === 'heroImages'));
     return (
       <div className="grid gap-3.5">
         {entries.map(([key, child]) => {
