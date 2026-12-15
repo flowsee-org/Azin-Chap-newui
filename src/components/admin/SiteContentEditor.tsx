@@ -307,7 +307,7 @@ function ScalarEditor({ value, fieldKey, onChange }: { value: any; fieldKey: str
   return <input dir="auto" value={stringValue} onChange={(e) => onChange(e.target.value)} className={inputClass} />;
 }
 
-function NodeEditor({ value, path, onChange, collapsed, setCollapsed }: { value: any; path: Array<string | number>; onChange: (path: Array<string | number>, value: any) => void; collapsed: Record<string, boolean>; setCollapsed: (next: (prev: Record<string, boolean>) => Record<string, boolean>) => void }) {
+function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }: { value: any; path: Array<string | number>; onChange: (path: Array<string | number>, value: any) => void; collapsed: Record<string, boolean>; setCollapsed: (next: (prev: Record<string, boolean>) => Record<string, boolean>) => Record<string, boolean>; onlyKeys?: string[] }) {
   if (Array.isArray(value)) {
     if (path[path.length - 1] === 'gallery' && path.includes('products')) {
       return <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-6 text-amber-800">مدیریت تصاویر محصولات از بخش «محصولات» انجام می‌شود تا تصاویر در پایگاه داده محصول ذخیره و مستقیماً در صفحه عمومی همان محصول نمایش داده شوند.</p>;
@@ -380,7 +380,7 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed }: { value:
     const isPageHero = ['about', 'capabilities', 'projects', 'products', 'blog', 'certificates', 'contact'].includes(sectionKey);
     const primaryHeroKey = isHomeHero ? 'image' : 'heroImage';
     const additionalHeroKey = isHomeHero ? 'images' : 'heroImages';
-    const entries = Object.entries(value).filter(([key]) => key !== 'supportCta' && !(isHomeHero && key === 'images') && !(isPageHero && key === 'heroImages'));
+    const entries = Object.entries(value).filter(([key]) => (!onlyKeys || onlyKeys.includes(key)) && key !== 'supportCta' && !(isHomeHero && key === 'images') && !(isPageHero && key === 'heroImages'));
     return (
       <div className="grid gap-3.5">
         {entries.map(([key, child]) => {
@@ -635,7 +635,7 @@ export function SiteContentEditor() {
               <p className="mt-1 font-mono text-[11px] text-slate-400" dir="ltr">{activeLang}.{selectedSection.key}</p>
             </div>
           </div>
-          <NodeEditor value={sectionValue} path={[activeLang, selectedSection.key]} onChange={onChange} collapsed={collapsed} setCollapsed={setCollapsed} />
+          <NodeEditor value={sectionValue} path={[activeLang, selectedSection.key]} onChange={onChange} collapsed={collapsed} setCollapsed={setCollapsed} onlyKeys={['about', 'capabilities', 'products', 'projects', 'certificates', 'blog', 'contact'].includes(selectedSection.key) && selectedSection.group === 'هدر صفحات' ? ['heroImage', 'heroImages', 'eyebrow', 'title', 'subtitle', 'summary', 'description', 'image', 'images', 'primaryCta', 'secondaryCta', 'cta', 'ctaLabel'] : undefined} />
         </div>
       </div>
     </div>
