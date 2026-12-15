@@ -46,7 +46,7 @@ const GROUP_ORDER = ['هدر صفحات و فوتر', 'صفحه اصلی', 'در
 
 const SECTION_ALLOWED_KEYS: Record<string, string[]> = {
   hero: ['title', 'subtitle', 'image'],
-  about: ['heroImage', 'heroImages', 'title', 'subtitle', 'facilityImage', 'missionTitle', 'missionCards', 'valuesTitle', 'values'],
+  about: ['title', 'subtitle', 'facilityImage', 'missionTitle', 'missionCards', 'valuesTitle', 'values'],
   capabilities: ['heroImage', 'heroImages', 'title', 'subtitle'],
   products: ['items'],
   projects: ['title', 'subtitle', 'filters', 'items'],
