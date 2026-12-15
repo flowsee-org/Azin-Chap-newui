@@ -376,7 +376,6 @@ export default function AdminPage() {
             <div><p className="text-sm font-black text-slate-900">آذین چاپ</p><p className="text-[11px] text-slate-500">سامانه مدیریت محتوا</p></div>
           </div>
           <div className="flex items-center gap-3">
-            <span className="hidden text-xs text-slate-500 sm:block">{user?.name || user?.email}</span>
             <a href="/azinchapui/" className="hidden items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 sm:inline-flex">مشاهده وب‌سایت <ArrowUpRight size={14} /></a>
             <button onClick={logout} className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold text-slate-600 transition hover:bg-[#AB052D]/[0.060] hover:text-[#AB052D]"><LogOut size={15} /> خروج</button>
           </div>
