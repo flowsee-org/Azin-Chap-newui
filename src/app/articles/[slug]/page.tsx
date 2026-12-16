@@ -10,20 +10,19 @@ import { withBasePath } from '@/lib/assets';
 
 
 function sanitizeArticleHtml(input: string): string {
-  const allowedTags = new Set(['p', 'br', 'strong', 'b', 'em', 'i', 'u', 'h2', 'h3', 'ul', 'ol', 'li', 'blockquote', 'a']);
-  return input
-    .replace(/<(script|style|iframe|object|embed)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
-    .replace(/<\/?([a-z0-9]+)\b[^>]*>/gi, (tag, rawName: string) => {
-      const name = rawName.toLowerCase();
-      if (!allowedTags.has(name)) return '';
-      if (tag.startsWith('</')) return '</' + name + '>';
-      if (name === 'br') return '<br />';
-      if (name === 'a') {
-        const href = tag.match(/\bhref\s*=\s*(["'])(.*?)\1/i)?.[2] || '';
-        if (/^(https?:\/\/|\/)/i.test(href)) return '<a href="' + href.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer">';
-      }
-      return '<' + name + '>';
-    });
+  let html = String(input || '').trim()
+    .replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'").replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&');
+  html = html.replace(/<(script|style|iframe|object|embed)\\b[^>]*>[\\s\\S]*?<\\/\\1\\s*>/gi, '');
+  // Remove pasted inline formatting and accidental links from legacy article content.
+  html = html.replace(/<\\/?(span|a|b|strong|i|em|u)\\b[^>]*>/gi, '');
+  html = html.replace(/<ul>\\s*<li>([\\s\\S]*?)<\\/li>\\s*<\\/ul>/gi, '$1');
+  const allowed = new Set(['p', 'br', 'h2', 'h3', 'ul', 'ol', 'li', 'blockquote']);
+  return html.replace(/<\\/?([a-z0-9]+)\\b[^>]*>/gi, (tag, rawName: string) => {
+    const name = rawName.toLowerCase();
+    if (!allowed.has(name)) return '';
+    return tag.startsWith('</') ? '</' + name + '>' : name === 'br' ? '<br />' : '<' + name + '>';
+  });
 }
 export default function ArticleDetailPage() {
   const params = useParams<{ slug: string }>();
