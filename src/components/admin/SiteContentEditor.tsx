@@ -362,11 +362,7 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0 flex-1">
                   <span className="text-[11px] font-black text-slate-400">#{index + 1}</span>
-                  {!primitive && (isCertificateItems ? (
-                    <input aria-label="عنوان گواهینامه" dir="auto" value={String(item?.title ?? '')} onChange={(event) => onChange([...path, index, 'title'], event.target.value)} placeholder="عنوان گواهینامه" className={`${inputClass} mt-1 max-w-xl font-bold`} />
-                  ) : (
-                    <p className="truncate text-sm font-bold text-slate-800">{String(summaryTitle)}</p>
-                  ))}
+                  {!primitive && <p className="truncate text-sm font-bold text-slate-800">{String(summaryTitle)}</p>}
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   {!primitive && (
@@ -407,7 +403,7 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }
     const primaryHeroKey = isHomeHero ? 'image' : 'heroImage';
     const additionalHeroKey = isHomeHero ? 'images' : 'heroImages';
     const isCertificateItem = path.includes('certificates') && typeof path[path.length - 1] === 'number';
-    const entries = Object.entries(value).filter(([key]) => (!onlyKeys || onlyKeys.includes(key)) && !isHiddenAdminField(key) && key !== 'supportCta' && !(isCertificateItem && key === 'title') && !(isHomeHero && key === 'images') && !(isPageHero && key === 'heroImages'));
+    const entries = Object.entries(value).filter(([key]) => (!onlyKeys || onlyKeys.includes(key)) && !isHiddenAdminField(key) && key !== 'supportCta' && !(isHomeHero && key === 'images') && !(isPageHero && key === 'heroImages'));
     return (
       <div className="grid gap-3.5">
         {entries.map(([key, child]) => {
