@@ -333,6 +333,7 @@ function ScalarEditor({ value, fieldKey, onChange }: { value: any; fieldKey: str
 
 function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }: { value: any; path: Array<string | number>; onChange: (path: Array<string | number>, value: any) => void; collapsed: Record<string, boolean>; setCollapsed: (next: (prev: Record<string, boolean>) => Record<string, boolean>) => void; onlyKeys?: string[] }) {
   if (Array.isArray(value)) {
+    const isCertificateItems = path.includes('certificates') && path[path.length - 1] === 'items';
     if (path[path.length - 1] === 'gallery' && path.includes('products')) {
       return <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-6 text-amber-800">مدیریت تصاویر محصولات از بخش «محصولات» انجام می‌شود تا تصاویر در پایگاه داده محصول ذخیره و مستقیماً در صفحه عمومی همان محصول نمایش داده شوند.</p>;
     }
@@ -341,7 +342,6 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }
       if (primitive) {
         onChange(path, [...value, '']);
       } else {
-        const isCertificateItems = path.includes('certificates') && path[path.length - 1] === 'items';
         const template = isCertificateItems
           ? { image: '', code: '', title: '', issuer: '', status: '', scope: '', ...(value.length ? clone(value[value.length - 1]) : {}) }
           : value.length ? clone(value[value.length - 1]) : {};
@@ -362,9 +362,11 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0 flex-1">
                   <span className="text-[11px] font-black text-slate-400">#{index + 1}</span>
-                  {!primitive && (
+                  {!primitive && (isCertificateItems ? (
+                    <input aria-label="عنوان گواهینامه" dir="auto" value={String(item?.title ?? '')} onChange={(event) => onChange([...path, index, 'title'], event.target.value)} placeholder="عنوان گواهینامه" className={`${inputClass} mt-1 max-w-xl font-bold`} />
+                  ) : (
                     <p className="truncate text-sm font-bold text-slate-800">{String(summaryTitle)}</p>
-                  )}
+                  ))}
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   {!primitive && (
@@ -404,7 +406,8 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }
     const isPageHero = ['about', 'capabilities', 'projects', 'products', 'blog', 'certificates', 'contact'].includes(sectionKey);
     const primaryHeroKey = isHomeHero ? 'image' : 'heroImage';
     const additionalHeroKey = isHomeHero ? 'images' : 'heroImages';
-    const entries = Object.entries(value).filter(([key]) => (!onlyKeys || onlyKeys.includes(key)) && !isHiddenAdminField(key) && key !== 'supportCta' && !(isHomeHero && key === 'images') && !(isPageHero && key === 'heroImages'));
+    const isCertificateItem = path.includes('certificates') && typeof path[path.length - 1] === 'number';
+    const entries = Object.entries(value).filter(([key]) => (!onlyKeys || onlyKeys.includes(key)) && !isHiddenAdminField(key) && key !== 'supportCta' && !(isCertificateItem && key === 'title') && !(isHomeHero && key === 'images') && !(isPageHero && key === 'heroImages'));
     return (
       <div className="grid gap-3.5">
         {entries.map(([key, child]) => {
