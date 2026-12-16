@@ -8,6 +8,23 @@ import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { withBasePath } from '@/lib/assets';
 
+
+function sanitizeArticleHtml(input: string): string {
+  const allowedTags = new Set(['p', 'br', 'strong', 'b', 'em', 'i', 'u', 'h2', 'h3', 'ul', 'ol', 'li', 'blockquote', 'a']);
+  return input
+    .replace(/<(script|style|iframe|object|embed)\\b[^>]*>[\\s\\S]*?<\\/\\1\\s*>/gi, '')
+    .replace(/<\\/?([a-z0-9]+)\\b[^>]*>/gi, (tag, rawName: string) => {
+      const name = rawName.toLowerCase();
+      if (!allowedTags.has(name)) return '';
+      if (tag.startsWith('</')) return `</${name}>`;
+      if (name === 'br') return '<br />';
+      if (name === 'a') {
+        const href = tag.match(/\\bhref\\s*=\\s*(["'])(.*?)\\1/i)?.[2] || '';
+        if (/^(https?:\\/\\/|\\/)/i.test(href)) return `<a href="${href.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}" target="_blank" rel="noopener noreferrer">`;
+      }
+      return `<${name}>`;
+    });
+}
 export default function ArticleDetailPage() {
   const params = useParams<{ slug: string }>();
   const { lang, dir, t, buttonUrl } = useSite();
@@ -39,7 +56,7 @@ export default function ArticleDetailPage() {
             {article.readTime && <span className="inline-flex items-center gap-2"><Clock3 className="h-4 w-4 text-[var(--accent)]" />{article.readTime}</span>}
           </div>
           <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-10">
-            <div className="whitespace-pre-line text-sm sm:text-base leading-9 text-justify text-[var(--text-muted)]">{article.content}</div>
+            <div className="article-rich-content text-sm sm:text-base leading-9 text-justify text-[var(--text-muted)]" dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(article.content || '') }} />
           </div>
           <div className="flex justify-start">
             <Link href="/articles/" className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-bold">{dir === 'rtl' ? <ArrowRight className="h-4 w-4" /> : <ArrowLeft className="h-4 w-4" />}{lang === 'fa' ? 'بازگشت به مقالات' : 'Back to articles'}</Link>
