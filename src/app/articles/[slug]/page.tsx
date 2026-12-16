@@ -16,13 +16,13 @@ function sanitizeArticleHtml(input: string): string {
     .replace(/<\/?([a-z0-9]+)\b[^>]*>/gi, (tag, rawName: string) => {
       const name = rawName.toLowerCase();
       if (!allowedTags.has(name)) return '';
-      if (tag.startsWith('</')) return \`</\${name}>\`;
+      if (tag.startsWith('</')) return '</' + name + '>';
       if (name === 'br') return '<br />';
       if (name === 'a') {
         const href = tag.match(/\bhref\s*=\s*(["'])(.*?)\1/i)?.[2] || '';
-        if (/^(https?:\/\/|\/)/i.test(href)) return \`<a href="\${href.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}" target="_blank" rel="noopener noreferrer">\`;
+        if (/^(https?:\/\/|\/)/i.test(href)) return '<a href="' + href.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer">';
       }
-      return \`<\${name}>\`;
+      return '<' + name + '>';
     });
 }
 export default function ArticleDetailPage() {
