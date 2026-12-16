@@ -399,7 +399,7 @@ export async function PATCH(request: NextRequest) {
 
     if (type === 'article') {
       const titleFa = text(body.titleFa, 180);
-      const contentFa = text(body.contentFa, 50000);
+      const contentFa = normalizeArticleHtml(text(body.contentFa, 50000));
       if (!titleFa || !contentFa) return NextResponse.json({ error: 'عنوان و متن مقاله الزامی است.' }, { status: 400 });
       const category = await ensureArticleCategory(text(body.categoryFa, 100), text(body.categoryEn, 100));
       const status = body.status === 'PUBLISHED' ? 'PUBLISHED' : 'DRAFT';
@@ -413,7 +413,7 @@ export async function PATCH(request: NextRequest) {
             publishedAt: status === 'PUBLISHED' ? new Date() : null,
             texts: { upsert: [
               { where: { articleId_locale: { articleId: id, locale: 'fa' } }, create: { locale: 'fa', title: titleFa, excerpt: text(body.excerptFa, 500), content: contentFa, authorName: text(body.authorName, 100) || admin.name }, update: { title: titleFa, excerpt: text(body.excerptFa, 500), content: contentFa, authorName: text(body.authorName, 100) || admin.name } },
-              ...(text(body.titleEn, 180) && text(body.contentEn, 50000) ? [{ where: { articleId_locale: { articleId: id, locale: 'en' as const } }, create: { locale: 'en' as const, title: text(body.titleEn, 180), excerpt: text(body.excerptEn, 500), content: text(body.contentEn, 50000), authorName: text(body.authorName, 100) || admin.name }, update: { title: text(body.titleEn, 180), excerpt: text(body.excerptEn, 500), content: normalizeArticleHtml(text(body.contentEn, 50000)), authorName: text(body.authorName, 100) || admin.name } }] : []),
+              ...(text(body.titleEn, 180) && text(body.contentEn, 50000) ? [{ where: { articleId_locale: { articleId: id, locale: 'en' as const } }, create: { locale: 'en' as const, title: text(body.titleEn, 180), excerpt: text(body.excerptEn, 500), content: normalizeArticleHtml(text(body.contentEn, 50000)), authorName: text(body.authorName, 100) || admin.name }, update: { title: text(body.titleEn, 180), excerpt: text(body.excerptEn, 500), content: normalizeArticleHtml(text(body.contentEn, 50000)), authorName: text(body.authorName, 100) || admin.name } }] : []),
             ] },
             tags: { deleteMany: {}, create: Array.isArray(body.tags) ? Array.from(new Set((body.tags as unknown[]).map((tag) => text(tag, 40)).filter((tag) => tag.length > 0))).slice(0, 12).map((name) => ({ name })) : [] },
             seo: { upsert: { create: { metaTitleFa: text(body.metaTitleFa, 180), metaTitleEn: text(body.metaTitleEn, 180), metaDescriptionFa: text(body.metaDescriptionFa, 320), metaDescriptionEn: text(body.metaDescriptionEn, 320) }, update: { metaTitleFa: text(body.metaTitleFa, 180), metaTitleEn: text(body.metaTitleEn, 180), metaDescriptionFa: text(body.metaDescriptionFa, 320), metaDescriptionEn: text(body.metaDescriptionEn, 320) } } },
