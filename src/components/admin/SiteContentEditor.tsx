@@ -402,12 +402,13 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }
     const isPageHero = ['about', 'capabilities', 'projects', 'products', 'blog', 'certificates', 'contact'].includes(sectionKey);
     const primaryHeroKey = isHomeHero ? 'image' : 'heroImage';
     const additionalHeroKey = isHomeHero ? 'images' : 'heroImages';
+    const isCertificateRecord = path.includes('certificates') && typeof path[path.length - 1] === 'number';
     const entries = Object.entries(value).filter(([key]) => (!onlyKeys || onlyKeys.includes(key)) && !isHiddenAdminField(key) && key !== 'supportCta' && !(isHomeHero && key === 'images') && !(isPageHero && key === 'heroImages'));
     return (
       <div className="grid gap-3.5">
         {entries.map(([key, child]) => {
           const isHeroImageField = (isHomeHero || isPageHero) && key === primaryHeroKey;
-          const isCollapsed = collapsed[key] ?? (path.includes('certificates') ? key !== 'items' && key !== 'image' : true);
+          const isCollapsed = collapsed[key] ?? (isCertificateRecord && key === 'title' ? false : path.includes('certificates') ? key !== 'items' && key !== 'image' : true);
           const hasChildren = isObject(child) || Array.isArray(child);
           if (isHeroImageField) return (
             <div key={key} className="rounded-2xl border border-slate-200 bg-white shadow-sm">
