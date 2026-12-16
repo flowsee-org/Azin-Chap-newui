@@ -402,7 +402,6 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }
     const isPageHero = ['about', 'capabilities', 'projects', 'products', 'blog', 'certificates', 'contact'].includes(sectionKey);
     const primaryHeroKey = isHomeHero ? 'image' : 'heroImage';
     const additionalHeroKey = isHomeHero ? 'images' : 'heroImages';
-    const isCertificateItem = path.includes('certificates') && typeof path[path.length - 1] === 'number';
     const entries = Object.entries(value).filter(([key]) => (!onlyKeys || onlyKeys.includes(key)) && !isHiddenAdminField(key) && key !== 'supportCta' && !(isHomeHero && key === 'images') && !(isPageHero && key === 'heroImages'));
     return (
       <div className="grid gap-3.5">
