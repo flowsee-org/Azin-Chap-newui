@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isSameOrigin, requireAdmin } from '@/lib/admin-auth';
 import { prisma } from '@/lib/prisma';
+import { BASE_PATH } from '@/lib/assets';
 
 export const runtime = 'nodejs';
 
@@ -130,7 +131,7 @@ async function migrateLegacyProductGalleries() {
       if (/^https?:\/\//i.test(url)) {
         try { return new URL(url).pathname; } catch { return url; }
       }
-      if (url.startsWith('/api/media/')) return `/azinchapui${url}`;
+      if (url.startsWith('/api/media/')) return `${BASE_PATH}${url}`;
       return url;
     });
     const filenames = normalized.map((url) => url.split('/').pop() || '').filter(Boolean);

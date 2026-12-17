@@ -4,6 +4,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, ChevronUp, ImagePlus, LoaderCircle, Plus, RefreshCw, Trash2, UploadCloud } from 'lucide-react';
 import { siteData } from '@/data/siteData';
+import { BASE_PATH } from '@/lib/assets';
 
 type LangKey = 'fa' | 'en';
 type AnyRecord = Record<string, any>;
@@ -171,7 +172,7 @@ function ImageField({ value, onChange }: { value: string; onChange: (next: strin
     try {
       const form = new FormData();
       form.append('file', file);
-      const response = await fetch('/azinchapui/api/admin/upload', { method: 'POST', body: form });
+      const response = await fetch(`${BASE_PATH}/api/admin/upload`, { method: 'POST', body: form });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || 'بارگذاری تصویر ناموفق بود.');
       onChange(data.media.publicUrl);
@@ -221,7 +222,7 @@ function HeroImagesField({ value, images, onChange }: { value: string; images: s
     try {
       const uploaded = await Promise.all(Array.from(files).map(async (file) => {
         const form = new FormData(); form.append('file', file);
-        const response = await fetch('/azinchapui/api/admin/upload', { method: 'POST', body: form });
+        const response = await fetch(`${BASE_PATH}/api/admin/upload`, { method: 'POST', body: form });
         const data = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(data.error || 'بارگذاری تصویر ناموفق بود.');
         return String(data.media.publicUrl);
@@ -285,7 +286,7 @@ function VideoField({ value, onChange }: { value: string; onChange: (next: strin
     setBusy(true); setError('');
     try {
       const form = new FormData(); form.append('file', file);
-      const response = await fetch('/azinchapui/api/admin/upload', { method: 'POST', body: form });
+      const response = await fetch(`${BASE_PATH}/api/admin/upload`, { method: 'POST', body: form });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || 'بارگذاری ویدئو ناموفق بود.');
       onChange(data.media.publicUrl);
@@ -461,7 +462,7 @@ export function SiteContentEditor() {
     setLoading(true);
     setError('');
     try {
-      const response = await fetch('/azinchapui/api/admin/site-content', { cache: 'no-store' });
+      const response = await fetch(`${BASE_PATH}/api/admin/site-content`, { cache: 'no-store' });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error || 'دریافت محتوا انجام نشد.');
       const overrides = isObject(payload.content) ? payload.content : {};
@@ -503,14 +504,14 @@ export function SiteContentEditor() {
     setError('');
     setNotice('');
     try {
-      const response = await fetch('/azinchapui/api/admin/site-content', {
+      const response = await fetch(`${BASE_PATH}/api/admin/site-content`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ content: data }),
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error || 'ذخیره محتوا انجام نشد.');
-      const publicResponse = await fetch('/azinchapui/api/public/site-content', { cache: 'no-store' });
+      const publicResponse = await fetch(`${BASE_PATH}/api/public/site-content`, { cache: 'no-store' });
       const publicPayload = await publicResponse.json().catch(() => ({}));
       if (!publicResponse.ok || stableStringify(publicPayload.content) !== stableStringify(payload.content)) {
         throw new Error('اطلاعات ذخیره شد اما نسخه عمومی سایت هنوز همان محتوا را دریافت نمی‌کند. لطفاً دوباره تلاش کنید.');
@@ -534,7 +535,7 @@ export function SiteContentEditor() {
     setSaving(true);
     setError('');
     try {
-      const response = await fetch('/azinchapui/api/admin/site-content', {
+      const response = await fetch(`${BASE_PATH}/api/admin/site-content`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ content: {} }),

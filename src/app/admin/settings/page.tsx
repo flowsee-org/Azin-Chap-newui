@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from 'react';
 import { ArrowRight, KeyRound, LoaderCircle, ShieldCheck } from 'lucide-react';
+import { BASE_PATH } from '@/lib/assets';
 
 type AdminUser = { name: string; email: string };
 
@@ -17,17 +18,17 @@ export default function AdminAccountSettingsPage() {
   const [notice, setNotice] = useState('');
 
   useEffect(() => {
-    fetch('/azinchapui/api/admin/session')
+    fetch(`${BASE_PATH}/api/admin/session`)
       .then(async (response) => {
         const data = await response.json();
         if (!response.ok || !data.authenticated) {
-          window.location.replace('/azinchapui/admin');
+          window.location.replace(`${BASE_PATH}/admin`);
           return;
         }
         setUser(data.user);
         setEmail(data.user.email);
       })
-      .catch(() => window.location.replace('/azinchapui/admin'))
+      .catch(() => window.location.replace(`${BASE_PATH}/admin`))
       .finally(() => setChecking(false));
   }, []);
 
@@ -41,7 +42,7 @@ export default function AdminAccountSettingsPage() {
     }
     setSaving(true);
     try {
-      const response = await fetch('/azinchapui/api/admin/account', {
+      const response = await fetch(`${BASE_PATH}/api/admin/account`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, currentPassword, newPassword }),
@@ -49,7 +50,7 @@ export default function AdminAccountSettingsPage() {
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || 'ذخیره تغییرات ناموفق بود.');
       setNotice('اطلاعات حساب به‌روزرسانی شد. برای امنیت، دوباره وارد شوید.');
-      window.setTimeout(() => window.location.replace('/azinchapui/admin'), 1200);
+      window.setTimeout(() => window.location.replace(`${BASE_PATH}/admin`), 1200);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'ذخیره تغییرات ناموفق بود.');
     } finally {
@@ -62,7 +63,7 @@ export default function AdminAccountSettingsPage() {
   return (
     <main dir="rtl" className="min-h-screen bg-[#f7f8fa] px-4 py-10 text-slate-900 sm:px-7">
       <div className="mx-auto max-w-3xl">
-        <a href="/azinchapui/admin" className="mb-7 inline-flex items-center gap-2 text-sm font-bold text-slate-600 transition hover:text-[#AB052D]"><ArrowRight size={17} /> بازگشت به پنل مدیریت</a>
+        <a href={`${BASE_PATH}/admin`} className="mb-7 inline-flex items-center gap-2 text-sm font-bold text-slate-600 transition hover:text-[#AB052D]"><ArrowRight size={17} /> بازگشت به پنل مدیریت</a>
         <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
           <div className="border-b border-slate-100 bg-slate-50/80 p-6 sm:p-8">
             <div className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-[#AB052D]/[0.080] text-[#AB052D]"><ShieldCheck size={23} /></div>
