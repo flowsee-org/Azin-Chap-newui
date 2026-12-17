@@ -86,7 +86,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
     } finally {
       setSiteContentReady(true);
     }
-  }, [lastUpdatedAt]);
+  }, []);
 
   // Initial load + cross-tab + visibility re-fetch
   useEffect(() => {
@@ -186,6 +186,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
       const persianOverrides = siteContent.fa;
       const persian = (persianOverrides ? mergeDeep(siteData.fa, persianOverrides) : siteData.fa) as SiteDataDictionary;
       const mediaSections = ['hero', 'about', 'capabilities', 'products', 'projects', 'blog', 'certificates', 'contact'] as const;
+      (active as unknown as Record<string, unknown>).brandLogo = persian.brandLogo;
       for (const section of mediaSections) {
         const source = persian[section] as unknown as Record<string, unknown>;
         const target = active[section] as unknown as Record<string, unknown>;
