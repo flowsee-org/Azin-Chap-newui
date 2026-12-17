@@ -31,6 +31,7 @@ export async function GET(request: NextRequest, { params }: { params: { slug: st
         author: copy.authorName || '',
         publishedAt: item.publishedAt?.toISOString() || item.createdAt.toISOString(),
         readTimeMinutes: item.readingMinutes || 3,
+        readTime: `${item.readingMinutes || 3} دقیقه`,
         category: item.category?.texts[0]?.name || '',
         tags: item.tags.map((tag) => tag.name),
         image: item.cover?.publicUrl || '',
