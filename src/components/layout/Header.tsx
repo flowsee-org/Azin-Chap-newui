@@ -38,13 +38,15 @@ export function Header() {
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-[var(--border-subtle)] shadow-[0_1px_12px_rgba(0,0,0,0.05)] transition-colors">
       <div className="shell h-20 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-3 shrink-0 group">
-          <img
-            src={withBasePath(t.brandLogo)}
-            alt={copy.brandName}
-            width={44}
-            height={44}
-            className="w-11 h-11 rounded-xl object-contain group-hover:scale-105 transition-transform"
-          />
+          {t.brandLogo ? (
+            <img
+              src={withBasePath(t.brandLogo)}
+              alt={copy.brandName}
+              width={44}
+              height={44}
+              className="w-11 h-11 rounded-xl object-contain group-hover:scale-105 transition-transform"
+            />
+          ) : null}
           <div>
             <div className="font-extrabold text-base md:text-lg tracking-tight leading-tight whitespace-nowrap">
               {copy.brandName}
