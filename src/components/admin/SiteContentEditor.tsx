@@ -5,6 +5,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Check, ChevronDown, ChevronUp, ImagePlus, LoaderCircle, Plus, RefreshCw, Trash2, UploadCloud } from 'lucide-react';
 import { siteData } from '@/data/siteData';
 import { BASE_PATH } from '@/lib/assets';
+import { useSite } from '@/context/SiteContext';
 
 type LangKey = 'fa' | 'en';
 type AnyRecord = Record<string, any>;
@@ -449,6 +450,7 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }
 }
 
 export function SiteContentEditor() {
+  const { refreshSiteContent } = useSite();
   const [data, setData] = useState<Record<LangKey, AnyRecord>>({ fa: {}, en: {} });
   const [activeLang, setActiveLang] = useState<LangKey>('fa');
   const [activeGroup, setActiveGroup] = useState<string>('متفرقه');
@@ -517,6 +519,7 @@ export function SiteContentEditor() {
       if (!publicResponse.ok || stableStringify(publicPayload.content) !== stableStringify(payload.content)) {
         throw new Error('اطلاعات ذخیره شد اما نسخه عمومی سایت هنوز همان محتوا را دریافت نمی‌کند. لطفاً دوباره تلاش کنید.');
       }
+      await refreshSiteContent();
       setNotice('ذخیره‌سازی و بررسی نسخه عمومی سایت با موفقیت انجام شد.');
       // Notify public site to re-fetch CMS content (cross-tab)
       try {
@@ -543,6 +546,7 @@ export function SiteContentEditor() {
       });
       if (!response.ok) throw new Error('بازنشانی انجام نشد.');
       setData({ fa: clone(siteData.fa), en: clone(siteData.en) });
+      await refreshSiteContent();
       setNotice('محتوای سایت به حالت پیش‌فرض بازگشت.');
       try {
         localStorage.setItem('azin_site_content_updated', Date.now().toString());
