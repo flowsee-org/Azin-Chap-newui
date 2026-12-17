@@ -1,11 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- CMS editor walks the schema dynamically. */
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Check, ChevronDown, ChevronUp, ImagePlus, LoaderCircle, Plus, RefreshCw, Trash2, UploadCloud } from 'lucide-react';
 import { siteData } from '@/data/siteData';
 import { BASE_PATH } from '@/lib/assets';
 import { useSite } from '@/context/SiteContext';
+import { ArticleRichTextEditor } from '@/components/admin/ArticleRichTextEditor';
 
 type LangKey = 'fa' | 'en';
 type AnyRecord = Record<string, any>;
@@ -47,16 +48,16 @@ const SECTIONS: SectionGroup[] = [
 const GROUP_ORDER = ['هدر صفحات و فوتر', 'صفحه اصلی', 'درباره ما', 'محصولات', 'نمونه‌کارها', 'گواهینامه‌ها', 'مقالات', 'تماس با ما', 'متفرقه'];
 
 const SECTION_ALLOWED_KEYS: Record<string, string[]> = {
-  hero: ['title', 'subtitle', 'image'],
-  services: ['title', 'subtitle', 'items'],
-  faq: ['title', 'subtitle', 'supportTitle', 'supportText', 'items'],
-  about: ['title', 'subtitle', 'facilityImage', 'missionTitle', 'missionCards', 'valuesTitle', 'values'],
-  capabilities: ['heroImage', 'heroImages', 'title', 'subtitle'],
-  products: ['items'],
-  projects: ['title', 'subtitle', 'filters', 'items'],
-  certificates: ['title', 'subtitle', 'items', 'auditTitle', 'auditItems', 'milestonesTitle', 'milestones'],
-  blog: ['items'],
-  contact: ['addressValue', 'phoneValue', 'emailValue', 'hoursValue', 'messageLabel'],
+  hero: ['eyebrow', 'title', 'subtitle', 'primaryCta', 'secondaryCta', 'image', 'images', 'metrics'],
+  services: ['eyebrow', 'title', 'subtitle', 'items'],
+  faq: ['eyebrow', 'title', 'subtitle', 'supportTitle', 'supportText', 'supportCta', 'items'],
+  about: ['eyebrow', 'title', 'subtitle', 'storyTitle', 'storyParagraphs', 'facilityImage', 'stats', 'missionTitle', 'missionCards', 'valuesTitle', 'values'],
+  capabilities: ['eyebrow', 'title', 'subtitle', 'allLinesLabel', 'lines', 'qcEyebrow', 'qcTitle', 'qcSubtitle', 'qcTests'],
+  products: ['eyebrow', 'title', 'subtitle', 'viewDetailLabel', 'requestQuoteLabel', 'backToCatalogLabel', 'structureLabel', 'thicknessLabel', 'barrierLabel', 'minOrderLabel', 'applicationsLabel', 'items'],
+  projects: ['eyebrow', 'title', 'subtitle', 'filterAll', 'filters', 'inspectLabel', 'clientLabel', 'materialLabel', 'items'],
+  certificates: ['eyebrow', 'title', 'subtitle', 'note', 'items', 'auditTitle', 'auditItems', 'milestonesEyebrow', 'milestonesTitle', 'milestones'],
+  blog: ['eyebrow', 'title', 'subtitle', 'readMore', 'allCategoriesLabel', 'searchPlaceholder', 'emptySearch', 'items'],
+  contact: ['eyebrow', 'title', 'subtitle', 'addressLabel', 'addressValue', 'phoneLabel', 'phoneValue', 'emailLabel', 'emailValue', 'hoursLabel', 'hoursValue', 'formTitle', 'nameLabel', 'namePlaceholder', 'companyLabel', 'companyPlaceholder', 'phoneInputLabel', 'phonePlaceholder', 'emailInputLabel', 'emailPlaceholder', 'productLabel', 'productPlaceholder', 'quantityLabel', 'quantityPlaceholder', 'messageLabel', 'messagePlaceholder', 'submitButton', 'successMessage', 'errors'],
 };
 
 const LABELS: Record<string, string> = {
@@ -256,29 +257,6 @@ function HeroImagesField({ value, images, onChange }: { value: string; images: s
   );
 }
 
-function RichTextEditor({ value, onChange }: { value: string; onChange: (next: string) => void }) {
-  const editorRef = useRef<HTMLDivElement>(null);
-  const run = (command: string, argument?: string) => {
-    editorRef.current?.focus();
-    document.execCommand(command, false, argument);
-    onChange(editorRef.current?.innerHTML || '');
-  };
-  return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-      <div className="flex flex-wrap gap-1 border-b border-slate-200 bg-slate-50 p-2">
-        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => run('bold')} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-black">B</button>
-        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => run('italic')} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs italic">I</button>
-        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => run('formatBlock', 'h2')} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold">عنوان</button>
-        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => run('insertUnorderedList')} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs">فهرست</button>
-        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { const url = window.prompt('آدرس لینک را وارد کنید'); if (url) run('createLink', url); }} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs">لینک</button>
-        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => run('removeFormat')} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs">پاک‌کردن قالب</button>
-      </div>
-      <div ref={editorRef} contentEditable suppressContentEditableWarning dir="auto" onInput={(e) => onChange(e.currentTarget.innerHTML)} dangerouslySetInnerHTML={{ __html: value || '' }} className="min-h-56 p-4 text-sm leading-8 text-slate-800 outline-none [&_h2]:my-3 [&_h2]:text-xl [&_h2]:font-black [&_ul]:list-disc [&_ul]:ps-6 [&_a]:text-[#AB052D] [&_a]:underline" />
-      <div className="border-t border-slate-100 px-4 py-2 text-[11px] text-slate-400">برای افزودن تصاویر از فیلد گالری و برای ویدئو از فیلد ویدئوها استفاده کنید.</div>
-    </div>
-  );
-}
-
 function VideoField({ value, onChange }: { value: string; onChange: (next: string) => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -310,7 +288,7 @@ function VideoField({ value, onChange }: { value: string; onChange: (next: strin
 }
 
 function ScalarEditor({ value, fieldKey, onChange }: { value: any; fieldKey: string; onChange: (next: any) => void }) {
-  if (fieldKey === 'content') return <RichTextEditor value={String(value ?? '')} onChange={onChange} />;
+  if (fieldKey === 'content') return <ArticleRichTextEditor value={String(value ?? '')} onChange={onChange} />;
   if (typeof value === 'boolean') {
     return (
       <label className="inline-flex items-center gap-2 text-sm text-slate-600">
@@ -664,7 +642,7 @@ export function SiteContentEditor() {
               <p className="mt-1 font-mono text-[11px] text-slate-400" dir="ltr">{activeLang}.{selectedSection.key}</p>
             </div>
           </div>
-          <NodeEditor value={sectionValue} path={[activeLang, selectedSection.key]} onChange={onChange} collapsed={collapsed} setCollapsed={setCollapsed} onlyKeys={selectedSection.group === 'هدر صفحات و فوتر' && selectedSection.key !== 'footer' ? ['heroImage', 'heroImages', 'title', 'subtitle', 'image'] : SECTION_ALLOWED_KEYS[selectedSection.key]} />
+          <NodeEditor value={sectionValue} path={[activeLang, selectedSection.key]} onChange={onChange} collapsed={collapsed} setCollapsed={setCollapsed} onlyKeys={selectedSection.group === 'هدر صفحات و فوتر' && selectedSection.key !== 'footer' ? ['eyebrow', 'heroImage', 'heroImages', 'title', 'subtitle', 'image', 'primaryCta', 'secondaryCta', 'metrics'] : SECTION_ALLOWED_KEYS[selectedSection.key]} />
         </div>
       </div>
     </div>
