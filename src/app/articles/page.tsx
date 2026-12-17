@@ -69,7 +69,9 @@ export default function ArticlesPage() {
           readTime: `${item.readTimeMinutes ?? 3} دقیقه`,
           date: new Date(item.publishedAt).toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
         })) : [];
-        setArticles(databaseItems.length ? databaseItems : legacyItems);
+        const databaseSlugs = new Set(databaseItems.map((item: any) => item.slug || item.id));
+        const legacyOnly = legacyItems.filter((item: any) => !databaseSlugs.has(item.slug || item.id));
+        setArticles([...databaseItems, ...legacyOnly]);
         setError('');
       } catch {
         if (!cancelled) {
