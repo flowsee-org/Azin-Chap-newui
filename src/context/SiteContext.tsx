@@ -73,11 +73,13 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
       const payload = await response.json();
       if (payload && typeof payload.content === 'object' && payload.content !== null) {
         const newUpdatedAt = payload.updatedAt ?? null;
-        // Only update if content actually changed
-        if (newUpdatedAt !== lastUpdatedAt) {
-          setLastUpdatedAt(newUpdatedAt);
-          setSiteContent(payload.content as SiteContentOverrides);
-        }
+        const nextContent = payload.content as SiteContentOverrides;
+        // Compare the actual payload as well as the timestamp: database timestamp precision
+        // must never prevent a successful CMS edit from reaching the public UI.
+        setLastUpdatedAt(newUpdatedAt);
+        setSiteContent((current) => (
+          JSON.stringify(current) === JSON.stringify(nextContent) ? current : nextContent
+        ));
       }
     } catch {
       // Static defaults remain in place if the CMS endpoint is unavailable.
