@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
       where: { status: 'PUBLISHED', publishedAt: { not: null } },
       orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
       include: {
-        texts: { where: { locale: locale === 'fa' ? 'fa' : { in: ['en', 'fa'] } } },
+        texts: { where: { locale: { in: locale === 'fa' ? ['fa'] : ['en', 'fa'] } } },
         category: { include: { texts: { where: { locale } } } },
         cover: true,
         tags: true,
