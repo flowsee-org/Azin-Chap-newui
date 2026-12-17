@@ -50,6 +50,74 @@ jobs:
             echo "Nginx is not active on this host; upload limit must be configured on the active reverse proxy."
           fi
 
+      - name: Route only /azinchapui to the Azin-Chap app
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+          import subprocess
+          import sys
+
+          dump = subprocess.run(["nginx", "-T"], capture_output=True, text=True, check=True).stdout
+          sections = re.split(r"(?m)^# configuration file (.+):\\s*$", dump)
+          target = None
+          for i in range(1, len(sections), 2):
+              path, body = sections[i], sections[i + 1]
+              if re.search(r"(?m)^\\s*server_name\\s+flowsee\\.ir\\s*;", body):
+                  target = pathlib.Path(path)
+                  break
+          if target is None or not target.exists():
+              raise SystemExit("Could not locate the active flowsee.ir Nginx virtual-host file.")
+
+          config = target.read_text()
+          if "AZINCHAPUI_PROXY_BEGIN" not in config:
+              lines = config.splitlines(keepends=True)
+              server_name_line = next((i for i, line in enumerate(lines) if re.search(r"^\\s*server_name\\s+flowsee\\.ir\\s*;", line)), None)
+              if server_name_line is None:
+                  raise SystemExit("flowsee.ir server_name directive disappeared.")
+              start = next((i for i in range(server_name_line, -1, -1) if re.match(r"^\\s*server\\s*\\{", lines[i])), None)
+              if start is None:
+                  raise SystemExit("Could not locate flowsee.ir server block.")
+              depth = 0
+              end = None
+              for i in range(start, len(lines)):
+                  clean = lines[i].split("#", 1)[0]
+                  depth += clean.count("{") - clean.count("}")
+                  if depth == 0:
+                      end = i
+                      break
+              if end is None:
+                  raise SystemExit("Could not find end of flowsee.ir server block.")
+
+              snippet = """
+              # AZINCHAPUI_PROXY_BEGIN - dedicated subpath; does not change Flowsee application routes
+              location = /azinchapui {
+                  return 301 /azinchapui/;
+              }
+
+              location ^~ /azinchapui/ {
+                  proxy_pass http://127.0.0.1:3002;
+                  proxy_http_version 1.1;
+                  proxy_set_header Upgrade $http_upgrade;
+                  proxy_set_header Connection "upgrade";
+                  proxy_set_header Host $host;
+                  proxy_set_header X-Real-IP $remote_addr;
+                  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                  proxy_set_header X-Forwarded-Proto $scheme;
+                  proxy_read_timeout 120s;
+              }
+              # AZINCHAPUI_PROXY_END
+          """
+              lines.insert(end, snippet)
+              target.write_text("".join(lines))
+              print(f"Added isolated /azinchapui proxy route to {target}")
+          else:
+              print(f"Dedicated /azinchapui route already exists in {target}")
+
+          subprocess.run(["nginx", "-t"], check=True)
+          subprocess.run(["systemctl", "reload", "nginx"], check=True)
+          PY
+
       - name: Configure and Restart Production Service
         run: |
           cat > /etc/systemd/system/azhin-chap.service <<'EOF'
