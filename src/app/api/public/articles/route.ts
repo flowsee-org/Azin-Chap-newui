@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
       where: { status: 'PUBLISHED', publishedAt: { not: null } },
       orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
       include: {
-        texts: { where: { locale } },
+        texts: { where: { locale: locale === 'fa' ? 'fa' : { in: ['en', 'fa'] } } },
         category: { include: { texts: { where: { locale } } } },
         cover: true,
         tags: true,
@@ -21,8 +21,8 @@ export async function GET(request: NextRequest) {
     });
 
     const localized = items.map((item) => {
-      const copy = item.texts[0];
-      const category = item.category?.texts[0]?.name || '';
+      const copy = item.texts.find((entry) => entry.locale === locale) || item.texts.find((entry) => entry.locale === 'fa');
+      const category = item.category?.texts.find((entry) => entry.locale === locale)?.name || item.category?.texts.find((entry) => entry.locale === 'fa')?.name || '';
       return {
         id: item.id,
         slug: item.slug,
