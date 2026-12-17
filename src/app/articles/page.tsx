@@ -106,7 +106,7 @@ export default function ArticlesPage() {
         <PageHero
         image={t.blog.heroImage}
           eyebrow={t.blog.eyebrow}
-          title={lang === 'fa' ? 'مقالات تخصصی و اخبار صنعت بسته‌بندی' : 'Technical Articles & Packaging News'}
+          title={t.blog.title}
           subtitle={t.blog.subtitle}
           breadcrumbs={[
             { label: lang === 'fa' ? 'صفحه اصلی' : 'Home', href: '/' },
@@ -125,7 +125,7 @@ export default function ArticlesPage() {
       <PageHero
         image={t.blog.heroImage}
         eyebrow={t.blog.eyebrow}
-        title={lang === 'fa' ? 'مقالات تخصصی و اخبار صنعت بسته‌بندی' : 'Technical Articles & Packaging News'}
+        title={t.blog.title}
         subtitle={t.blog.subtitle}
         breadcrumbs={[
           { label: lang === 'fa' ? 'صفحه اصلی' : 'Home', href: '/' },
