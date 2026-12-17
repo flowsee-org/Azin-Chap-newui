@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowUpLeft, ArrowUpRight, LoaderCircle, Search } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
-import { withBasePath } from '@/lib/assets';
+import { BASE_PATH, withBasePath } from '@/lib/assets';
 
 type PublicArticle = {
   id: string;
@@ -37,32 +37,51 @@ export default function ArticlesPage() {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    let cancelled = false;
     setSelectedCategory('ALL');
     setSearchQuery('');
-    try {
-      const items = (t.blog.items || []).map((item: any) => ({
-        id: item.id,
-        slug: item.slug,
-        title: loc(item.title, lang),
-        excerpt: loc(item.excerpt, lang),
-        content: loc(item.content, lang),
-        author: loc(item.author, lang) || 'آذین چاپ',
-        publishedAt: item.publishedAt || item.createdAt || new Date().toISOString(),
-        readTimeMinutes: item.readingMinutes ?? 3,
-        readTime: `${item.readingMinutes ?? 3} دقیقه`,
-        date: new Date(item.publishedAt || item.createdAt || Date.now()).toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }),
-        category: loc(item.category, lang) || 'مقالات',
-        tags: Array.isArray(item.tags) ? item.tags : [],
-        coverImage: item.coverImage || item.image || item.cover?.publicUrl || '',
-      }));
-      setArticles(items.length ? items : []);
-      setError('');
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'بارگذاری مقالات ناموفق بود.');
-      setArticles([]);
-    } finally {
-      setLoading(false);
-    }
+    setLoading(true);
+
+    const legacyItems = (t.blog.items || []).map((item: any) => ({
+      id: item.id,
+      slug: item.slug || item.id,
+      title: loc(item.title, lang),
+      excerpt: loc(item.excerpt, lang),
+      content: loc(item.content, lang),
+      author: loc(item.author, lang) || 'آذین چاپ',
+      publishedAt: item.publishedAt || item.createdAt || new Date().toISOString(),
+      readTimeMinutes: item.readingMinutes ?? 3,
+      readTime: `${item.readingMinutes ?? 3} دقیقه`,
+      date: new Date(item.publishedAt || item.createdAt || Date.now()).toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+      category: loc(item.category, lang) || 'مقالات',
+      tags: Array.isArray(item.tags) ? item.tags : [],
+      coverImage: item.coverImage || item.image || item.cover?.publicUrl || '',
+    }));
+
+    const load = async () => {
+      try {
+        const response = await fetch(`${BASE_PATH}/api/public/articles?locale=${lang}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error('Public articles could not be loaded');
+        const payload = await response.json();
+        if (cancelled) return;
+        const databaseItems = Array.isArray(payload.items) ? payload.items.map((item: any) => ({
+          ...item,
+          readTime: `${item.readTimeMinutes ?? 3} دقیقه`,
+          date: new Date(item.publishedAt).toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+        })) : [];
+        setArticles(databaseItems.length ? databaseItems : legacyItems);
+        setError('');
+      } catch {
+        if (!cancelled) {
+          setArticles(legacyItems);
+          setError('');
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    void load();
+    return () => { cancelled = true; };
   }, [lang, t.blog.items]);
 
   const categories = Array.from(new Set(articles.map((a) => a.category).filter(Boolean)));
