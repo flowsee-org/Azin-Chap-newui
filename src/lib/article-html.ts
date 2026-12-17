@@ -20,6 +20,8 @@ function escapeAttribute(value: string): string {
 /** Keep useful article formatting while removing scripts, unsafe attributes and unsafe links. */
 export function sanitizeArticleHtml(input: string): string {
   let html = decodeArticleEntities(String(input || '').trim());
+  // Some editors export escaped markup with a literal backslash before each tag.
+  html = html.replace(/\\(?=<\\/?[a-z][^>]*>)/gi, '');
   html = html.replace(/<!--([\s\S]*?)-->/g, '');
   html = html.replace(/<(script|style|iframe|object|embed|svg|math)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
   html = html.replace(/<(script|style|iframe|object|embed|svg|math)\b[^>]*\/?\s*>/gi, '');
@@ -32,7 +34,10 @@ export function sanitizeArticleHtml(input: string): string {
     if (name !== 'a') return `<${name}>`;
 
     const hrefMatch = attributes.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
-    const href = (hrefMatch?.[1] ?? hrefMatch?.[2] ?? hrefMatch?.[3] ?? '').trim();
+    let href = (hrefMatch?.[1] ?? hrefMatch?.[2] ?? hrefMatch?.[3] ?? '').trim();
+    // Recover links copied in Markdown form inside an HTML href attribute.
+    const markdownHref = href.match(/^\[(https?:\/\/[^\]]+)\]\((https?:\/\/[^)]+)\)$/i);
+    if (markdownHref) href = markdownHref[2];
     const safeHref = /^(https?:\/\/|mailto:|tel:|\/|#)/i.test(href) ? href : '';
     return safeHref
       ? `<a href="${escapeAttribute(safeHref)}" target="_blank" rel="noopener noreferrer">`
