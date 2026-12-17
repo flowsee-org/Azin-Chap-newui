@@ -12,7 +12,7 @@ export async function GET(request: NextRequest, { params }: { params: { slug: st
     const item = await prisma.article.findFirst({
       where: { slug: params.slug, status: 'PUBLISHED', publishedAt: { not: null } },
       include: {
-        texts: { where: { locale: locale === 'fa' ? 'fa' : { in: ['en', 'fa'] } } },
+        texts: { where: { locale: { in: locale === 'fa' ? ['fa'] : ['en', 'fa'] } } },
         category: { include: { texts: { where: { locale } } } },
         cover: true,
         tags: true,
