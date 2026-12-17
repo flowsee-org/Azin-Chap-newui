@@ -409,7 +409,8 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }
       <div className="grid gap-3.5">
         {entries.map(([key, child]) => {
           const isHeroImageField = (isHomeHero || isPageHero) && key === primaryHeroKey;
-          const isCollapsed = collapsed[key] ?? (isCertificateRecord && key === 'title' ? false : path.includes('certificates') ? key !== 'items' && key !== 'image' : true);
+          const fieldPath = [...path, key].join('.');
+          const isCollapsed = collapsed[fieldPath] ?? (isCertificateRecord && key === 'title' ? false : path.includes('certificates') ? key !== 'items' && key !== 'image' : true);
           const hasChildren = isObject(child) || Array.isArray(child);
           if (isHeroImageField) return (
             <div key={key} className="rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -419,7 +420,7 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }
           );
           return (
             <div key={key} className="rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <div className="flex items-center justify-between px-4 py-3 cursor-pointer bg-slate-50 rounded-xl border-b border-slate-200" onClick={(e) => { e.stopPropagation(); setCollapsed((prev) => ({ ...prev, [key]: !prev[key] })); }}>
+              <div className="flex items-center justify-between px-4 py-3 cursor-pointer bg-slate-50 rounded-xl border-b border-slate-200" onClick={(e) => { e.stopPropagation(); setCollapsed((prev) => ({ ...prev, [fieldPath]: !isCollapsed })); }}>
                 <span className="text-[11px] font-black text-slate-500">{LABELS[key] || key}</span>
                 {hasChildren && (
                   <span className={`text-slate-400 transition-transform ${isCollapsed ? 'rotate-90' : ''}`}>
