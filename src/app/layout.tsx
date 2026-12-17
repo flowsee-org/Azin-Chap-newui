@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import '@/styles/globals.css';
 import { SiteProvider } from '@/context/SiteContext';
 import { Header } from '@/components/layout/Header';
@@ -28,6 +29,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
           <QuoteModal />
         </SiteProvider>
+        {/* Only Vercel serves /_vercel/insights; the self-hosted deploy would 404 on it. */}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );
