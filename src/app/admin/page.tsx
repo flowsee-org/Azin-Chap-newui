@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { SiteContentEditor } from '@/components/admin/SiteContentEditor';
 import { InquiriesInbox } from '@/components/admin/InquiriesInbox';
+import { BASE_PATH } from '@/lib/assets';
 
 type Section = 'overview' | 'site' | 'inquiries' | 'products' | 'articles' | 'clients';
 type ContentItem = Record<string, any>;
@@ -87,7 +88,7 @@ export default function AdminPage() {
   const [error, setError] = useState('');
 
   const loadSection = useCallback(async (target: 'products' | 'articles' | 'clients') => {
-    const result = await api(`/azinchapui/api/admin/content?type=${target}`);
+    const result = await api(`${BASE_PATH}/api/admin/content?type=${target}`);
     setItems((current) => ({ ...current, [target]: result.items || [] }));
     if (target === 'products' || target === 'articles') {
       setCategories((current) => ({ ...current, [target]: result.categories || [] }));
@@ -107,7 +108,7 @@ export default function AdminPage() {
   }, [loadSection]);
 
   useEffect(() => {
-    api('/azinchapui/api/admin/session')
+    api(`${BASE_PATH}/api/admin/session`)
       .then((result) => {
         if (result.authenticated) {
           setAuthenticated(true);
@@ -178,7 +179,7 @@ export default function AdminPage() {
   const upload = async (file: File): Promise<MediaItem> => {
     const data = new FormData();
     data.append('file', file);
-    const response = await fetch('/azinchapui/api/admin/upload', { method: 'POST', body: data });
+    const response = await fetch(`${BASE_PATH}/api/admin/upload`, { method: 'POST', body: data });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || typeof result.media?.id !== 'string' || typeof result.media?.publicUrl !== 'string') {
       throw new Error(result.error || `بارگذاری «${file.name}» ناموفق بود.`);
@@ -242,7 +243,7 @@ export default function AdminPage() {
       delete payload.coverPreview;
       delete payload.logoPreview;
       delete payload.imagePreviews;
-      const response = await api('/azinchapui/api/admin/content', {
+      const response = await api(`${BASE_PATH}/api/admin/content`, {
         method: editing ? 'PATCH' : 'POST',
         body: JSON.stringify({ ...payload, ...(editing ? { id: editing.id } : {}) }),
       });
@@ -284,7 +285,7 @@ export default function AdminPage() {
     const label = section === 'clients' ? item.name : item.texts?.find((entry: ContentItem) => entry.locale === 'fa')?.title;
     if (!window.confirm(`«${label || 'این مورد'}» حذف شود؟ این عملیات قابل بازگشت نیست.`)) return;
     try {
-      await api('/azinchapui/api/admin/content', { method: 'DELETE', body: JSON.stringify({ type: section === 'products' ? 'product' : section === 'articles' ? 'article' : 'client', id: item.id }) });
+      await api(`${BASE_PATH}/api/admin/content`, { method: 'DELETE', body: JSON.stringify({ type: section === 'products' ? 'product' : section === 'articles' ? 'article' : 'client', id: item.id }) });
       setItems((current) => ({ ...current, [section]: current[section as keyof typeof items].filter((entry: ContentItem) => entry.id !== item.id) }));
       setNotice('مورد انتخاب‌شده حذف شد.');
     } catch (err) {
@@ -293,7 +294,7 @@ export default function AdminPage() {
   };
 
   const logout = async () => {
-    await api('/azinchapui/api/admin/logout', { method: 'POST' }).catch(() => undefined);
+    await api(`${BASE_PATH}/api/admin/logout`, { method: 'POST' }).catch(() => undefined);
     setAuthenticated(false);
     setUser(null);
   };
@@ -303,7 +304,7 @@ export default function AdminPage() {
     setLoginBusy(true);
     setError('');
     try {
-      const result = await api('/azinchapui/api/admin/login', { method: 'POST', body: JSON.stringify(login) });
+      const result = await api(`${BASE_PATH}/api/admin/login`, { method: 'POST', body: JSON.stringify(login) });
       setAuthenticated(true);
       setUser(result.user);
       setLogin({ email: '', password: '' });
@@ -376,7 +377,7 @@ export default function AdminPage() {
             <div><p className="text-sm font-black text-slate-900">آذین چاپ</p><p className="text-[11px] text-slate-500">سامانه مدیریت محتوا</p></div>
           </div>
           <div className="flex items-center gap-3">
-            <a href="/azinchapui/" className="hidden items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 sm:inline-flex">مشاهده وب‌سایت <ArrowUpRight size={14} /></a>
+            <a href={`${BASE_PATH}/`} className="hidden items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 sm:inline-flex">مشاهده وب‌سایت <ArrowUpRight size={14} /></a>
             <button onClick={logout} className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold text-slate-600 transition hover:bg-[#AB052D]/[0.060] hover:text-[#AB052D]"><LogOut size={15} /> خروج</button>
           </div>
         </div>

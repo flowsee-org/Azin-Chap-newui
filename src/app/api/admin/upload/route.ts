@@ -4,6 +4,7 @@ import path from 'node:path';
 import { NextRequest, NextResponse } from 'next/server';
 import { isSameOrigin, requireAdmin } from '@/lib/admin-auth';
 import { prisma } from '@/lib/prisma';
+import { BASE_PATH } from '@/lib/assets';
 
 export const runtime = 'nodejs';
 
@@ -55,7 +56,7 @@ export async function POST(request: NextRequest) {
         type: file.type.startsWith('video/') ? 'VIDEO' : 'IMAGE',
         storageProvider: 'local',
         storageKey: filename,
-        publicUrl: `/azinchapui/api/media/${filename}`,
+        publicUrl: `${BASE_PATH}/api/media/${filename}`,
         originalName: file.name.slice(0, 255),
         mimeType: file.type,
         fileSize: BigInt(file.size),

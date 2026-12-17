@@ -3,6 +3,7 @@ import { mkdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { BASE_PATH } from '@/lib/assets';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -129,7 +130,7 @@ export async function POST(request: NextRequest) {
             type: file.type.startsWith('image/') ? 'IMAGE' : 'DOCUMENT',
             storageProvider: 'local',
             storageKey: filename,
-            publicUrl: `/azinchapui/api/media/${filename}`,
+            publicUrl: `${BASE_PATH}/api/media/${filename}`,
             originalName: file.name.slice(0, 255),
             mimeType: file.type,
             fileSize: BigInt(file.size),

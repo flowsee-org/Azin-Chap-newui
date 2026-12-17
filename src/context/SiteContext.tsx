@@ -2,6 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { type SiteDataDictionary, siteData } from '@/data/siteData';
+import { BASE_PATH } from '@/lib/assets';
 
 export type LangMode = 'fa' | 'en';
 
@@ -29,7 +30,7 @@ export interface SiteContentValue {
 const SiteContext = createContext<SiteContentValue | undefined>(undefined);
 
 const LANG_STORAGE_KEY = 'azin_lang';
-const SITE_CONTENT_ENDPOINT = '/azinchapui/api/public/site-content';
+const SITE_CONTENT_ENDPOINT = `${BASE_PATH}/api/public/site-content`;
 const CMS_POLL_INTERVAL = 20000; // 20 seconds
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {

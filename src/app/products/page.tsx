@@ -7,6 +7,7 @@ import { ArrowUpLeft, ArrowUpRight, LoaderCircle } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { PackagingArtwork } from '@/components/shared/PackagingArtwork';
+import { BASE_PATH } from '@/lib/assets';
 
 type PublicProduct = {
   id: string;
@@ -54,7 +55,7 @@ function ProductsCatalogContent() {
     const requestedCategory = searchParams.get('category');
     setActiveMainCategory(requestedCategory === 'cylinder' || requestedCategory === 'label' ? requestedCategory : 'ALL');
     setActiveSubCategory('ALL');
-    fetch('/azinchapui/api/public/content?type=products', { cache: 'no-store' })
+    fetch(`${BASE_PATH}/api/public/content?type=products`, { cache: 'no-store' })
       .then(async (response) => {
         const payload = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(payload.error || 'بارگذاری محصولات ناموفق بود.');

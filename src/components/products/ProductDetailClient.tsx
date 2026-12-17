@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, CheckCircle2, Layers } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
+import { BASE_PATH } from '@/lib/assets';
 
 export function ProductDetailClient({ slug }: { slug: string }) {
   const { lang, dir, t, buttonUrl } = useSite();
@@ -20,7 +21,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
   useEffect(() => {
     let cancelled = false;
     setPublicProduct(null);
-    fetch('/azinchapui/api/public/content?type=products', { cache: 'no-store' })
+    fetch(`${BASE_PATH}/api/public/content?type=products`, { cache: 'no-store' })
       .then(async (response) => {
         if (!response.ok) throw new Error('Could not load published product galleries');
         return response.json();

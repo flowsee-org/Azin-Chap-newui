@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpLeft, ArrowUpRight, CheckCircle2, Paperclip, X } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
+import { BASE_PATH } from '@/lib/assets';
 
 type InquiryErrors = {
   name?: string;
@@ -86,7 +87,7 @@ export function ContactInquiryForm({
       const form = new FormData();
       form.append('payload', JSON.stringify(payload));
       if (artworkFile) form.append('attachments', artworkFile);
-      const response = await fetch('/azinchapui/api/public/inquiries', {
+      const response = await fetch(`${BASE_PATH}/api/public/inquiries`, {
         method: 'POST',
         body: form,
       });

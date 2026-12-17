@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { CircleCheck, X } from 'lucide-react';
 import { type LangMode, useSite } from '@/context/SiteContext';
+import { BASE_PATH } from '@/lib/assets';
 
 type FieldErrors = {
   firstName?: string;
@@ -165,7 +166,7 @@ function QuoteModalDialog({
         locale: lang,
       }));
       attachments.forEach((file) => form.append('attachments', file));
-      const response = await fetch('/azinchapui/api/public/inquiries', {
+      const response = await fetch(`${BASE_PATH}/api/public/inquiries`, {
         method: 'POST',
         body: form,
       });

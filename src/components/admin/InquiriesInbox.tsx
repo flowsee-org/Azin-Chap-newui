@@ -5,6 +5,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Archive, Check, FileText, Inbox, LoaderCircle, Mail, Phone, RefreshCw, Search, X,
 } from 'lucide-react';
+import { BASE_PATH } from '@/lib/assets';
 
 type Inquiry = {
   id: string;
@@ -63,7 +64,7 @@ export function InquiriesInbox() {
     setLoading(true);
     setError('');
     try {
-      const response = await fetch('/azinchapui/api/admin/inquiries', { cache: 'no-store' });
+      const response = await fetch(`${BASE_PATH}/api/admin/inquiries`, { cache: 'no-store' });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error || 'دریافت درخواست‌ها انجام نشد.');
       setItems(payload.items || []);
@@ -82,7 +83,7 @@ export function InquiriesInbox() {
     setBusyId(id);
     setError('');
     try {
-      const response = await fetch('/azinchapui/api/admin/inquiries', {
+      const response = await fetch(`${BASE_PATH}/api/admin/inquiries`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id, ...patch }),
@@ -114,7 +115,7 @@ export function InquiriesInbox() {
     setBusyId(item.id);
     setError('');
     try {
-      const response = await fetch('/azinchapui/api/admin/inquiries', {
+      const response = await fetch(`${BASE_PATH}/api/admin/inquiries`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: item.id }),
