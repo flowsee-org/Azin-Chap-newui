@@ -51,7 +51,7 @@ const SECTION_ALLOWED_KEYS: Record<string, string[]> = {
   hero: ['eyebrow', 'title', 'subtitle', 'primaryCta', 'secondaryCta', 'image', 'images', 'metrics'],
   services: ['eyebrow', 'title', 'subtitle', 'items'],
   faq: ['eyebrow', 'title', 'subtitle', 'supportTitle', 'supportText', 'supportCta', 'items'],
-  about: ['eyebrow', 'title', 'subtitle', 'storyTitle', 'storyParagraphs', 'facilityImage', 'stats', 'missionTitle', 'missionCards', 'valuesTitle', 'values'],
+  about: ['title', 'subtitle', 'storyTitle', 'storyParagraphs', 'facilityImage', 'stats', 'missionTitle', 'missionCards', 'valuesTitle', 'values'],
   capabilities: ['eyebrow', 'title', 'subtitle', 'allLinesLabel', 'lines', 'qcEyebrow', 'qcTitle', 'qcSubtitle', 'qcTests'],
   products: ['eyebrow', 'title', 'subtitle', 'viewDetailLabel', 'requestQuoteLabel', 'backToCatalogLabel', 'structureLabel', 'thicknessLabel', 'barrierLabel', 'minOrderLabel', 'applicationsLabel', 'items'],
   projects: ['eyebrow', 'title', 'subtitle', 'filterAll', 'filters', 'inspectLabel', 'clientLabel', 'materialLabel', 'items'],
@@ -109,17 +109,11 @@ const IMAGE_KEY = /image|images|gallery|logo|photo|cover|avatar|favicon|facility
 
 function isHiddenAdminField(key: string): boolean {
   const normalized = key.toLowerCase();
-  // Keep all phone-related fields editable; hide generic IDs, codes and numbering fields.
-  if (normalized.includes('phone') || normalized.includes('tel')) return false;
+  // Hide only internal database identifiers. Codes, numbers and step labels are
+  // visible site content (e.g. ISO codes and production-line identifiers).
   return normalized === 'id'
-    || normalized === 'code'
-    || normalized === 'specCode'.toLowerCase()
-    || normalized === 'num'
-    || normalized === 'number'
-    || normalized === 'step'
-    || normalized.endsWith('code')
-    || normalized.endsWith('number')
-    || normalized.endsWith('num');
+    || normalized === 'createdat'
+    || normalized === 'updatedat';
 }
 
 function isObject(value: unknown): value is AnyRecord {
@@ -642,7 +636,13 @@ export function SiteContentEditor() {
               <p className="mt-1 font-mono text-[11px] text-slate-400" dir="ltr">{activeLang}.{selectedSection.key}</p>
             </div>
           </div>
-          <NodeEditor value={sectionValue} path={[activeLang, selectedSection.key]} onChange={onChange} collapsed={collapsed} setCollapsed={setCollapsed} onlyKeys={selectedSection.group === 'هدر صفحات و فوتر' && selectedSection.key !== 'footer' ? ['eyebrow', 'heroImage', 'heroImages', 'title', 'subtitle', 'image', 'primaryCta', 'secondaryCta', 'metrics'] : SECTION_ALLOWED_KEYS[selectedSection.key]} />
+          <NodeEditor value={sectionValue} path={[activeLang, selectedSection.key]} onChange={onChange} collapsed={collapsed} setCollapsed={setCollapsed} onlyKeys={selectedSection.group === 'هدر صفحات و فوتر' && selectedSection.key !== 'footer'
+            ? selectedSection.id === 'aboutHero'
+              ? ['heroImage', 'heroImages', 'title', 'subtitle', 'image']
+              : selectedSection.key === 'hero'
+                ? ['eyebrow', 'title', 'subtitle', 'primaryCta', 'secondaryCta', 'image', 'images', 'metrics']
+                : ['eyebrow', 'heroImage', 'heroImages', 'title', 'subtitle', 'image']
+            : SECTION_ALLOWED_KEYS[selectedSection.key]} />
         </div>
       </div>
     </div>
