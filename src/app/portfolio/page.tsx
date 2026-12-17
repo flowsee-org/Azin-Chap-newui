@@ -36,7 +36,7 @@ function PortfolioContent() {
       <PageHero
         image={t.projects.heroImage}
         eyebrow={t.projects.eyebrow}
-        title={lang === 'fa' ? 'نمونه‌کارها و مشتریان صنعتی' : 'Portfolio & Industrial Clients'}
+        title={t.projects.title}
         subtitle={t.projects.subtitle}
         breadcrumbs={[
           { label: lang === 'fa' ? 'صفحه اصلی' : 'Home', href: '/' },
