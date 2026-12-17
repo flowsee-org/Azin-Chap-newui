@@ -470,7 +470,19 @@ export function SiteContentEditor() {
   }, []);
 
   const onChange = useCallback((path: Array<string | number>, value: any) => {
-    setData((current) => setAtPath(current, path, value));
+    setData((current) => {
+      const next = setAtPath(current, path, value);
+      // The company logo is shared by both language versions. Editing or
+      // clearing it from either tab must update the single shared logo.
+      if (path.length === 2 && path[1] === 'brandLogo') {
+        return {
+          ...next,
+          fa: { ...next.fa, brandLogo: value },
+          en: { ...next.en, brandLogo: value },
+        };
+      }
+      return next;
+    });
     setNotice('');
   }, []);
 
