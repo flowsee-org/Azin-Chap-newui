@@ -14,7 +14,7 @@ export default function CertificationsPage() {
       <PageHero
         image={cert.heroImage}
         eyebrow={cert.eyebrow}
-        title={lang === 'fa' ? 'افتخارات، استانداردها و گواهینامه‌ها' : 'Honors, Standards & Certifications'}
+        title={cert.title || (lang === 'fa' ? 'افتخارات، استانداردها و گواهینامه‌ها' : 'Honors, Standards & Certifications')}
         subtitle={cert.subtitle}
         breadcrumbs={[
           { label: lang === 'fa' ? 'صفحه اصلی' : 'Home', href: '/' },
