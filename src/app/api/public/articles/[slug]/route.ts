@@ -12,13 +12,13 @@ export async function GET(request: NextRequest, { params }: { params: { slug: st
     const item = await prisma.article.findFirst({
       where: { slug: params.slug, status: 'PUBLISHED', publishedAt: { not: null } },
       include: {
-        texts: { where: { locale } },
+        texts: { where: { locale: locale === 'fa' ? 'fa' : { in: ['en', 'fa'] } } },
         category: { include: { texts: { where: { locale } } } },
         cover: true,
         tags: true,
       },
     });
-    const copy = item?.texts[0];
+    const copy = item?.texts.find((entry) => entry.locale === locale) || item?.texts.find((entry) => entry.locale === 'fa');
     if (!item || !copy) return NextResponse.json({ error: 'مقاله پیدا نشد.' }, { status: 404 });
 
     return NextResponse.json({
@@ -32,7 +32,7 @@ export async function GET(request: NextRequest, { params }: { params: { slug: st
         publishedAt: item.publishedAt?.toISOString() || item.createdAt.toISOString(),
         readTimeMinutes: item.readingMinutes || 3,
         readTime: `${item.readingMinutes || 3} دقیقه`,
-        category: item.category?.texts[0]?.name || '',
+        category: item.category?.texts.find((entry) => entry.locale === locale)?.name || item.category?.texts.find((entry) => entry.locale === 'fa')?.name || '',
         tags: item.tags.map((tag) => tag.name),
         image: item.cover?.publicUrl || '',
       },
