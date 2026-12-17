@@ -1,4 +1,4 @@
-const ALLOWED_ARTICLE_TAGS = new Set(['p', 'br', 'h2', 'h3', 'h4', 'ul', 'ol', 'li', 'blockquote', 'strong', 'b', 'em', 'i', 'u', 'a']);
+const ALLOWED_ARTICLE_TAGS = new Set(['p', 'div', 'span', 'br', 'h2', 'h3', 'h4', 'ul', 'ol', 'li', 'blockquote', 'strong', 'b', 'em', 'i', 'u', 'a']);
 
 function decodeArticleEntities(input: string): string {
   let value = input;
@@ -21,7 +21,7 @@ function escapeAttribute(value: string): string {
 export function sanitizeArticleHtml(input: string): string {
   let html = decodeArticleEntities(String(input || '').trim());
   // Some editors export escaped markup with a literal backslash before each tag.
-  html = html.replace(/\\(?=<\\/?[a-z][^>]*>)/gi, '');
+  html = html.replace(/\\(?=<\/?[a-z][^>]*>)/gi, '');
   html = html.replace(/<!--([\s\S]*?)-->/g, '');
   html = html.replace(/<(script|style|iframe|object|embed|svg|math)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
   html = html.replace(/<(script|style|iframe|object|embed|svg|math)\b[^>]*\/?\s*>/gi, '');
