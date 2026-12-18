@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { ChevronDown, Globe, Menu, X } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { NAV_ITEMS } from '@/data/navigation';
-import { withBasePath } from '@/lib/assets';
+import { BASE_PATH, withBasePath } from '@/lib/assets';
 
 function normalizePath(path: string | null): string {
   if (!path || path === '/') return '/';
@@ -18,9 +18,59 @@ export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDesktopDropdown, setOpenDesktopDropdown] = useState<string | null>(null);
+  const [productCategories, setProductCategories] = useState<Array<{ slug: string; label: string }>>([]);
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${BASE_PATH}/api/public/content?type=products`, { cache: 'no-store' })
+      .then((response) => response.ok ? response.json() : Promise.reject(new Error('products unavailable')))
+      .then((payload) => {
+        if (cancelled) return;
+        const unique = new Map<string, string>();
+        for (const product of Array.isArray(payload.items) ? payload.items : []) {
+          const label = typeof product.categoryName === 'object'
+            ? product.categoryName?.[lang] || product.categoryName?.fa || ''
+            : product.categoryName || '';
+          if (label && product.category && product.category !== 'cylinder' && product.category !== 'label') {
+            unique.set(String(product.category), String(label));
+          }
+        }
+        setProductCategories(Array.from(unique, ([slug, label]) => ({ slug, label })));
+      })
+      .catch(() => { if (!cancelled) setProductCategories([]); });
+    return () => { cancelled = true; };
+  }, [lang]);
 
   const copy = { brandName: t.brandName, brandSub: t.brandSub, langSwitchLabel: t.langSwitchLabel, quoteCta: t.quoteCta };
   const normPath = normalizePath(pathname);
+  const navItems = NAV_ITEMS.map((item) => {
+    if (item.id === 'capabilities') {
+      const categories = Array.from(new Set(t.capabilities.lines.map((line) => line.category).filter(Boolean)));
+      return { ...item, children: categories.map((category) => ({
+        href: `/capabilities/?category=${encodeURIComponent(category)}#capability-lines`,
+        labelFa: category,
+        labelEn: category,
+      })) };
+    }
+    if (item.id === 'portfolio') {
+      return { ...item, children: t.projects.filters.map((category) => ({
+        href: `/portfolio/?filter=${encodeURIComponent(category)}#portfolio-cases`,
+        labelFa: category,
+        labelEn: category,
+      })) };
+    }
+    if (item.id === 'products') {
+      return { ...item, children: [
+        { href: '/products/?category=cylinder#product-catalog', labelFa: 'سیلندر', labelEn: 'Cylinder' },
+        { href: '/products/?category=label#product-catalog', labelFa: 'لیبل', labelEn: 'Labels' },
+        ...productCategories.map((category) => ({
+          href: `/products/?category=label&subcategory=${encodeURIComponent(category.slug)}#product-catalog`,
+          labelFa: category.label,
+          labelEn: category.label,
+        })),
+      ] };
+    }
+    return item;
+  });
 
   useEffect(() => {
     setMobileOpen(false);
@@ -63,7 +113,7 @@ export function Header() {
             lang === 'en' ? 'text-[12.5px] xl:text-[13px]' : 'text-[13px] xl:text-sm'
           }`}
         >
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const isActive = checkActive(item.href);
             return item.children?.length ? (
               <div
