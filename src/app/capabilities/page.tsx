@@ -2,7 +2,7 @@
 
 import React, { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { ArrowUpLeft, ArrowUpRight, FlaskConical, Layers } from 'lucide-react';
+import { ArrowUpLeft, ArrowUpRight, Layers } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 
@@ -16,9 +16,8 @@ function CapabilitiesContent() {
 
   useEffect(() => {
     const requested = searchParams.get('category');
-    const fa: Record<string, string> = { printing: 'چاپ', lamination: 'لمینت', 'shrink-sleeve': 'شرینک اسلیو', 'slitting-pouching': 'برش و پاکت‌سازی' };
-    const en: Record<string, string> = { printing: 'Printing', lamination: 'Lamination', 'shrink-sleeve': 'Shrink Sleeve', 'slitting-pouching': 'Slitting & Pouching' };
-    setSelectedCategory(requested ? (lang === 'fa' ? fa : en)[requested] || 'ALL' : 'ALL');
+    const aliases: Record<string, { fa: string; en: string }> = { printing: { fa: 'چاپ', en: 'Printing' }, lamination: { fa: 'لمینت', en: 'Lamination' }, 'shrink-sleeve': { fa: 'شرینک اسلیو', en: 'Shrink Sleeve' }, 'slitting-pouching': { fa: 'برش و پاکت‌سازی', en: 'Slitting & Pouching' } };
+    setSelectedCategory(requested ? aliases[requested]?.[lang] || requested : 'ALL');
   }, [lang, searchParams]);
 
   useEffect(() => {
@@ -35,10 +34,6 @@ function CapabilitiesContent() {
     selectedCategory === 'ALL'
       ? cap.lines
       : cap.lines.filter((line) => line.category === selectedCategory);
-
-  // Keep the PVC shrink-film capability visible even when an older CMS override
-  // still contains only the original four laboratory cards.
-  const qcTests = cap.qcTests.filter((qc) => qc.code !== 'PVC-05');
 
   return (
     <>
