@@ -322,7 +322,7 @@ export function HomeClient() {
                   key={cat}
                   type="button"
                   onClick={() => setProjectFilter(cat)}
-                  className={`px-4 py-2.5 rounded-full text-xs font-bold transition min-h-[40px] ${
+                  className={`shrink-0 max-w-[160px] whitespace-normal break-words text-center px-3 sm:px-4 py-2.5 rounded-full text-xs font-bold leading-5 transition min-h-[40px] ${
                     projectFilter === cat
                       ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                       : 'bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -862,10 +862,10 @@ export function HomeClient() {
               return (
                 <div
                   key={idx}
-                  className="reveal-card group shrink-0 w-[82%] sm:w-[48%] lg:w-auto snap-start rounded-3xl bg-[var(--bg-surface)] overflow-hidden border border-[var(--border-subtle)] flex flex-col justify-between shadow-[0_8px_28px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(171,5,45,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
+                  className="reveal-card group shrink-0 w-[82%] sm:w-[48%] lg:w-[calc((100%-3rem)/3)] snap-start rounded-3xl bg-[var(--bg-surface)] overflow-hidden border border-[var(--border-subtle)] flex flex-col justify-between shadow-[0_8px_28px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(171,5,45,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
                 >
                   <div className="aspect-[4/3] overflow-hidden relative bg-white border-b border-[var(--border-subtle)] flex items-center justify-center p-4">
-                    {cardImage && <img src={withBasePath(cardImage)} alt={cert.title || ''} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />}
+                    {cardImage && <img src={withBasePath(cardImage)} alt={cert.title || cert.code || (lang === 'fa' ? 'گواهینامه آذین چاپ' : 'Azin Chap certification')} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />}
                     {cert.code && <span className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] shadow-sm"><Award className="w-3.5 h-3.5" /><span>{cert.code}</span></span>}
                   </div>
                   <div className="p-6 space-y-2 text-center flex-1 flex flex-col justify-center">
