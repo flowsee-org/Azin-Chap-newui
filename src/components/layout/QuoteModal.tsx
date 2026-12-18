@@ -389,7 +389,7 @@ function QuoteModalDialog({
                   multiple
                   accept="application/pdf,image/jpeg,image/png,image/webp,image/avif"
                   className="sr-only"
-                  onChange={(e) => setAttachments(Array.from(e.target.files || []).slice(0, 5))}
+                  onChange={(e) => { const selected = Array.from(e.target.files || []); setAttachments((current) => [...current, ...selected].slice(0, 5)); e.currentTarget.value = ''; }}
                 />
               </label>
               <p className="text-[11px] text-[var(--text-muted)]">
