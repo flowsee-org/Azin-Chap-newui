@@ -39,8 +39,8 @@ export const NAV_ITEMS: NavItem[] = [
     href: '/capabilities/',
     labelFa: 'توانمندی‌ها',
     labelEn: 'Capabilities',
-    fullLabelFa: 'توانمندی‌ها و ماشین‌آلات',
-    fullLabelEn: 'Capabilities & Machinery',
+    fullLabelFa: 'توانمندی‌ها',
+    fullLabelEn: 'Capabilities',
     children: [{ href: '/capabilities/?category=printing#capability-lines', labelFa: 'چاپ', labelEn: 'Printing' }, { href: '/capabilities/?category=lamination#capability-lines', labelFa: 'لمینت', labelEn: 'Lamination' }, { href: '/capabilities/?category=shrink-sleeve#capability-lines', labelFa: 'شرینک اسلیو', labelEn: 'Shrink Sleeve' }, { href: '/capabilities/?category=slitting-pouching#capability-lines', labelFa: 'برش و پاکت‌سازی', labelEn: 'Slitting & Pouching' }],
   },
   {
