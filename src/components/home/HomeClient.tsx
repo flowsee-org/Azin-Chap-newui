@@ -844,7 +844,7 @@ export function HomeClient() {
             </Link>
           </div>
 
-          <div className="flex lg:grid lg:grid-cols-4 gap-4 lg:gap-6 overflow-x-auto lg:overflow-visible no-scrollbar pb-3 lg:pb-0 snap-x items-stretch">
+          <div className="flex gap-4 overflow-x-auto no-scrollbar pb-3 snap-x items-stretch">
             {t.certificates.items.filter((cert) => cert.title || cert.code || cert.issuer || cert.scope || cert.image).map((cert, idx) => {
               const cardImage = cert.image;
               return (
