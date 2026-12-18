@@ -94,6 +94,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ items: rows.map((item) => ({
         id: item.id, name: item.name,
         industry: { fa: item.industryFa ?? '', en: item.industryEn ?? item.industryFa ?? '' },
+        description: { fa: item.descriptionFa ?? '', en: item.descriptionEn ?? item.descriptionFa ?? '' },
         logoUrl: item.logo?.publicUrl ?? '',
         websiteUrl: item.websiteUrl ?? '',
       })) });
