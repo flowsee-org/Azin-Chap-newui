@@ -58,7 +58,6 @@ export default function CertificationsPage() {
             })}
           </div>
 
-          <p className="text-xs text-[var(--text-muted)]">{cert.note}</p>
         </div>
       </section>
 
