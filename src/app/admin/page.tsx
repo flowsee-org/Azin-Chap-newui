@@ -134,9 +134,10 @@ export default function AdminPage() {
     const t = cat.texts?.find((entry: ContentItem) => entry.locale === lang);
     return t?.name || cat.name || (lang === 'fa' ? 'بدون دسته‌بندی' : 'No category');
   };
-  const availableLabelCategories = categories.products
+  const dynamicLabelCategories = categories.products
     .map((cat) => ({ fa: categoryLabel(cat, 'fa'), en: categoryLabel(cat, 'en') }))
     .filter((cat) => cat.fa !== 'سیلندر' && cat.en !== 'Cylinder');
+  const availableLabelCategories = dynamicLabelCategories.length ? dynamicLabelCategories : labelCategories;
   const filteredItems = currentItems.filter((item) => {
     const label = section === 'products'
       ? item.texts?.map((entry: ContentItem) => entry.title).join(' ')
