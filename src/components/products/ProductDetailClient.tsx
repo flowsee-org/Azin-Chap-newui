@@ -98,6 +98,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
   const related = publicProducts
     ? publicProducts.filter((item) => item.slug !== slug).slice(0, 3).map((item) => ({
       slug: item.slug,
+      specCode: (item.category || '').toUpperCase(),
       title: localize(item.title),
       categoryLabel: localize(item.categoryName),
       thickness: (item.specifications || []).map((spec) => ({ label: localize(spec.label), value: localize(spec.value) })).find((spec) => /thickness|ضخامت/i.test(spec.label))?.value || '',
