@@ -859,7 +859,7 @@ export function HomeClient() {
               return (
                 <div
                   key={idx}
-                  className="reveal-card group shrink-0 w-[82%] sm:w-[48%] lg:w-[calc((100%-3rem)/3)] snap-start rounded-3xl bg-[var(--bg-surface)] overflow-hidden border border-[var(--border-subtle)] flex flex-col justify-between shadow-[0_8px_28px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(171,5,45,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
+                  className="reveal-card group shrink-0 w-[82%] sm:w-[48%] lg:w-[32%] snap-start rounded-3xl bg-[var(--bg-surface)] overflow-hidden border border-[var(--border-subtle)] flex flex-col justify-between shadow-[0_8px_28px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(171,5,45,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
                 >
                   <div className="aspect-[4/3] overflow-hidden relative bg-white border-b border-[var(--border-subtle)] flex items-center justify-center p-4">
                     {cardImage && <img src={withBasePath(cardImage)} alt={cert.title || cert.code || (lang === 'fa' ? 'گواهینامه آذین چاپ' : 'Azin Chap certification')} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />}
