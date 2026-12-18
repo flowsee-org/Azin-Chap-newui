@@ -620,7 +620,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       addressLabel: 'آدرس کارخانه',
       addressValue: 'قزوین، شهرک صنعتی کاسپین ۱ — صندوق پستی: ۳۴۱۸۵-۳۱۴۱',
       phoneLabel: 'تلفن کارخانه و دفتر تهران',
-      phoneValue: 'کارخانه: ۰۲۸-۳۲۸۴۸۱۶۴-۷ (فاکس: ۳۲۸۴۸۱۶۷)  |  دفتر تهران: ۰۲۱-۶۶۰۱۶۹۴۴ / ۶۶۰۴۶۸۵۰',
+      phoneValue: 'کارخانه: ۰۲۸-۳۲۸۴۸۱۶۴-۷ (فاکس: ۳۲۸۴۸۱۶۷)  |  دفتر تهران: ۰۲۱۶۶۰۱۶۹۴۴ / ۶۶۰۴۶۸۵۰',
       emailLabel: 'پست الکترونیک',
       emailValue: 'info@azinchap.ir',
       hoursLabel: 'ساعات پاسخگویی',
@@ -1019,7 +1019,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       title: 'تضمین کیفیت و انطباق با استانداردهای بین‌المللی',
       subtitle:
         'نظام مدیریت کیفیت و ایمنی بهداشتی در تمامی مراحل تأمین مواد اولیه، چاپ، لمینت و انبارش.',
-      note: '* اطلاعات گواهینامه‌ها جهت نمایش ساختار طراحی درج شده و نسخه‌های معتبر در بازدید کارخانه قابل ارائه است.',
+      note: '',
       items: [
         {
           image: '/images/awards/trophy-1.jpg',

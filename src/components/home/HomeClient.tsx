@@ -14,7 +14,6 @@ import {
   ChevronDown,
   Disc,
   Download,
-  FileText,
   Layers,
   Mail,
   MapPin,
@@ -27,7 +26,7 @@ import {
   X,
 } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { type BlogItem, type ProjectItem } from '@/data/siteData';
+import { type BlogItem } from '@/data/siteData';
 import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
 import { BASE_PATH } from '@/lib/assets';
 
@@ -40,8 +39,7 @@ export function HomeClient() {
   const [isMobileServiceModalOpen, setIsMobileServiceModalOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState<string>('ALL');
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(-1);
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [selectedBlog, setSelectedBlog] = useState<BlogItem | null>(null);
+  const [publishedBlogs, setPublishedBlogs] = useState<Array<BlogItem & { slug: string }> | null>(null);
   const projectsRowRef = useRef<HTMLDivElement>(null);
   const heroTouchStartX = useRef<number | null>(null);
   const [projectScrollEdges, setProjectScrollEdges] = useState({ canScrollLeft: false, canScrollRight: false });
@@ -51,20 +49,6 @@ export function HomeClient() {
     setProjectFilter('ALL');
   }, [lang]);
 
-  // Close project/blog modal on Escape
-  useEffect(() => {
-    if (!selectedProject && !selectedBlog && !isMobileServiceModalOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setSelectedProject(null);
-        setSelectedBlog(null);
-        setIsMobileServiceModalOpen(false);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedProject, selectedBlog, isMobileServiceModalOpen]);
-
   const filteredProjects =
     projectFilter === 'ALL'
       ? t.projects.items
@@ -72,7 +56,34 @@ export function HomeClient() {
 
   const homeServices = t.services.items;
   const activeService = homeServices[activeServiceIdx] ?? homeServices[0];
-  const homeBlogs = t.blog.items.slice(0, 3);
+  useEffect(() => {
+    let cancelled = false;
+    setPublishedBlogs(null);
+    fetch(`${BASE_PATH}/api/public/articles?locale=${lang}`, { cache: 'no-store' })
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Published articles could not be loaded');
+        return response.json();
+      })
+      .then((payload) => {
+        if (cancelled) return;
+        const items = (Array.isArray(payload.items) ? payload.items : []).map((item: any) => ({
+          id: String(item.id),
+          slug: String(item.slug || item.id),
+          category: String(item.category || ''),
+          date: new Date(item.publishedAt).toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+          readTime: `${item.readTimeMinutes || 3} ${lang === 'fa' ? 'دقیقه' : 'min'}`,
+          title: String(item.title || ''),
+          excerpt: String(item.excerpt || ''),
+          content: String(item.content || ''),
+          image: String(item.coverImage || '/images/blog-rotogravure.jpg'),
+        }));
+        setPublishedBlogs(items);
+      })
+      .catch(() => { if (!cancelled) setPublishedBlogs([]); });
+    return () => { cancelled = true; };
+  }, [lang]);
+
+  const homeBlogs = (publishedBlogs || []).slice(0, 3);
 
   const heroImages = (t.hero.images || []).filter((src) => typeof src === 'string' && src.trim());
   const heroSources = Array.from(new Set([t.hero.image || '/images/machine-heliostar.jpg', ...heroImages]));
@@ -130,12 +141,12 @@ export function HomeClient() {
           
 
           <div className="relative z-10 shell w-full py-14 lg:py-20 flex-1 flex items-center justify-center text-center">
-            <div className="w-full max-w-4xl mx-auto translate-y-[5px] sm:translate-y-0 rounded-2xl border border-white/25 bg-black/60 px-6 py-8 text-white shadow-2xl backdrop-blur-md sm:px-10 sm:py-10">
+            <div className="w-[calc(100%-1rem)] max-w-3xl mx-auto translate-y-6 rounded-2xl border border-white/30 bg-black/25 px-4 py-5 text-white backdrop-blur-xl sm:px-8 sm:py-8">
               <div className="space-y-5">
                 <h1 className="text-xl sm:text-3xl lg:text-[34px] font-black leading-[1.4] tracking-tight">
                   {t.hero.title}
                 </h1>
-                <p className="text-sm sm:text-lg text-white/90 leading-8 max-w-3xl mx-auto">
+                <p className="text-xs sm:text-lg text-white/95 leading-7 sm:leading-8 max-w-3xl mx-auto">
                   {t.hero.subtitle}
                 </p>
               </div>
@@ -293,7 +304,7 @@ export function HomeClient() {
 
             </div>
 
-            <div className="flex flex-nowrap gap-2 overflow-x-auto no-scrollbar pb-2 -mx-1 px-1">
+            <div className="flex min-w-0 max-w-full flex-nowrap gap-2 overflow-x-auto overscroll-x-contain no-scrollbar pb-2 -mx-1 px-1">
               <button
                 type="button"
                 onClick={() => setProjectFilter('ALL')}
@@ -310,7 +321,7 @@ export function HomeClient() {
                   key={cat}
                   type="button"
                   onClick={() => setProjectFilter(cat)}
-                  className={`px-4 py-2.5 rounded-full text-xs font-bold transition min-h-[40px] ${
+                  className={`shrink-0 max-w-[160px] whitespace-normal break-words text-center px-3 sm:px-4 py-2.5 rounded-full text-xs font-bold leading-5 transition min-h-[40px] ${
                     projectFilter === cat
                       ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                       : 'bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -748,12 +759,10 @@ export function HomeClient() {
         <div className="shell">
           <div className="mb-8 md:mb-10 space-y-2.5 text-right md:text-center max-w-3xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
-              {lang === 'fa' ? 'برندهای معتبر تحت همکاری آذین چاپ البرز' : 'Trusted by Leading Food, Cosmetic & Detergent Brands'}
+              {t.brands.title}
             </h2>
             <p className="text-[var(--text-muted)] leading-8">
-              {lang === 'fa'
-                ? 'تأمین‌کننده اصلی لیبل و لفاف بسته‌بندی برندهای برتر صنایع غذایی، آرایشی و بهداشتی و شوینده کشور و منطقه.'
-                : 'Primary supplier of shrink sleeves, roll labels, and flexible laminates across food, cosmetics, and detergents.'}
+              {t.brands.subtitle}
             </p>
           </div>
 
@@ -787,8 +796,8 @@ export function HomeClient() {
               >
                 <div className="h-56 overflow-hidden">
                     <img
-                      src={withBasePath(post.image)}
-                      alt={post.title}
+                      src={withBasePath(post.image || '/images/blog-rotogravure.jpg')}
+                      alt={post.title || (lang === 'fa' ? 'تصویر مقاله آذین چاپ' : 'Azin Chap article image')}
                       className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       loading="lazy"
                       decoding="async"
@@ -831,7 +840,7 @@ export function HomeClient() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="flex-1 space-y-2.5">
               <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
-                {lang === 'fa' ? 'گواهینامه‌ها، استانداردها و افتخارات' : t.certificates.title}
+                {t.certificates.title}
               </h2>
               <p className="text-[var(--text-muted)] leading-8">{t.certificates.subtitle}</p>
             </div>
@@ -844,16 +853,16 @@ export function HomeClient() {
             </Link>
           </div>
 
-          <div className="flex lg:grid lg:grid-cols-4 gap-4 lg:gap-6 overflow-x-auto lg:overflow-visible no-scrollbar pb-3 lg:pb-0 snap-x items-stretch">
+          <div className="flex gap-4 overflow-x-auto no-scrollbar pb-3 snap-x items-stretch">
             {t.certificates.items.filter((cert) => cert.title || cert.code || cert.issuer || cert.scope || cert.image).map((cert, idx) => {
               const cardImage = cert.image;
               return (
                 <div
                   key={idx}
-                  className="reveal-card group shrink-0 w-[82%] sm:w-[48%] lg:w-auto snap-start rounded-3xl bg-[var(--bg-surface)] overflow-hidden border border-[var(--border-subtle)] flex flex-col justify-between shadow-[0_8px_28px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(171,5,45,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
+                  className="reveal-card group shrink-0 w-[82%] sm:w-[48%] lg:w-[calc((100%-3rem)/3)] snap-start rounded-3xl bg-[var(--bg-surface)] overflow-hidden border border-[var(--border-subtle)] flex flex-col justify-between shadow-[0_8px_28px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(171,5,45,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
                 >
                   <div className="aspect-[4/3] overflow-hidden relative bg-white border-b border-[var(--border-subtle)] flex items-center justify-center p-4">
-                    {cardImage && <img src={withBasePath(cardImage)} alt={cert.title || ''} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />}
+                    {cardImage && <img src={withBasePath(cardImage)} alt={cert.title || cert.code || (lang === 'fa' ? 'گواهینامه آذین چاپ' : 'Azin Chap certification')} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />}
                     {cert.code && <span className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] shadow-sm"><Award className="w-3.5 h-3.5" /><span>{cert.code}</span></span>}
                   </div>
                   <div className="p-6 space-y-2 text-center flex-1 flex flex-col justify-center">
@@ -970,83 +979,6 @@ export function HomeClient() {
         </div>
       )}
 
-      {/* PROJECT / BLOG INSPECTION MODAL */}
-      {(selectedProject || selectedBlog) && (
-        <div
-          onClick={(e) => {
-            if (e.target === e.currentTarget) {
-              setSelectedProject(null);
-              setSelectedBlog(null);
-            }
-          }}
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            className="bg-[var(--bg-surface)] text-[var(--text-primary)] rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl relative max-h-[90vh] overflow-y-auto"
-          >
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedProject(null);
-                setSelectedBlog(null);
-              }}
-              aria-label={t.modal.close}
-              className="p-2.5 rounded-full bg-white/90 text-neutral-900 shadow absolute top-4 end-4 z-10"
-            >
-              <X className="w-4 h-4" />
-            </button>
-
-            {selectedProject && (
-              <div>
-                <img
-                  src={withBasePath(selectedProject.image)}
-                  alt={selectedProject.title}
-                  className="w-full h-72 sm:h-96 object-contain bg-white p-4 border-b border-[var(--border-subtle)]"
-                />
-                <div className="p-7 sm:p-8 space-y-4">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
-                    <span className="px-3 py-1 rounded-full bg-[var(--bg-ash)] font-bold text-[var(--text-primary)]">
-                      {selectedProject.category}
-                    </span>
-                    <span>{selectedProject.material}</span>
-                  </div>
-                  <h3 className="text-2xl font-black">{selectedProject.title}</h3>
-                  <div className="text-xs font-bold text-[var(--accent)]">
-                    {t.projects.clientLabel}: {selectedProject.client}
-                  </div>
-                  <p className="text-sm text-[var(--text-muted)] leading-8">
-                    {selectedProject.summary}
-                  </p>
-                </div>
-              </div>
-            )}
-
-            {selectedBlog && (
-              <div>
-                <img
-                  src={withBasePath(selectedBlog.image)}
-                  alt={selectedBlog.title}
-                  className="w-full h-72 sm:h-96 object-cover"
-                />
-                <div className="p-7 sm:p-8 space-y-4">
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-muted)]">
-                    <FileText className="w-4 h-4 text-[var(--accent)]" />
-                    <span className="font-bold text-[var(--accent)]">{selectedBlog.category}</span>
-                    <span>•</span>
-                    <span>{selectedBlog.date}</span>
-                    <span>•</span>
-                    <span>{selectedBlog.readTime}</span>
-                  </div>
-                  <h3 className="text-2xl font-black leading-snug">{selectedBlog.title}</h3>
-                  <p className="text-sm text-[var(--text-muted)] leading-8">{selectedBlog.content}</p>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
     </>
   );
 }

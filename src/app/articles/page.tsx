@@ -42,22 +42,6 @@ export default function ArticlesPage() {
     setSearchQuery('');
     setLoading(true);
 
-    const legacyItems = (t.blog.items || []).map((item: any) => ({
-      id: item.id,
-      slug: item.slug || item.id,
-      title: loc(item.title, lang),
-      excerpt: loc(item.excerpt, lang),
-      content: loc(item.content, lang),
-      author: loc(item.author, lang) || 'آذین چاپ',
-      publishedAt: item.publishedAt || item.createdAt || new Date().toISOString(),
-      readTimeMinutes: item.readingMinutes ?? 3,
-      readTime: `${item.readingMinutes ?? 3} دقیقه`,
-      date: new Date(item.publishedAt || item.createdAt || Date.now()).toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
-      category: loc(item.category, lang) || 'مقالات',
-      tags: Array.isArray(item.tags) ? item.tags : [],
-      coverImage: item.coverImage || item.image || item.cover?.publicUrl || '',
-    }));
-
     const load = async () => {
       try {
         const response = await fetch(`${BASE_PATH}/api/public/articles?locale=${lang}`, { cache: 'no-store' });
@@ -69,13 +53,11 @@ export default function ArticlesPage() {
           readTime: `${item.readTimeMinutes ?? 3} دقیقه`,
           date: new Date(item.publishedAt).toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
         })) : [];
-        const databaseSlugs = new Set(databaseItems.map((item: any) => item.slug || item.id));
-        const legacyOnly = legacyItems.filter((item: any) => !databaseSlugs.has(item.slug || item.id));
-        setArticles([...databaseItems, ...legacyOnly]);
+        setArticles(databaseItems);
         setError('');
       } catch {
         if (!cancelled) {
-          setArticles(legacyItems);
+          setArticles([]);
           setError('');
         }
       } finally {
@@ -84,7 +66,7 @@ export default function ArticlesPage() {
     };
     void load();
     return () => { cancelled = true; };
-  }, [lang, t.blog.items]);
+  }, [lang]);
 
   const categories = Array.from(new Set(articles.map((a) => a.category).filter(Boolean)));
   const q = searchQuery.trim().toLowerCase();
@@ -205,7 +187,7 @@ export default function ArticlesPage() {
                   <div>
                     <div className="h-60 overflow-hidden">
                       <img
-                        src={post.coverImage ? withBasePath(post.coverImage) : ''}
+                        src={withBasePath(post.coverImage || '/images/blog-rotogravure.jpg')}
                         alt={post.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         loading="lazy"

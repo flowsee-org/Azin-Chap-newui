@@ -612,7 +612,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
       title: "تضمین کیفیت و انطباق با استانداردهای بین‌المللی",
       subtitle:
         "نظام مدیریت کیفیت و ایمنی بهداشتی در تمامی مراحل تأمین مواد اولیه، چاپ، لمینت و انبارش.",
-      note: "* اطلاعات گواهینامه‌ها جهت نمایش ساختار طراحی درج شده و نسخه‌های معتبر در بازدید کارخانه قابل ارائه است.",
+      note: "",
       items: [
         {
           code: "ISO 9001:2015",
@@ -1088,7 +1088,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
       title: "International Quality & Hygiene Standards",
       subtitle:
         "Documented quality and food-safety management across raw material sourcing, printing, lamination, and warehousing.",
-      note: "* Placeholder compliance summary for visual presentation; official certificates are available upon factory audit.",
+      note: "",
       items: [
         {
           code: "ISO 9001:2015",

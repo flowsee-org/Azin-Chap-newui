@@ -16,6 +16,7 @@ export async function GET(request: NextRequest, { params }: { params: { slug: st
         category: { include: { texts: { where: { locale } } } },
         cover: true,
         tags: true,
+        seo: true,
       },
     });
     const copy = item?.texts.find((entry) => entry.locale === locale) || item?.texts.find((entry) => entry.locale === 'fa');
@@ -29,6 +30,8 @@ export async function GET(request: NextRequest, { params }: { params: { slug: st
         excerpt: copy.excerpt || '',
         content: copy.content || '',
         author: copy.authorName || '',
+        metaTitle: (locale === 'fa' ? item.seo?.metaTitleFa : item.seo?.metaTitleEn) || '',
+        metaDescription: (locale === 'fa' ? item.seo?.metaDescriptionFa : item.seo?.metaDescriptionEn) || '',
         publishedAt: item.publishedAt?.toISOString() || item.createdAt.toISOString(),
         readTimeMinutes: item.readingMinutes || 3,
         readTime: `${item.readingMinutes || 3} دقیقه`,

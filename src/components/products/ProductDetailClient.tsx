@@ -5,44 +5,105 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, CheckCircle2, Layers } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
-import { BASE_PATH } from '@/lib/assets';
+import { BASE_PATH, withBasePath } from '@/lib/assets';
+import type { ProductDetailItem } from '@/data/siteData';
 
 export function ProductDetailClient({ slug }: { slug: string }) {
   const { lang, dir, t, buttonUrl } = useSite();
   const isRtl = dir === 'rtl';
 
-  const productIndex = t.products.items.findIndex((item) => item.slug === slug);
-  const product = t.products.items[productIndex] ?? t.products.items[0];
-
-  // ProductImage rows are the canonical gallery source managed by the admin Products screen.
-  type PublicProductRecord = { slug: string; coverImage?: string; gallery?: string[] };
-  const [publicProduct, setPublicProduct] = useState<PublicProductRecord | null>(null);
+  const staticProduct = t.products.items.find((item) => item.slug === slug);
+  type LocalizedText = string | { fa?: string; en?: string };
+  type PublicProductRecord = {
+    slug: string;
+    category?: string;
+    categoryName?: LocalizedText;
+    title?: LocalizedText;
+    shortDescription?: LocalizedText;
+    fullDescription?: LocalizedText;
+    coverImage?: string;
+    gallery?: string[];
+    features?: { fa?: string[]; en?: string[] };
+    specifications?: Array<{ label: LocalizedText; value: LocalizedText }>;
+    minOrderQuantity?: number;
+  };
+  const [publicProducts, setPublicProducts] = useState<PublicProductRecord[] | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    setPublicProduct(null);
+    setPublicProducts(null);
     fetch(`${BASE_PATH}/api/public/content?type=products`, { cache: 'no-store' })
       .then(async (response) => {
-        if (!response.ok) throw new Error('Could not load published product galleries');
+        if (!response.ok) throw new Error('Could not load published products');
         return response.json();
       })
       .then((payload) => {
-        if (cancelled) return;
-        const records = Array.isArray(payload?.items) ? payload.items as PublicProductRecord[] : [];
-        setPublicProduct(records.find((item) => item.slug === slug) ?? null);
+        if (!cancelled) setPublicProducts(Array.isArray(payload?.items) ? payload.items : []);
       })
-      .catch(() => { if (!cancelled) setPublicProduct(null); });
+      .catch(() => { if (!cancelled) setPublicProducts([]); });
     return () => { cancelled = true; };
   }, [slug]);
 
+  const localize = (value?: LocalizedText) =>
+    typeof value === 'string' ? value : value?.[lang] || value?.fa || '';
+
+  const publicProduct = publicProducts?.find((item) => item.slug === slug);
+  const publicSpecs = (publicProduct?.specifications || []).map((spec) => ({
+    label: localize(spec.label),
+    value: localize(spec.value),
+  }));
+  const findSpec = (pattern: RegExp) => publicSpecs.find((spec) => pattern.test(spec.label))?.value || '';
+  const fallbackProduct: ProductDetailItem = staticProduct || {
+    slug,
+    category: 'laminate',
+    categoryLabel: '',
+    specCode: '',
+    title: '',
+    subtitle: '',
+    summary: '',
+    image: '',
+    layerStructure: '',
+    thickness: '',
+    barrierSpec: '',
+    minOrder: '',
+    applications: [],
+    specs: [],
+  };
+  const product: ProductDetailItem = publicProduct ? {
+    ...fallbackProduct,
+    slug,
+    categoryLabel: localize(publicProduct.categoryName) || fallbackProduct.categoryLabel,
+    specCode: fallbackProduct.specCode || (publicProduct.category || '').toUpperCase(),
+    title: localize(publicProduct.title) || fallbackProduct.title,
+    subtitle: localize(publicProduct.shortDescription) || fallbackProduct.subtitle,
+    summary: localize(publicProduct.fullDescription) || localize(publicProduct.shortDescription) || fallbackProduct.summary,
+    image: publicProduct.coverImage || fallbackProduct.image,
+    gallery: Array.isArray(publicProduct.gallery) ? publicProduct.gallery : fallbackProduct.gallery,
+    layerStructure: findSpec(/structure|ساختار/i) || fallbackProduct.layerStructure,
+    thickness: findSpec(/thickness|ضخامت/i) || fallbackProduct.thickness,
+    barrierSpec: findSpec(/barrier|مانع|سدکنندگی/i) || fallbackProduct.barrierSpec,
+    minOrder: publicProduct.minOrderQuantity ? String(publicProduct.minOrderQuantity) : fallbackProduct.minOrder,
+    applications: publicProduct.features?.[lang] || publicProduct.features?.fa || fallbackProduct.applications,
+    specs: publicSpecs.length ? publicSpecs : fallbackProduct.specs,
+  } : fallbackProduct;
+
   const galleryImages = useMemo(() => {
     const cover = publicProduct?.coverImage || product.image;
-    const gallery = Array.isArray(publicProduct?.gallery) ? publicProduct.gallery : [];
+    const gallery = Array.isArray(publicProduct?.gallery) ? publicProduct.gallery : product.gallery || [];
     return Array.from(new Set([cover, ...gallery].filter(
       (src): src is string => typeof src === 'string' && src.trim().length > 0
-    )));
-  }, [publicProduct, product.image]);
-  const related = t.products.items.filter((p) => p.slug !== product.slug).slice(0, 3);
+    ))).map(withBasePath);
+  }, [publicProduct, product.image, product.gallery]);
+
+  const related = publicProducts
+    ? publicProducts.filter((item) => item.slug !== slug).slice(0, 3).map((item) => ({
+      slug: item.slug,
+      specCode: (item.category || '').toUpperCase(),
+      title: localize(item.title),
+      categoryLabel: localize(item.categoryName),
+      thickness: (item.specifications || []).map((spec) => ({ label: localize(spec.label), value: localize(spec.value) })).find((spec) => /thickness|ضخامت/i.test(spec.label))?.value || '',
+    }))
+    : t.products.items.filter((item) => item.slug !== slug).slice(0, 3);
 
   return (
     <>

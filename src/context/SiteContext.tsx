@@ -37,6 +37,19 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+function normalizePhoneNumbers(value: unknown): unknown {
+  if (typeof value === 'string') {
+    return value
+      .replace(/۰۲۱[-–\s]?۶۶۰۱۶۹۴۴/g, '۰۲۱۶۶۰۱۶۹۴۴')
+      .replace(/021[-–\s]?66016944/g, '02166016944');
+  }
+  if (Array.isArray(value)) return value.map(normalizePhoneNumbers);
+  if (isPlainObject(value)) {
+    return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, normalizePhoneNumbers(child)]));
+  }
+  return value;
+}
+
 function mergeDeep(base: unknown, override: unknown): unknown {
   if (override === undefined || override === null) return base;
   if (Array.isArray(override)) {
@@ -73,7 +86,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
       const payload = await response.json();
       if (payload && typeof payload.content === 'object' && payload.content !== null) {
         const newUpdatedAt = payload.updatedAt ?? null;
-        const nextContent = payload.content as SiteContentOverrides;
+        const nextContent = normalizePhoneNumbers(payload.content) as SiteContentOverrides;
         // Compare the actual payload as well as the timestamp: database timestamp precision
         // must never prevent a successful CMS edit from reaching the public UI.
         setLastUpdatedAt(newUpdatedAt);

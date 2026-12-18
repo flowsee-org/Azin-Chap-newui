@@ -2,7 +2,7 @@
 
 import React, { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { ArrowUpLeft, ArrowUpRight, FlaskConical, Layers } from 'lucide-react';
+import { ArrowUpLeft, ArrowUpRight, Layers } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 
@@ -16,9 +16,8 @@ function CapabilitiesContent() {
 
   useEffect(() => {
     const requested = searchParams.get('category');
-    const fa: Record<string, string> = { printing: 'چاپ', lamination: 'لمینت', 'shrink-sleeve': 'شرینک اسلیو', 'slitting-pouching': 'برش و پاکت‌سازی' };
-    const en: Record<string, string> = { printing: 'Printing', lamination: 'Lamination', 'shrink-sleeve': 'Shrink Sleeve', 'slitting-pouching': 'Slitting & Pouching' };
-    setSelectedCategory(requested ? (lang === 'fa' ? fa : en)[requested] || 'ALL' : 'ALL');
+    const aliases: Record<string, { fa: string; en: string }> = { printing: { fa: 'چاپ', en: 'Printing' }, lamination: { fa: 'لمینت', en: 'Lamination' }, 'shrink-sleeve': { fa: 'شرینک اسلیو', en: 'Shrink Sleeve' }, 'slitting-pouching': { fa: 'برش و پاکت‌سازی', en: 'Slitting & Pouching' } };
+    setSelectedCategory(requested ? aliases[requested]?.[lang] || requested : 'ALL');
   }, [lang, searchParams]);
 
   useEffect(() => {
@@ -35,10 +34,6 @@ function CapabilitiesContent() {
     selectedCategory === 'ALL'
       ? cap.lines
       : cap.lines.filter((line) => line.category === selectedCategory);
-
-  // Keep the PVC shrink-film capability visible even when an older CMS override
-  // still contains only the original four laboratory cards.
-  const qcTests = cap.qcTests.filter((qc) => qc.code !== 'PVC-05');
 
   return (
     <>
@@ -135,39 +130,6 @@ function CapabilitiesContent() {
         </div>
       </section>
 
-      {/* QC Laboratory */}
-      <section className="section-space bg-[var(--bg-ash)]">
-        <div className="shell">
-          <div className="max-w-2xl mb-12 space-y-3">
-            <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
-              {cap.qcEyebrow}
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight">{cap.qcTitle}</h2>
-            <p className="text-[var(--text-muted)] leading-8">{cap.qcSubtitle}</p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
-            {qcTests.map((qc) => (
-              <div
-                key={qc.code}
-                className="hover-lift-card reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-7 space-y-4"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold text-[var(--accent)]">{qc.code}</span>
-                  <FlaskConical className="w-4 h-4 text-[var(--text-muted)]" />
-                </div>
-                <h3 className="text-base font-extrabold leading-snug">{qc.title}</h3>
-                <div className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-[var(--bg-ash)] text-[var(--text-primary)] inline-block">
-                  {qc.standard}
-                </div>
-                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-7">
-                  {qc.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
     </>
   );
 }

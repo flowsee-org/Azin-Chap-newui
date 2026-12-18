@@ -60,7 +60,7 @@ export default function AboutPage() {
             <div className="lg:col-span-6 reveal-card rounded-3xl overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.06)]">
               <img
                 src={a.facilityImage}
-                alt={t.brandName}
+                alt={lang === 'fa' ? 'نمای کارخانه آذین چاپ البرز' : 'Azin Chap Alborz factory'}
                 className="w-full h-72 sm:h-96 object-cover"
               />
             </div>

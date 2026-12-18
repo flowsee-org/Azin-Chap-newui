@@ -34,7 +34,7 @@ export default function CertificationsPage() {
                 >
                   <div>
                     <div className="aspect-[4/3] overflow-hidden bg-white border-b border-[var(--border-subtle)] relative flex items-center justify-center p-4">
-                      {item.image && <img src={item.image} alt={item.title || ''} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" />}
+                      {item.image && <img src={item.image} alt={item.title || item.code || (lang === 'fa' ? 'گواهینامه آذین چاپ' : 'Azin Chap certification')} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" />}
                       {item.code && <span className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] shadow-sm">
                         <Award className="w-3.5 h-3.5" />
                         <span>{item.code}</span>
@@ -58,7 +58,6 @@ export default function CertificationsPage() {
             })}
           </div>
 
-          <p className="text-xs text-[var(--text-muted)]">{cert.note}</p>
         </div>
       </section>
 
@@ -90,9 +89,6 @@ export default function CertificationsPage() {
       <section className="section-space bg-[var(--bg-main)]">
         <div className="shell">
           <div className="max-w-2xl mb-12 space-y-3">
-            <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
-              {cert.milestonesEyebrow}
-            </div>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
               {cert.milestonesTitle}
             </h2>

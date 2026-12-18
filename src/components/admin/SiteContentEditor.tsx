@@ -33,31 +33,42 @@ const SECTIONS: SectionGroup[] = [
   { group: 'متفرقه', id: 'quoteCtaLink', key: 'quoteCtaLink', label: 'لینک دکمه استعلام' },
   { group: 'متفرقه', id: 'buttonLinks', key: 'buttonLinks', label: 'لینک دکمه‌های سایت' },
   { group: 'متفرقه', id: 'langSwitchLabel', key: 'langSwitchLabel', label: 'متن تغییر زبان' },
+  { group: 'متفرقه', id: 'modal', key: 'modal', label: 'متن دکمه‌های پنجره‌ها' },
 
   { group: 'صفحه اصلی', id: 'homeServices', key: 'services', label: 'خدمات صفحه اصلی' },
   { group: 'صفحه اصلی', id: 'homeFaq', key: 'faq', label: 'سوالات متداول' },
+  { group: 'صفحه اصلی', id: 'homeCatalog', key: 'catalog', label: 'کاتالوگ فنی' },
+  { group: 'صفحه اصلی', id: 'homeTimeline', key: 'timeline', label: 'مراحل تولید' },
 
+  { group: 'توانمندی‌ها', id: 'capabilitiesContent', key: 'capabilities', label: 'خطوط و توانمندی‌ها' },
   { group: 'درباره ما', id: 'about', key: 'about', label: 'محتوای صفحه درباره ما' },
-  { group: 'محصولات', id: 'products', key: 'products', label: 'محتوا و دسته‌بندی محصولات' },
+  { group: 'محصولات', id: 'products', key: 'products', label: 'متن‌های کاتالوگ محصولات' },
+  { group: 'محصولات', id: 'productFilters', key: 'categories', label: 'فیلترهای کاتالوگ' },
   { group: 'نمونه‌کارها', id: 'projects', key: 'projects', label: 'نمونه‌کارها و پروژه‌ها' },
+  { group: 'نمونه‌کارها', id: 'brandTitle', key: 'brands', label: 'عنوان مشتریان و شرکا' },
   { group: 'گواهینامه‌ها', id: 'certificates', key: 'certificates', label: 'گواهینامه‌ها و افتخارات' },
   { group: 'مقالات', id: 'blog', key: 'blog', label: 'محتوای صفحه مقالات' },
   { group: 'تماس با ما', id: 'contact', key: 'contact', label: 'اطلاعات تماس' },
 ];
 
-const GROUP_ORDER = ['هدر صفحات و فوتر', 'صفحه اصلی', 'درباره ما', 'محصولات', 'نمونه‌کارها', 'گواهینامه‌ها', 'مقالات', 'تماس با ما', 'متفرقه'];
+const GROUP_ORDER = ['هدر صفحات و فوتر', 'صفحه اصلی', 'توانمندی‌ها', 'درباره ما', 'محصولات', 'نمونه‌کارها', 'گواهینامه‌ها', 'مقالات', 'تماس با ما', 'متفرقه'];
 
 const SECTION_ALLOWED_KEYS: Record<string, string[]> = {
-  hero: ['eyebrow', 'title', 'subtitle', 'primaryCta', 'secondaryCta', 'image', 'images', 'metrics'],
-  services: ['eyebrow', 'title', 'subtitle', 'items'],
-  faq: ['eyebrow', 'title', 'subtitle', 'supportTitle', 'supportText', 'supportCta', 'items'],
-  about: ['title', 'subtitle', 'storyTitle', 'storyParagraphs', 'facilityImage', 'stats', 'missionTitle', 'missionCards', 'valuesTitle', 'values'],
-  capabilities: ['eyebrow', 'title', 'subtitle', 'allLinesLabel', 'lines', 'qcEyebrow', 'qcTitle', 'qcSubtitle', 'qcTests'],
-  products: ['eyebrow', 'title', 'subtitle', 'viewDetailLabel', 'requestQuoteLabel', 'backToCatalogLabel', 'structureLabel', 'thicknessLabel', 'barrierLabel', 'minOrderLabel', 'applicationsLabel', 'items'],
-  projects: ['eyebrow', 'title', 'subtitle', 'filterAll', 'filters', 'inspectLabel', 'clientLabel', 'materialLabel', 'items'],
-  certificates: ['eyebrow', 'title', 'subtitle', 'note', 'items', 'auditTitle', 'auditItems', 'milestonesEyebrow', 'milestonesTitle', 'milestones'],
-  blog: ['eyebrow', 'title', 'subtitle', 'readMore', 'allCategoriesLabel', 'searchPlaceholder', 'emptySearch', 'items'],
-  contact: ['eyebrow', 'title', 'subtitle', 'addressLabel', 'addressValue', 'phoneLabel', 'phoneValue', 'emailLabel', 'emailValue', 'hoursLabel', 'hoursValue', 'formTitle', 'nameLabel', 'namePlaceholder', 'companyLabel', 'companyPlaceholder', 'phoneInputLabel', 'phonePlaceholder', 'emailInputLabel', 'emailPlaceholder', 'productLabel', 'productPlaceholder', 'quantityLabel', 'quantityPlaceholder', 'messageLabel', 'messagePlaceholder', 'submitButton', 'successMessage', 'errors'],
+  hero: ['title', 'subtitle', 'image', 'images', 'metrics'],
+  services: ['title', 'subtitle', 'items'],
+  faq: ['title', 'subtitle', 'supportTitle', 'supportText', 'items'],
+  about: ['storyTitle', 'storyParagraphs', 'facilityImage', 'stats', 'missionTitle', 'missionCards', 'valuesTitle', 'values'],
+  capabilities: ['allLinesLabel', 'lines'],
+  products: ['viewDetailLabel', 'requestQuoteLabel', 'backToCatalogLabel', 'structureLabel', 'thicknessLabel', 'barrierLabel', 'minOrderLabel', 'applicationsLabel'],
+  projects: ['filterAll', 'filters', 'inspectLabel', 'clientLabel', 'materialLabel', 'items'],
+  certificates: ['items', 'auditTitle', 'auditItems', 'milestonesTitle', 'milestones'],
+  blog: ['readMore', 'allCategoriesLabel', 'searchPlaceholder', 'emptySearch'],
+  catalog: ['title', 'subtitle', 'button', 'downloadPdfLabel'],
+  timeline: ['title', 'subtitle'],
+  categories: ['allLabel'],
+  brands: ['title', 'subtitle'],
+  modal: ['close'],
+  contact: ['addressLabel', 'addressValue', 'phoneLabel', 'phoneValue', 'emailLabel', 'emailValue', 'hoursLabel', 'hoursValue', 'formTitle', 'nameLabel', 'namePlaceholder', 'companyLabel', 'companyPlaceholder', 'phoneInputLabel', 'phonePlaceholder', 'emailInputLabel', 'emailPlaceholder', 'productLabel', 'productPlaceholder', 'quantityLabel', 'quantityPlaceholder', 'messageLabel', 'messagePlaceholder', 'submitButton', 'successMessage', 'errors'],
 };
 
 const LABELS: Record<string, string> = {
@@ -104,7 +115,7 @@ const LABELS: Record<string, string> = {
   productsTitle: 'عنوان خدمات و محصولات', contactTitle: 'عنوان اطلاعات تماس', watermark: 'واترمارک فوتر',
 };
 
-const LONG_KEY = /description|summary|content|subtitle|paragraph|quote|scope|detail|note|message|answer|supportText|a$/i;
+const LONG_KEY = /description|summary|content|subtitle|paragraph|quote|scope|detail|message|answer|supportText|a$/i;
 const IMAGE_KEY = /image|images|gallery|logo|photo|cover|avatar|favicon|facilityImage/i;
 
 function isHiddenAdminField(key: string): boolean {
@@ -142,6 +153,21 @@ function stableStringify(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
   if (isObject(value)) return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;
   return JSON.stringify(value) ?? String(value);
+}
+
+function buildOverrides(base: unknown, edited: unknown): unknown {
+  if (stableStringify(base) === stableStringify(edited)) return undefined;
+  if (Array.isArray(edited)) return clone(edited);
+  if (isObject(edited)) {
+    const baseline = isObject(base) ? base : {};
+    const result: AnyRecord = {};
+    for (const [key, value] of Object.entries(edited)) {
+      const diff = buildOverrides(baseline[key], value);
+      if (diff !== undefined) result[key] = diff;
+    }
+    return result;
+  }
+  return clone(edited);
 }
 
 function setAtPath(source: any, path: Array<string | number>, value: any): any {
@@ -183,7 +209,7 @@ function ImageField({ value, onChange }: { value: string; onChange: (next: strin
     <div className="space-y-2.5">
       <div className="flex flex-wrap items-center gap-3">
         {value ? (
-          <img src={value} alt="" className="h-16 w-24 rounded-lg border border-slate-200 bg-white object-contain p-1" />
+          <img src={value} alt="پیش‌نمایش تصویر" className="h-16 w-24 rounded-lg border border-slate-200 bg-white object-contain p-1" />
         ) : (
           <div className="grid h-16 w-24 place-items-center rounded-lg border border-dashed border-slate-300 bg-slate-50 text-slate-400">
             <ImagePlus size={18} />
@@ -242,7 +268,7 @@ function HeroImagesField({ value, images, onChange }: { value: string; images: s
       {sources.length ? <div className="grid gap-3 sm:grid-cols-2">{sources.map((src, index) => (
         <div key={index} className="rounded-xl border border-slate-200 bg-slate-50 p-2.5">
           <div className="mb-2 flex items-center justify-between gap-2"><span className="text-[11px] font-bold text-slate-500">{index === 0 ? 'تصویر اصلی' : `تصویر ${index + 1}`}</span><button type="button" onClick={() => remove(index)} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-500 hover:bg-[#AB052D]/5 hover:text-[#AB052D]"><Trash2 size={12} /> حذف</button></div>
-          <img src={src} alt="" className="mb-2 h-28 w-full rounded-lg bg-white object-cover" />
+          <img src={src} alt="پیش‌نمایش تصویر هدر" className="mb-2 h-28 w-full rounded-lg bg-white object-cover" />
           <input dir="ltr" value={src} onChange={(event) => updateUrl(index, event.target.value)} className={inputClass} />
         </div>
       ))}</div> : <p className="rounded-xl border border-dashed border-slate-200 p-4 text-xs text-slate-400">هنوز تصویری انتخاب نشده است.</p>}
@@ -377,7 +403,7 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }
     const primaryHeroKey = isHomeHero ? 'image' : 'heroImage';
     const additionalHeroKey = isHomeHero ? 'images' : 'heroImages';
     const isCertificateRecord = path.includes('certificates') && typeof path[path.length - 1] === 'number';
-    const entries = Object.entries(value).filter(([key]) => (!onlyKeys || onlyKeys.includes(key)) && !isHiddenAdminField(key) && key !== 'supportCta' && !(isHomeHero && key === 'images') && !(isPageHero && key === 'heroImages'));
+    const entries = Object.entries(value).filter(([key]) => (!onlyKeys || onlyKeys.includes(key)) && !isHiddenAdminField(key) && key !== 'supportCta' && !(path.includes('buttonLinks') && key === 'homeSecondaryHero') && !(isHomeHero && key === 'images') && !(isPageHero && key === 'heroImages'));
     return (
       <div className="grid gap-3.5">
         {entries.map(([key, child]) => {
@@ -491,10 +517,11 @@ export function SiteContentEditor() {
     setError('');
     setNotice('');
     try {
+      const contentOverrides = buildOverrides({ fa: siteData.fa, en: siteData.en }, data) ?? {};
       const response = await fetch(`${BASE_PATH}/api/admin/site-content`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content: data }),
+        body: JSON.stringify({ content: contentOverrides }),
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error || 'ذخیره محتوا انجام نشد.');
@@ -650,10 +677,10 @@ export function SiteContentEditor() {
           </div>
           <NodeEditor value={sectionValue} path={[activeLang, selectedSection.key]} onChange={onChange} collapsed={collapsed} setCollapsed={setCollapsed} onlyKeys={selectedSection.group === 'هدر صفحات و فوتر' && selectedSection.key !== 'footer'
             ? selectedSection.id === 'aboutHero'
-              ? ['heroImage', 'heroImages', 'title', 'subtitle', 'image']
+              ? ['heroImage', 'heroImages', 'title', 'subtitle']
               : selectedSection.key === 'hero'
-                ? ['eyebrow', 'title', 'subtitle', 'primaryCta', 'secondaryCta', 'image', 'images', 'metrics']
-                : ['eyebrow', 'heroImage', 'heroImages', 'title', 'subtitle', 'image']
+                ? ['title', 'subtitle', 'image', 'images', 'metrics']
+                : ['heroImage', 'heroImages', 'title', 'subtitle']
             : SECTION_ALLOWED_KEYS[selectedSection.key]} />
         </div>
       </div>
