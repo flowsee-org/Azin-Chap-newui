@@ -41,7 +41,7 @@ export function HomeClient() {
   const [projectFilter, setProjectFilter] = useState<string>('ALL');
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(-1);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [selectedBlog, setSelectedBlog] = useState<BlogItem | null>(null);
+  const [publishedBlogs, setPublishedBlogs] = useState<Array<BlogItem & { slug: string }> | null>(null);
   const projectsRowRef = useRef<HTMLDivElement>(null);
   const heroTouchStartX = useRef<number | null>(null);
   const [projectScrollEdges, setProjectScrollEdges] = useState({ canScrollLeft: false, canScrollRight: false });
@@ -53,17 +53,16 @@ export function HomeClient() {
 
   // Close project/blog modal on Escape
   useEffect(() => {
-    if (!selectedProject && !selectedBlog && !isMobileServiceModalOpen) return;
+    if (!selectedProject && !isMobileServiceModalOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setSelectedProject(null);
-        setSelectedBlog(null);
         setIsMobileServiceModalOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedProject, selectedBlog, isMobileServiceModalOpen]);
+  }, [selectedProject, isMobileServiceModalOpen]);
 
   const filteredProjects =
     projectFilter === 'ALL'
@@ -72,7 +71,34 @@ export function HomeClient() {
 
   const homeServices = t.services.items;
   const activeService = homeServices[activeServiceIdx] ?? homeServices[0];
-  const homeBlogs = t.blog.items.slice(0, 3);
+  useEffect(() => {
+    let cancelled = false;
+    setPublishedBlogs(null);
+    fetch(`${BASE_PATH}/api/public/articles?locale=${lang}`, { cache: 'no-store' })
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Published articles could not be loaded');
+        return response.json();
+      })
+      .then((payload) => {
+        if (cancelled) return;
+        const items = (Array.isArray(payload.items) ? payload.items : []).map((item: any) => ({
+          id: String(item.id),
+          slug: String(item.slug || item.id),
+          category: String(item.category || ''),
+          date: new Date(item.publishedAt).toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+          readTime: `${item.readTimeMinutes || 3} ${lang === 'fa' ? 'دقیقه' : 'min'}`,
+          title: String(item.title || ''),
+          excerpt: String(item.excerpt || ''),
+          content: String(item.content || ''),
+          image: String(item.coverImage || '/images/blog-rotogravure.jpg'),
+        }));
+        setPublishedBlogs(items);
+      })
+      .catch(() => { if (!cancelled) setPublishedBlogs([]); });
+    return () => { cancelled = true; };
+  }, [lang]);
+
+  const homeBlogs = (publishedBlogs || []).slice(0, 3);
 
   const heroImages = (t.hero.images || []).filter((src) => typeof src === 'string' && src.trim());
   const heroSources = Array.from(new Set([t.hero.image || '/images/machine-heliostar.jpg', ...heroImages]));
@@ -787,8 +813,8 @@ export function HomeClient() {
               >
                 <div className="h-56 overflow-hidden">
                     <img
-                      src={withBasePath(post.image)}
-                      alt={post.title}
+                      src={withBasePath(post.image || '/images/blog-rotogravure.jpg')}
+                      alt={post.title || (lang === 'fa' ? 'تصویر مقاله آذین چاپ' : 'Azin Chap article image')}
                       className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       loading="lazy"
                       decoding="async"
