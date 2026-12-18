@@ -14,7 +14,6 @@ import {
   ChevronDown,
   Disc,
   Download,
-  FileText,
   Layers,
   Mail,
   MapPin,
