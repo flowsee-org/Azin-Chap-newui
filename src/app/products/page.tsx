@@ -27,16 +27,7 @@ type PublicProduct = {
 const loc = (v: any, lang: string) =>
   typeof v === 'object' && v !== null ? (v[lang] || v.fa || '') : String(v || '');
 
-const LABEL_SUBCATEGORIES = [
-  { slug: 'bopp-bopp-label', fa: 'لیبل BOPP - BOPP', en: 'BOPP - BOPP Label' },
-  { slug: 'bopp-cpp-label', fa: 'لیبل BOPP - CPP', en: 'BOPP - CPP Label' },
-  { slug: 'pe-ps-label', fa: 'لیبل PE - PS', en: 'PE - PS Label' },
-  { slug: '3-layer-aluminum-laminate', fa: 'لفاف ۳ لایه با آلومینیوم', en: '3-Layer Aluminum Laminate' },
-  { slug: '2-layer-laminate-with-product', fa: 'لفاف ۲ لایه با محصول داخلی', en: '2-Layer Laminate with Product' },
-  { slug: 'opp-paper-laminate', fa: 'لفاف OPP - PAPER', en: 'OPP - Paper Laminate' },
-  { slug: 'pvc-shrink-sleeve-label', fa: 'لیبل شرینک PVC (اسلیو)', en: 'PVC Shrink Sleeve Label' },
-  { slug: 'pet-shrink-sleeve-label', fa: 'لیبل شرینک PET (اسلیو)', en: 'PET Shrink Sleeve Label' },
-];
+
 
 function ProductsCatalogContent() {
   const { lang, dir, t } = useSite();

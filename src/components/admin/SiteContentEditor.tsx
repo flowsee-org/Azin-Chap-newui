@@ -170,6 +170,14 @@ function buildOverrides(base: unknown, edited: unknown): unknown {
   return clone(edited);
 }
 
+function normalizePortfolio(source: AnyRecord): AnyRecord {
+  return {
+    ...source,
+    projects: { ...source.projects, items: (source.projects?.items || []).map((item: AnyRecord) => ({ content: '', gallery: [], videos: [], ...item })) },
+    products: { ...source.products, items: (source.products?.items || []).map((item: AnyRecord) => ({ ...item })) },
+  };
+}
+
 function setAtPath(source: any, path: Array<string | number>, value: any): any {
   if (path.length === 0) return value;
   const [head, ...rest] = path;
@@ -467,11 +475,6 @@ export function SiteContentEditor() {
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error || 'دریافت محتوا انجام نشد.');
       const overrides = isObject(payload.content) ? payload.content : {};
-      const normalizePortfolio = (source: AnyRecord): AnyRecord => ({
-        ...source,
-        projects: { ...source.projects, items: (source.projects?.items || []).map((item: AnyRecord) => ({ content: '', gallery: [], videos: [], ...item })) },
-        products: { ...source.products, items: (source.products?.items || []).map((item: AnyRecord) => ({ ...item })) },
-      });
       setData({
         fa: normalizePortfolio(mergeDeep(clone(siteData.fa), overrides.fa || {}) as AnyRecord),
         en: normalizePortfolio(mergeDeep(clone(siteData.en), overrides.en || {}) as AnyRecord),
@@ -517,7 +520,11 @@ export function SiteContentEditor() {
     setError('');
     setNotice('');
     try {
-      const contentOverrides = buildOverrides({ fa: siteData.fa, en: siteData.en }, data) ?? {};
+      const normalizedDefaults = {
+        fa: normalizePortfolio(clone(siteData.fa) as unknown as AnyRecord),
+        en: normalizePortfolio(clone(siteData.en) as unknown as AnyRecord),
+      };
+      const contentOverrides = buildOverrides(normalizedDefaults, data) ?? {};
       const response = await fetch(`${BASE_PATH}/api/admin/site-content`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },

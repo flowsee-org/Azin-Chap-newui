@@ -199,7 +199,7 @@ async function migrateProductCategories() {
 }
 
 const isRepeatedPlaceholderCategory = (value: string) =>
-  /^(?:دسته‌بندی\s*\(فارسی\)\s*){2,}$/u.test(value.replace(/\s+/g, ' ').trim());
+  /^(?:دسته‌بندی\s*\(فارسی\)\s*){2,}$/.test(value.replace(/\s+/g, ' ').trim());
 
 async function removeRepeatedPlaceholderArticleCategories() {
   const categories = await prisma.articleCategory.findMany({ include: { texts: true } });
