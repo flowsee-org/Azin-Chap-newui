@@ -187,13 +187,11 @@ function ProductsCatalogContent() {
               >
                 <div>
                   <div className="relative aspect-square sm:aspect-[4/3] overflow-hidden bg-white border-b border-[var(--border-subtle)]">
-                    <img
-                      src={withBasePath(item.coverImage || item.gallery[0] || '/images/catalog-cover.jpg')}
-                      alt={item.title}
-                      className="w-full h-full object-contain p-2 sm:p-4 group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    {item.coverImage || item.gallery[0] ? (
+                      <img src={withBasePath(item.coverImage || item.gallery[0])} alt={item.title || 'محصول بسته‌بندی آذین چاپ'} className="w-full h-full object-contain p-2 sm:p-4 group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
+                    ) : (
+                      <PackagingArtwork type={item.categoryGroup === 'cylinder' ? 'laminate' : 'sleeve'} />
+                    )}
                     <span className="absolute top-3.5 start-3.5 px-3 py-1 rounded-full text-xs font-bold bg-[var(--bg-ash)]/95 text-[var(--text-primary)] border border-[var(--border-subtle)] backdrop-blur-sm">
                       {item.category}
                     </span>
