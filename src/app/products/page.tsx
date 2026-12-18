@@ -7,7 +7,7 @@ import { ArrowUpLeft, ArrowUpRight, LoaderCircle } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { PackagingArtwork } from '@/components/shared/PackagingArtwork';
-import { BASE_PATH } from '@/lib/assets';
+import { BASE_PATH, withBasePath } from '@/lib/assets';
 
 type PublicProduct = {
   id: string;
@@ -53,8 +53,9 @@ function ProductsCatalogContent() {
     let cancelled = false;
     setLoading(true);
     const requestedCategory = searchParams.get('category');
-    setActiveMainCategory(requestedCategory === 'cylinder' || requestedCategory === 'label' ? requestedCategory : 'ALL');
-    setActiveSubCategory('ALL');
+    const requestedSubcategory = searchParams.get('subcategory');
+    setActiveMainCategory(requestedSubcategory ? 'label' : requestedCategory === 'cylinder' || requestedCategory === 'label' ? requestedCategory : 'ALL');
+    setActiveSubCategory(requestedSubcategory || 'ALL');
     fetch(`${BASE_PATH}/api/public/content?type=products`, { cache: 'no-store' })
       .then(async (response) => {
         const payload = await response.json().catch(() => ({}));
@@ -105,7 +106,10 @@ function ProductsCatalogContent() {
     return true;
   });
 
-  const labelSubcategories = LABEL_SUBCATEGORIES;
+  const labelSubcategories = Array.from(new Map(
+    products.filter((item) => item.categoryGroup === 'label' && item.category)
+      .map((item) => [item.category, { slug: item.category, fa: item.categoryLabel || item.category, en: item.categoryLabel || item.category }]),
+  ).values());
 
   if (loading) {
     return (
@@ -174,7 +178,7 @@ function ProductsCatalogContent() {
 
           {error && <p className="rounded-xl border border-[#AB052D]/20 bg-[#AB052D]/5 px-4 py-3 text-sm text-[#AB052D]">{error}</p>}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-7 items-stretch">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-3 sm:gap-6 items-stretch">
             {displayProducts.map((item) => (
               <Link
                 key={item.slug}
@@ -182,11 +186,11 @@ function ProductsCatalogContent() {
                 className="reveal-card group rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden flex flex-col justify-between h-full shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300 text-inherit no-underline"
               >
                 <div>
-                  <div className="relative aspect-[4/3] overflow-hidden bg-white border-b border-[var(--border-subtle)]">
+                  <div className="relative aspect-square sm:aspect-[4/3] overflow-hidden bg-white border-b border-[var(--border-subtle)]">
                     <img
-                      src={item.coverImage || item.gallery[0] || ''}
+                      src={withBasePath(item.coverImage || item.gallery[0] || '/images/catalog-cover.jpg')}
                       alt={item.title}
-                      className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-contain p-2 sm:p-4 group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                       decoding="async"
                     />
@@ -195,7 +199,7 @@ function ProductsCatalogContent() {
                     </span>
                   </div>
 
-                  <div className="p-6 space-y-3">
+                  <div className="p-3 sm:p-6 space-y-2 sm:space-y-3">
                     <div className="flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
                       <span>{item.id}</span>
                       <span>{item.minOrderQuantity ? `حداقل ${item.minOrderQuantity}` : ''}</span>
