@@ -16,8 +16,8 @@ function ContactContent() {
     ? t.products.items.find((p) => p.slug === productSlug)?.title ?? productSlug
     : '';
   const tehranOfficePhone = lang === 'fa'
-    ? t.contact.phoneValue.match(/دفتر تهران:\\s*([۰-۹0-9]+)/)?.[1] || '۰۲۱۶۶۰۱۶۹۴۴'
-    : t.contact.phoneValue.match(/Tehran:\\s*([+0-9][+0-9\\s-]+)/)?.[1]?.trim() || '+98 21 6601 6944';
+    ? t.contact.phoneValue.match(/دفتر تهران:\s*([۰-۹0-9]+)/)?.[1] || '۰۲۱۶۶۰۱۶۹۴۴'
+    : t.contact.phoneValue.match(/Tehran:\s*([+0-9][+0-9\s-]+)/)?.[1]?.trim() || '+98 21 6601 6944';
 
   return (
     <>
