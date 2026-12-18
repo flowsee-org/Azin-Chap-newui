@@ -26,7 +26,7 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
     <>
       <PageHero
         image={t.projects.heroImage}
-        eyebrow={`${t.projects.eyebrow} // ${project.category}`}
+        eyebrow=""
         title={project.title}
         subtitle={project.summary}
         breadcrumbs={[
@@ -65,12 +65,7 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
               {project.gallery?.filter(Boolean).length ? <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">{project.gallery.filter(Boolean).map((src, index) => <div key={index} className="aspect-square overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white"><img src={src} alt={project.title} className="h-full w-full object-cover" loading="lazy" /></div>)}</div> : null}
               {project.videos?.filter(Boolean).length ? <div className="grid gap-4">{project.videos.filter(Boolean).map((src, index) => <div key={index} className="aspect-video overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-black"><video src={src} controls playsInline className="h-full w-full" /></div>)}</div> : null}
 
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div className="rounded-2xl bg-[var(--bg-ash)] p-5 space-y-1.5">
-                  <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-                    <Building2 className="w-3.5 h-3.5 text-[var(--accent)]" />
-                    <span>{t.projects.clientLabel}</span>
-                  </div>
+
                   <div className="text-sm font-bold leading-6">{project.client}</div>
                 </div>
                 <div className="rounded-2xl bg-[var(--bg-ash)] p-5 space-y-1.5">
