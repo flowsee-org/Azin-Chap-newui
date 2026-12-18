@@ -104,9 +104,30 @@ function QuoteModalDialog({
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [product, setProduct] = useState(() => preselectedProduct || '');
-  const productCategories = lang === 'fa'
-    ? ['سیلندر', 'لیبل BOPP - BOPP', 'لیبل BOPP - CPP', 'لیبل PE - PS', 'لفاف ۳ لایه با آلومینیوم', 'لفاف ۲ لایه با محصول داخلی', 'لفاف OPP - PAPER', 'لیبل شرینک PVC (اسلیو)', 'لیبل شرینک PET (اسلیو)']
-    : ['Cylinder', 'BOPP - BOPP Label', 'BOPP - CPP Label', 'PE - PS Label', '3-Layer Aluminum Laminate', '2-Layer Laminate with Product', 'OPP - Paper Laminate', 'PVC Shrink Sleeve Label', 'PET Shrink Sleeve Label'];
+  const [availableProducts, setAvailableProducts] = useState<Array<{ slug: string; title: string }>>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${BASE_PATH}/api/public/content?type=products`, { cache: 'no-store' })
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Products could not be loaded');
+        return response.json();
+      })
+      .then((payload) => {
+        if (cancelled) return;
+        const items = (Array.isArray(payload.items) ? payload.items : []).map((item: any) => ({
+          slug: String(item.slug || ''),
+          title: typeof item.title === 'object' ? String(item.title?.[lang] || item.title?.fa || '') : String(item.title || ''),
+        })).filter((item: { slug: string; title: string }) => item.slug && item.title);
+        setAvailableProducts(items);
+        if (preselectedProduct) {
+          const match = items.find((item: { slug: string; title: string }) => item.slug === preselectedProduct || item.title === preselectedProduct);
+          if (match) setProduct(match.title);
+        }
+      })
+      .catch(() => { if (!cancelled) setAvailableProducts([]); });
+    return () => { cancelled = true; };
+  }, [lang, preselectedProduct]);
   const [attachments, setAttachments] = useState<File[]>([]);
   const [description, setDescription] = useState('');
   const [errors, setErrors] = useState<FieldErrors>({});
