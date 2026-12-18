@@ -158,7 +158,7 @@ export const SITE_COPY: Record<LangMode, SiteCopy> = {
       addressLabel: 'آدرس کارخانه',
       addressValue: 'قزوین، شهرک صنعتی کاسپین ۱، میدان دهخدا، خیابان نهم — صندوق پستی: ۳۴۱۸۵-۳۱۴۱',
       phoneLabel: 'تلفن‌های تماس',
-      phoneValue: '۰۲۸-۳۲۸۴۸۱۶۴-۷  |  دفتر تهران: ۰۲۱-۶۶۰۱۶۹۴۴',
+      phoneValue: '۰۲۸-۳۲۸۴۸۱۶۴-۷  |  دفتر تهران: ۰۲۱۶۶۰۱۶۹۴۴',
       emailLabel: 'پست الکترونیک',
       emailValue: 'info@azinchap.ir',
     },
