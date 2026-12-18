@@ -36,7 +36,14 @@ const SECTIONS: SectionGroup[] = [
 
   { group: 'صفحه اصلی', id: 'homeServices', key: 'services', label: 'خدمات صفحه اصلی' },
   { group: 'صفحه اصلی', id: 'homeFaq', key: 'faq', label: 'سوالات متداول' },
+  { group: 'صفحه اصلی', id: 'homeWhyUs', key: 'whyUs', label: 'چرا آذین چاپ' },
+  { group: 'صفحه اصلی', id: 'homeCatalog', key: 'catalog', label: 'کاتالوگ فنی' },
+  { group: 'صفحه اصلی', id: 'homeTimeline', key: 'timeline', label: 'مراحل تولید' },
+  { group: 'صفحه اصلی', id: 'homeTestimonials', key: 'testimonials', label: 'نظرات مشتریان' },
+  { group: 'صفحه اصلی', id: 'homeCategories', key: 'categories', label: 'دسته‌بندی محصولات' },
+  { group: 'صفحه اصلی', id: 'homeBrands', key: 'brands', label: 'مشتریان و شرکای ما' },
 
+  { group: 'توانمندی‌ها', id: 'capabilitiesContent', key: 'capabilities', label: 'خطوط و توانمندی‌ها' },
   { group: 'درباره ما', id: 'about', key: 'about', label: 'محتوای صفحه درباره ما' },
   { group: 'محصولات', id: 'products', key: 'products', label: 'محتوا و دسته‌بندی محصولات' },
   { group: 'نمونه‌کارها', id: 'projects', key: 'projects', label: 'نمونه‌کارها و پروژه‌ها' },
@@ -45,19 +52,25 @@ const SECTIONS: SectionGroup[] = [
   { group: 'تماس با ما', id: 'contact', key: 'contact', label: 'اطلاعات تماس' },
 ];
 
-const GROUP_ORDER = ['هدر صفحات و فوتر', 'صفحه اصلی', 'درباره ما', 'محصولات', 'نمونه‌کارها', 'گواهینامه‌ها', 'مقالات', 'تماس با ما', 'متفرقه'];
+const GROUP_ORDER = ['هدر صفحات و فوتر', 'صفحه اصلی', 'توانمندی‌ها', 'درباره ما', 'محصولات', 'نمونه‌کارها', 'گواهینامه‌ها', 'مقالات', 'تماس با ما', 'متفرقه'];
 
 const SECTION_ALLOWED_KEYS: Record<string, string[]> = {
-  hero: ['eyebrow', 'title', 'subtitle', 'primaryCta', 'secondaryCta', 'image', 'images', 'metrics'],
+  hero: ['title', 'subtitle', 'image', 'images'],
   services: ['eyebrow', 'title', 'subtitle', 'items'],
   faq: ['eyebrow', 'title', 'subtitle', 'supportTitle', 'supportText', 'supportCta', 'items'],
   about: ['title', 'subtitle', 'storyTitle', 'storyParagraphs', 'facilityImage', 'stats', 'missionTitle', 'missionCards', 'valuesTitle', 'values'],
-  capabilities: ['eyebrow', 'title', 'subtitle', 'allLinesLabel', 'lines', 'qcEyebrow', 'qcTitle', 'qcSubtitle', 'qcTests'],
-  products: ['eyebrow', 'title', 'subtitle', 'viewDetailLabel', 'requestQuoteLabel', 'backToCatalogLabel', 'structureLabel', 'thicknessLabel', 'barrierLabel', 'minOrderLabel', 'applicationsLabel', 'items'],
+  capabilities: ['title', 'subtitle', 'allLinesLabel', 'lines'],
+  products: ['title', 'subtitle', 'viewDetailLabel', 'requestQuoteLabel', 'backToCatalogLabel', 'structureLabel', 'thicknessLabel', 'barrierLabel', 'minOrderLabel', 'applicationsLabel'],
   projects: ['eyebrow', 'title', 'subtitle', 'filterAll', 'filters', 'inspectLabel', 'clientLabel', 'materialLabel', 'items'],
-  certificates: ['eyebrow', 'title', 'subtitle', 'note', 'items', 'auditTitle', 'auditItems', 'milestonesEyebrow', 'milestonesTitle', 'milestones'],
-  blog: ['eyebrow', 'title', 'subtitle', 'readMore', 'allCategoriesLabel', 'searchPlaceholder', 'emptySearch', 'items'],
-  contact: ['eyebrow', 'title', 'subtitle', 'addressLabel', 'addressValue', 'phoneLabel', 'phoneValue', 'emailLabel', 'emailValue', 'hoursLabel', 'hoursValue', 'formTitle', 'nameLabel', 'namePlaceholder', 'companyLabel', 'companyPlaceholder', 'phoneInputLabel', 'phonePlaceholder', 'emailInputLabel', 'emailPlaceholder', 'productLabel', 'productPlaceholder', 'quantityLabel', 'quantityPlaceholder', 'messageLabel', 'messagePlaceholder', 'submitButton', 'successMessage', 'errors'],
+  certificates: ['title', 'subtitle', 'items', 'auditTitle', 'auditItems', 'milestonesTitle', 'milestones'],
+  blog: ['title', 'subtitle', 'readMore', 'allCategoriesLabel', 'searchPlaceholder', 'emptySearch'],
+  whyUs: ['title', 'subtitle', 'items'],
+  catalog: ['title', 'subtitle', 'button', 'downloadPdfLabel', 'fileMeta'],
+  timeline: ['title', 'subtitle', 'steps'],
+  testimonials: ['title', 'subtitle', 'items'],
+  categories: ['title', 'subtitle', 'allLabel', 'items'],
+  brands: ['title', 'subtitle', 'list'],
+  contact: ['title', 'subtitle', 'addressLabel', 'addressValue', 'phoneLabel', 'phoneValue', 'emailLabel', 'emailValue', 'hoursLabel', 'hoursValue', 'formTitle', 'nameLabel', 'namePlaceholder', 'companyLabel', 'companyPlaceholder', 'phoneInputLabel', 'phonePlaceholder', 'emailInputLabel', 'emailPlaceholder', 'productLabel', 'productPlaceholder', 'quantityLabel', 'quantityPlaceholder', 'messageLabel', 'messagePlaceholder', 'submitButton', 'successMessage', 'errors'],
 };
 
 const LABELS: Record<string, string> = {
@@ -104,7 +117,7 @@ const LABELS: Record<string, string> = {
   productsTitle: 'عنوان خدمات و محصولات', contactTitle: 'عنوان اطلاعات تماس', watermark: 'واترمارک فوتر',
 };
 
-const LONG_KEY = /description|summary|content|subtitle|paragraph|quote|scope|detail|note|message|answer|supportText|a$/i;
+const LONG_KEY = /description|summary|content|subtitle|paragraph|quote|scope|detail|message|answer|supportText|a$/i;
 const IMAGE_KEY = /image|images|gallery|logo|photo|cover|avatar|favicon|facilityImage/i;
 
 function isHiddenAdminField(key: string): boolean {
@@ -142,6 +155,21 @@ function stableStringify(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
   if (isObject(value)) return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;
   return JSON.stringify(value) ?? String(value);
+}
+
+function buildOverrides(base: unknown, edited: unknown): unknown {
+  if (stableStringify(base) === stableStringify(edited)) return undefined;
+  if (Array.isArray(edited)) return clone(edited);
+  if (isObject(edited)) {
+    const baseline = isObject(base) ? base : {};
+    const result: AnyRecord = {};
+    for (const [key, value] of Object.entries(edited)) {
+      const diff = buildOverrides(baseline[key], value);
+      if (diff !== undefined) result[key] = diff;
+    }
+    return result;
+  }
+  return clone(edited);
 }
 
 function setAtPath(source: any, path: Array<string | number>, value: any): any {
@@ -494,7 +522,7 @@ export function SiteContentEditor() {
       const response = await fetch(`${BASE_PATH}/api/admin/site-content`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content: data }),
+        body: JSON.stringify({ content: buildOverrides({ fa: siteData.fa, en: siteData.en }, data) }),
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error || 'ذخیره محتوا انجام نشد.');
@@ -652,8 +680,8 @@ export function SiteContentEditor() {
             ? selectedSection.id === 'aboutHero'
               ? ['heroImage', 'heroImages', 'title', 'subtitle', 'image']
               : selectedSection.key === 'hero'
-                ? ['eyebrow', 'title', 'subtitle', 'primaryCta', 'secondaryCta', 'image', 'images', 'metrics']
-                : ['eyebrow', 'heroImage', 'heroImages', 'title', 'subtitle', 'image']
+                ? ['title', 'subtitle', 'image', 'images']
+                : ['heroImage', 'heroImages', 'title', 'subtitle']
             : SECTION_ALLOWED_KEYS[selectedSection.key]} />
         </div>
       </div>
