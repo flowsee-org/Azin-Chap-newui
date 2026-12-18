@@ -7,6 +7,7 @@ import { BASE_PATH } from '@/lib/assets';
 
 type InquiryErrors = {
   name?: string;
+  company?: string;
   phone?: string;
   email?: string;
 };
@@ -31,6 +32,8 @@ export function ContactInquiryForm({
   const isRtl = dir === 'rtl';
 
   const [name, setName] = useState('');
+  const [company, setCompany] = useState('');
+  const [quantity, setQuantity] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [product, setProduct] = useState(initialProduct);
@@ -74,6 +77,9 @@ export function ContactInquiryForm({
     if (name.trim().length < 2) {
       next.name = t.errors.name;
     }
+    if (extended && company.trim().length < 2) {
+      next.company = t.errors.company;
+    }
     const normalizedPhone = normalizeDigits(phone).trim();
     const digitsCount = (normalizedPhone.match(/\d/g) ?? []).length;
     if (!/^[0-9+\-\s()]{7,20}$/.test(normalizedPhone) || digitsCount < 7) {
@@ -99,6 +105,8 @@ export function ContactInquiryForm({
     try {
       const payload = {
         name,
+        company,
+        quantity,
         phone,
         email,
         product: availableProducts.find((item) => item.slug === product)?.title || product,
@@ -207,6 +215,13 @@ export function ContactInquiryForm({
           )}
         </div>
 
+        {extended && (
+          <div className="space-y-1.5">
+            <label htmlFor="inq-company" className="block text-xs font-semibold text-[var(--text-primary)]">{t.companyLabel}</label>
+            <input id="inq-company" name="company" type="text" value={company} onChange={(e) => { setCompany(e.target.value); if (errors.company) setErrors((p) => ({ ...p, company: undefined })); }} placeholder={t.companyPlaceholder} aria-invalid={Boolean(errors.company)} className={`${inputBase} ${errors.company ? 'ring-1 ring-[#AB052D]' : ''}`} />
+            {errors.company && <p role="alert" className="text-xs text-[#AB052D] font-medium">{errors.company}</p>}
+          </div>
+        )}
         {extended ? (
           <div className="space-y-1.5">
             <label htmlFor="inq-email" className="block text-xs font-semibold text-[var(--text-primary)]">
@@ -256,6 +271,13 @@ export function ContactInquiryForm({
               {site.products.items.map((item) => <option key={item.slug} value={item.title}>{item.title}</option>)}
             </select>
           </div>
+        </div>
+      )}
+
+      {extended && (
+        <div className="space-y-1.5">
+          <label htmlFor="inq-quantity" className="block text-xs font-semibold text-[var(--text-primary)]">{t.quantityLabel}</label>
+          <input id="inq-quantity" name="quantity" type="text" value={quantity} onChange={(e) => setQuantity(e.target.value)} placeholder={t.quantityPlaceholder} className={inputBase} />
         </div>
       )}
 
