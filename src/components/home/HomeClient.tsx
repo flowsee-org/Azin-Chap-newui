@@ -27,7 +27,7 @@ import {
   X,
 } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { type BlogItem, type ProjectItem } from '@/data/siteData';
+import { type BlogItem } from '@/data/siteData';
 import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
 import { BASE_PATH } from '@/lib/assets';
 
@@ -40,7 +40,6 @@ export function HomeClient() {
   const [isMobileServiceModalOpen, setIsMobileServiceModalOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState<string>('ALL');
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(-1);
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [publishedBlogs, setPublishedBlogs] = useState<Array<BlogItem & { slug: string }> | null>(null);
   const projectsRowRef = useRef<HTMLDivElement>(null);
   const heroTouchStartX = useRef<number | null>(null);
@@ -50,19 +49,6 @@ export function HomeClient() {
   useEffect(() => {
     setProjectFilter('ALL');
   }, [lang]);
-
-  // Close project/blog modal on Escape
-  useEffect(() => {
-    if (!selectedProject && !isMobileServiceModalOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setSelectedProject(null);
-        setIsMobileServiceModalOpen(false);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedProject, isMobileServiceModalOpen]);
 
   const filteredProjects =
     projectFilter === 'ALL'
