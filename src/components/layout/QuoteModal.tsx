@@ -378,12 +378,8 @@ function QuoteModalDialog({
                 className={inputBase}
               >
                 <option value="">{t.productPlaceholder}</option>
-                <optgroup label={lang === 'fa' ? 'سیلندر' : 'Cylinder'}>
-                  <option value={productCategories[0]}>{productCategories[0]}</option>
-                </optgroup>
-                <optgroup label={lang === 'fa' ? 'لیبل' : 'Labels'}>
-                  {productCategories.slice(1).map((cat) => <option key={cat} value={cat}>{cat}</option>)}
-                </optgroup>
+                {product && !availableProducts.some((item) => item.title === product) ? <option value={product}>{product}</option> : null}
+                {availableProducts.map((item) => <option key={item.slug} value={item.title}>{item.title}</option>)}
               </select>
             </div>
 
