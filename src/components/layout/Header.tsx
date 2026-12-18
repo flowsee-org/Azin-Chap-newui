@@ -109,7 +109,7 @@ export function Header() {
 
         <nav
           aria-label={lang === 'fa' ? 'منوی اصلی' : 'Primary Navigation'}
-          className={`hidden lg:flex items-center gap-3 xl:gap-4 font-medium ${
+          className={`hidden lg:flex items-center gap-3 font-medium ${
             lang === 'en' ? 'text-[12.5px] xl:text-[13px]' : 'text-[13px] xl:text-sm'
           }`}
         >
@@ -182,7 +182,7 @@ export function Header() {
           id="mobile-nav-drawer"
           className="lg:hidden bg-[var(--bg-surface)] border-t border-[var(--border-subtle)] px-6 py-5 space-y-2 shadow-lg"
         >
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const isActive = checkActive(item.href);
             return <div key={item.id}>
               <div className="flex items-center gap-2">
