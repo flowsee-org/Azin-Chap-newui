@@ -676,7 +676,7 @@ export function SiteContentEditor() {
             ? selectedSection.id === 'aboutHero'
               ? ['heroImage', 'heroImages', 'title', 'subtitle']
               : selectedSection.key === 'hero'
-                ? ['title', 'subtitle', 'image', 'images']
+                ? ['title', 'subtitle', 'image', 'images', 'metrics']
                 : ['heroImage', 'heroImages', 'title', 'subtitle']
             : SECTION_ALLOWED_KEYS[selectedSection.key]} />
         </div>
