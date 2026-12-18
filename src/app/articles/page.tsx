@@ -187,7 +187,7 @@ export default function ArticlesPage() {
                   <div>
                     <div className="h-60 overflow-hidden">
                       <img
-                        src={post.coverImage ? withBasePath(post.coverImage) : ''}
+                        src={withBasePath(post.coverImage || '/images/blog-rotogravure.jpg')}
                         alt={post.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         loading="lazy"
