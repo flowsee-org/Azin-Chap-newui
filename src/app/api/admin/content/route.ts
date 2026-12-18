@@ -198,9 +198,23 @@ async function migrateProductCategories() {
   }
 }
 
+const isRepeatedPlaceholderCategory = (value: string) =>
+  /^(?:دسته‌بندی\s*\(فارسی\)\s*){2,}$/u.test(value.replace(/\s+/g, ' ').trim());
+
+async function removeRepeatedPlaceholderArticleCategories() {
+  const categories = await prisma.articleCategory.findMany({ include: { texts: true } });
+  const invalidIds = categories
+    .filter((category) => category.texts.some((entry) => isRepeatedPlaceholderCategory(entry.name)))
+    .map((category) => category.id);
+  if (invalidIds.length) {
+    // Article.categoryId uses onDelete:SetNull, so articles remain intact.
+    await prisma.articleCategory.deleteMany({ where: { id: { in: invalidIds } } });
+  }
+}
+
 async function ensureArticleCategory(nameFa: string, nameEn: string) {
   const labelFa = nameFa || nameEn;
-  if (!labelFa) return null;
+  if (!labelFa || isRepeatedPlaceholderCategory(labelFa)) return null;
   const slug = slugify(nameEn || nameFa);
   const category = await prisma.articleCategory.upsert({
     where: { slug },
@@ -241,6 +255,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json(jsonSafe({ items, categories }));
     }
     if (type === 'articles') {
+      await removeRepeatedPlaceholderArticleCategories();
       const [items, categories] = await Promise.all([
         prisma.article.findMany({
           orderBy: [{ updatedAt: 'desc' }],
