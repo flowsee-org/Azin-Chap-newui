@@ -9,30 +9,37 @@ type PublicClient = {
   id: string;
   name: string;
   industry?: { fa?: string; en?: string };
+  description?: { fa?: string; en?: string };
   logoUrl?: string;
+  websiteUrl?: string;
 };
 
 function LogoCard({ item, lang }: { item: PublicClient; lang: LangMode }) {
   const industry = item.industry?.[lang] || '';
-  const label = [item.name, industry].filter(Boolean).join(' — ');
+  const description = item.description?.[lang] || '';
+  const label = [item.name, industry, description].filter(Boolean).join(' — ');
+  const safeWebsiteUrl = /^https?:\\/\\//i.test(item.websiteUrl || '') ? item.websiteUrl : '';
   return (
-    <div
-      title={label}
-      aria-label={label}
-      className="group/logo shrink-0 w-[74px] h-[47px] sm:w-32 sm:h-20 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-1.5 flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:border-[var(--accent)]/50 hover:shadow-[0_10px_28px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300"
-    >
-      {item.logoUrl ? (
-        <img
-          src={withBasePath(item.logoUrl)}
-          alt={item.name ? `${item.name} logo` : (lang === 'fa' ? 'نشان مشتری آذین چاپ' : 'Azin Chap client logo')}
-          loading="lazy"
-          decoding="async"
-          className="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-300 group-hover/logo:scale-105"
-        />
-      ) : (
-        <span className="text-center text-[10px] sm:text-xs font-bold leading-5 text-[var(--text-primary)]">{item.name}</span>
-      )}
-    </div>
+    const card = (
+      <div
+        title={label}
+        aria-label={label}
+        className="group/logo shrink-0 w-[74px] h-[47px] sm:w-32 sm:h-20 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-1.5 flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:border-[var(--accent)]/50 hover:shadow-[0_10px_28px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300"
+      >
+        {item.logoUrl ? (
+          <img
+            src={withBasePath(item.logoUrl)}
+            alt={item.name ? `${item.name} logo` : (lang === 'fa' ? 'نشان مشتری آذین چاپ' : 'Azin Chap client logo')}
+            loading="lazy"
+            decoding="async"
+            className="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-300 group-hover/logo:scale-105"
+          />
+        ) : (
+          <span className="text-center text-[10px] sm:text-xs font-bold leading-5 text-[var(--text-primary)]">{item.name}</span>
+        )}
+      </div>
+    );
+    return safeWebsiteUrl ? <a href={safeWebsiteUrl} target="_blank" rel="noopener noreferrer" aria-label={label}>{card}</a> : card;
   );
 }
 
