@@ -33,6 +33,7 @@ const SECTIONS: SectionGroup[] = [
   { group: 'متفرقه', id: 'quoteCtaLink', key: 'quoteCtaLink', label: 'لینک دکمه استعلام' },
   { group: 'متفرقه', id: 'buttonLinks', key: 'buttonLinks', label: 'لینک دکمه‌های سایت' },
   { group: 'متفرقه', id: 'langSwitchLabel', key: 'langSwitchLabel', label: 'متن تغییر زبان' },
+  { group: 'متفرقه', id: 'modal', key: 'modal', label: 'متن دکمه‌های پنجره‌ها' },
 
   { group: 'صفحه اصلی', id: 'homeServices', key: 'services', label: 'خدمات صفحه اصلی' },
   { group: 'صفحه اصلی', id: 'homeFaq', key: 'faq', label: 'سوالات متداول' },
@@ -65,7 +66,8 @@ const SECTION_ALLOWED_KEYS: Record<string, string[]> = {
   catalog: ['title', 'subtitle', 'button', 'downloadPdfLabel'],
   timeline: ['title', 'subtitle'],
   categories: ['allLabel'],
-  brands: ['title'],
+  brands: ['title', 'subtitle'],
+  modal: ['close'],
   contact: ['title', 'subtitle', 'addressLabel', 'addressValue', 'phoneLabel', 'phoneValue', 'emailLabel', 'emailValue', 'hoursLabel', 'hoursValue', 'formTitle', 'nameLabel', 'namePlaceholder', 'companyLabel', 'companyPlaceholder', 'phoneInputLabel', 'phonePlaceholder', 'emailInputLabel', 'emailPlaceholder', 'productLabel', 'productPlaceholder', 'quantityLabel', 'quantityPlaceholder', 'messageLabel', 'messagePlaceholder', 'submitButton', 'successMessage', 'errors'],
 };
 
