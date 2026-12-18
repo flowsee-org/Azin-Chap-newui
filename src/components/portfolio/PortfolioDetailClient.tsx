@@ -137,9 +137,6 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
           </div>
 
           <div className="rounded-3xl bg-[var(--bg-ash)] p-8 sm:p-10 space-y-5">
-            <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
-              {t.brands.eyebrow}
-            </div>
             <h2 className="text-2xl font-black">{t.brands.title}</h2>
             <PartnerLogosMarquee lang={lang} fadeFrom="var(--bg-ash)" />
           </div>
