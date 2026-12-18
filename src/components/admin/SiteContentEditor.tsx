@@ -517,10 +517,11 @@ export function SiteContentEditor() {
     setError('');
     setNotice('');
     try {
+      const contentOverrides = buildOverrides({ fa: siteData.fa, en: siteData.en }, data) ?? {};
       const response = await fetch(`${BASE_PATH}/api/admin/site-content`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content: buildOverrides({ fa: siteData.fa, en: siteData.en }, data) }),
+        body: JSON.stringify({ content: contentOverrides }),
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error || 'ذخیره محتوا انجام نشد.');
