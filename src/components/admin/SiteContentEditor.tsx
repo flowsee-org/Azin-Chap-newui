@@ -207,7 +207,7 @@ function ImageField({ value, onChange }: { value: string; onChange: (next: strin
     <div className="space-y-2.5">
       <div className="flex flex-wrap items-center gap-3">
         {value ? (
-          <img src={value} alt="" className="h-16 w-24 rounded-lg border border-slate-200 bg-white object-contain p-1" />
+          <img src={value} alt="پیش‌نمایش تصویر" className="h-16 w-24 rounded-lg border border-slate-200 bg-white object-contain p-1" />
         ) : (
           <div className="grid h-16 w-24 place-items-center rounded-lg border border-dashed border-slate-300 bg-slate-50 text-slate-400">
             <ImagePlus size={18} />
@@ -266,7 +266,7 @@ function HeroImagesField({ value, images, onChange }: { value: string; images: s
       {sources.length ? <div className="grid gap-3 sm:grid-cols-2">{sources.map((src, index) => (
         <div key={index} className="rounded-xl border border-slate-200 bg-slate-50 p-2.5">
           <div className="mb-2 flex items-center justify-between gap-2"><span className="text-[11px] font-bold text-slate-500">{index === 0 ? 'تصویر اصلی' : `تصویر ${index + 1}`}</span><button type="button" onClick={() => remove(index)} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-500 hover:bg-[#AB052D]/5 hover:text-[#AB052D]"><Trash2 size={12} /> حذف</button></div>
-          <img src={src} alt="" className="mb-2 h-28 w-full rounded-lg bg-white object-cover" />
+          <img src={src} alt="پیش‌نمایش تصویر هدر" className="mb-2 h-28 w-full rounded-lg bg-white object-cover" />
           <input dir="ltr" value={src} onChange={(event) => updateUrl(index, event.target.value)} className={inputClass} />
         </div>
       ))}</div> : <p className="rounded-xl border border-dashed border-slate-200 p-4 text-xs text-slate-400">هنوز تصویری انتخاب نشده است.</p>}
