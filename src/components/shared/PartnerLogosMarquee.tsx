@@ -38,8 +38,7 @@ function LogoCard({ item, lang }: { item: PublicClient; lang: LangMode }) {
         )}
       </div>
     );
-    return safeWebsiteUrl ? <a href={safeWebsiteUrl} target="_blank" rel="noopener noreferrer" aria-label={label}>{card}</a> : card;
-  );
+  return safeWebsiteUrl ? <a href={safeWebsiteUrl} target="_blank" rel="noopener noreferrer" aria-label={label}>{card}</a> : card;
 }
 
 export function PartnerLogosMarquee({
