@@ -15,6 +15,9 @@ function ContactContent() {
   const matchedProduct = productSlug
     ? t.products.items.find((p) => p.slug === productSlug)?.title ?? productSlug
     : '';
+  const tehranOfficePhone = lang === 'fa'
+    ? t.contact.phoneValue.match(/دفتر تهران:\\s*([۰-۹0-9]+)/)?.[1] || '۰۲۱۶۶۰۱۶۹۴۴'
+    : t.contact.phoneValue.match(/Tehran:\\s*([+0-9][+0-9\\s-]+)/)?.[1]?.trim() || '+98 21 6601 6944';
 
   return (
     <>
@@ -87,7 +90,7 @@ function ContactContent() {
                   <span>{lang === 'fa' ? '۰۲۸-۳۲۸۴۸۱۶۴-۷' : '028-32848164-7'}</span>
                 </a>
                 <div className="text-xs font-bold text-white/90" dir="ltr">
-                  {lang === 'fa' ? 'دفتر تهران: ۰۲۱-۶۶۰۱۶۹۴۴' : 'Tehran Office: 021-66016944'}
+                  {lang === 'fa' ? `دفتر تهران: ${tehranOfficePhone}` : `Tehran Office: ${tehranOfficePhone}`}
                 </div>
                 <p className="text-xs text-white/85 leading-6 max-w-sm">
                   {lang === 'fa'
