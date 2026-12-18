@@ -36,17 +36,15 @@ const SECTIONS: SectionGroup[] = [
 
   { group: 'صفحه اصلی', id: 'homeServices', key: 'services', label: 'خدمات صفحه اصلی' },
   { group: 'صفحه اصلی', id: 'homeFaq', key: 'faq', label: 'سوالات متداول' },
-  { group: 'صفحه اصلی', id: 'homeWhyUs', key: 'whyUs', label: 'چرا آذین چاپ' },
   { group: 'صفحه اصلی', id: 'homeCatalog', key: 'catalog', label: 'کاتالوگ فنی' },
   { group: 'صفحه اصلی', id: 'homeTimeline', key: 'timeline', label: 'مراحل تولید' },
-  { group: 'صفحه اصلی', id: 'homeTestimonials', key: 'testimonials', label: 'نظرات مشتریان' },
-  { group: 'صفحه اصلی', id: 'homeCategories', key: 'categories', label: 'دسته‌بندی محصولات' },
-  { group: 'صفحه اصلی', id: 'homeBrands', key: 'brands', label: 'مشتریان و شرکای ما' },
 
   { group: 'توانمندی‌ها', id: 'capabilitiesContent', key: 'capabilities', label: 'خطوط و توانمندی‌ها' },
   { group: 'درباره ما', id: 'about', key: 'about', label: 'محتوای صفحه درباره ما' },
-  { group: 'محصولات', id: 'products', key: 'products', label: 'محتوا و دسته‌بندی محصولات' },
+  { group: 'محصولات', id: 'products', key: 'products', label: 'متن‌های کاتالوگ محصولات' },
+  { group: 'محصولات', id: 'productFilters', key: 'categories', label: 'فیلترهای کاتالوگ' },
   { group: 'نمونه‌کارها', id: 'projects', key: 'projects', label: 'نمونه‌کارها و پروژه‌ها' },
+  { group: 'نمونه‌کارها', id: 'brandTitle', key: 'brands', label: 'عنوان مشتریان و شرکا' },
   { group: 'گواهینامه‌ها', id: 'certificates', key: 'certificates', label: 'گواهینامه‌ها و افتخارات' },
   { group: 'مقالات', id: 'blog', key: 'blog', label: 'محتوای صفحه مقالات' },
   { group: 'تماس با ما', id: 'contact', key: 'contact', label: 'اطلاعات تماس' },
@@ -55,21 +53,19 @@ const SECTIONS: SectionGroup[] = [
 const GROUP_ORDER = ['هدر صفحات و فوتر', 'صفحه اصلی', 'توانمندی‌ها', 'درباره ما', 'محصولات', 'نمونه‌کارها', 'گواهینامه‌ها', 'مقالات', 'تماس با ما', 'متفرقه'];
 
 const SECTION_ALLOWED_KEYS: Record<string, string[]> = {
-  hero: ['title', 'subtitle', 'image', 'images'],
-  services: ['eyebrow', 'title', 'subtitle', 'items'],
-  faq: ['eyebrow', 'title', 'subtitle', 'supportTitle', 'supportText', 'supportCta', 'items'],
+  hero: ['title', 'subtitle', 'image', 'images', 'metrics'],
+  services: ['title', 'subtitle', 'items'],
+  faq: ['title', 'subtitle', 'supportTitle', 'supportText', 'items'],
   about: ['title', 'subtitle', 'storyTitle', 'storyParagraphs', 'facilityImage', 'stats', 'missionTitle', 'missionCards', 'valuesTitle', 'values'],
   capabilities: ['title', 'subtitle', 'allLinesLabel', 'lines'],
   products: ['title', 'subtitle', 'viewDetailLabel', 'requestQuoteLabel', 'backToCatalogLabel', 'structureLabel', 'thicknessLabel', 'barrierLabel', 'minOrderLabel', 'applicationsLabel'],
-  projects: ['eyebrow', 'title', 'subtitle', 'filterAll', 'filters', 'inspectLabel', 'clientLabel', 'materialLabel', 'items'],
+  projects: ['title', 'subtitle', 'filterAll', 'filters', 'inspectLabel', 'clientLabel', 'materialLabel', 'items'],
   certificates: ['title', 'subtitle', 'items', 'auditTitle', 'auditItems', 'milestonesTitle', 'milestones'],
   blog: ['title', 'subtitle', 'readMore', 'allCategoriesLabel', 'searchPlaceholder', 'emptySearch'],
-  whyUs: ['title', 'subtitle', 'items'],
-  catalog: ['title', 'subtitle', 'button', 'downloadPdfLabel', 'fileMeta'],
-  timeline: ['title', 'subtitle', 'steps'],
-  testimonials: ['title', 'subtitle', 'items'],
-  categories: ['title', 'subtitle', 'allLabel', 'items'],
-  brands: ['title', 'subtitle', 'list'],
+  catalog: ['title', 'subtitle', 'button', 'downloadPdfLabel'],
+  timeline: ['title', 'subtitle'],
+  categories: ['allLabel'],
+  brands: ['title'],
   contact: ['title', 'subtitle', 'addressLabel', 'addressValue', 'phoneLabel', 'phoneValue', 'emailLabel', 'emailValue', 'hoursLabel', 'hoursValue', 'formTitle', 'nameLabel', 'namePlaceholder', 'companyLabel', 'companyPlaceholder', 'phoneInputLabel', 'phonePlaceholder', 'emailInputLabel', 'emailPlaceholder', 'productLabel', 'productPlaceholder', 'quantityLabel', 'quantityPlaceholder', 'messageLabel', 'messagePlaceholder', 'submitButton', 'successMessage', 'errors'],
 };
 
@@ -678,7 +674,7 @@ export function SiteContentEditor() {
           </div>
           <NodeEditor value={sectionValue} path={[activeLang, selectedSection.key]} onChange={onChange} collapsed={collapsed} setCollapsed={setCollapsed} onlyKeys={selectedSection.group === 'هدر صفحات و فوتر' && selectedSection.key !== 'footer'
             ? selectedSection.id === 'aboutHero'
-              ? ['heroImage', 'heroImages', 'title', 'subtitle', 'image']
+              ? ['heroImage', 'heroImages', 'title', 'subtitle']
               : selectedSection.key === 'hero'
                 ? ['title', 'subtitle', 'image', 'images']
                 : ['heroImage', 'heroImages', 'title', 'subtitle']
