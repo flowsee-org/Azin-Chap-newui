@@ -760,12 +760,10 @@ export function HomeClient() {
         <div className="shell">
           <div className="mb-8 md:mb-10 space-y-2.5 text-right md:text-center max-w-3xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
-              {lang === 'fa' ? 'برندهای معتبر تحت همکاری آذین چاپ البرز' : 'Trusted by Leading Food, Cosmetic & Detergent Brands'}
+              {t.brands.title}
             </h2>
             <p className="text-[var(--text-muted)] leading-8">
-              {lang === 'fa'
-                ? 'تأمین‌کننده اصلی لیبل و لفاف بسته‌بندی برندهای برتر صنایع غذایی، آرایشی و بهداشتی و شوینده کشور و منطقه.'
-                : 'Primary supplier of shrink sleeves, roll labels, and flexible laminates across food, cosmetics, and detergents.'}
+              {t.brands.subtitle}
             </p>
           </div>
 
@@ -843,7 +841,7 @@ export function HomeClient() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="flex-1 space-y-2.5">
               <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
-                {lang === 'fa' ? 'گواهینامه‌ها، استانداردها و افتخارات' : t.certificates.title}
+                {t.certificates.title}
               </h2>
               <p className="text-[var(--text-muted)] leading-8">{t.certificates.subtitle}</p>
             </div>
