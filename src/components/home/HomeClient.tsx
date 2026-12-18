@@ -304,7 +304,7 @@ export function HomeClient() {
 
             </div>
 
-            <div className="flex flex-nowrap gap-2 overflow-x-auto no-scrollbar pb-2 -mx-1 px-1">
+            <div className="flex min-w-0 max-w-full flex-nowrap gap-2 overflow-x-auto overscroll-x-contain no-scrollbar pb-2 -mx-1 px-1">
               <button
                 type="button"
                 onClick={() => setProjectFilter('ALL')}
