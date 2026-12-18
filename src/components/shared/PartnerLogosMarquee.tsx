@@ -18,9 +18,8 @@ function LogoCard({ item, lang }: { item: PublicClient; lang: LangMode }) {
   const industry = item.industry?.[lang] || '';
   const description = item.description?.[lang] || '';
   const label = [item.name, industry, description].filter(Boolean).join(' — ');
-  const safeWebsiteUrl = /^https?:\\/\\//i.test(item.websiteUrl || '') ? item.websiteUrl : '';
-  return (
-    const card = (
+  const safeWebsiteUrl = /^https?:\/\//i.test(item.websiteUrl || '') ? item.websiteUrl : '';
+  const card = (
       <div
         title={label}
         aria-label={label}
