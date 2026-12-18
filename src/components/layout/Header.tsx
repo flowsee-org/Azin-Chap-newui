@@ -38,7 +38,7 @@ export function Header() {
       })
       .catch(() => { if (!cancelled) setProductCategories([]); });
     return () => { cancelled = true; };
-  }, [lang]);
+  }, [lang, pathname]);
 
   const copy = { brandName: t.brandName, brandSub: t.brandSub, langSwitchLabel: t.langSwitchLabel, quoteCta: t.quoteCta };
   const normPath = normalizePath(pathname);
