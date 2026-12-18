@@ -66,7 +66,7 @@ export default function ArticlesPage() {
     };
     void load();
     return () => { cancelled = true; };
-  }, [lang, t.blog.items]);
+  }, [lang]);
 
   const categories = Array.from(new Set(articles.map((a) => a.category).filter(Boolean)));
   const q = searchQuery.trim().toLowerCase();
