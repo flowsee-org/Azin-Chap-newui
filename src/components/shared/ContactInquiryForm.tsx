@@ -35,17 +35,39 @@ export function ContactInquiryForm({
   const [email, setEmail] = useState('');
   const [product, setProduct] = useState(initialProduct);
   const [message, setMessage] = useState('');
-  const [artworkFile, setArtworkFile] = useState<File | null>(null);
+  const [artworkFiles, setArtworkFiles] = useState<File[]>([]);
+  const [availableProducts, setAvailableProducts] = useState<Array<{ slug: string; title: string }>>([]);
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
-    if (initialProduct) {
-      setProduct(initialProduct);
-    }
+    if (initialProduct) setProduct(initialProduct);
   }, [initialProduct]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${BASE_PATH}/api/public/content?type=products`, { cache: 'no-store' })
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Products could not be loaded');
+        return response.json();
+      })
+      .then((payload) => {
+        if (cancelled) return;
+        const items = (Array.isArray(payload.items) ? payload.items : []).map((item: any) => ({
+          slug: String(item.slug || ''),
+          title: typeof item.title === 'object' ? String(item.title?.[lang] || item.title?.fa || '') : String(item.title || ''),
+        })).filter((item: { slug: string; title: string }) => item.slug && item.title);
+        setAvailableProducts(items);
+        if (initialProduct) {
+          const match = items.find((item: { slug: string; title: string }) => item.slug === initialProduct || item.title === initialProduct);
+          if (match) setProduct(match.slug);
+        }
+      })
+      .catch(() => { if (!cancelled) setAvailableProducts([]); });
+    return () => { cancelled = true; };
+  }, [lang, initialProduct]);
 
   const validate = (): InquiryErrors => {
     const next: InquiryErrors = {};
@@ -79,14 +101,14 @@ export function ContactInquiryForm({
         name,
         phone,
         email,
-        product,
+        product: availableProducts.find((item) => item.slug === product)?.title || product,
         message,
         source: extended ? 'CONTACT_PAGE' : 'HOME_CONTACT',
         locale: lang,
       };
       const form = new FormData();
       form.append('payload', JSON.stringify(payload));
-      if (artworkFile) form.append('attachments', artworkFile);
+      artworkFiles.forEach((file) => form.append('attachments', file));
       const response = await fetch(`${BASE_PATH}/api/public/inquiries`, {
         method: 'POST',
         body: form,
@@ -217,7 +239,7 @@ export function ContactInquiryForm({
             </label>
             <select id="inq-product" name="product" value={product} onChange={(e) => setProduct(e.target.value)} className={inputBase}>
               <option value="">{t.productPlaceholder}</option>
-              {site.products.items.map((item) => <option key={item.slug} value={item.title}>{item.title}</option>)}
+              {availableProducts.map((item) => <option key={item.slug} value={item.slug}>{item.title}</option>)}
             </select>
           </div>
         )}
@@ -240,7 +262,7 @@ export function ContactInquiryForm({
       {extended && (
         <div className="space-y-1.5">
           <label htmlFor="inq-artwork" className="block text-xs font-semibold text-[var(--text-primary)]">
-            {lang === 'fa' ? 'آپلود فایل طرح یا نمونه (PDF یا تصویر)' : 'Upload Artwork / Sample File (PDF or Image)'}
+            {lang === 'fa' ? 'آپلود فایل‌ها، تصاویر یا اسناد طرح و نمونه (PDF یا تصویر)' : 'Upload Artwork, Images or Documents (PDF or Image)'}
           </label>
           <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-[var(--bg-ash)] px-4 py-3 border border-dashed border-[var(--border-subtle)]">
             <label
@@ -248,31 +270,40 @@ export function ContactInquiryForm({
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer transition min-h-[36px]"
             >
               <Paperclip className="w-3.5 h-3.5 text-[var(--accent)]" />
-              <span>{lang === 'fa' ? 'انتخاب فایل (PDF / PNG / JPG)' : 'Choose File (PDF / PNG / JPG)'}</span>
+              <span>{lang === 'fa' ? 'انتخاب چند فایل (PDF / PNG / JPG)' : 'Choose Files (PDF / PNG / JPG)'}</span>
             </label>
             <input
               id="inq-artwork"
               name="artwork"
               type="file"
               accept="application/pdf,image/jpeg,image/png,image/webp,image/avif"
-              onChange={(e) => setArtworkFile(e.target.files?.[0] ?? null)}
+              multiple
+              onChange={(e) => {
+                const selected = Array.from(e.target.files || []);
+                const combined = [...artworkFiles, ...selected];
+                const totalBytes = combined.reduce((sum, file) => sum + file.size, 0);
+                if (combined.length > 5) setSubmitError(lang === 'fa' ? 'حداکثر ۵ فایل می‌توانید ضمیمه کنید.' : 'You can attach up to 5 files.');
+                else if (selected.some((file) => file.size <= 0 || file.size > 5 * 1024 * 1024)) setSubmitError(lang === 'fa' ? 'حجم هر فایل باید حداکثر ۵ مگابایت باشد.' : 'Each file must be 5 MB or smaller.');
+                else if (totalBytes > 50 * 1024 * 1024) setSubmitError(lang === 'fa' ? 'حجم مجموع فایل‌ها نباید بیشتر از ۵۰ مگابایت باشد.' : 'Combined file size must not exceed 50 MB.');
+                else { setArtworkFiles(combined); setSubmitError(''); }
+                e.currentTarget.value = '';
+              }}
               className="sr-only"
             />
-            {artworkFile ? (
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-[var(--text-primary)] bg-[var(--bg-surface)] px-3 py-1.5 rounded-full">
-                <span className="truncate max-w-[200px]">{artworkFile.name}</span>
-                <button
-                  type="button"
-                  onClick={() => setArtworkFile(null)}
-                  aria-label={lang === 'fa' ? 'حذف فایل' : 'Remove file'}
-                  className="text-[var(--text-muted)] hover:text-[var(--accent)]"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
+            {artworkFiles.length ? (
+              <ul className="flex flex-wrap gap-2">
+                {artworkFiles.map((file, index) => (
+                  <li key={`${file.name}-${index}`} className="inline-flex max-w-full items-center gap-2 text-xs font-mono text-[var(--text-primary)] bg-[var(--bg-surface)] px-3 py-1.5 rounded-full">
+                    <span className="truncate max-w-[200px]">{file.name}</span>
+                    <button type="button" onClick={() => setArtworkFiles((current) => current.filter((_, itemIndex) => itemIndex !== index))} aria-label={lang === 'fa' ? 'حذف فایل' : 'Remove file'} className="text-[var(--text-muted)] hover:text-[var(--accent)]">
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
             ) : (
               <span className="text-xs text-[var(--text-muted)]">
-                {lang === 'fa' ? 'اختیاری — PDF یا تصویر، حداکثر ۵ مگابایت' : 'Optional — PDF, JPG, PNG'}
+                {lang === 'fa' ? 'اختیاری — حداکثر ۵ فایل، هرکدام تا ۵ مگابایت' : 'Optional — up to 5 files, 5 MB each'}
               </span>
             )}
           </div>
