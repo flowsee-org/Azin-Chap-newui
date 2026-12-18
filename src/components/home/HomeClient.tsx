@@ -130,12 +130,12 @@ export function HomeClient() {
           
 
           <div className="relative z-10 shell w-full py-14 lg:py-20 flex-1 flex items-center justify-center text-center">
-            <div className="w-full max-w-4xl mx-auto translate-y-[5px] sm:translate-y-0 rounded-2xl border border-white/25 bg-black/60 px-6 py-8 text-white shadow-2xl backdrop-blur-md sm:px-10 sm:py-10">
+            <div className="w-[calc(100%-1rem)] max-w-3xl mx-auto translate-y-6 rounded-2xl border border-white/30 bg-black/25 px-4 py-5 text-white backdrop-blur-xl sm:px-8 sm:py-8">
               <div className="space-y-5">
                 <h1 className="text-xl sm:text-3xl lg:text-[34px] font-black leading-[1.4] tracking-tight">
                   {t.hero.title}
                 </h1>
-                <p className="text-sm sm:text-lg text-white/90 leading-8 max-w-3xl mx-auto">
+                <p className="text-xs sm:text-lg text-white/95 leading-7 sm:leading-8 max-w-3xl mx-auto">
                   {t.hero.subtitle}
                 </p>
               </div>
