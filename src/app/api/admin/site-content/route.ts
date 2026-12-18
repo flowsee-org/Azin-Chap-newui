@@ -7,11 +7,28 @@ export const dynamic = 'force-dynamic';
 
 const SITE_CONTENT_KEY = 'site-overrides';
 
+function normalizePhoneNumbers(value: unknown): unknown {
+  if (typeof value === 'string') {
+    return value
+      .replace(/۰۲۱[-–\s]?۶۶۰۱۶۹۴۴/g, '۰۲۱۶۶۰۱۶۹۴۴')
+      .replace(/021[-–\s]?66016944/g, '02166016944');
+  }
+  if (Array.isArray(value)) return value.map(normalizePhoneNumbers);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value as Record<string, unknown>).map(([key, child]) => [key, normalizePhoneNumbers(child)]));
+  }
+  return value;
+}
+
 export async function GET() {
   try {
     await requireAdmin();
     const row = await prisma.siteContent.findUnique({ where: { key: SITE_CONTENT_KEY } });
-    return NextResponse.json({ content: row?.data ?? {}, updatedAt: row?.updatedAt ?? null });
+    const content = normalizePhoneNumbers(row?.data ?? {}) as any;
+    if (row && JSON.stringify(content) !== JSON.stringify(row.data)) {
+      await prisma.siteContent.update({ where: { key: SITE_CONTENT_KEY }, data: { data: content } });
+    }
+    return NextResponse.json({ content, updatedAt: row?.updatedAt ?? null });
   } catch (error) {
     if (error instanceof Error && error.message === 'UNAUTHORIZED') {
       return NextResponse.json({ error: 'برای ادامه وارد شوید.' }, { status: 401 });
@@ -28,7 +45,7 @@ export async function PUT(request: NextRequest) {
     }
 
     const body = await request.json();
-    const content = body?.content;
+    const content = normalizePhoneNumbers(body?.content);
     if (!content || typeof content !== 'object' || Array.isArray(content)) {
       return NextResponse.json({ error: 'ساختار محتوا نامعتبر است.' }, { status: 400 });
     }
