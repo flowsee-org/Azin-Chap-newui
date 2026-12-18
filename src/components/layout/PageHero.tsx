@@ -6,7 +6,7 @@ import { useSite } from '@/context/SiteContext';
 import { withBasePath } from '@/lib/assets';
 export interface BreadcrumbItem { label: string; href?: string; }
 export interface PageHeroProps { eyebrow: string; title: string; subtitle: string; breadcrumbs: BreadcrumbItem[]; action?: React.ReactNode; image?: string; }
-export function PageHero({ eyebrow, title, subtitle, image }: PageHeroProps) {
+export function PageHero({ title, subtitle, image }: PageHeroProps) {
  const { t, siteContentReady } = useSite(); const pathname = usePathname() || '';
  const section = pathname.startsWith('/about') ? t.about : pathname.startsWith('/capabilities') ? t.capabilities : pathname.startsWith('/products') ? t.products : pathname.startsWith('/portfolio') ? t.projects : pathname.startsWith('/articles') ? t.blog : pathname.startsWith('/certifications') ? t.certificates : pathname.startsWith('/contact') ? t.contact : null;
  const heroImages = section && 'heroImages' in section && Array.isArray(section.heroImages) ? section.heroImages.filter((v): v is string => typeof v === 'string' && !!v.trim()) : [];
