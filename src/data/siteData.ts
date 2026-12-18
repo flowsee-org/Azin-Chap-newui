@@ -1162,7 +1162,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     capabilities: {
       heroImage: '/images/machine-heliostar.jpg',
       heroImages: [],
-      eyebrow: 'CAPABILITIES & MACHINERY // توانمندی‌ها و ماشین‌آلات',
+      eyebrow: '',
       title: 'توانمندی‌های تولیدی و ناوگان ماشین‌آلات',
       subtitle:
         'آشنایی با خطوط چاپ روتوگراور ۷ و ۸ رنگ و خط کامل سیلندرسازی، واحد لمینت بدون حلال و حلالی، تولید شرینک اسلیو، برش و پاکت‌سازی و آزمایشگاه کنترل کیفیت.',
@@ -2116,7 +2116,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     capabilities: {
       heroImage: '/images/machine-heliostar.jpg',
       heroImages: [],
-      eyebrow: 'CAPABILITIES & MACHINERY // PLANT FLEET',
+      eyebrow: '',
       title: 'Production Lines, Machinery & QC Laboratory',
       subtitle:
         'Explore our 8-color rotogravure, CI flexo, solventless lamination, shrink sleeve seaming, slitting, and QC testing capabilities.',

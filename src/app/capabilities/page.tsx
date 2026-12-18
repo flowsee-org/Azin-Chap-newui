@@ -44,7 +44,7 @@ function CapabilitiesContent() {
         subtitle={cap.subtitle}
         breadcrumbs={[
           { label: lang === 'fa' ? 'صفحه اصلی' : 'Home', href: '/' },
-          { label: lang === 'fa' ? 'توانمندی‌ها و ماشین‌آلات' : 'Capabilities & Machinery' },
+          { label: lang === 'fa' ? 'توانمندی‌ها' : 'Capabilities' },
         ]}
         action={
           <button
