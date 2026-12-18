@@ -57,18 +57,18 @@ const SECTION_ALLOWED_KEYS: Record<string, string[]> = {
   hero: ['title', 'subtitle', 'image', 'images', 'metrics'],
   services: ['title', 'subtitle', 'items'],
   faq: ['title', 'subtitle', 'supportTitle', 'supportText', 'items'],
-  about: ['title', 'subtitle', 'storyTitle', 'storyParagraphs', 'facilityImage', 'stats', 'missionTitle', 'missionCards', 'valuesTitle', 'values'],
-  capabilities: ['title', 'subtitle', 'allLinesLabel', 'lines'],
-  products: ['title', 'subtitle', 'viewDetailLabel', 'requestQuoteLabel', 'backToCatalogLabel', 'structureLabel', 'thicknessLabel', 'barrierLabel', 'minOrderLabel', 'applicationsLabel'],
-  projects: ['title', 'subtitle', 'filterAll', 'filters', 'inspectLabel', 'clientLabel', 'materialLabel', 'items'],
-  certificates: ['title', 'subtitle', 'items', 'auditTitle', 'auditItems', 'milestonesTitle', 'milestones'],
-  blog: ['title', 'subtitle', 'readMore', 'allCategoriesLabel', 'searchPlaceholder', 'emptySearch'],
+  about: ['storyTitle', 'storyParagraphs', 'facilityImage', 'stats', 'missionTitle', 'missionCards', 'valuesTitle', 'values'],
+  capabilities: ['allLinesLabel', 'lines'],
+  products: ['viewDetailLabel', 'requestQuoteLabel', 'backToCatalogLabel', 'structureLabel', 'thicknessLabel', 'barrierLabel', 'minOrderLabel', 'applicationsLabel'],
+  projects: ['filterAll', 'filters', 'inspectLabel', 'clientLabel', 'materialLabel', 'items'],
+  certificates: ['items', 'auditTitle', 'auditItems', 'milestonesTitle', 'milestones'],
+  blog: ['readMore', 'allCategoriesLabel', 'searchPlaceholder', 'emptySearch'],
   catalog: ['title', 'subtitle', 'button', 'downloadPdfLabel'],
   timeline: ['title', 'subtitle'],
   categories: ['allLabel'],
   brands: ['title', 'subtitle'],
   modal: ['close'],
-  contact: ['title', 'subtitle', 'addressLabel', 'addressValue', 'phoneLabel', 'phoneValue', 'emailLabel', 'emailValue', 'hoursLabel', 'hoursValue', 'formTitle', 'nameLabel', 'namePlaceholder', 'companyLabel', 'companyPlaceholder', 'phoneInputLabel', 'phonePlaceholder', 'emailInputLabel', 'emailPlaceholder', 'productLabel', 'productPlaceholder', 'quantityLabel', 'quantityPlaceholder', 'messageLabel', 'messagePlaceholder', 'submitButton', 'successMessage', 'errors'],
+  contact: ['addressLabel', 'addressValue', 'phoneLabel', 'phoneValue', 'emailLabel', 'emailValue', 'hoursLabel', 'hoursValue', 'formTitle', 'nameLabel', 'namePlaceholder', 'companyLabel', 'companyPlaceholder', 'phoneInputLabel', 'phonePlaceholder', 'emailInputLabel', 'emailPlaceholder', 'productLabel', 'productPlaceholder', 'quantityLabel', 'quantityPlaceholder', 'messageLabel', 'messagePlaceholder', 'submitButton', 'successMessage', 'errors'],
 };
 
 const LABELS: Record<string, string> = {
@@ -403,7 +403,7 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }
     const primaryHeroKey = isHomeHero ? 'image' : 'heroImage';
     const additionalHeroKey = isHomeHero ? 'images' : 'heroImages';
     const isCertificateRecord = path.includes('certificates') && typeof path[path.length - 1] === 'number';
-    const entries = Object.entries(value).filter(([key]) => (!onlyKeys || onlyKeys.includes(key)) && !isHiddenAdminField(key) && key !== 'supportCta' && !(isHomeHero && key === 'images') && !(isPageHero && key === 'heroImages'));
+    const entries = Object.entries(value).filter(([key]) => (!onlyKeys || onlyKeys.includes(key)) && !isHiddenAdminField(key) && key !== 'supportCta' && !(path.includes('buttonLinks') && key === 'homeSecondaryHero') && !(isHomeHero && key === 'images') && !(isPageHero && key === 'heroImages'));
     return (
       <div className="grid gap-3.5">
         {entries.map(([key, child]) => {
