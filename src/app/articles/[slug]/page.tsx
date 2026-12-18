@@ -37,6 +37,28 @@ export default function ArticleDetailPage() {
     return () => { cancelled = true; };
   }, [params.slug, lang]);
 
+  useEffect(() => {
+    if (!databaseArticle) return;
+    const previousTitle = document.title;
+    let descriptionTag = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
+    const createdDescriptionTag = !descriptionTag;
+    if (!descriptionTag) {
+      descriptionTag = document.createElement('meta');
+      descriptionTag.name = 'description';
+      document.head.appendChild(descriptionTag);
+    }
+    const previousDescription = descriptionTag.content;
+    document.title = databaseArticle.metaTitle || databaseArticle.title || previousTitle;
+    descriptionTag.content = databaseArticle.metaDescription || databaseArticle.excerpt || '';
+    return () => {
+      document.title = previousTitle;
+      if (descriptionTag) {
+        if (createdDescriptionTag) descriptionTag.remove();
+        else descriptionTag.content = previousDescription;
+      }
+    };
+  }, [databaseArticle]);
+
   const legacyArticle = t.blog.items.find((item) => (((item as any).slug || item.id) === params.slug) || item.id === params.slug);
   const article = databaseArticle || legacyArticle;
 
@@ -68,10 +90,12 @@ export default function ArticleDetailPage() {
           <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-2"><CalendarDays className="h-4 w-4 text-[var(--accent)]" />{articleDate}</span>
             {article.readTime && <span className="inline-flex items-center gap-2"><Clock3 className="h-4 w-4 text-[var(--accent)]" />{article.readTime}</span>}
+            {(article as any).author && <span>{lang === 'fa' ? 'نویسنده:' : 'By:'} {(article as any).author}</span>}
           </div>
           <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-10">
             <div className="article-rich-content text-sm sm:text-base leading-9 text-justify text-[var(--text-muted)]" dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(article.content || '') }} />
           </div>
+          {Array.isArray((article as any).tags) && (article as any).tags.length > 0 && <div className="flex flex-wrap gap-2">{(article as any).tags.map((tag: string) => <span key={tag} className="rounded-full bg-[var(--bg-ash)] px-3 py-1 text-xs text-[var(--text-muted)]">{tag}</span>)}</div>}
           <div className="flex justify-start">
             <Link href="/articles/" className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-bold">{dir === 'rtl' ? <ArrowRight className="h-4 w-4" /> : <ArrowLeft className="h-4 w-4" />}{lang === 'fa' ? 'بازگشت به مقالات' : 'Back to articles'}</Link>
           </div>
