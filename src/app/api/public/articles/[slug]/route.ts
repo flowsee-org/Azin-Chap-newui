@@ -29,6 +29,8 @@ export async function GET(request: NextRequest, { params }: { params: { slug: st
         excerpt: copy.excerpt || '',
         content: copy.content || '',
         author: copy.authorName || '',
+        metaTitle: copy.metaTitle || '',
+        metaDescription: copy.metaDescription || '',
         publishedAt: item.publishedAt?.toISOString() || item.createdAt.toISOString(),
         readTimeMinutes: item.readingMinutes || 3,
         readTime: `${item.readingMinutes || 3} دقیقه`,
