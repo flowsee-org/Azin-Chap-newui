@@ -620,7 +620,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       addressLabel: 'آدرس کارخانه',
       addressValue: 'قزوین، شهرک صنعتی کاسپین ۱ — صندوق پستی: ۳۴۱۸۵-۳۱۴۱',
       phoneLabel: 'تلفن کارخانه و دفتر تهران',
-      phoneValue: 'کارخانه: ۰۲۸-۳۲۸۴۸۱۶۴-۷ (فاکس: ۳۲۸۴۸۱۶۷)  |  دفتر تهران: ۰۲۱-۶۶۰۱۶۹۴۴ / ۶۶۰۴۶۸۵۰',
+      phoneValue: 'کارخانه: ۰۲۸-۳۲۸۴۸۱۶۴-۷ (فاکس: ۳۲۸۴۸۱۶۷)  |  دفتر تهران: ۰۲۱۶۶۰۱۶۹۴۴ / ۶۶۰۴۶۸۵۰',
       emailLabel: 'پست الکترونیک',
       emailValue: 'info@azinchap.ir',
       hoursLabel: 'ساعات پاسخگویی',
