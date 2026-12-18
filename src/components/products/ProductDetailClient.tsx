@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, CheckCircle2, Layers } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
-import { BASE_PATH } from '@/lib/assets';
+import { BASE_PATH, withBasePath } from '@/lib/assets';
+import type { ProductDetailItem } from '@/data/siteData';
 
 export function ProductDetailClient({ slug }: { slug: string }) {
   const { lang, dir, t, buttonUrl } = useSite();
