@@ -49,12 +49,7 @@ function ContactContent() {
                   <div className="text-xs text-[var(--text-muted)] mb-1">
                     {t.contact.phoneLabel}
                   </div>
-                  <div className="space-y-2 text-sm font-bold leading-7" dir="ltr">
-                    <a href="tel:+982832848164" className="block hover:text-[var(--accent)]">{lang === 'fa' ? '۰۲۸-۳۲۸۴۸۱۶۴-۷' : '+98 28 3284 8164-7'}</a>
-                    <a href="tel:+982166016944" className="block hover:text-[var(--accent)]">{lang === 'fa' ? '۰۲۱-۶۶۰۱۶۹۴۴' : '+98 21 6601 6944'}</a>
-                    <a href="tel:+989107513004" className="block hover:text-[var(--accent)]">09107513004</a>
-                    <a href="tel:+989107512005" className="block hover:text-[var(--accent)]">09107512005</a>
-                  </div>
+                  <div className="whitespace-pre-line text-sm font-bold leading-7" dir="auto">{t.contact.phoneValue}</div>
                 </div>
               </div>
 
