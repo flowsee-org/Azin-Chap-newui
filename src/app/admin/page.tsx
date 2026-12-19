@@ -11,13 +11,14 @@ import { SiteContentEditor } from '@/components/admin/SiteContentEditor';
 import { ArticleRichTextEditor } from '@/components/admin/ArticleRichTextEditor';
 import { InquiriesInbox } from '@/components/admin/InquiriesInbox';
 import { BASE_PATH } from '@/lib/assets';
+import { LABEL_PRODUCT_CATEGORIES, PRODUCT_CATEGORY_GROUPS } from '@/lib/productCategories';
 
 type Section = 'overview' | 'site' | 'inquiries' | 'products' | 'articles' | 'clients';
 type ContentItem = Record<string, any>;
 type MediaItem = { id: string; publicUrl: string; originalName?: string };
 
 const emptyProduct = {
-  type: 'product', titleFa: '', titleEn: '', slug: '', categoryGroup: 'label', categoryFa: 'لیبل BOPP - BOPP', categoryEn: 'BOPP - BOPP Label',
+  type: 'product', titleFa: '', titleEn: '', slug: '', categoryGroup: 'label', categoryFa: LABEL_PRODUCT_CATEGORIES[0].fa, categoryEn: LABEL_PRODUCT_CATEGORIES[0].en,
   summaryFa: '', summaryEn: '', descriptionFa: '', descriptionEn: '', status: 'DRAFT',
   featured: false, coverId: '', imageIds: [],
 };
@@ -27,17 +28,6 @@ const emptyArticle = {
   readingMinutes: 4, status: 'DRAFT', coverId: '', tagsText: '',
   metaTitleFa: '', metaTitleEn: '', metaDescriptionFa: '', metaDescriptionEn: '',
 };
-const labelCategories = [
-  { fa: 'لیبل BOPP - BOPP', en: 'BOPP - BOPP Label' },
-  { fa: 'لیبل BOPP - CPP', en: 'BOPP - CPP Label' },
-  { fa: 'لیبل PE - PS', en: 'PE - PS Label' },
-  { fa: 'لفاف ۳ لایه با آلومینیوم', en: '3-Layer Aluminum Laminate' },
-  { fa: 'لفاف ۲ لایه با محصول داخلی', en: '2-Layer Laminate with Product' },
-  { fa: 'لفاف OPP - PAPER', en: 'OPP - Paper Laminate' },
-  { fa: 'لیبل شرینک PVC (اسلیو)', en: 'PVC Shrink Sleeve Label' },
-  { fa: 'لیبل شرینک PET (اسلیو)', en: 'PET Shrink Sleeve Label' },
-];
-
 const emptyClient = {
   type: 'client', name: '', websiteUrl: '', industryFa: '', industryEn: '',
   descriptionFa: '', descriptionEn: '', logoId: '', featured: false, active: true, sortOrder: 0,
@@ -134,10 +124,15 @@ export default function AdminPage() {
     const t = cat.texts?.find((entry: ContentItem) => entry.locale === lang);
     return t?.name || cat.name || (lang === 'fa' ? 'بدون دسته‌بندی' : 'No category');
   };
-  const dynamicLabelCategories = categories.products
-    .map((cat) => ({ fa: categoryLabel(cat, 'fa'), en: categoryLabel(cat, 'en') }))
-    .filter((cat) => cat.fa !== 'سیلندر' && cat.en !== 'Cylinder');
-  const availableLabelCategories = dynamicLabelCategories.length ? dynamicLabelCategories : labelCategories;
+  const availableLabelCategories = LABEL_PRODUCT_CATEGORIES;
+  const productCategoryOptions: Array<{ fa: string; en: string }> = availableLabelCategories.map((item) => ({ fa: item.fa, en: item.en }));
+  if (form.categoryGroup !== 'cylinder' && form.categoryFa) {
+    const currentFa = String(form.categoryFa);
+    const currentEn = String(form.categoryEn || currentFa);
+    if (!productCategoryOptions.some((item) => item.fa === currentFa && item.en === currentEn)) {
+      productCategoryOptions.unshift({ fa: currentFa, en: currentEn });
+    }
+  }
   const filteredItems = currentItems.filter((item) => {
     const label = section === 'products'
       ? item.texts?.map((entry: ContentItem) => entry.title).join(' ')
@@ -469,9 +464,34 @@ export default function AdminPage() {
               <>
                 {section === 'products' && <>
                 <div className="grid gap-4 sm:grid-cols-2"><Field label="نام محصول (فارسی) *"><TextInput required value={form.titleFa} onChange={(e) => setForm({ ...form, titleFa: e.target.value })} /></Field><Field label="Product name (English)"><TextInput dir="ltr" value={form.titleEn} onChange={(e) => setForm({ ...form, titleEn: e.target.value })} /></Field></div>
-                <div className="grid gap-4 sm:grid-cols-2"><Field label="دسته‌بندی اصلی *"><select value={form.categoryGroup || 'label'} onChange={(e) => { const group = e.target.value; setForm({ ...form, categoryGroup: group, categoryFa: group === 'cylinder' ? 'سیلندر' : availableLabelCategories[0]?.fa || '', categoryEn: group === 'cylinder' ? 'Cylinder' : availableLabelCategories[0]?.en || '' }); }} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900"><option value="cylinder">سیلندر</option><option value="label">لیبل</option></select></Field>
-                {form.categoryGroup !== 'cylinder' && <Field label="زیر دسته‌بندی لیبل *"><TextInput required list="product-categories-fa" value={form.categoryFa} onChange={(e) => { const value = e.target.value; const match = availableLabelCategories.find((item) => item.fa === value); setForm({ ...form, categoryFa: value, categoryEn: match?.en || form.categoryEn || value }); }} /><datalist id="product-categories-fa">{availableLabelCategories.map((item) => <option key={item.fa} value={item.fa} />)}</datalist></Field>}<Field label="Main category"><select value={form.categoryGroup || 'label'} onChange={(e) => { const group = e.target.value; setForm({ ...form, categoryGroup: group, categoryFa: group === 'cylinder' ? 'سیلندر' : (availableLabelCategories[0]?.fa || ''), categoryEn: group === 'cylinder' ? 'Cylinder' : (availableLabelCategories[0]?.en || '') }); }} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900"><option value="cylinder">Cylinder</option><option value="label">Label</option></select></Field>
-                {form.categoryGroup !== 'cylinder' && <Field label="Label subcategory"><TextInput dir="ltr" list="product-categories-en" value={form.categoryEn} onChange={(e) => { const value = e.target.value; const match = availableLabelCategories.find((item) => item.en === value); setForm({ ...form, categoryEn: value, categoryFa: match?.fa || form.categoryFa || value }); }} /><datalist id="product-categories-en">{availableLabelCategories.map((item) => <option key={item.en} value={item.en} />)}</datalist></Field>}</div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field label="دسته‌بندی اصلی *">
+                    <select value={form.categoryGroup || 'label'} onChange={(e) => { const group = e.target.value; setForm({ ...form, categoryGroup: group, categoryFa: group === 'cylinder' ? PRODUCT_CATEGORY_GROUPS.cylinder.fa : LABEL_PRODUCT_CATEGORIES[0].fa, categoryEn: group === 'cylinder' ? PRODUCT_CATEGORY_GROUPS.cylinder.en : LABEL_PRODUCT_CATEGORIES[0].en }); }} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900">
+                      <option value="cylinder">{PRODUCT_CATEGORY_GROUPS.cylinder.fa}</option>
+                      <option value="label">{PRODUCT_CATEGORY_GROUPS.label.fa}</option>
+                    </select>
+                  </Field>
+                  {form.categoryGroup !== 'cylinder' && (
+                    <Field label="زیر دسته‌بندی لیبل *">
+                      <select required value={form.categoryFa} onChange={(e) => { const value = e.target.value; const match = productCategoryOptions.find((item) => item.fa === value); setForm({ ...form, categoryFa: value, categoryEn: match?.en || form.categoryEn || value }); }} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900">
+                        {productCategoryOptions.map((item) => <option key={`fa-${item.fa}`} value={item.fa}>{item.fa}</option>)}
+                      </select>
+                    </Field>
+                  )}
+                  <Field label="Main category">
+                    <select value={form.categoryGroup || 'label'} onChange={(e) => { const group = e.target.value; setForm({ ...form, categoryGroup: group, categoryFa: group === 'cylinder' ? PRODUCT_CATEGORY_GROUPS.cylinder.fa : LABEL_PRODUCT_CATEGORIES[0].fa, categoryEn: group === 'cylinder' ? PRODUCT_CATEGORY_GROUPS.cylinder.en : LABEL_PRODUCT_CATEGORIES[0].en }); }} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900">
+                      <option value="cylinder">{PRODUCT_CATEGORY_GROUPS.cylinder.en}</option>
+                      <option value="label">{PRODUCT_CATEGORY_GROUPS.label.en}</option>
+                    </select>
+                  </Field>
+                  {form.categoryGroup !== 'cylinder' && (
+                    <Field label="Label subcategory">
+                      <select required dir="ltr" value={form.categoryEn} onChange={(e) => { const value = e.target.value; const match = productCategoryOptions.find((item) => item.en === value); setForm({ ...form, categoryEn: value, categoryFa: match?.fa || form.categoryFa || value }); }} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900">
+                        {productCategoryOptions.map((item) => <option key={`en-${item.en}`} value={item.en}>{item.en}</option>)}
+                      </select>
+                    </Field>
+                  )}
+                </div>
                 <div className="grid gap-4 sm:grid-cols-2"><Field label="توضیح کوتاه (فارسی) *"><TextArea required rows={3} maxLength={220} value={form.summaryFa} onChange={(e) => setForm({ ...form, summaryFa: e.target.value })} /></Field><Field label="Short description (English) *"><TextArea dir="ltr" required rows={3} maxLength={220} value={form.summaryEn} onChange={(e) => setForm({ ...form, summaryEn: e.target.value })} /></Field></div>
                 <div className="grid gap-4 sm:grid-cols-2"><Field label="درباره محصول (فارسی)"><TextArea rows={6} value={form.descriptionFa} onChange={(e) => setForm({ ...form, descriptionFa: e.target.value })} /></Field><Field label="About this product (English)"><TextArea dir="ltr" rows={6} value={form.descriptionEn} onChange={(e) => setForm({ ...form, descriptionEn: e.target.value })} /></Field></div>
                 <Field label="تصویر اصلی محصول"><div className="flex flex-wrap items-center gap-4"><label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 px-4 py-3 text-xs font-bold text-slate-600 hover:border-[#AB052D]/[0.550] hover:bg-[#AB052D]/[0.060]"><ImagePlus size={17} /> انتخاب تصویر<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" onChange={(e) => void handleImage(e.target.files?.[0])} /></label>{form.coverPreview && <div className="relative"><img src={form.coverPreview} alt="پیش‌نمایش" className="h-16 w-24 rounded-lg border object-cover" /><button type="button" onClick={() => setForm({ ...form, coverId: '', coverPreview: '' })} className="absolute -left-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-[#AB052D] text-white" aria-label="حذف تصویر"><X size={12} /></button></div>}{uploading && <LoaderCircle className="animate-spin text-[#AB052D]" size={18} />}</div></Field>

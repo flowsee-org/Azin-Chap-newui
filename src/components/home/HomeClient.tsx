@@ -149,6 +149,28 @@ export function HomeClient() {
                 <p className="text-xs sm:text-lg text-white/95 leading-7 sm:leading-8 max-w-3xl mx-auto">
                   {t.hero.subtitle}
                 </p>
+                {(t.hero.primaryCta || t.hero.secondaryCta) && (
+                  <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3.5 pt-1 w-full">
+                    {t.hero.primaryCta && (
+                      <button
+                        type="button"
+                        onClick={() => openQuote()}
+                        className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] active:scale-[0.98] transition shadow-lg shadow-[#AB052D]/30 min-h-[44px]"
+                      >
+                        <span>{t.hero.primaryCta}</span>
+                        {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+                      </button>
+                    )}
+                    {t.hero.secondaryCta && (
+                      <a
+                        href={buttonUrl('homeSecondaryHero', '#projects')}
+                        className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-white/15 hover:bg-white/25 text-white border border-white/25 backdrop-blur-md transition min-h-[44px]"
+                      >
+                        <span>{t.hero.secondaryCta}</span>
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -426,7 +448,7 @@ export function HomeClient() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
               {
                 href: '/products/ffs-snack-metallized-roll/',
@@ -456,16 +478,6 @@ export function HomeClient() {
                   lang === 'fa'
                     ? 'خط کامل سیلندرسازی اروپایی با حداقل ۲۰٪ کاهش قیمت تمام‌شده سیلندر برای مشتریان.'
                     : 'In-house European cylinder engraving line cutting cylinder cost by 20%.',
-                featured: false,
-              },
-              {
-                href: '/capabilities/',
-                tag: lang === 'fa' ? 'فیلم PVC • شرینک' : 'PVC FILM • SHRINK',
-                title: lang === 'fa' ? 'تولید فیلم PVC شرینک' : 'PVC Shrink Film Production',
-                desc:
-                  lang === 'fa'
-                    ? 'تولید فیلم خام PVC شرینک با عرض ۱۰۵۰ میلی‌متر برای تولید لیبل و کپ‌سیل.'
-                    : 'In-house 1050 mm raw PVC shrink film production for sleeve labels and cap seals.',
                 featured: false,
               },
             ].map((card, i) => (
@@ -530,7 +542,7 @@ export function HomeClient() {
             <div className="order-3 lg:col-span-7 w-full space-y-4 text-right">
               <p className={`text-[var(--text-muted)] leading-8 max-w-xl ${lang === 'en' ? 'text-left' : 'text-right'}`}>{t.catalog.subtitle}</p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <a href={`${BASE_PATH}/docs/azin-chap-catalog-2026.pdf`} download className="w-full lg:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition shadow-md min-h-[44px]">
+                <a href={withBasePath('/docs/azin-chap-catalog-2026.pdf')} download="azin-chap-catalog-2026.pdf" className="w-full lg:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition shadow-md min-h-[44px]">
                   <Download className="w-4 h-4" /><span>{t.catalog.downloadPdfLabel || t.catalog.button}</span>
                 </a>
               </div>
@@ -659,12 +671,12 @@ export function HomeClient() {
               </div>
 
               <div className="space-y-3.5">
-                <div className="rounded-2xl bg-white/10 border border-white/10 px-4 py-3 flex items-center gap-3">
+                <div className="rounded-2xl bg-white/10 border border-white/10 px-2.5 py-3 flex items-center gap-2">
                   <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
                     <MapPin className="w-5 h-5 text-white" />
                   </div>
-                  <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <div className="font-semibold text-xs sm:text-sm text-white whitespace-nowrap">
+                  <div className="flex-1 flex flex-wrap items-center justify-between gap-1.5 text-sm">
+                    <div className="font-bold text-white whitespace-nowrap">
                       {lang === 'fa' ? 'قزوین، کاسپین ۱، میدان دهخدا، خیابان نهم' : 'Caspian 1, 9th St., Qazvin'}
                     </div>
                     <div className="text-base font-mono font-bold text-white" dir="ltr">
@@ -693,8 +705,8 @@ export function HomeClient() {
                 <div className="rounded-2xl bg-white/10 border border-white/10 px-4 py-3 flex items-center gap-3">
                   <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0"><Phone className="w-4 h-4 text-white" /></div>
                   <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <span className="font-bold text-white">{lang === 'fa' ? 'شماره تماس تیم فروش' : 'Sales Team Mobile'}</span>
-                    <span className="font-mono font-bold text-white text-sm" dir="ltr"><a href="tel:+989107513004" className="hover:underline">09107513004</a> · <a href="tel:+989107512005" className="hover:underline">09107512005</a></span>
+                    <span className="font-bold text-white">{lang === 'fa' ? 'شماره تماس کارشناس فروش' : 'Sales Expert Mobile'}</span>
+                    <span className="font-mono font-bold text-white text-sm" dir="ltr"><a href="tel:+989107513004" className="hover:underline">09107513004</a> - <a href="tel:+989107512005" className="hover:underline">09107512005</a></span>
                   </div>
                 </div>
 

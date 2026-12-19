@@ -1,22 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { APPROVED_PRODUCT_CATEGORY_SLUGS, PRODUCT_CATEGORY_MIGRATION, slugifyProductCategory } from '@/lib/productCategories';
 
 export const runtime = 'nodejs';
 export const revalidate = 0;
-
-const slugify = (value: string) => value.normalize('NFKD').trim().toLowerCase()
-  .replace(/[^a-z0-9\u0600-\u06ff]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90);
-
-const PRODUCT_CATEGORY_LABELS: Record<string, { fa: string; en: string }> = {
-  'stand-up-zipper-pouch': { fa: 'لفاف ۳ لایه با آلومینیوم', en: '3-Layer Aluminum Laminate' },
-  'three-side-seal-vacuum-pouch': { fa: 'لفاف ۲ لایه با محصول داخلی', en: '2-Layer Laminate with Product' },
-  'shrink-sleeve-pvc-360': { fa: 'لیبل شرینک PVC (اسلیو)', en: 'PVC Shrink Sleeve Label' },
-  'shrink-sleeve-petg-high-contour': { fa: 'لیبل شرینک PET (اسلیو)', en: 'PET Shrink Sleeve Label' },
-  'ffs-snack-metallized-roll': { fa: 'لیبل BOPP - CPP', en: 'BOPP - CPP Label' },
-  'ffs-pearlized-cold-seal-roll': { fa: 'لیبل BOPP - BOPP', en: 'BOPP - BOPP Label' },
-  'high-barrier-alu-laminate': { fa: 'لفاف ۳ لایه با آلومینیوم', en: '3-Layer Aluminum Laminate' },
-  'high-barrier-detergent-laminate': { fa: 'لفاف ۲ لایه با محصول داخلی', en: '2-Layer Laminate with Product' },
-};
 
 const localized = <T extends { locale: 'fa' | 'en' }>(rows: T[], field: keyof T, fallback = '') => ({
   fa: String(rows.find((row) => row.locale === 'fa')?.[field] ?? fallback),
@@ -63,26 +50,29 @@ export async function GET(request: NextRequest) {
           finishing: { orderBy: { sortOrder: 'asc' }, include: { option: { include: { texts: true } } } },
         },
       });
-      return NextResponse.json({ items: rows.map((item) => ({
-        id: item.id, slug: item.slug,
-        category: PRODUCT_CATEGORY_LABELS[item.slug] ? slugify(PRODUCT_CATEGORY_LABELS[item.slug].en) : item.category.slug,
-        categoryName: PRODUCT_CATEGORY_LABELS[item.slug] ?? localized(item.category.texts, 'name'),
-        title: localized(item.texts, 'title'),
-        shortDescription: localized(item.texts, 'summary'),
-        fullDescription: localized(item.texts, 'description'),
-        features: {
-          fa: item.features.map((feature) => feature.texts.find((entry) => entry.locale === 'fa')?.text ?? ''),
-          en: item.features.map((feature) => feature.texts.find((entry) => entry.locale === 'en')?.text ?? feature.texts.find((entry) => entry.locale === 'fa')?.text ?? ''),
-        },
-        specifications: item.specs.map((spec) => ({
-          label: localized(spec.texts, 'label'), value: localized(spec.texts, 'value'),
-        })),
-        finishingOptions: item.finishing.map((entry) => localized(entry.option.texts, 'name')),
-        minOrderQuantity: item.minimumOrderQty ?? 0,
-        featured: item.featured,
-        coverImage: item.cover?.publicUrl ?? '',
-        gallery: item.images.map((image) => image.media.publicUrl ?? '').filter(Boolean),
-      })) });
+      return NextResponse.json({ items: rows.map((item) => {
+        const mappedCategory = APPROVED_PRODUCT_CATEGORY_SLUGS.has(item.category.slug) ? undefined : PRODUCT_CATEGORY_MIGRATION[item.slug];
+        return {
+          id: item.id, slug: item.slug,
+          category: mappedCategory ? slugifyProductCategory(mappedCategory.en) : item.category.slug,
+          categoryName: mappedCategory ?? localized(item.category.texts, 'name'),
+          title: localized(item.texts, 'title'),
+          shortDescription: localized(item.texts, 'summary'),
+          fullDescription: localized(item.texts, 'description'),
+          features: {
+            fa: item.features.map((feature) => feature.texts.find((entry) => entry.locale === 'fa')?.text ?? ''),
+            en: item.features.map((feature) => feature.texts.find((entry) => entry.locale === 'en')?.text ?? feature.texts.find((entry) => entry.locale === 'fa')?.text ?? ''),
+          },
+          specifications: item.specs.map((spec) => ({
+            label: localized(spec.texts, 'label'), value: localized(spec.texts, 'value'),
+          })),
+          finishingOptions: item.finishing.map((entry) => localized(entry.option.texts, 'name')),
+          minOrderQuantity: item.minimumOrderQty ?? 0,
+          featured: item.featured,
+          coverImage: item.cover?.publicUrl ?? '',
+          gallery: item.images.map((image) => image.media.publicUrl ?? '').filter(Boolean),
+        };
+      }) });
     }
 
     if (type === 'clients') {

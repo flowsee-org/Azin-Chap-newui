@@ -1,0 +1,742 @@
+================================================================================
+ GIT ACTIVITY REPORT - Azin-Chap-newui
+================================================================================
+Repository path : /home/nima/Documents/GitHub/Azin-Chap-newui
+Remote (fetch)  : origin	git@github.com:flowsee-org/Azin-Chap-newui.git (fetch)
+Current branch  : main @ 5cfee2f
+Report generated: 2026-12-19 14:54:39
+
+1) SUMMARY
+----------
+Total commits (all refs) : 463
+Commits on main          : 357
+First commit             : 3a202e1 2026-11-22 22:51:38 +0330 Rxmt1x - fghjk
+Latest commit            : 5cfee2f 2026-12-18 23:09:02 +0000 vercel[bot] - Merge pull request #57 from flowsee-org/fix/build-ts-target
+Local branches           : 1 (main)
+Remote branches          : 10
+Tags                     : 0
+Stashes                  : 0
+Working tree             : clean (no tracked modifications)
+Local reflog             :
+  5cfee2f HEAD@{2026-12-19 16:32:24 +0330}: clone: from github.com:flowsee-org/Azin-Chap-newui.git
+
+2) CONTRIBUTORS (commits per author, all refs)
+-----------------------------------------------
+397	ramtin bariran <bariran.ramtin@gmail.com>
+    37	Rxmt1x <bariran.ramtin@gmail.com>
+    21	see <mohammadamin.gholami6@gmail.com>
+     4	v0 <it+v0agent@vercel.com>
+     2	vercel[bot] <35613825+vercel[bot]@users.noreply.github.com>
+     1	Nima <nimarahimloo2000@gmail.com>
+     1	See <amingholamisee@gmail.com>
+
+3) BRANCHES
+-----------
+[local]
+* main 5cfee2f [origin/main] Merge pull request #57 from flowsee-org/fix/build-ts-target
+[remote]
+origin | 2026-12-18 23:09:02 +0000 | 5cfee2f | Merge pull request #57 from flowsee-org/fix/build-ts-target
+origin/main | 2026-12-18 23:09:02 +0000 | 5cfee2f | Merge pull request #57 from flowsee-org/fix/build-ts-target
+origin/fix/remove-capabilities-eyebrow | 2026-12-19 01:06:03 +0330 | 408e226 | Shorten capabilities page breadcrumb label
+origin/fix/cms-final-build | 2026-12-19 00:59:39 +0330 | 3dd78f3 | Apply final CMS audit adjustment: src/app/api/admin/content/route.ts
+origin/fix/full-admin-sync-and-site-audit | 2026-12-19 00:58:23 +0330 | 236fa7c | Use a TypeScript-target-compatible placeholder category matcher
+origin/fix/shared-brand-logo-editing | 2026-12-17 17:25:31 +0330 | e7325d9 | Make brand logo edits shared across locales
+origin/fix/cms-editable-content-fields | 2026-12-17 17:20:42 +0330 | de9bac1 | Keep the About hero free of the removed eyebrow label
+origin/fix/admin-cms-editing | 2026-12-17 17:16:32 +0330 | 63b8bb3 | Make Azin-Chap deployment base-path safe and avoid duplicate Nginx routes
+origin/feat/mobile-home-refinement | 2026-12-06 16:45:47 +0330 | 538940b | Fix production service path and port for deployments
+origin/feat/multi-page-ui | 2026-12-03 11:33:15 +0330 | e2483d4 | feat(admin): accordion sidebar groups and card-based edit toggle for array items
+origin/feat/admin-account-settings | 2026-11-30 16:36:14 +0330 | 0d120c0 | Link admin account settings from dashboard
+
+4) MERGE COMMITS / PULL REQUESTS
+--------------------------------
+5cfee2f | 2026-12-18 23:09:02 +0000 | vercel[bot] | Merge pull request #57 from flowsee-org/fix/build-ts-target
+7539fa8 | 2026-12-17 14:59:38 +0330 | Nima | Merge pull request #49 from flowsee-org/v0/web-analytics
+61521ba | 2026-12-17 11:23:16 +0000 | vercel[bot] | Merge pull request #48 from flowsee-org/v0/fix-deploy-errors
+6bd60db | 2026-12-02 20:00:23 +0330 | see | Merge branch 'main' of https://github.com/flowsee-org/Azin-Chap-newui into feat/multi-page-ui
+c0c6c12 | 2026-12-02 13:28:20 +0330 | Rxmt1x | Merge remote changes and apply admin CMS fixes
+d275fc4 | 2026-12-01 13:57:53 +0330 | see | Merge branch 'main' of https://github.com/flowsee-org/Azin-Chap-newui into feat/multi-page-ui
+565b0d5 | 2026-12-01 13:04:37 +0330 | See | Merge pull request #3 from flowsee-org/feat/multi-page-ui
+a560dbb | 2026-12-01 12:46:21 +0330 | see | merge: resolve conflicts with origin/main keeping UI and basePath fixes
+14fb94c | 2026-11-30 17:13:24 +0330 | ramtin bariran | Merge pull request #2 from flowsee-org/feat/admin-account-settings
+88d9385 | 2026-11-29 19:48:43 +0330 | ramtin bariran | Merge pull request #1 from flowsee-org/feat/multi-page-ui
+
+5) COMMITS PER DAY (all refs)
+----------------------------
+2026-11-22    1  #
+2026-11-23    1  #
+2026-11-24    4  ####
+2026-11-25    1  #
+2026-11-28    5  #####
+2026-11-29    2  ##
+2026-11-30    8  ########
+2026-12-01   17  #################
+2026-12-02   10  ##########
+2026-12-03    1  #
+2026-12-05   11  ###########
+2026-12-06   27  ###########################
+2026-12-08   47  ###############################################
+2026-12-09   49  #################################################
+2026-12-10   50  ##################################################
+2026-12-12   50  ##################################################
+2026-12-13   10  ##########
+2026-12-14    5  #####
+2026-12-15   18  ##################
+2026-12-16   12  ############
+2026-12-17   43  ###########################################
+2026-12-18    2  ##
+2026-12-19   89  #########################################################################################
+
+6) CHANGED AREAS ON MAIN (file touches by top-level path)
+---------------------------------------------------------
+  634  IranSansX Pro
+  524  src
+   88  public
+   15  .github
+    8  prisma
+    7  package.json
+    5  package-lock.json
+    3  next.config.mjs
+    2  tsconfig.json
+    2  .eslintrc.json
+    2  .gitignore
+    2  tailwind.config.ts
+    1  refrence
+    1  README.md
+    1  postcss.config.mjs
+
+7) FULL COMMIT LOG (all branches, newest first) - 463 commits
+--------------------------------------------------------------
+Format: <hash> | <author date ISO> | <author> |<branch decorations> <subject>
+
+5cfee2f | 2026-12-18 23:09:02 +0000 | vercel[bot] | (HEAD -> main, origin/main, origin/HEAD) Merge pull request #57 from flowsee-org/fix/build-ts-target
+    Set explicit TypeScript target to fix build errors
+4e1def9 | 2026-12-18 23:04:35 +0000 | v0 | Set explicit TypeScript target to fix ES5 regex flag build errors
+3bb2192 | 2026-12-19 01:06:21 +0330 | ramtin bariran | Remove remaining capabilities eyebrow wording
+    * Remove obsolete capabilities eyebrow copy
+    
+    * Shorten capabilities page breadcrumb label
+408e226 | 2026-12-19 01:06:03 +0330 | ramtin bariran | (origin/fix/remove-capabilities-eyebrow) Shorten capabilities page breadcrumb label
+f954490 | 2026-12-19 01:05:58 +0330 | ramtin bariran | Remove obsolete capabilities eyebrow copy
+611c4de | 2026-12-19 01:00:08 +0330 | ramtin bariran | Finalize CMS save preservation and build compatibility
+    * Apply final CMS audit adjustment: src/components/home/HomeClient.tsx
+    
+    * Apply final CMS audit adjustment: src/components/shared/PartnerLogosMarquee.tsx
+    
+    * Apply final CMS audit adjustment: src/components/admin/SiteContentEditor.tsx
+    
+    * Apply final CMS audit adjustment: src/app/products/page.tsx
+    
+    * Apply final CMS audit adjustment: src/app/admin/page.tsx
+    
+    * Apply final CMS audit adjustment: src/app/api/admin/content/route.ts
+3dd78f3 | 2026-12-19 00:59:39 +0330 | ramtin bariran | (origin/fix/cms-final-build) Apply final CMS audit adjustment: src/app/api/admin/content/route.ts
+9ee8dbf | 2026-12-19 00:59:35 +0330 | ramtin bariran | Apply final CMS audit adjustment: src/app/admin/page.tsx
+de54668 | 2026-12-19 00:59:31 +0330 | ramtin bariran | Apply final CMS audit adjustment: src/app/products/page.tsx
+43e3b64 | 2026-12-19 00:59:28 +0330 | ramtin bariran | Apply final CMS audit adjustment: src/components/admin/SiteContentEditor.tsx
+619648b | 2026-12-19 00:59:24 +0330 | ramtin bariran | Apply final CMS audit adjustment: src/components/shared/PartnerLogosMarquee.tsx
+5cba5fe | 2026-12-19 00:59:20 +0330 | ramtin bariran | Apply final CMS audit adjustment: src/components/home/HomeClient.tsx
+236fa7c | 2026-12-19 00:58:23 +0330 | ramtin bariran | (origin/fix/full-admin-sync-and-site-audit) Use a TypeScript-target-compatible placeholder category matcher
+03d06fe | 2026-12-19 00:57:18 +0330 | ramtin bariran | Add alt text to article thumbnail in admin list
+a399f8d | 2026-12-19 00:57:08 +0330 | ramtin bariran | Add meaningful alt text to admin content thumbnails
+df99d43 | 2026-12-19 00:56:47 +0330 | ramtin bariran | Remove obsolete static product category constants
+12b82a7 | 2026-12-19 00:55:49 +0330 | ramtin bariran | Compare CMS saves against the same normalized defaults to avoid freezing project content
+8462ba1 | 2026-12-19 00:55:13 +0330 | ramtin bariran | Preserve existing partner logos until client records are configured
+91230eb | 2026-12-19 00:54:14 +0330 | ramtin bariran | Use a valid fixed-width card size for the certificate scroller
+684aa91 | 2026-12-19 00:53:26 +0330 | ramtin bariran | Audit and synchronize admin-managed site content
+    * Audit CMS fields and persist only real content overrides
+    
+    * Refine page hero glass layout and remove eyebrow labels
+    
+    * Adjust homepage hero glass box position and mobile sizing
+    
+    * Remove duplicate portfolio metadata cards and page eyebrow
+    
+    * Allow adding inquiry attachments in multiple selections
+    
+    * Remove duplicate client and material cards beneath portfolio images
+    
+    * Make homepage certifications a horizontal scroller and prevent filter overflow
+    
+    * Remove obsolete laboratory section and support dynamic capability filters
+    
+    * Correct Tehran office phone formatting in site content
+    
+    * Correct Tehran office phone formatting in shared navigation copy
+    
+    * Correct Tehran office phone formatting in legacy site copy
+    
+    * Use editable contact phone content on the contact page
+    
+    * Show database-managed published articles instead of stale static legacy entries
+    
+    * Remove malformed repeated placeholder article category safely
+    
+    * Build header dropdown categories from live page content
+    
+    * Make product filters data-driven and fix mobile product card images and sizing
+    
+    * Connect homepage article cards to published CMS articles
+    
+    * Remove obsolete homepage article modal; articles open their own detail pages
+    
+    * Remove legacy homepage inspection modal after linking articles to detail pages
+    
+    * Remove obsolete certificate placeholder disclaimer
+    
+    * Remove outdated certificate placeholder copy from defaults
+    
+    * Remove outdated certificate placeholder copy from legacy defaults
+    
+    * Shorten capabilities navigation label
+    
+    * Remove the laboratory monitoring section from capabilities page
+    
+    * Align CMS editor fields with content actually rendered on the website
+    
+    * Expose homepage metrics in the actual homepage editor
+    
+    * Remove remaining certification eyebrow label
+    
+    * Remove remaining portfolio eyebrow label
+    
+    * Render a fallback illustration for products without a cover and tighten mobile cards
+    
+    * Improve homepage certification alt text and prevent long portfolio filters overflowing
+    
+    * Ensure certification images always have meaningful alt text
+    
+    * Use a real article image fallback instead of an empty image URL
+    
+    * Make the factory image alternative text descriptive
+    
+    * Add accessible alt text to CMS image previews
+    
+    * Use live category dropdowns on mobile and regularize header spacing
+    
+    * Remove unused page-hero eyebrow rendering input
+    
+    * Decouple published article loading from legacy static blog data
+    
+    * Remove obsolete hardcoded product category list
+    
+    * Normalize the Tehran office number across all public CMS content
+    
+    * Persist the corrected Tehran office number when the admin content is read or saved
+    
+    * Serve normalized contact information from the public CMS endpoint
+    
+    * Connect product detail pages to the live product CMS records
+    
+    * Connect product detail pages to the live product CMS records
+    
+    * Support multiple inquiry documents and use live product options
+    
+    * Connect homepage certification and partner headings to their CMS fields
+    
+    * Expose the remaining live modal text and partner section subtitle in CMS
+    
+    * Render partner logos from the admin-managed client records
+    
+    * Wire company and quantity fields into the contact inquiry form
+    
+    * Use the editable contact phone number in the quick-quote panel
+    
+    * Correct contact phone parser whitespace expressions
+    
+    * Handle unchanged CMS saves without submitting an empty payload
+    
+    * Make product and article categories dynamic and allow adding categories
+    
+    * Remove the last hardcoded product category options
+    
+    * Retain default category suggestions while using database categories
+    
+    * Load quotation product options from published admin-managed products
+    
+    * Replace fixed quote product options with live product records
+    
+    * Keep page hero text boxes approximately 24px lower without double offset
+    
+    * Refresh dynamic product dropdown categories after navigating back from admin
+    
+    * Expose all client description fields to the public partner section
+    
+    * Use client website links and descriptions in the partner logo cards
+    
+    * Return article SEO fields to the article detail page
+    
+    * Fix partner card link wrapper JSX
+    
+    * Correct partner card JSX and safe website URL matching
+    
+    * Finish partner logo card link wrapper
+    
+    * Apply article SEO metadata and display admin-managed author and tags
+    
+    * Read article SEO metadata from the article SEO relation
+    
+    * Remove unused homepage icon import
+    
+    * Remove duplicate page-header fields from content sections
+    
+    * Constrain the homepage mobile filter track to its container
+    
+    * Include product codes in dynamic related product cards
+    
+    * Keep normalized CMS JSON compatible with Prisma and return its actual update time
+f726f12 | 2026-12-19 00:53:05 +0330 | ramtin bariran | Keep normalized CMS JSON compatible with Prisma and return its actual update time
+346d97f | 2026-12-19 00:52:22 +0330 | ramtin bariran | Include product codes in dynamic related product cards
+8b693b4 | 2026-12-19 00:51:15 +0330 | ramtin bariran | Constrain the homepage mobile filter track to its container
+3eabbae | 2026-12-19 00:50:30 +0330 | ramtin bariran | Remove duplicate page-header fields from content sections
+3224d41 | 2026-12-19 00:49:44 +0330 | ramtin bariran | Remove unused homepage icon import
+108543f | 2026-12-19 00:48:29 +0330 | ramtin bariran | Read article SEO metadata from the article SEO relation
+1931717 | 2026-12-19 00:48:10 +0330 | ramtin bariran | Apply article SEO metadata and display admin-managed author and tags
+0184314 | 2026-12-19 00:48:01 +0330 | ramtin bariran | Finish partner logo card link wrapper
+c6bada6 | 2026-12-19 00:47:48 +0330 | ramtin bariran | Correct partner card JSX and safe website URL matching
+8cfd41e | 2026-12-19 00:47:41 +0330 | ramtin bariran | Fix partner card link wrapper JSX
+711ed4a | 2026-12-19 00:47:30 +0330 | ramtin bariran | Return article SEO fields to the article detail page
+310b9e8 | 2026-12-19 00:47:27 +0330 | ramtin bariran | Use client website links and descriptions in the partner logo cards
+9ad2da2 | 2026-12-19 00:47:24 +0330 | ramtin bariran | Expose all client description fields to the public partner section
+945d090 | 2026-12-19 00:47:22 +0330 | ramtin bariran | Refresh dynamic product dropdown categories after navigating back from admin
+324270c | 2026-12-19 00:47:19 +0330 | ramtin bariran | Keep page hero text boxes approximately 24px lower without double offset
+a63a67b | 2026-12-19 00:46:38 +0330 | ramtin bariran | Replace fixed quote product options with live product records
+9ba8e2b | 2026-12-19 00:46:26 +0330 | ramtin bariran | Load quotation product options from published admin-managed products
+c1da987 | 2026-12-19 00:46:05 +0330 | ramtin bariran | Retain default category suggestions while using database categories
+46614e8 | 2026-12-19 00:45:59 +0330 | ramtin bariran | Remove the last hardcoded product category options
+eb46d8a | 2026-12-19 00:45:43 +0330 | ramtin bariran | Make product and article categories dynamic and allow adding categories
+d026776 | 2026-12-19 00:44:54 +0330 | ramtin bariran | Handle unchanged CMS saves without submitting an empty payload
+b5dd810 | 2026-12-19 00:43:34 +0330 | ramtin bariran | Correct contact phone parser whitespace expressions
+6dea14e | 2026-12-19 00:43:25 +0330 | ramtin bariran | Use the editable contact phone number in the quick-quote panel
+32265dd | 2026-12-19 00:43:17 +0330 | ramtin bariran | Wire company and quantity fields into the contact inquiry form
+fe030a7 | 2026-12-19 00:42:55 +0330 | ramtin bariran | Render partner logos from the admin-managed client records
+a9d7f12 | 2026-12-19 00:42:52 +0330 | ramtin bariran | Expose the remaining live modal text and partner section subtitle in CMS
+5a9cff5 | 2026-12-19 00:42:50 +0330 | ramtin bariran | Connect homepage certification and partner headings to their CMS fields
+75de699 | 2026-12-19 00:41:43 +0330 | ramtin bariran | Support multiple inquiry documents and use live product options
+17e2446 | 2026-12-19 00:40:59 +0330 | ramtin bariran | Connect product detail pages to the live product CMS records
+1386821 | 2026-12-19 00:40:46 +0330 | ramtin bariran | Connect product detail pages to the live product CMS records
+ff007d6 | 2026-12-19 00:40:10 +0330 | ramtin bariran | Serve normalized contact information from the public CMS endpoint
+2c5d621 | 2026-12-19 00:40:07 +0330 | ramtin bariran | Persist the corrected Tehran office number when the admin content is read or saved
+1d9ce45 | 2026-12-19 00:40:05 +0330 | ramtin bariran | Normalize the Tehran office number across all public CMS content
+d6a11fd | 2026-12-19 00:39:51 +0330 | ramtin bariran | Remove obsolete hardcoded product category list
+f565b94 | 2026-12-19 00:39:48 +0330 | ramtin bariran | Decouple published article loading from legacy static blog data
+4ddc686 | 2026-12-19 00:39:45 +0330 | ramtin bariran | Remove unused page-hero eyebrow rendering input
+c81610e | 2026-12-19 00:39:43 +0330 | ramtin bariran | Use live category dropdowns on mobile and regularize header spacing
+606b915 | 2026-12-19 00:39:07 +0330 | ramtin bariran | Add accessible alt text to CMS image previews
+f8a087d | 2026-12-19 00:39:04 +0330 | ramtin bariran | Make the factory image alternative text descriptive
+e8e24ce | 2026-12-19 00:39:02 +0330 | ramtin bariran | Use a real article image fallback instead of an empty image URL
+b1fe839 | 2026-12-19 00:38:59 +0330 | ramtin bariran | Ensure certification images always have meaningful alt text
+fcbe154 | 2026-12-19 00:38:56 +0330 | ramtin bariran | Improve homepage certification alt text and prevent long portfolio filters overflowing
+e174579 | 2026-12-19 00:38:53 +0330 | ramtin bariran | Render a fallback illustration for products without a cover and tighten mobile cards
+f718579 | 2026-12-19 00:37:48 +0330 | ramtin bariran | Remove remaining portfolio eyebrow label
+6c1c1d5 | 2026-12-19 00:37:45 +0330 | ramtin bariran | Remove remaining certification eyebrow label
+8be850f | 2026-12-19 00:37:43 +0330 | ramtin bariran | Expose homepage metrics in the actual homepage editor
+352f27d | 2026-12-19 00:37:29 +0330 | ramtin bariran | Align CMS editor fields with content actually rendered on the website
+3e37dfe | 2026-12-19 00:36:51 +0330 | ramtin bariran | Remove the laboratory monitoring section from capabilities page
+c2a730a | 2026-12-19 00:36:35 +0330 | ramtin bariran | Shorten capabilities navigation label
+0063ca8 | 2026-12-19 00:36:32 +0330 | ramtin bariran | Remove outdated certificate placeholder copy from legacy defaults
+3ef48e2 | 2026-12-19 00:36:29 +0330 | ramtin bariran | Remove outdated certificate placeholder copy from defaults
+c7db005 | 2026-12-19 00:36:26 +0330 | ramtin bariran | Remove obsolete certificate placeholder disclaimer
+8dc8768 | 2026-12-19 00:36:07 +0330 | ramtin bariran | Remove legacy homepage inspection modal after linking articles to detail pages
+b13301a | 2026-12-19 00:35:59 +0330 | ramtin bariran | Remove obsolete homepage article modal; articles open their own detail pages
+14167be | 2026-12-19 00:35:46 +0330 | ramtin bariran | Connect homepage article cards to published CMS articles
+c8cb66a | 2026-12-19 00:35:13 +0330 | ramtin bariran | Make product filters data-driven and fix mobile product card images and sizing
+d7d92cd | 2026-12-19 00:34:58 +0330 | ramtin bariran | Build header dropdown categories from live page content
+a4bcf1a | 2026-12-19 00:34:40 +0330 | ramtin bariran | Remove malformed repeated placeholder article category safely
+dbeaaed | 2026-12-19 00:34:31 +0330 | ramtin bariran | Show database-managed published articles instead of stale static legacy entries
+8e1c9bd | 2026-12-19 00:34:29 +0330 | ramtin bariran | Use editable contact phone content on the contact page
+6c53a64 | 2026-12-19 00:34:26 +0330 | ramtin bariran | Correct Tehran office phone formatting in legacy site copy
+6d07977 | 2026-12-19 00:34:24 +0330 | ramtin bariran | Correct Tehran office phone formatting in shared navigation copy
+703f64b | 2026-12-19 00:34:20 +0330 | ramtin bariran | Correct Tehran office phone formatting in site content
+2859965 | 2026-12-19 00:33:25 +0330 | ramtin bariran | Remove obsolete laboratory section and support dynamic capability filters
+8e961ef | 2026-12-19 00:33:12 +0330 | ramtin bariran | Make homepage certifications a horizontal scroller and prevent filter overflow
+e3329d3 | 2026-12-19 00:33:08 +0330 | ramtin bariran | Remove duplicate client and material cards beneath portfolio images
+f42ceb4 | 2026-12-19 00:32:51 +0330 | ramtin bariran | Allow adding inquiry attachments in multiple selections
+11ecdb3 | 2026-12-19 00:32:48 +0330 | ramtin bariran | Remove duplicate portfolio metadata cards and page eyebrow
+e7c79d0 | 2026-12-19 00:32:45 +0330 | ramtin bariran | Adjust homepage hero glass box position and mobile sizing
+e5f31da | 2026-12-19 00:32:41 +0330 | ramtin bariran | Refine page hero glass layout and remove eyebrow labels
+d58607c | 2026-12-19 00:32:20 +0330 | ramtin bariran | Audit CMS fields and persist only real content overrides
+bad37fb | 2026-12-17 17:25:45 +0330 | ramtin bariran | Make brand logo edits shared across languages
+    Mirror brand logo changes and deletions between the Persian and English CMS records.
+e7325d9 | 2026-12-17 17:25:31 +0330 | ramtin bariran | (origin/fix/shared-brand-logo-editing) Make brand logo edits shared across locales
+1e240b3 | 2026-12-17 17:23:44 +0330 | ramtin bariran | Expose visible content fields in site CMS
+    Allow editing visible certificate and production codes and preserve the removed About hero label.
+de9bac1 | 2026-12-17 17:20:42 +0330 | ramtin bariran | (origin/fix/cms-editable-content-fields) Keep the About hero free of the removed eyebrow label
+5881972 | 2026-12-17 17:20:41 +0330 | ramtin bariran | Expose visible codes and numbered content in CMS
+82e4a59 | 2026-12-17 17:17:20 +0330 | ramtin bariran | Fix admin CMS editing and article formatting
+    Make page headings and hero labels editable, add safe rich-text article editing, improve CMS field coverage, synchronize brand logo, and correct the dedicated Azin-Chap deployment base path.
+63b8bb3 | 2026-12-17 17:16:32 +0330 | ramtin bariran | (origin/fix/admin-cms-editing) Make Azin-Chap deployment base-path safe and avoid duplicate Nginx routes
+31eb24a | 2026-12-17 17:16:30 +0330 | ramtin bariran | Preserve pasted article structure and recover links
+59ebeff | 2026-12-17 17:15:32 +0330 | ramtin bariran | Add reusable article rich text editor
+e242f50 | 2026-12-17 17:15:30 +0330 | ramtin bariran | Normalize pasted article markup and links
+27b1ef6 | 2026-12-17 17:15:28 +0330 | ramtin bariran | Keep brand logo shared across languages
+9166ba6 | 2026-12-17 17:15:26 +0330 | ramtin bariran | Render editable page hero eyebrow
+27ac8a1 | 2026-12-17 17:15:24 +0330 | ramtin bariran | Use editable portfolio page heading
+73766b7 | 2026-12-17 17:15:21 +0330 | ramtin bariran | Use editable articles page heading
+cd3118b | 2026-12-17 17:15:19 +0330 | ramtin bariran | Use editable certifications heading
+b8c64f5 | 2026-12-17 17:15:17 +0330 | ramtin bariran | Add rich text editing for article bodies
+6360647 | 2026-12-17 17:15:15 +0330 | ramtin bariran | Fix editable site content fields and rich text
+3cffaa5 | 2026-12-17 16:29:54 +0330 | ramtin bariran | Correct Nginx route installer matching
+e854131 | 2026-12-17 16:29:46 +0330 | ramtin bariran | Route Azin-Chap subpath through dedicated Nginx location
+c6e64ed | 2026-12-17 16:15:24 +0330 | ramtin bariran | Allow manual production deployment from GitHub Actions
+28f63a6 | 2026-12-17 16:14:45 +0330 | ramtin bariran | Use a valid localized Prisma filter for public articles
+5a2d6fc | 2026-12-17 16:14:43 +0330 | ramtin bariran | Use a valid localized Prisma filter for public articles
+b69bd33 | 2026-12-17 16:14:37 +0330 | ramtin bariran | Keep legacy articles while showing database-managed articles
+f8ba32d | 2026-12-17 16:14:34 +0330 | ramtin bariran | Fall back to Persian copy on article detail pages
+118fbc2 | 2026-12-17 16:14:30 +0330 | ramtin bariran | Fall back to Persian article text when English copy is absent
+49a1afd | 2026-12-17 16:13:53 +0330 | ramtin bariran | Refresh the public site immediately after CMS saves
+31c9d86 | 2026-12-17 16:13:25 +0330 | ramtin bariran | Return reading time in public article details
+3f78ec1 | 2026-12-17 16:13:07 +0330 | ramtin bariran | Refresh public CMS content by comparing actual payload
+51f97fc | 2026-12-17 16:13:05 +0330 | ramtin bariran | Respect an intentionally cleared brand logo
+01fff89 | 2026-12-17 16:13:02 +0330 | ramtin bariran | Correct sanitizer regex escaping
+9fd0b31 | 2026-12-17 16:12:32 +0330 | ramtin bariran | Render edited published articles from the database
+9abfa05 | 2026-12-17 16:12:19 +0330 | ramtin bariran | Render published database articles with legacy content fallback
+73abdb9 | 2026-12-17 16:12:10 +0330 | ramtin bariran | Expose published CMS article details by slug
+2c787e1 | 2026-12-17 16:12:08 +0330 | ramtin bariran | Expose published CMS articles to the public site
+3cfe12e | 2026-12-17 16:11:50 +0330 | ramtin bariran | Preserve safe formatting and links in saved article HTML
+e5de1df | 2026-12-17 16:11:47 +0330 | ramtin bariran | Scope CMS editor collapse state to each field path
+ea9095e | 2026-12-17 16:11:45 +0330 | ramtin bariran | Add safe article HTML sanitizer that preserves formatting
+7539fa8 | 2026-12-17 14:59:38 +0330 | Nima | Merge pull request #49 from flowsee-org/v0/web-analytics
+    Add Vercel Web Analytics
+1a960d8 | 2026-12-17 11:24:38 +0000 | v0 | Add Vercel Web Analytics
+61521ba | 2026-12-17 11:23:16 +0000 | vercel[bot] | Merge pull request #48 from flowsee-org/v0/fix-deploy-errors
+    Fix 404 on Vercel deployment and runtime errors
+c1a4019 | 2026-12-17 11:15:48 +0000 | v0 | Run Prisma migrations on production Vercel builds
+570f721 | 2026-12-17 11:09:55 +0000 | v0 | Fix 404 on Vercel: make basePath configurable, fix nested links, patch Next.js
+2ea4aab | 2026-12-17 11:14:52 +0330 | ramtin bariran | Apply Prisma migrations during production deployment
+627c040 | 2026-12-16 15:13:33 +0330 | ramtin bariran | Keep certificate title field open for editing
+8f442b5 | 2026-12-16 15:13:16 +0330 | ramtin bariran | Remove obsolete certificate editor condition
+55d2a51 | 2026-12-16 15:13:09 +0330 | ramtin bariran | Normalize article markup on every save path
+f73316f | 2026-12-16 15:12:56 +0330 | ramtin bariran | Correct public article HTML cleanup patterns
+6ac69a9 | 2026-12-16 15:12:54 +0330 | ramtin bariran | Correct article HTML normalization patterns
+fecb426 | 2026-12-16 15:12:44 +0330 | ramtin bariran | Clean legacy article markup on public pages
+133262b | 2026-12-16 15:12:42 +0330 | ramtin bariran | Normalize pasted HTML in article content
+83bb015 | 2026-12-16 15:12:39 +0330 | ramtin bariran | Make certificate titles editable in item details
+5c7edd0 | 2026-12-16 15:10:59 +0330 | ramtin bariran | Fix article HTML sanitizer
+07887a9 | 2026-12-16 15:10:54 +0330 | ramtin bariran | Correct article HTML sanitizer regex
+74c4eb8 | 2026-12-16 15:10:44 +0330 | ramtin bariran | Render sanitized rich text in article pages
+90fefb6 | 2026-12-16 15:10:41 +0330 | ramtin bariran | Make certificate titles directly editable in admin
+afed9c0 | 2026-12-15 17:54:29 +0330 | ramtin bariran | Hide generic ID code and numbering fields in content editor
+b20494e | 2026-12-15 17:54:26 +0330 | ramtin bariran | Remove admin identity from dashboard header
+ae90f4f | 2026-12-15 16:51:36 +0330 | ramtin bariran | Move homepage hero into shared headers and hide section eyebrow fields
+522708a | 2026-12-15 16:32:58 +0330 | ramtin bariran | Keep page hero editing only in shared headers section
+2cba2ee | 2026-12-15 16:32:44 +0330 | ramtin bariran | Trim admin content editor to requested editable fields
+5171142 | 2026-12-15 15:39:06 +0330 | ramtin bariran | Correct editor collapse state setter typing
+fb360e6 | 2026-12-15 15:38:47 +0330 | ramtin bariran | Keep page hero fields inside page headers section
+56045da | 2026-12-15 15:38:28 +0330 | ramtin bariran | Simplify site content editor into nine page sections
+2618631 | 2026-12-15 02:22:10 +0330 | ramtin bariran | Fix homepage hero arrows and enable mobile swipe
+c985c25 | 2026-12-15 01:48:02 +0330 | ramtin bariran | Fix hero arrow directions and add mobile swipe navigation
+d68f7ed | 2026-12-15 01:28:33 +0330 | ramtin bariran | Correct dropdown navigation and hero arrow order
+933e7e6 | 2026-12-15 01:28:31 +0330 | ramtin bariran | Correct dropdown navigation and hero arrow order
+1be02fa | 2026-12-15 01:28:29 +0330 | ramtin bariran | Correct dropdown navigation and hero arrow order
+05c724b | 2026-12-15 01:28:27 +0330 | ramtin bariran | Correct dropdown navigation and hero arrow order
+539a5cc | 2026-12-15 01:28:24 +0330 | ramtin bariran | Correct dropdown navigation and hero arrow order
+463b87d | 2026-12-15 00:55:59 +0330 | ramtin bariran | Wrap query-filter pages in Suspense for static builds
+0d5ba99 | 2026-12-15 00:46:57 +0330 | ramtin bariran | Avoid duplicate section anchor IDs
+9cde4ae | 2026-12-15 00:46:27 +0330 | ramtin bariran | Fix dropdown section navigation and inquiry status updates
+fb3c4b4 | 2026-12-14 05:07:32 +0330 | ramtin bariran | Use Persian hero media for English and improve dropdown reopening
+2ac0fd3 | 2026-12-14 04:43:22 +0330 | ramtin bariran | Make shared hero media typing explicit
+e543b02 | 2026-12-14 04:42:58 +0330 | ramtin bariran | Fix dropdown dismissal and synchronize hero galleries
+3dd7647 | 2026-12-14 03:58:23 +0330 | ramtin bariran | Fix PageHero CMS readiness reference
+fb57a13 | 2026-12-14 03:35:51 +0330 | ramtin bariran | Fix header dropdowns and make hero galleries manual
+6dbaf2e | 2026-12-13 23:40:48 +0330 | ramtin bariran | Fix duplicate admin image label blocking production build
+4912520 | 2026-12-13 18:48:59 +0330 | ramtin bariran | Label hero carousel image controls in CMS
+db46864 | 2026-12-13 18:48:00 +0330 | ramtin bariran | Place homepage hero carousel hooks at component level
+f881c34 | 2026-12-13 18:47:28 +0330 | ramtin bariran | Fix homepage carousel state and portfolio filter syntax
+b95f858 | 2026-12-13 18:47:02 +0330 | ramtin bariran | Complete homepage hero rotation and clean portfolio filter routing
+dbdf24d | 2026-12-13 18:46:09 +0330 | ramtin bariran | Apply dropdown category selection from navigation URLs
+13d4779 | 2026-12-13 18:45:46 +0330 | ramtin bariran | Wire hero image carousel and dropdown category filters
+fcb7c01 | 2026-12-13 18:45:09 +0330 | ramtin bariran | Add capability product and portfolio navigation dropdowns
+8399d74 | 2026-12-13 18:44:38 +0330 | ramtin bariran | Add configurable hero image carousels
+99d34ab | 2026-12-13 18:30:38 +0330 | ramtin bariran | Correct inquiry attachment limit and FAQ contact actions
+284359e | 2026-12-12 20:44:26 +0330 | ramtin bariran | Diagnose effective Nginx upload limits
+e23799e | 2026-12-12 20:18:23 +0330 | ramtin bariran | Log confirmed inquiry creation for production diagnostics
+7e5fc17 | 2026-12-12 20:17:53 +0330 | ramtin bariran | Raise Nginx request body limit for inquiry attachments
+ecd934b | 2026-12-12 20:17:50 +0330 | ramtin bariran | Require a saved inquiry tracking code before showing success
+4576546 | 2026-12-12 20:17:47 +0330 | ramtin bariran | Require a saved inquiry tracking code before showing success
+3059f7b | 2026-12-12 20:17:34 +0330 | ramtin bariran | Serialize inquiry attachments safely in admin inbox
+9beae45 | 2026-12-12 20:17:31 +0330 | ramtin bariran | Do not report spam-filtered inquiries as successful
+ecd1339 | 2026-12-12 19:49:27 +0330 | ramtin bariran | Fix escaped phone and email validation regexes
+3d51d36 | 2026-12-12 19:38:34 +0330 | ramtin bariran | Display the database's authoritative inquiry total
+756e5ee | 2026-12-12 19:38:26 +0330 | ramtin bariran | Report inquiry total directly from the database
+536d954 | 2026-12-12 19:38:02 +0330 | ramtin bariran | Return actionable quote submission failure reasons
+7ad915c | 2026-12-12 19:37:29 +0330 | ramtin bariran | Fix English category selector defaults for new taxonomy
+5f2715e | 2026-12-12 19:37:16 +0330 | ramtin bariran | Correct unicode slug normalization in public category mapping
+1dd645a | 2026-12-12 19:36:55 +0330 | ramtin bariran | Expose the new product taxonomy immediately on public catalog API
+0382b01 | 2026-12-12 19:36:37 +0330 | ramtin bariran | Render localized product subcategory labels
+ab53ed1 | 2026-12-12 19:36:25 +0330 | ramtin bariran | Show the complete label subcategory taxonomy in catalog filters
+a5b4545 | 2026-12-12 19:36:05 +0330 | ramtin bariran | Finish replacing inquiry delete control with archive icon
+41f195a | 2026-12-12 19:35:32 +0330 | ramtin bariran | Migrate existing products into the new approved categories
+2bb267c | 2026-12-12 19:35:03 +0330 | ramtin bariran | Use the new two-level category taxonomy in quote form
+2490209 | 2026-12-12 19:34:33 +0330 | ramtin bariran | Type inquiry attachment transaction records
+7ed1a7d | 2026-12-12 19:33:34 +0330 | ramtin bariran | Show actionable contact inquiry submission errors
+7731784 | 2026-12-12 19:33:30 +0330 | ramtin bariran | Show actionable quote submission errors
+50973a6 | 2026-12-12 19:33:28 +0330 | ramtin bariran | Type product category group as a literal union
+c68f2ba | 2026-12-12 19:33:08 +0330 | ramtin bariran | Replace destructive inquiry deletion with archive action
+917b3b8 | 2026-12-12 19:32:55 +0330 | ramtin bariran | Retain quote inquiries instead of permanently deleting records
+da873ad | 2026-12-12 19:32:41 +0330 | ramtin bariran | Make quote submissions atomic and expose actionable upload errors
+217e11f | 2026-12-12 19:32:07 +0330 | ramtin bariran | Build product catalog around cylinder and label category hierarchy
+bfcbc20 | 2026-12-12 19:31:41 +0330 | ramtin bariran | Align product category defaults with new label taxonomy
+956d054 | 2026-12-12 19:31:29 +0330 | ramtin bariran | Update product label subcategory taxonomy
+891e77a | 2026-12-12 19:00:48 +0330 | ramtin bariran | Fix gallery save verification TypeScript compatibility
+7d504de | 2026-12-12 18:48:28 +0330 | ramtin bariran | Verify full product gallery persistence before admin success
+5ba29ef | 2026-12-12 18:47:44 +0330 | ramtin bariran | Type legacy gallery migration safely
+d63ea0c | 2026-12-12 18:47:27 +0330 | ramtin bariran | Migrate existing CMS galleries into canonical product media records
+4fbc84c | 2026-12-12 18:46:06 +0330 | ramtin bariran | Remove obsolete CMS gallery dependency from product detail
+0bcba34 | 2026-12-12 18:45:25 +0330 | ramtin bariran | Rebuild product gallery end-to-end around relational product media
+fce8433 | 2026-12-12 18:30:22 +0330 | ramtin bariran | Fix malformed URL regex in product gallery
+ccb41d4 | 2026-12-12 18:24:43 +0330 | ramtin bariran | Rebuild product gallery resolution from all saved CMS images
+82aa9a8 | 2026-12-12 18:24:29 +0330 | ramtin bariran | Rebuild admin product gallery uploader with verified multi-image uploads
+a87b881 | 2026-12-12 18:04:56 +0330 | ramtin bariran | Resolve product galleries across CMS locales
+3b8c1c0 | 2026-12-12 18:04:54 +0330 | ramtin bariran | Move homepage glass hero panel down 5px on phones
+3bbba30 | 2026-12-12 17:40:20 +0330 | ramtin bariran | Apply glass panel and remove buttons from active homepage hero
+10a2841 | 2026-12-12 17:28:22 +0330 | ramtin bariran | Apply glass hero panel and remove all hero buttons
+67775ae | 2026-12-12 17:28:12 +0330 | ramtin bariran | Give homepage hero a glass panel and remove hero buttons
+533a631 | 2026-12-12 17:28:09 +0330 | ramtin bariran | Add glass content panel to all page heroes and remove hero actions
+5c5d691 | 2026-12-12 13:19:58 +0330 | ramtin bariran | Make hero text black for visibility
+d258bf5 | 2026-12-12 13:19:55 +0330 | ramtin bariran | Make hero text black for visibility
+0661165 | 2026-12-12 13:19:52 +0330 | ramtin bariran | Make hero text black for visibility
+19c33ad | 2026-12-12 13:09:32 +0330 | ramtin bariran | Remove dark gradient overlay from hero
+95ddb20 | 2026-12-12 13:07:29 +0330 | ramtin bariran | Remove dark overlay from homepage hero
+33d05bf | 2026-12-12 13:07:27 +0330 | ramtin bariran | Remove dark overlays from shared page heroes
+c5d404d | 2026-12-10 18:28:25 +0330 | ramtin bariran | Rebuild product gallery from saved admin product record
+79d2d9c | 2026-12-10 18:16:15 +0330 | ramtin bariran | Match product gallery images across legacy CMS records
+dca1a5b | 2026-12-10 17:28:00 +0330 | ramtin bariran | Fix product gallery locale sourcing and load card hover styles
+7461fcc | 2026-12-10 17:01:36 +0330 | ramtin bariran | Replace product code panel with scrollable gallery and fix card hover treatment
+c8cc99c | 2026-12-10 16:46:23 +0330 | ramtin bariran | Fix optional product gallery type narrowing
+e6798b7 | 2026-12-10 16:38:46 +0330 | ramtin bariran | Install TypeScript ESLint plugin during deployment
+54c7f53 | 2026-12-10 16:38:40 +0330 | ramtin bariran | Load TypeScript ESLint plugin for existing rule directives
+82cf3bb | 2026-12-10 16:30:53 +0330 | ramtin bariran | Install matching ESLint config in deployment build
+cc08daf | 2026-12-10 16:30:51 +0330 | ramtin bariran | Keep package manifest aligned with lockfile
+5a8688d | 2026-12-10 16:30:35 +0330 | ramtin bariran | Add matching Next.js ESLint dependencies
+dc7d8da | 2026-12-10 16:30:32 +0330 | ramtin bariran | Fix optional product gallery length check
+abfd43d | 2026-12-10 16:19:06 +0330 | ramtin bariran | Type product gallery fields for CMS-managed images
+5004f81 | 2026-12-10 16:18:43 +0330 | ramtin bariran | Connect page CTAs to admin-editable button URLs
+525b398 | 2026-12-10 16:18:39 +0330 | ramtin bariran | Connect page CTAs to admin-editable button URLs
+4ff02b4 | 2026-12-10 16:18:32 +0330 | ramtin bariran | Connect page CTAs to admin-editable button URLs
+2c4e872 | 2026-12-10 16:18:29 +0330 | ramtin bariran | Connect page CTAs to admin-editable button URLs
+821128c | 2026-12-10 16:18:26 +0330 | ramtin bariran | Connect page CTAs to admin-editable button URLs
+d3acd75 | 2026-12-10 16:18:05 +0330 | ramtin bariran | Add dedicated admin group for button URLs
+3cd4ed5 | 2026-12-10 16:17:56 +0330 | ramtin bariran | Expose editable button URL resolver
+594faef | 2026-12-10 16:17:47 +0330 | ramtin bariran | Add English editable button URL defaults
+cc698bc | 2026-12-10 16:17:35 +0330 | ramtin bariran | Add editable site button URL settings
+b375cdf | 2026-12-10 16:16:45 +0330 | ramtin bariran | Persist and render editable product gallery images
+78ee24c | 2026-12-10 16:16:42 +0330 | ramtin bariran | Persist and render editable product gallery images
+54a452b | 2026-12-10 16:16:40 +0330 | ramtin bariran | Persist and render editable product gallery images
+ae58c6c | 2026-12-10 16:16:37 +0330 | ramtin bariran | Persist and render editable product gallery images
+a0823a2 | 2026-12-10 16:15:41 +0330 | ramtin bariran | Force About text leading and card hover treatment
+4b06b94 | 2026-12-10 16:15:39 +0330 | ramtin bariran | Force About text leading and card hover treatment
+44fda28 | 2026-12-10 16:15:36 +0330 | ramtin bariran | Force About text leading and card hover treatment
+867e7e3 | 2026-12-10 16:15:34 +0330 | ramtin bariran | Force About text leading and card hover treatment
+3d121d0 | 2026-12-10 15:11:09 +0330 | ramtin bariran | Improve content card hover, spacing, admin and product filters
+52bd97f | 2026-12-10 15:11:07 +0330 | ramtin bariran | Improve content card hover, spacing, admin and product filters
+8ea1bff | 2026-12-10 15:11:04 +0330 | ramtin bariran | Improve content card hover, spacing, admin and product filters
+b6c1da8 | 2026-12-10 15:11:01 +0330 | ramtin bariran | Improve content card hover, spacing, admin and product filters
+a489974 | 2026-12-10 15:10:59 +0330 | ramtin bariran | Improve content card hover, spacing, admin and product filters
+dafc683 | 2026-12-10 15:10:56 +0330 | ramtin bariran | Improve content card hover, spacing, admin and product filters
+f0f34ab | 2026-12-10 15:10:54 +0330 | ramtin bariran | Improve content card hover, spacing, admin and product filters
+73bb95d | 2026-12-10 15:10:52 +0330 | ramtin bariran | Improve content card hover, spacing, admin and product filters
+730645c | 2026-12-10 00:51:06 +0330 | ramtin bariran | Use base-path aware product card links and remove audit eyebrow copy
+a5985b5 | 2026-12-10 00:51:02 +0330 | ramtin bariran | Use base-path aware product card links and remove audit eyebrow copy
+0d9104a | 2026-12-10 00:50:49 +0330 | ramtin bariran | Fix site card interactions, spacing, labels and factory map
+f155758 | 2026-12-10 00:50:47 +0330 | ramtin bariran | Fix site card interactions, spacing, labels and factory map
+0d51c8c | 2026-12-10 00:50:44 +0330 | ramtin bariran | Fix site card interactions, spacing, labels and factory map
+34bd403 | 2026-12-10 00:50:42 +0330 | ramtin bariran | Fix site card interactions, spacing, labels and factory map
+b017738 | 2026-12-10 00:50:39 +0330 | ramtin bariran | Fix site card interactions, spacing, labels and factory map
+ad8a7c0 | 2026-12-10 00:50:37 +0330 | ramtin bariran | Fix site card interactions, spacing, labels and factory map
+b1106bb | 2026-12-10 00:24:25 +0330 | ramtin bariran | Apply homepage-style hover animation to cards site-wide
+63644a6 | 2026-12-10 00:24:20 +0330 | ramtin bariran | Left-align English catalog description
+f05aee3 | 2026-12-10 00:24:03 +0330 | ramtin bariran | Remove decorative eyebrow labels from every inner page hero
+025d282 | 2026-12-10 00:24:00 +0330 | ramtin bariran | Move PVC shrink film card into homepage cylinder and label section
+34e320a | 2026-12-10 00:00:19 +0330 | ramtin bariran | Fix line breaks in CMS hero defaults and types
+e5e6b2b | 2026-12-09 23:59:39 +0330 | ramtin bariran | Double company history heading line height
+ffe17fb | 2026-12-09 23:59:36 +0330 | ramtin bariran | Restore PVC shrink film card on homepage and link to capabilities
+2220f49 | 2026-12-09 23:59:33 +0330 | ramtin bariran | Move PVC shrink film feature off the capabilities page
+a2c9d13 | 2026-12-09 23:59:30 +0330 | ramtin bariran | Render editable eyebrow in page hero sections
+5a70586 | 2026-12-09 23:59:01 +0330 | ramtin bariran | Left-align English technical catalog heading
+b158e4f | 2026-12-09 23:58:57 +0330 | ramtin bariran | Connect detail page hero image to CMS
+79d74f4 | 2026-12-09 23:58:54 +0330 | ramtin bariran | Connect detail page hero image to CMS
+ad50b49 | 2026-12-09 23:58:47 +0330 | ramtin bariran | Connect page-specific hero image to CMS
+2fab414 | 2026-12-09 23:58:43 +0330 | ramtin bariran | Connect page-specific hero image to CMS
+55c64cb | 2026-12-09 23:58:41 +0330 | ramtin bariran | Connect page-specific hero image to CMS
+93f7fcf | 2026-12-09 23:58:38 +0330 | ramtin bariran | Connect page-specific hero image to CMS
+86af621 | 2026-12-09 23:58:31 +0330 | ramtin bariran | Connect page-specific hero image to CMS
+583e856 | 2026-12-09 23:58:26 +0330 | ramtin bariran | Connect page-specific hero image to CMS
+be6c6af | 2026-12-09 23:58:21 +0330 | ramtin bariran | Connect page-specific hero image to CMS
+56b1113 | 2026-12-09 23:58:18 +0330 | ramtin bariran | Connect page-specific hero image to CMS
+5fcfa29 | 2026-12-09 23:58:13 +0330 | ramtin bariran | Expose CTA links and complete portfolio media fields in admin
+f263122 | 2026-12-09 23:58:10 +0330 | ramtin bariran | Use editable quotation CTA destination
+c2ce92c | 2026-12-09 23:58:02 +0330 | ramtin bariran | Allow each page hero to use its own CMS image
+e195f6d | 2026-12-09 23:57:59 +0330 | ramtin bariran | Add editable page hero image and CTA link defaults
+667c428 | 2026-12-09 23:56:01 +0330 | ramtin bariran | Restrict contact phone input to numeric characters
+cb8c8cf | 2026-12-09 23:55:58 +0330 | ramtin bariran | Restrict quotation phone input to numeric characters
+a93d871 | 2026-12-09 23:55:55 +0330 | ramtin bariran | Raise admin media upload limit to 100 MB
+258bf62 | 2026-12-09 23:55:52 +0330 | ramtin bariran | Correct phone and email validation regexes
+9f9de75 | 2026-12-09 23:55:39 +0330 | ramtin bariran | Make the full email contact card clickable
+b602d7d | 2026-12-09 23:55:36 +0330 | ramtin bariran | Add consistent hover lift to cards site-wide
+ec2f3fc | 2026-12-09 23:55:33 +0330 | ramtin bariran | Match portfolio partner section to homepage
+9658bee | 2026-12-09 23:55:30 +0330 | ramtin bariran | Increase partner logo size on mobile
+b0cabc4 | 2026-12-09 23:55:28 +0330 | ramtin bariran | Double spacing in company history section
+ebf7e87 | 2026-12-09 23:55:25 +0330 | ramtin bariran | Match inner page hero height to homepage
+e253e72 | 2026-12-09 21:23:05 +0330 | ramtin bariran | Ensure new certificates always include an image field
+8492202 | 2026-12-09 21:22:42 +0330 | ramtin bariran | Add customer-written quote description field
+aa1727b | 2026-12-09 21:22:39 +0330 | ramtin bariran | Add dedicated certificates manager and default image fields
+0d5cae6 | 2026-12-09 21:22:36 +0330 | ramtin bariran | Increase spacing in company history text
+53bb74a | 2026-12-09 20:43:40 +0330 | ramtin bariran | Fix malformed newline in quote modal state
+7763e69 | 2026-12-09 20:35:09 +0330 | ramtin bariran | Render PVC card in five-card QC grid
+336769c | 2026-12-09 20:35:02 +0330 | ramtin bariran | Serve uploaded PDF inquiry attachments
+8dbbcb9 | 2026-12-09 20:34:34 +0330 | ramtin bariran | Show inquiry attachment previews in admin inbox
+4018dd7 | 2026-12-09 20:34:21 +0330 | ramtin bariran | Add quote explanation and real file attachments
+a448efc | 2026-12-09 20:34:07 +0330 | ramtin bariran | Actually upload contact inquiry attachments
+c9a5e76 | 2026-12-09 20:33:52 +0330 | ramtin bariran | Allow PDF inquiry attachments to be viewed
+e99d6c1 | 2026-12-09 20:33:45 +0330 | ramtin bariran | Persist price inquiry attachments for admin review
+cd179a4 | 2026-12-09 20:33:20 +0330 | ramtin bariran | Expand certificate items so image upload fields are accessible
+a2e50d2 | 2026-12-09 20:33:16 +0330 | ramtin bariran | Fix homepage article links to respect application base path
+f7f950f | 2026-12-09 20:33:11 +0330 | ramtin bariran | Increase history section paragraph spacing
+b08d43c | 2026-12-09 20:33:07 +0330 | ramtin bariran | Ensure PVC capability card appears in QC section
+e061ce0 | 2026-12-09 20:02:57 +0330 | Rxmt1x | Replace placeholder catalog with supplied brochure
+c50f0f0 | 2026-12-09 17:46:20 +0330 | ramtin bariran | Apply requested site and portfolio refinements
+c9578fc | 2026-12-09 15:46:15 +0330 | ramtin bariran | Fix article image field type
+1d55be9 | 2026-12-09 15:42:07 +0330 | ramtin bariran | Fix malformed TSX ending on portfolio page
+755f4e5 | 2026-12-08 19:20:08 +0330 | ramtin bariran | Remove default certificate image fallbacks
+81d07b3 | 2026-12-08 19:20:06 +0330 | ramtin bariran | Avoid broken empty certificate image sources
+8b359b4 | 2026-12-08 19:19:42 +0330 | ramtin bariran | Avoid blocked Node download and serialize production deployments
+7be1ee8 | 2026-12-08 19:19:11 +0330 | ramtin bariran | Reduce mobile address card padding and spacing
+a1637b2 | 2026-12-08 19:18:45 +0330 | ramtin bariran | Fix article cover image URLs under application base path
+f2c3049 | 2026-12-08 19:18:07 +0330 | ramtin bariran | Suppress empty certificate cards and metadata
+6f0a5d8 | 2026-12-08 19:18:03 +0330 | ramtin bariran | Suppress empty certificate cards and metadata
+20d04ee | 2026-12-08 19:17:51 +0330 | ramtin bariran | Hide certificate image placeholders when CMS image is empty
+8be518e | 2026-12-08 19:17:46 +0330 | ramtin bariran | Hide certificate images when no image is configured
+c28bc42 | 2026-12-08 19:17:21 +0330 | ramtin bariran | Use same CMS-managed hero image across inner pages
+c326561 | 2026-12-08 19:17:18 +0330 | ramtin bariran | Connect homepage hero image to editable CMS content
+ca42001 | 2026-12-08 19:17:16 +0330 | ramtin bariran | Make footer logo editable through site CMS
+27844a4 | 2026-12-08 19:17:13 +0330 | ramtin bariran | Make header logo editable through site CMS
+b10f6c4 | 2026-12-08 19:17:02 +0330 | ramtin bariran | Add video upload controls to project media editor
+b8b54dc | 2026-12-08 19:16:53 +0330 | ramtin bariran | Serve uploaded portfolio video media
+2ad6123 | 2026-12-08 19:16:48 +0330 | ramtin bariran | Support admin video uploads for portfolio media
+554adce | 2026-12-08 19:16:40 +0330 | ramtin bariran | Render sanitized rich project content on detail pages
+2a2cf48 | 2026-12-08 19:16:31 +0330 | ramtin bariran | Add rich text editing controls for project and article content
+9a144a9 | 2026-12-08 19:16:12 +0330 | ramtin bariran | Use consistent rounded filters for all project categories
+1ca0b32 | 2026-12-08 19:15:51 +0330 | ramtin bariran | Fix article detail route typing
+d6aa153 | 2026-12-08 19:15:27 +0330 | ramtin bariran | Enable gallery image uploads and harden CMS verification
+d14b869 | 2026-12-08 19:15:08 +0330 | ramtin bariran | Polish four compact contact cards and make each sales number callable
+30622b7 | 2026-12-08 19:14:55 +0330 | ramtin bariran | Tighten contact cards and make both sales mobiles clickable
+081120d | 2026-12-08 19:14:34 +0330 | ramtin bariran | Expose certificate image upload fields in English CMS content
+82bdde5 | 2026-12-08 19:14:27 +0330 | ramtin bariran | Add portfolio project gallery, video and long-form content layout
+4185a28 | 2026-12-08 19:14:11 +0330 | ramtin bariran | Enable image uploads inside project gallery arrays
+336703c | 2026-12-08 19:14:02 +0330 | ramtin bariran | Add editable rich project text and media gallery fields
+fd4c700 | 2026-12-08 19:13:53 +0330 | ramtin bariran | Match project filter button radius and remove quote action from catalog preview
+6eb3d54 | 2026-12-08 19:13:33 +0330 | ramtin bariran | Add cylinder and label category hierarchy to product editor
+e27ed90 | 2026-12-08 19:13:21 +0330 | ramtin bariran | Make all company and sales phone numbers clickable and compact mobile address
+7e80112 | 2026-12-08 19:13:15 +0330 | ramtin bariran | Connect footer content and contact details to CMS
+ff99eaf | 2026-12-08 19:13:10 +0330 | ramtin bariran | Verify CMS writes against public content before reporting success
+e598902 | 2026-12-08 19:12:52 +0330 | ramtin bariran | Move PVC shrink film card out of homepage product branch
+1055b9e | 2026-12-08 19:12:46 +0330 | ramtin bariran | Move PVC shrink film capability into machinery page data
+93a4311 | 2026-12-08 19:12:23 +0330 | ramtin bariran | Hide empty certificate metadata and use CMS-managed images
+977f5a9 | 2026-12-08 19:12:08 +0330 | ramtin bariran | Add editable certificate image fields for CMS uploads
+ff0f699 | 2026-12-08 19:11:59 +0330 | ramtin bariran | Add individual article detail pages
+e167f5e | 2026-12-08 19:11:52 +0330 | ramtin bariran | Replace article popup with individual article navigation
+9d0104e | 2026-12-08 19:11:46 +0330 | ramtin bariran | Refine about page typography and reveal animations
+388a931 | 2026-12-08 19:11:40 +0330 | ramtin bariran | Increase partner logo size slightly on mobile
+d923a79 | 2026-12-08 19:11:04 +0330 | ramtin bariran | Update map destination and make email actionable
+078e758 | 2026-12-08 19:11:00 +0330 | ramtin bariran | Use product dropdown in inquiry form
+0506053 | 2026-12-08 19:10:58 +0330 | ramtin bariran | Remove portfolio testimonials section
+ed74936 | 2026-12-08 19:10:55 +0330 | ramtin bariran | Remove retired product category cards
+3cfc902 | 2026-12-08 19:10:45 +0330 | ramtin bariran | Implement homepage content, links, contacts and CTA fixes
+5797ca7 | 2026-12-08 19:10:29 +0330 | ramtin bariran | Unify inner page hero styling with homepage hero
+95f8281 | 2026-12-08 19:10:23 +0330 | ramtin bariran | Connect header branding and CTA to editable site content
+328bc16 | 2026-12-06 21:26:20 +0330 | ramtin bariran | Hide decorative directional link icons site-wide
+faec65a | 2026-12-06 21:26:17 +0330 | ramtin bariran | Fix CMS binding and mobile catalog/timeline layout
+d89ac1a | 2026-12-06 19:18:29 +0330 | ramtin bariran | Keep desktop portfolio link unchanged; move mobile CTA below projects
+9480170 | 2026-12-06 19:18:06 +0330 | ramtin bariran | Right-align all hero metric card text
+c67955e | 2026-12-06 19:17:35 +0330 | ramtin bariran | Add consistent mobile type scale and pointer icon rules
+3af614e | 2026-12-06 19:17:22 +0330 | ramtin bariran | Match project filter shape and preserve final timeline card
+5a8ad9e | 2026-12-06 19:17:03 +0330 | ramtin bariran | Apply requested mobile layout and modal refinements
+38a1679 | 2026-12-06 18:07:23 +0330 | ramtin bariran | Fix project carousel JSX and mobile modal close handler
+0d979a7 | 2026-12-06 17:56:57 +0330 | ramtin bariran | Fix malformed JSX ref on projects carousel
+1335087 | 2026-12-06 17:49:50 +0330 | ramtin bariran | Simplify mobile service modal state before rebuilding
+caf1fa6 | 2026-12-06 17:33:44 +0330 | ramtin bariran | Remove non-FAQ directional pointers on mobile
+9208123 | 2026-12-06 17:32:54 +0330 | ramtin bariran | Reduce partner logo footprint on mobile
+7ed0e3f | 2026-12-06 17:32:52 +0330 | ramtin bariran | Tighten mobile section spacing without changing desktop
+88928d4 | 2026-12-06 17:32:48 +0330 | ramtin bariran | Implement requested mobile homepage refinements
+aec2614 | 2026-12-06 17:17:35 +0330 | ramtin bariran | Restore last verified compiling HomeClient to unblock production build
+313f81e | 2026-12-06 17:12:31 +0330 | ramtin bariran | Fix mobile service modal state using known-good nullable index
+91881c0 | 2026-12-06 16:57:31 +0330 | ramtin bariran | Simplify service modal state to avoid TSX build parse failure
+76bf99b | 2026-12-06 16:57:04 +0330 | ramtin bariran | Fix TSX parsing in mobile service modal state
+40d71b2 | 2026-12-06 16:46:33 +0330 | ramtin bariran | Finish mobile homepage layout and interactions
+    Apply mobile-only homepage refinements, restore missing sections, and fix production deployment service configuration.
+538940b | 2026-12-06 16:45:47 +0330 | ramtin bariran | (origin/feat/mobile-home-refinement) Fix production service path and port for deployments
+34ee783 | 2026-12-06 16:45:25 +0330 | ramtin bariran | Prevent mobile project card shadows from clipping
+7b124a5 | 2026-12-06 16:45:23 +0330 | ramtin bariran | Remove remaining non-FAQ mobile arrow indicators
+9722d1d | 2026-12-06 16:43:40 +0330 | ramtin bariran | Reduce mobile partner logo tile dimensions
+124c0ef | 2026-12-06 16:43:38 +0330 | ramtin bariran | Add mobile homepage typography scale and alignment
+699f906 | 2026-12-06 16:43:35 +0330 | ramtin bariran | Restore homepage sections and finish mobile-only layout
+5644681 | 2026-12-06 16:24:56 +0330 | Rxmt1x | ertyu
+cc18c21 | 2026-12-06 00:03:02 +0330 | Rxmt1x | Fix CMS group headers default collapsed + CMS content sync to public site
+1467152 | 2026-12-05 22:51:06 +0330 | Rxmt1x | Fix CMS collapsible group headers + reliable CMS content sync to public site
+d67da86 | 2026-12-05 19:40:25 +0330 | Rxmt1x | Fix CMS collapsible toggle + cross-tab content refresh for public site
+d0520f9 | 2026-12-05 19:20:13 +0330 | Rxmt1x | Fix collapsible CMS toggle + mobile services accordion
+2d17708 | 2026-12-05 19:02:39 +0330 | Rxmt1x | Performance: lazy loading images, fetchPriority hero, content-visibility, touch-action fixes
+2c6c1b3 | 2026-12-05 18:53:01 +0330 | Rxmt1x | QuoteModal: change product field to dropdown with categories from admin
+caa9f8b | 2026-12-05 17:57:33 +0330 | Rxmt1x | Fix mobile touch: add touch-action manipulation, tap highlight, fix scroll behavior on touch devices
+363565b | 2026-12-05 17:37:47 +0330 | Rxmt1x | Fix product page field mappings: use ProjectItem fields (image, summary) not PublicProduct fields
+7a3fd2c | 2026-12-05 17:25:29 +0330 | Rxmt1x | Fix white screen: use static CMS data instead of client-side API fetch on products and articles pages
+1cbb781 | 2026-12-05 17:13:12 +0330 | Rxmt1x | Fix localized title/excerpt/content object crash on products and articles pages
+6e311e5 | 2026-12-05 16:41:05 +0330 | Rxmt1x | Fix localized category object crash on products and articles pages
+54ca99f | 2026-12-05 14:52:06 +0330 | Rxmt1x | Remove company and quantity fields from inquiry forms and admin panel
+e2483d4 | 2026-12-03 11:33:15 +0330 | see | (origin/feat/multi-page-ui) feat(admin): accordion sidebar groups and card-based edit toggle for array items
+6f90e22 | 2026-12-02 23:40:55 +0330 | see | fix: scale down mobile h2 sizes to text-xl in HomeClient
+6bd60db | 2026-12-02 20:00:23 +0330 | see | Merge branch 'main' of https://github.com/flowsee-org/Azin-Chap-newui into feat/multi-page-ui
+ec2b1a7 | 2026-12-02 19:59:58 +0330 | see | fix: make reveal-card visible by default so sections never stay blank
+85ef8cc | 2026-12-02 18:06:18 +0330 | Rxmt1x | Fix: error inside modal + collapsible CMS sections
+dcd69f7 | 2026-12-02 17:27:43 +0330 | Rxmt1x | Fix modal close behavior, add collapsible CMS sections, show save errors with alert
+47f25e5 | 2026-12-02 13:49:52 +0330 | Rxmt1x | Fix BigInt serialization in admin content API (Media.fileSize)
+9101863 | 2026-12-02 13:47:26 +0330 | Rxmt1x | Add debug logging to content API
+c0c6c12 | 2026-12-02 13:28:20 +0330 | Rxmt1x | Merge remote changes and apply admin CMS fixes
+b330a3b | 2026-12-02 13:26:35 +0330 | Rxmt1x | Fix admin panel: CMS loads products/articles from DB, category dropdowns, modal close
+22e74e3 | 2026-12-02 13:26:28 +0330 | Rxmt1x | Fix admin panel: CMS loads products/articles from DB, category dropdowns, modal close
+7b1e4cd | 2026-12-01 22:05:54 +0330 | see | fix: right-align hero subtitle and full-width hero buttons on mobile
+c0b2e06 | 2026-12-01 21:02:25 +0330 | see | perf+ui: fast static map with brand pin, single-line contact address, and 2-col mobile footer
+b1ff745 | 2026-12-01 19:54:19 +0330 | see | perf: enable Next.js AVIF/WebP image optimization
+6f49af9 | 2026-12-01 19:50:38 +0330 | see | fix: mobile typography scale, contact text sizes, and footer mobile grid
+270c897 | 2026-12-01 15:28:43 +0330 | see | Switch deployment to self-hosted runner
+813820d | 2026-12-01 14:49:59 +0330 | see | Fix ssh-deploy action version
+b36166f | 2026-12-01 14:46:37 +0330 | see | Setup CI/CD deployment workflow
+3c5dc5d | 2026-12-01 14:32:28 +0330 | see | fix: use siteData.blog.items in prisma/seed.ts
+0845826 | 2026-12-01 14:25:04 +0330 | see | feat: add idempotent prisma/seed.ts to sync static siteData into database
+97c651b | 2026-12-01 14:19:58 +0330 | see | fix: add no-scrollbar utility to active src/styles/globals.css
+d275fc4 | 2026-12-01 13:57:53 +0330 | see | Merge branch 'main' of https://github.com/flowsee-org/Azin-Chap-newui into feat/multi-page-ui
+9af2015 | 2026-12-01 13:57:32 +0330 | see | fix: contact section UI, FAQ closed by default, project card contrast, footer alignment, and hide header/footer on admin
+565b0d5 | 2026-12-01 13:04:37 +0330 | See | Merge pull request #3 from flowsee-org/feat/multi-page-ui
+    Feat/multi page UI
+06ee832 | 2026-12-01 12:47:29 +0330 | see | fix: allow http origin on localhost in admin login
+a560dbb | 2026-12-01 12:46:21 +0330 | see | merge: resolve conflicts with origin/main keeping UI and basePath fixes
+0ee8a49 | 2026-12-01 12:39:52 +0330 | see | fix: basePath image URLs, single-line hero h1, hidden projects scrollbar, wider timeline, and admin CMS fixes
+cb54a56 | 2026-12-01 12:13:29 +0330 | see | Apply UI/UX review fixes, horizontal 4-card projects row, edge-fade marquee, and 8 new award images
+14fb94c | 2026-11-30 17:13:24 +0330 | ramtin bariran | Merge pull request #2 from flowsee-org/feat/admin-account-settings
+    Add secure admin account settings
+0d120c0 | 2026-11-30 16:36:14 +0330 | ramtin bariran | (origin/feat/admin-account-settings) Link admin account settings from dashboard
+17d1b35 | 2026-11-30 16:36:03 +0330 | ramtin bariran | Add admin account settings page
+61ca8fb | 2026-11-30 16:36:01 +0330 | ramtin bariran | Add secure admin account credential update endpoint
+d167827 | 2026-11-30 16:17:49 +0330 | Rxmt1x | Make brand logo editable from the CMS
+89f5c7d | 2026-11-30 16:12:12 +0330 | Rxmt1x | Fix admin content list API base path
+89c0e77 | 2026-11-30 16:07:49 +0330 | Rxmt1x | Fix admin same-origin checks behind reverse proxy
+d8344ac | 2026-11-30 16:01:55 +0330 | Rxmt1x | Add portfolio detail pages, DB-backed editable site content, and inquiry inbox
+88d9385 | 2026-11-29 19:48:43 +0330 | ramtin bariran | Merge pull request #1 from flowsee-org/feat/multi-page-ui
+    feat: add multi-page Crimson UI, IRANSansX variable font, real assets…
+366cec4 | 2026-11-29 19:44:15 +0330 | see | feat: add multi-page Crimson UI, IRANSansX variable font, real assets and partner logos
+c8445c6 | 2026-11-28 20:36:50 +0330 | Rxmt1x | Fix blog expand animation and contact form button alignment/spacing
+60b6c7f | 2026-11-28 20:19:09 +0330 | Rxmt1x | Apply 11 UI updates: unified #AB052D red, hero gradient/metrics, layout alignment, blog hover fix, FAQ motion, honeycomb footer
+dc89be6 | 2026-11-28 18:00:06 +0330 | Rxmt1x | Fix modal bigger (max-w-6xl, images h-96)
+408c8a1 | 2026-11-28 17:12:27 +0330 | Rxmt1x | Fix logo with object tag for PDF, enlarge project modal and images
+57c513e | 2026-11-28 14:59:31 +0330 | Rxmt1x | Replace fake AC logo with LOGO ACA.pdf in header
+509ceda | 2026-11-25 13:09:16 +0330 | Rxmt1x | Fix FAQ section: button below header text in col-span-5, question boxes in col-span-7, matching button size
+96e9026 | 2026-11-24 20:49:24 +0330 | Rxmt1x | Fixes: blog hover card disappearing, remove duplicate header CTA, add CTA to FAQ section
+cdb2fcf | 2026-11-24 20:38:24 +0330 | Rxmt1x | Fixes: header even less transparency, blog hover image flicker, delete brands section, delete pouch service, categories one row, delete FAQ support box, add header CTA button, quote modal 3 fields only
+ecf8f3d | 2026-11-24 18:49:21 +0330 | Rxmt1x | Fixes: header even less transparency, blog hover image flicker, FAQ pointer red on open, remove hero eyebrow
+2137f72 | 2026-11-24 15:51:10 +0330 | Rxmt1x | Fixes: header blur/transparency, service card bug, remove UNIT prefix, phone alignment, brand card layout, blog hover card sizing
+501c4b4 | 2026-11-23 18:12:05 +0330 | Rxmt1x | Fix login origin check for reverse proxy deployment; configure for flowsee.ir/azinchapui subpath
+3a202e1 | 2026-11-22 22:51:38 +0330 | Rxmt1x | fghjk
+
+================================================================================
+END OF REPORT - 463 commits
+================================================================================
