@@ -63,7 +63,9 @@ export async function POST(request: NextRequest) {
     await createAdminSession(user.id);
     await prisma.adminUser.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });
     return NextResponse.json({ user: { name: user.name, email: user.email, role: user.role } });
-  } catch {
+  } catch (error) {
+    // Keep the client response generic, but preserve the real cause in Vercel Function Logs.
+    console.error('[admin-login] Login request failed:', error);
     return NextResponse.json({ error: 'خطای داخلی سرور.' }, { status: 500 });
   }
 }
