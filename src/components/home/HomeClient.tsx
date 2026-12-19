@@ -214,7 +214,7 @@ export function HomeClient() {
           </div>
 
           <div className="hidden md:flex gap-8 items-stretch">
-            <div className="lg:col-span-5 space-y-3 lg:space-y-0 lg:h-full lg:flex lg:flex-col lg:justify-between gap-3">
+            <div className="w-full md:w-[38%] md:flex-none min-w-0 space-y-3 lg:space-y-0 lg:h-full lg:flex lg:flex-col lg:justify-between gap-3">
               {homeServices.map((service, idx) => {
                 const selected = idx === activeServiceIdx;
                 return (
@@ -245,7 +245,7 @@ export function HomeClient() {
               })}
             </div>
 
-            <div className="lg:col-span-7 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-8 sm:p-10 shadow-[0_12px_40px_rgba(0,0,0,0.04)] overflow-hidden min-h-[750px] sm:min-h-[540px] lg:min-h-[460px] flex flex-col justify-between">
+            <div className="min-w-0 flex-1 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-8 sm:p-10 shadow-[0_12px_40px_rgba(0,0,0,0.04)] overflow-hidden min-h-[750px] sm:min-h-[540px] lg:min-h-[460px] flex flex-col justify-between">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeService.id}
