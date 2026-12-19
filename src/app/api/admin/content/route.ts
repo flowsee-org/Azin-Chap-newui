@@ -3,6 +3,7 @@ import { isSameOrigin, requireAdmin } from '@/lib/admin-auth';
 import { prisma } from '@/lib/prisma';
 import { BASE_PATH } from '@/lib/assets';
 import { sanitizeArticleHtml } from '@/lib/article-html';
+import { APPROVED_PRODUCT_CATEGORY_SLUGS, PRODUCT_CATEGORY_MIGRATION, RETIRED_PRODUCT_CATEGORY_SLUGS } from '@/lib/productCategories';
 
 export const runtime = 'nodejs';
 
@@ -175,27 +176,26 @@ async function migrateLegacyProductGalleries() {
 
 
 
-const PRODUCT_CATEGORY_MIGRATION: Record<string, { fa: string; en: string }> = {
-  'stand-up-zipper-pouch': { fa: 'لفاف ۳ لایه با آلومینیوم', en: '3-Layer Aluminum Laminate' },
-  'three-side-seal-vacuum-pouch': { fa: 'لفاف ۲ لایه با محصول داخلی', en: '2-Layer Laminate with Product' },
-  'shrink-sleeve-pvc-360': { fa: 'لیبل شرینک PVC (اسلیو)', en: 'PVC Shrink Sleeve Label' },
-  'shrink-sleeve-petg-high-contour': { fa: 'لیبل شرینک PET (اسلیو)', en: 'PET Shrink Sleeve Label' },
-  'ffs-snack-metallized-roll': { fa: 'لیبل BOPP - CPP', en: 'BOPP - CPP Label' },
-  'ffs-pearlized-cold-seal-roll': { fa: 'لیبل BOPP - BOPP', en: 'BOPP - BOPP Label' },
-  'high-barrier-alu-laminate': { fa: 'لفاف ۳ لایه با آلومینیوم', en: '3-Layer Aluminum Laminate' },
-  'high-barrier-detergent-laminate': { fa: 'لفاف ۲ لایه با محصول داخلی', en: '2-Layer Laminate with Product' },
-};
-
-/** Idempotently move the existing catalog products onto the new approved taxonomy. */
+/** Idempotently move the existing catalog products onto the approved two-level taxonomy. */
 async function migrateProductCategories() {
   for (const [slug, names] of Object.entries(PRODUCT_CATEGORY_MIGRATION)) {
-    const product = await prisma.product.findUnique({ where: { slug }, select: { id: true, categoryId: true } });
+    const product = await prisma.product.findUnique({
+      where: { slug },
+      select: { id: true, categoryId: true, category: { select: { slug: true } } },
+    });
     if (!product) continue;
+    if (APPROVED_PRODUCT_CATEGORY_SLUGS.has(product.category.slug)) continue;
     const category = await ensureProductCategory(names.fa, names.en);
     if (product.categoryId !== category.id) {
       await prisma.product.update({ where: { id: product.id }, data: { categoryId: category.id } });
     }
   }
+  await prisma.productCategory.deleteMany({
+    where: {
+      slug: { in: RETIRED_PRODUCT_CATEGORY_SLUGS },
+      products: { none: {} },
+    },
+  });
 }
 
 const isRepeatedPlaceholderCategory = (value: string) =>

@@ -56,6 +56,20 @@ function ContactContent() {
                 </div>
               </div>
 
+              <div className="reveal-card rounded-3xl bg-[var(--bg-ash)] border border-[var(--border-subtle)] p-6 flex items-start gap-4">
+                <Phone className="w-5 h-5 text-[var(--accent)] shrink-0 mt-1" />
+                <div className="flex-1">
+                  <div className="text-xs text-[var(--text-muted)] mb-1">
+                    {lang === 'fa' ? 'شماره تماس کارشناس فروش' : 'Sales Expert Phone'}
+                  </div>
+                  <div className="text-sm font-bold leading-7 font-mono" dir="ltr">
+                    <a href="tel:+989107513004" className="hover:text-[var(--accent)] transition-colors">09107513004</a>
+                    <span> - </span>
+                    <a href="tel:+989107512005" className="hover:text-[var(--accent)] transition-colors">09107512005</a>
+                  </div>
+                </div>
+              </div>
+
               <a href={`mailto:${t.contact.emailValue}`} className="reveal-card rounded-3xl bg-[var(--bg-ash)] border border-[var(--border-subtle)] p-6 flex items-start gap-4 hover:border-[var(--accent)]/50 transition-colors">
                 <Mail className="w-5 h-5 text-[var(--accent)] shrink-0 mt-1" />
                 <div>
@@ -128,7 +142,7 @@ function ContactContent() {
             </div>
             <iframe
               title={lang === 'fa' ? 'نقشه کارخانه آذین چاپ البرز' : 'Azin Chap Alborz Factory Map'}
-              src="https://www.google.com/maps?q=Caspian%20Industrial%20City%201%2C%20Dehkhoda%20Square%2C%209th%20Street%2C%20Qazvin%2C%20Iran&output=embed"
+              src="https://www.google.com/maps?q=36.1942247,50.2802217&z=16&hl=fa&output=embed"
               className="w-full h-72 sm:h-80 border-0"
               loading="lazy"
             />

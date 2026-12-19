@@ -54,7 +54,7 @@ const SECTIONS: SectionGroup[] = [
 const GROUP_ORDER = ['هدر صفحات و فوتر', 'صفحه اصلی', 'توانمندی‌ها', 'درباره ما', 'محصولات', 'نمونه‌کارها', 'گواهینامه‌ها', 'مقالات', 'تماس با ما', 'متفرقه'];
 
 const SECTION_ALLOWED_KEYS: Record<string, string[]> = {
-  hero: ['title', 'subtitle', 'image', 'images', 'metrics'],
+  hero: ['title', 'subtitle', 'primaryCta', 'secondaryCta', 'image', 'images', 'metrics'],
   services: ['title', 'subtitle', 'items'],
   faq: ['title', 'subtitle', 'supportTitle', 'supportText', 'items'],
   about: ['storyTitle', 'storyParagraphs', 'facilityImage', 'stats', 'missionTitle', 'missionCards', 'valuesTitle', 'values'],
@@ -72,7 +72,7 @@ const SECTION_ALLOWED_KEYS: Record<string, string[]> = {
 };
 
 const LABELS: Record<string, string> = {
-  brandName: 'نام برند', brandSub: 'زیرعنوان برند', brandLogo: 'لوگوی برند', quoteCta: 'متن دکمه استعلام', quoteCtaLink: 'لینک دکمه استعلام', buttonLinks: 'آدرس دکمه‌ها و لینک‌ها', heroImage: 'تصویر پس‌زمینه هدر صفحه', heroImages: 'تصاویر اسلایدی هدر صفحه',
+  brandName: 'نام برند', brandSub: 'زیرعنوان برند', brandLogo: 'لوگوی برند', quoteCta: 'متن دکمه استعلام', quoteCtaLink: 'لینک دکمه استعلام', buttonLinks: 'آدرس دکمه‌ها و لینک‌ها', heroImage: 'تصویر پس‌زمینه هدر صفحه', heroImages: 'تصاویر اسلایدی هدر صفحه', primaryCta: 'متن دکمه اصلی', secondaryCta: 'متن دکمه دوم', homeSecondaryHero: 'لینک دکمه دوم هیرو صفحه اصلی', button: 'متن دکمه', downloadPdfLabel: 'متن دکمه دانلود کاتالوگ',
   eyebrow: 'برچسب بالای عنوان', title: 'عنوان', subtitle: 'زیرعنوان', summary: 'خلاصه',
   description: 'توضیحات', image: 'تصویر', images: 'تصاویر', gallery: 'گالری تصاویر محصول', icon: 'آیکون', logo: 'لوگو',
   name: 'نام', role: 'سمت', company: 'شرکت', quote: 'نقل‌قول', category: 'دسته‌بندی',
@@ -411,7 +411,7 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }
     const primaryHeroKey = isHomeHero ? 'image' : 'heroImage';
     const additionalHeroKey = isHomeHero ? 'images' : 'heroImages';
     const isCertificateRecord = path.includes('certificates') && typeof path[path.length - 1] === 'number';
-    const entries = Object.entries(value).filter(([key]) => (!onlyKeys || onlyKeys.includes(key)) && !isHiddenAdminField(key) && key !== 'supportCta' && !(path.includes('buttonLinks') && key === 'homeSecondaryHero') && !(isHomeHero && key === 'images') && !(isPageHero && key === 'heroImages'));
+    const entries = Object.entries(value).filter(([key]) => (!onlyKeys || onlyKeys.includes(key)) && !isHiddenAdminField(key) && key !== 'supportCta' && !(isHomeHero && key === 'images') && !(isPageHero && key === 'heroImages'));
     return (
       <div className="grid gap-3.5">
         {entries.map(([key, child]) => {
@@ -686,7 +686,7 @@ export function SiteContentEditor() {
             ? selectedSection.id === 'aboutHero'
               ? ['heroImage', 'heroImages', 'title', 'subtitle']
               : selectedSection.key === 'hero'
-                ? ['title', 'subtitle', 'image', 'images', 'metrics']
+                ? ['title', 'subtitle', 'primaryCta', 'secondaryCta', 'image', 'images', 'metrics']
                 : ['heroImage', 'heroImages', 'title', 'subtitle']
             : SECTION_ALLOWED_KEYS[selectedSection.key]} />
         </div>
