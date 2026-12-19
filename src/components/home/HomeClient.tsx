@@ -85,6 +85,15 @@ export function HomeClient() {
 
   const homeBlogs = (publishedBlogs || []).slice(0, 3);
 
+  const visibleCertificates = (Array.isArray(t.certificates.items) ? t.certificates.items : [])
+    .map((cert) => ({
+      image: typeof cert.image === 'string' ? cert.image.trim() : '',
+      code: typeof cert.code === 'string' ? cert.code.trim() : '',
+      title: typeof cert.title === 'string' ? cert.title.trim() : '',
+      issuer: typeof cert.issuer === 'string' ? cert.issuer.trim() : '',
+    }))
+    .filter((cert) => cert.image || cert.code || cert.title || cert.issuer);
+
   const heroImages = (t.hero.images || []).filter((src) => typeof src === 'string' && src.trim());
   const heroSources = Array.from(new Set([t.hero.image || '/images/machine-heliostar.jpg', ...heroImages]));
   useEffect(() => { setHeroSlide(0); }, [heroSources.join('|')]);
@@ -847,48 +856,62 @@ export function HomeClient() {
       </section>
 
       {/* 10. CERTIFICATES */}
-      <section id="certificates" className="section-space bg-[var(--bg-main)]">
-        <div className="shell">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div className="flex-1 space-y-2.5">
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
-                {t.certificates.title}
-              </h2>
-              <p className="text-[var(--text-muted)] leading-8">{t.certificates.subtitle}</p>
+      {visibleCertificates.length > 0 && (
+        <section id="certificates" className="section-space bg-[var(--bg-main)]">
+          <div className="shell">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div className="flex-1 space-y-2.5">
+                <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
+                  {t.certificates.title}
+                </h2>
+                <p className="text-[var(--text-muted)] leading-8">{t.certificates.subtitle}</p>
+              </div>
+              <Link
+                href="/certifications/"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline shrink-0"
+              >
+                <span>{lang === 'fa' ? 'مشاهده افتخارات و ممیزی‌ها' : 'Honors & Certifications'}</span>
+                {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+              </Link>
             </div>
-            <Link
-              href="/certifications/"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline shrink-0"
-            >
-              <span>{lang === 'fa' ? 'مشاهده افتخارات و ممیزی‌ها' : 'Honors & Certifications'}</span>
-              {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
-            </Link>
-          </div>
 
-          <div className="flex gap-4 overflow-x-auto no-scrollbar pb-3 snap-x items-stretch">
-            {t.certificates.items.filter((cert) => cert.title || cert.code || cert.issuer || cert.scope || cert.image).map((cert, idx) => {
-              const cardImage = cert.image;
-              return (
-                <div
-                  key={idx}
-                  className="reveal-card group shrink-0 w-[82%] sm:w-[48%] lg:w-[32%] snap-start rounded-3xl bg-[var(--bg-surface)] overflow-hidden border border-[var(--border-subtle)] flex flex-col justify-between shadow-[0_8px_28px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(171,5,45,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
-                >
-                  <div className="aspect-[4/3] overflow-hidden relative bg-white border-b border-[var(--border-subtle)] flex items-center justify-center p-4">
-                    {cardImage && <img src={withBasePath(cardImage)} alt={cert.title || cert.code || (lang === 'fa' ? 'گواهینامه آذین چاپ' : 'Azin Chap certification')} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />}
-                    {cert.code && <span className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] shadow-sm"><Award className="w-3.5 h-3.5" /><span>{cert.code}</span></span>}
+            <div className="flex gap-4 overflow-x-auto no-scrollbar pb-3 snap-x items-stretch">
+              {visibleCertificates.map((cert, idx) => {
+                const cardImage = cert.image;
+                const hasBody = Boolean(cert.title || cert.issuer || (!cardImage && cert.code));
+                return (
+                  <div
+                    key={idx}
+                    className="reveal-card group shrink-0 w-[82%] sm:w-[48%] lg:w-[32%] snap-start rounded-3xl bg-[var(--bg-surface)] overflow-hidden border border-[var(--border-subtle)] flex flex-col justify-between shadow-[0_8px_28px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(171,5,45,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
+                  >
+                    {cardImage && (
+                      <div className="aspect-[4/3] overflow-hidden relative bg-white border-b border-[var(--border-subtle)] flex items-center justify-center p-4">
+                        <img src={withBasePath(cardImage)} alt={cert.title || cert.code || (lang === 'fa' ? 'گواهینامه آذین چاپ' : 'Azin Chap certification')} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
+                        {cert.code && <span className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] shadow-sm"><Award className="w-3.5 h-3.5" /><span>{cert.code}</span></span>}
+                      </div>
+                    )}
+                    {hasBody && (
+                      <div className="p-6 space-y-2 text-center flex-1 flex flex-col justify-center">
+                        {!cardImage && cert.code && (
+                          <div className="flex justify-center">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] shadow-sm"><Award className="w-3.5 h-3.5" /><span>{cert.code}</span></span>
+                          </div>
+                        )}
+                        {cert.title && (
+                          <h3 className="font-extrabold text-base text-[var(--text-primary)] leading-snug">
+                            {cert.title}
+                          </h3>
+                        )}
+                        {cert.issuer && <p className="text-xs text-[var(--text-muted)] leading-6">{cert.issuer}</p>}
+                      </div>
+                    )}
                   </div>
-                  <div className="p-6 space-y-2 text-center flex-1 flex flex-col justify-center">
-                    <h3 className="font-extrabold text-base text-[var(--text-primary)] leading-snug">
-                      {cert.title}
-                    </h3>
-                    {cert.issuer && <p className="text-xs text-[var(--text-muted)] leading-6">{cert.issuer}</p>}
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* 11. FAQ (Two-Column Sticky Support + Numbered Accordion) */}
       <section id="faq" className="section-space bg-[var(--bg-ash)]">

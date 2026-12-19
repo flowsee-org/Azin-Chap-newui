@@ -4,7 +4,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Check, ChevronDown, ChevronUp, ImagePlus, LoaderCircle, Plus, RefreshCw, Trash2, UploadCloud } from 'lucide-react';
 import { siteData } from '@/data/siteData';
-import { BASE_PATH } from '@/lib/assets';
+import { BASE_PATH, withBasePath } from '@/lib/assets';
 import { useSite } from '@/context/SiteContext';
 import { ArticleRichTextEditor } from '@/components/admin/ArticleRichTextEditor';
 
@@ -170,11 +170,24 @@ function buildOverrides(base: unknown, edited: unknown): unknown {
   return clone(edited);
 }
 
-function normalizePortfolio(source: AnyRecord): AnyRecord {
+function normalizeEditorData(source: AnyRecord): AnyRecord {
+  const certificates = isObject(source.certificates) ? source.certificates : {};
   return {
     ...source,
     projects: { ...source.projects, items: (source.projects?.items || []).map((item: AnyRecord) => ({ content: '', gallery: [], videos: [], ...item })) },
     products: { ...source.products, items: (source.products?.items || []).map((item: AnyRecord) => ({ ...item })) },
+    certificates: {
+      ...certificates,
+      items: (Array.isArray(certificates.items) ? certificates.items : []).map((item: AnyRecord) => ({
+        image: '',
+        code: '',
+        title: '',
+        issuer: '',
+        status: '',
+        scope: '',
+        ...(isObject(item) ? item : {}),
+      })),
+    },
   };
 }
 
@@ -217,7 +230,7 @@ function ImageField({ value, onChange }: { value: string; onChange: (next: strin
     <div className="space-y-2.5">
       <div className="flex flex-wrap items-center gap-3">
         {value ? (
-          <img src={value} alt="پیش‌نمایش تصویر" className="h-16 w-24 rounded-lg border border-slate-200 bg-white object-contain p-1" />
+          <img src={withBasePath(value)} alt="پیش‌نمایش تصویر" className="h-16 w-24 rounded-lg border border-slate-200 bg-white object-contain p-1" />
         ) : (
           <div className="grid h-16 w-24 place-items-center rounded-lg border border-dashed border-slate-300 bg-slate-50 text-slate-400">
             <ImagePlus size={18} />
@@ -351,7 +364,7 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }
         onChange(path, [...value, '']);
       } else {
         const template = isCertificateItems
-          ? { image: '', code: '', title: '', issuer: '', status: '', scope: '', ...(value.length ? clone(value[value.length - 1]) : {}) }
+          ? { image: '', code: '', title: '', issuer: '', status: '', scope: '' }
           : value.length ? clone(value[value.length - 1]) : {};
         onChange(path, [...value, template]);
       }
@@ -428,7 +441,7 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }
           return (
             <div key={key} className="rounded-2xl border border-slate-200 bg-white shadow-sm">
               <div className="flex items-center justify-between px-4 py-3 cursor-pointer bg-slate-50 rounded-xl border-b border-slate-200" onClick={(e) => { e.stopPropagation(); setCollapsed((prev) => ({ ...prev, [fieldPath]: !isCollapsed })); }}>
-                <span className="text-[11px] font-black text-slate-500">{LABELS[key] || key}</span>
+                <span className="text-[11px] font-black text-slate-500">{isCertificateRecord && key === 'image' ? 'تصویر گواهینامه' : LABELS[key] || key}</span>
                 {hasChildren && (
                   <span className={`text-slate-400 transition-transform ${isCollapsed ? 'rotate-90' : ''}`}>
                     {isCollapsed ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
@@ -476,12 +489,15 @@ export function SiteContentEditor() {
       if (!response.ok) throw new Error(payload.error || 'دریافت محتوا انجام نشد.');
       const overrides = isObject(payload.content) ? payload.content : {};
       setData({
-        fa: normalizePortfolio(mergeDeep(clone(siteData.fa), overrides.fa || {}) as AnyRecord),
-        en: normalizePortfolio(mergeDeep(clone(siteData.en), overrides.en || {}) as AnyRecord),
+        fa: normalizeEditorData(mergeDeep(clone(siteData.fa), overrides.fa || {}) as AnyRecord),
+        en: normalizeEditorData(mergeDeep(clone(siteData.en), overrides.en || {}) as AnyRecord),
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'دریافت محتوا انجام نشد.');
-      setData({ fa: clone(siteData.fa), en: clone(siteData.en) });
+      setData({
+        fa: normalizeEditorData(clone(siteData.fa) as unknown as AnyRecord),
+        en: normalizeEditorData(clone(siteData.en) as unknown as AnyRecord),
+      });
     } finally {
       setLoading(false);
     }
@@ -521,8 +537,8 @@ export function SiteContentEditor() {
     setNotice('');
     try {
       const normalizedDefaults = {
-        fa: normalizePortfolio(clone(siteData.fa) as unknown as AnyRecord),
-        en: normalizePortfolio(clone(siteData.en) as unknown as AnyRecord),
+        fa: normalizeEditorData(clone(siteData.fa) as unknown as AnyRecord),
+        en: normalizeEditorData(clone(siteData.en) as unknown as AnyRecord),
       };
       const contentOverrides = buildOverrides(normalizedDefaults, data) ?? {};
       const response = await fetch(`${BASE_PATH}/api/admin/site-content`, {
@@ -563,7 +579,10 @@ export function SiteContentEditor() {
         body: JSON.stringify({ content: {} }),
       });
       if (!response.ok) throw new Error('بازنشانی انجام نشد.');
-      setData({ fa: clone(siteData.fa), en: clone(siteData.en) });
+      setData({
+        fa: normalizeEditorData(clone(siteData.fa) as unknown as AnyRecord),
+        en: normalizeEditorData(clone(siteData.en) as unknown as AnyRecord),
+      });
       await refreshSiteContent();
       setNotice('محتوای سایت به حالت پیش‌فرض بازگشت.');
       try {
