@@ -7,7 +7,26 @@ export const runtime = 'nodejs';
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_ATTEMPTS = 8;
 
+// Keep login rate limiting resilient when a production database was provisioned
+// without all Prisma migrations having been applied. This DDL is idempotent.
+async function ensureLoginAttemptTable() {
+  await prisma.$executeRawUnsafe(`
+    CREATE TABLE IF NOT EXISTS "AdminLoginAttempt" (
+      "ipAddress" TEXT NOT NULL,
+      "attempts" INTEGER NOT NULL DEFAULT 0,
+      "windowStartedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      "updatedAt" TIMESTAMP(3) NOT NULL,
+      CONSTRAINT "AdminLoginAttempt_pkey" PRIMARY KEY ("ipAddress")
+    )
+  `);
+  await prisma.$executeRawUnsafe(`
+    CREATE INDEX IF NOT EXISTS "AdminLoginAttempt_windowStartedAt_idx"
+    ON "AdminLoginAttempt"("windowStartedAt")
+  `);
+}
+
 async function registerAttempt(ipAddress: string) {
+  await ensureLoginAttemptTable();
   const now = new Date();
   const windowStart = new Date(now.getTime() - WINDOW_MS);
   const rows = await prisma.$queryRaw<Array<{ attempts: number }>>`
