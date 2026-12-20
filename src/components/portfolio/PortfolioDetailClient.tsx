@@ -4,8 +4,6 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, Building2, Layers, PackageCheck } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { PageHero } from '@/components/layout/PageHero';
-import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
 
 function sanitizeRichHtml(value: string): string {
   return value
