@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, Building2, Layers, PackageCheck } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
@@ -16,132 +16,27 @@ function sanitizeRichHtml(value: string): string {
 }
 
 export function PortfolioDetailClient({ slug }: { slug: string }) {
-  const { lang, dir, t, openQuote } = useSite();
-  const isRtl = dir === 'rtl';
-
-  const project = t.projects.items.find((item) => item.slug === slug) ?? t.projects.items[0];
-  const related = t.projects.items.filter((item) => item.slug !== project.slug).slice(0, 3);
-
-  return (
-    <>
-      <PageHero
-        image={t.projects.heroImage}
-        eyebrow=""
-        title={project.title}
-        subtitle={project.summary}
-        breadcrumbs={[
-          { label: lang === 'fa' ? 'صفحه اصلی' : 'Home', href: '/' },
-          { label: lang === 'fa' ? 'نمونه‌کارها' : 'Portfolio', href: '/portfolio/' },
-          { label: project.title },
-        ]}
-        action={
-          <div className="flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => openQuote(project.title)}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition min-h-[44px]"
-            >
-              <span>{t.quoteCta}</span>
-              {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
-            </button>
-            <Link
-              href="/portfolio/"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:opacity-85 transition min-h-[44px]"
-            >
-              {isRtl ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
-              <span>{lang === 'fa' ? 'بازگشت به نمونه‌کارها' : 'Back to Portfolio'}</span>
-            </Link>
-          </div>
-        }
-      />
-
-      <section className="section-space bg-[var(--bg-main)]">
-        <div className="shell space-y-12">
-          <div className="grid lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="rounded-3xl overflow-hidden border border-[var(--border-subtle)] bg-white shadow-sm aspect-[4/3] flex items-center justify-center p-6">
-                <img src={project.image} alt={project.title} className="w-full h-full object-contain" loading="lazy" decoding="async" />
-              </div>
-              {project.gallery?.filter(Boolean).length ? <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">{project.gallery.filter(Boolean).map((src, index) => <div key={index} className="aspect-square overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white"><img src={src} alt={project.title} className="h-full w-full object-cover" loading="lazy" /></div>)}</div> : null}
-              {project.videos?.filter(Boolean).length ? <div className="grid gap-4">{project.videos.filter(Boolean).map((src, index) => <div key={index} className="aspect-video overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-black"><video src={src} controls playsInline className="h-full w-full" /></div>)}</div> : null}
-            </div>
-
-            <div className="lg:col-span-5 space-y-6">
-              <div className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-7 sm:p-9 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--bg-ash)] text-xs font-mono text-[var(--text-muted)]">
-                  <PackageCheck className="w-3.5 h-3.5 text-[var(--accent)]" />
-                  <span>{project.category}</span>
-                </div>
-
-                <div className="space-y-3">
-                  <h2 className="text-base font-extrabold">
-                    {lang === 'fa' ? 'شرح پروژه' : 'Project Overview'}
-                  </h2>
-                  <p className="text-sm sm:text-base text-[var(--text-muted)] leading-9 text-justify">{project.summary}</p>
-                  {project.content && <div className="rich-content text-sm sm:text-base text-[var(--text-muted)] leading-9" dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(project.content) }} />}
-                </div>
-
-                <div className="space-y-3 pt-4 border-t border-[var(--border-subtle)]">
-                  <h2 className="text-base font-extrabold">
-                    {lang === 'fa' ? 'مشخصات فنی' : 'Technical Specifications'}
-                  </h2>
-                  <div className="grid sm:grid-cols-2 gap-3">
-                    <div className="rounded-2xl bg-[var(--bg-ash)] p-4 space-y-1">
-                      <div className="text-xs text-[var(--text-muted)]">{t.projects.materialLabel}</div>
-                      <div className="text-sm font-bold font-mono" dir="ltr">{project.material}</div>
-                    </div>
-                    <div className="rounded-2xl bg-[var(--bg-ash)] p-4 space-y-1">
-                      <div className="text-xs text-[var(--text-muted)]">{t.projects.clientLabel}</div>
-                      <div className="text-sm font-bold">{project.client}</div>
-                    </div>
-                    <div className="rounded-2xl bg-[var(--bg-ash)] p-4 space-y-1">
-                      <div className="text-xs text-[var(--text-muted)]">
-                        {lang === 'fa' ? 'دسته‌بندی' : 'Category'}
-                      </div>
-                      <div className="text-sm font-bold">{project.category}</div>
-                    </div>
-                    <div className="rounded-2xl bg-[var(--bg-ash)] p-4 space-y-1">
-                      <div className="text-xs text-[var(--text-muted)]">
-                        {lang === 'fa' ? 'کد پروژه' : 'Project Code'}
-                      </div>
-                      <div className="text-sm font-bold font-mono" dir="ltr">{project.id}</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-6 space-y-6">
-            <h2 className="text-2xl font-black">
-              {lang === 'fa' ? 'سایر نمونه‌کارهای مرتبط' : 'Related Case Studies'}
-            </h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              {related.map((item) => (
-                <Link
-                  key={item.slug}
-                  href={`/portfolio/${item.slug}/`}
-                  className="group rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden hover:border-[var(--accent)]/40 hover:shadow-md hover:-translate-y-1 transition"
-                >
-                  <div className="aspect-[4/3] bg-white p-4 border-b border-[var(--border-subtle)]">
-                    <img src={item.image} alt={item.title} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
-                  </div>
-                  <div className="p-6 space-y-2">
-                    <div className="text-xs font-mono text-[var(--accent)] font-bold">{item.category}</div>
-                    <div className="text-base font-extrabold leading-snug">{item.title}</div>
-                    <div className="text-xs text-[var(--text-muted)] leading-6 line-clamp-2">{item.summary}</div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className="rounded-3xl bg-[var(--bg-ash)] p-8 sm:p-10 space-y-5">
-            <h2 className="text-2xl font-black">{t.brands.title}</h2>
-            <PartnerLogosMarquee lang={lang} fadeFrom="var(--bg-ash)" />
-          </div>
-        </div>
-      </section>
-    </>
-  );
+ const {lang,dir,t,openQuote}=useSite(); const isRtl=dir==='rtl';
+ const project=t.projects.items.find(item=>item.slug===slug)??t.projects.items[0];
+ const related=t.projects.items.filter(item=>item.slug!==project.slug).slice(0,3);
+ const images=Array.from(new Set([project.image,...(project.gallery||[])].filter((src):src is string=>Boolean(src))));
+ const [activeImage,setActiveImage]=useState(images[0]||project.image);
+ return <section className="min-h-[70vh] bg-[var(--bg-main)] py-8 sm:py-12 lg:py-16"><div className="shell">
+ <div className="mb-6 flex items-center justify-between gap-3">
+ <Link href="/portfolio/" className="inline-flex items-center gap-2 text-sm font-bold text-[var(--text-muted)] hover:text-[var(--accent)]">{isRtl?<ArrowRight className="h-4 w-4"/>:<ArrowLeft className="h-4 w-4"/>}{lang==='fa'?'بازگشت به نمونه‌کارها':'Back to portfolio'}</Link>
+ <button type="button" onClick={()=>openQuote(project.title)} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-bold text-white">{t.quoteCta}{isRtl?<ArrowUpLeft className="h-4 w-4"/>:<ArrowUpRight className="h-4 w-4"/>}</button></div>
+ <div dir={dir} className="grid grid-cols-1 gap-5 lg:grid-cols-[76px_minmax(0,1.2fr)_minmax(340px,0.95fr)] lg:items-start lg:gap-5">
+ <div className="order-2 flex gap-3 overflow-x-auto pb-1 lg:order-1 lg:flex-col lg:overflow-visible">{images.map((src,index)=><button key={src+index} type="button" onClick={()=>setActiveImage(src)} aria-label={lang==='fa'?`نمایش تصویر ${index+1}`:`Show image ${index+1}`} className={`h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-white p-1 sm:h-[76px] sm:w-[76px] ${activeImage===src?'border-[var(--accent)] shadow-md':'border-[var(--border-subtle)] opacity-75 hover:opacity-100'}`}><img src={src} alt={project.title} className="h-full w-full object-contain" loading="lazy"/></button>)}</div>
+ <div className="order-1 min-w-0 space-y-4 lg:order-2"><div className="flex aspect-square max-h-[620px] items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white p-5 sm:p-8"><img src={activeImage||project.image} alt={project.title} className="h-full w-full object-contain" decoding="async"/></div>
+ {project.videos?.filter(Boolean).length?<div className="grid gap-3 sm:grid-cols-2">{project.videos.filter(Boolean).map((src,index)=><div key={src+index} className="aspect-video overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-black"><video src={src} controls playsInline className="h-full w-full"/></div>)}</div>:null}</div>
+ <article className="order-3 min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-sm sm:p-7 lg:p-8">
+ <div className="space-y-4"><div className="flex items-start gap-2 text-xs font-bold text-[var(--accent)]"><PackageCheck className="mt-0.5 h-4 w-4 shrink-0"/><span>{project.category}</span></div>
+ <h1 className="break-words text-xl font-black leading-[1.8] text-[var(--text-primary)] sm:text-2xl">{project.title}</h1>{project.summary&&<p className="break-words text-sm leading-8 text-[var(--text-muted)]">{project.summary}</p>}</div>
+ <div className="mt-6 space-y-4 border-t border-[var(--border-subtle)] pt-5"><h2 className="flex items-center gap-2 text-sm font-black"><Layers className="h-4 w-4 text-[var(--accent)]"/>{lang==='fa'?'مشخصات فنی':'Technical details'}</h2>
+ <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+ {[[t.projects.materialLabel,project.material],[t.projects.clientLabel,project.client],[lang==='fa'?'دسته‌بندی':'Category',project.category],[lang==='fa'?'شناسه پروژه':'Project reference',project.id]].map(([label,value],i)=><div key={i} className="min-w-0 rounded-xl border border-[var(--border-subtle)] p-3"><div className="mb-1 text-[11px] text-[var(--text-muted)]">{label}</div><div className="break-words text-sm font-bold" dir="auto">{value||'—'}</div></div>)}
+ </div></div>
+ {project.content&&<div className="rich-content mt-6 min-w-0 break-words border-t border-[var(--border-subtle)] pt-5 text-sm leading-8 text-[var(--text-muted)]" dangerouslySetInnerHTML={{__html:sanitizeRichHtml(project.content)}}/>}
+ <div className="mt-6 flex items-center gap-2 border-t border-[var(--border-subtle)] pt-5 text-xs text-[var(--text-muted)]"><Building2 className="h-4 w-4 shrink-0"/><span>{lang==='fa'?'نمونه‌کارهای اجرایی آذین چاپ البرز':'Azin Chap Alborz project portfolio'}</span></div></article></div>
+ {related.length>0&&<div className="mt-14 space-y-6"><h2 className="text-xl font-black">{lang==='fa'?'نمونه‌کارهای مرتبط':'Related projects'}</h2><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{related.map(item=><Link key={item.slug} href={`/portfolio/${item.slug}/`} className="group overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition hover:-translate-y-1 hover:shadow-lg"><div className="aspect-[4/3] bg-white p-4"><img src={item.image} alt={item.title} className="h-full w-full object-contain transition-transform group-hover:scale-105" loading="lazy"/></div><div className="space-y-2 p-5"><div className="text-xs font-bold text-[var(--accent)]">{item.category}</div><h3 className="font-extrabold">{item.title}</h3><p className="line-clamp-2 text-xs leading-6 text-[var(--text-muted)]">{item.summary}</p></div></Link>)}</div></div>}</div></section>;
 }
