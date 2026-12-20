@@ -80,13 +80,13 @@ export default function CertificationsPage() {
                           {item.title && (
                             <div className="flex items-center justify-center gap-2">
                               <ShieldCheck className="w-4 h-4 text-[var(--accent)] shrink-0" />
-                              <h2 className="font-extrabold text-base text-[var(--text-primary)] leading-snug">
+                              <h2 className="min-w-0 break-words [overflow-wrap:anywhere] whitespace-normal font-extrabold text-base text-[var(--text-primary)] leading-8">
                                 {item.title}
                               </h2>
                             </div>
                           )}
-                          {item.issuer && <p className="text-xs text-[var(--text-muted)] leading-6">{item.issuer}</p>}
-                          {item.scope && <p className="text-xs text-[var(--text-primary)] leading-6">{item.scope}</p>}
+                          {item.issuer && <p className="break-words [overflow-wrap:anywhere] whitespace-normal text-xs text-[var(--text-muted)] leading-7">{item.issuer}</p>}
+                          {item.scope && <p className="break-words [overflow-wrap:anywhere] whitespace-normal text-xs text-[var(--text-primary)] leading-7">{item.scope}</p>}
                         </div>
                       )}
                     </div>
@@ -115,15 +115,15 @@ export default function CertificationsPage() {
               {auditItems.map((au, idx) => (
                 <div
                   key={idx}
-                  className="hover-lift-card reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-7 space-y-3"
+                  className="hover-lift-card reveal-card min-w-0 h-full rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-7 space-y-3"
                 >
                   {(au.title || au.detail) && (
                     <div className="w-10 h-10 rounded-2xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center font-mono text-xs font-black">
                       0{idx + 1}
                     </div>
                   )}
-                  {au.title && <h3 className="text-lg font-extrabold">{au.title}</h3>}
-                  {au.detail && <p className="text-sm text-[var(--text-muted)] leading-7">{au.detail}</p>}
+                  {au.title && <h3 className="min-w-0 break-words [overflow-wrap:anywhere] whitespace-normal text-lg font-extrabold leading-8">{au.title}</h3>}
+                  {au.detail && <p className="min-w-0 break-words [overflow-wrap:anywhere] whitespace-normal text-sm text-[var(--text-muted)] leading-8">{au.detail}</p>}
                 </div>
               ))}
             </div>
@@ -147,7 +147,7 @@ export default function CertificationsPage() {
               {milestones.map((ms, idx) => (
                 <div
                   key={`${ms.year || ms.title || 'milestone'}-${idx}`}
-                  className="hover-lift-card reveal-card rounded-3xl bg-[var(--bg-ash)] p-7 space-y-3"
+                  className="hover-lift-card reveal-card min-w-0 h-full rounded-3xl bg-[var(--bg-ash)] p-7 space-y-3"
                 >
                   {ms.year && (
                     <div className="flex items-center justify-between">
@@ -157,8 +157,8 @@ export default function CertificationsPage() {
                       <Award className="w-4 h-4 text-[var(--text-muted)]" />
                     </div>
                   )}
-                  {ms.title && <h3 className="text-base font-extrabold">{ms.title}</h3>}
-                  {ms.desc && <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-7">{ms.desc}</p>}
+                  {ms.title && <h3 className="min-w-0 break-words [overflow-wrap:anywhere] whitespace-normal text-base font-extrabold leading-8">{ms.title}</h3>}
+                  {ms.desc && <p className="min-w-0 break-words [overflow-wrap:anywhere] whitespace-normal text-xs sm:text-sm text-[var(--text-muted)] leading-8">{ms.desc}</p>}
                 </div>
               ))}
             </div>
