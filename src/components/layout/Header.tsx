@@ -109,7 +109,7 @@ export function Header() {
 
         <nav
           aria-label={lang === 'fa' ? 'منوی اصلی' : 'Primary Navigation'}
-          className={`hidden lg:flex items-center gap-3 font-medium ${
+          className={`hidden lg:flex flex-1 max-w-[760px] justify-between items-center gap-4 font-medium ${
             lang === 'en' ? 'text-[12.5px] xl:text-[13px]' : 'text-[13px] xl:text-sm'
           }`}
         >
@@ -132,7 +132,7 @@ export function Header() {
                     aria-label={lang === 'fa' ? `باز کردن زیرمنوی ${item.labelFa}` : `Toggle ${item.labelEn} submenu`}
                     aria-expanded={openDesktopDropdown === item.id}
                     onClick={() => setOpenDesktopDropdown((current) => current === item.id ? null : item.id)}
-                    className="grid h-7 w-7 place-items-center rounded-md text-[var(--text-muted)] hover:bg-[var(--bg-ash)]"
+                    className="grid h-6 w-4 place-items-center rounded-md text-[var(--text-muted)] hover:bg-[var(--bg-ash)]"
                   >
                     <ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 transition-transform ${openDesktopDropdown === item.id ? 'rotate-180' : ''}`} />
                   </button>
