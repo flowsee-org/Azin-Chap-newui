@@ -25,50 +25,36 @@ const SECTIONS: SectionGroup[] = [
   { group: 'هدر صفحات و فوتر', id: 'contactHero', key: 'contact', label: 'هدر صفحه تماس با ما' },
   { group: 'هدر صفحات و فوتر', id: 'footer', key: 'footer', label: 'فوتر سایت' },
 
-  // Miscellaneous global identity and navigation settings
+  // Miscellaneous: retain only the brand identity controls.
   { group: 'متفرقه', id: 'brandName', key: 'brandName', label: 'نام برند' },
   { group: 'متفرقه', id: 'brandSub', key: 'brandSub', label: 'زیرعنوان برند' },
   { group: 'متفرقه', id: 'brandLogo', key: 'brandLogo', label: 'لوگوی برند' },
-  { group: 'متفرقه', id: 'quoteCta', key: 'quoteCta', label: 'متن دکمه استعلام' },
-  { group: 'متفرقه', id: 'quoteCtaLink', key: 'quoteCtaLink', label: 'لینک دکمه استعلام' },
-  { group: 'متفرقه', id: 'buttonLinks', key: 'buttonLinks', label: 'لینک دکمه‌های سایت' },
-  { group: 'متفرقه', id: 'langSwitchLabel', key: 'langSwitchLabel', label: 'متن تغییر زبان' },
-  { group: 'متفرقه', id: 'modal', key: 'modal', label: 'متن دکمه‌های پنجره‌ها' },
 
   { group: 'صفحه اصلی', id: 'homeServices', key: 'services', label: 'خدمات صفحه اصلی' },
   { group: 'صفحه اصلی', id: 'homeFaq', key: 'faq', label: 'سوالات متداول' },
-  { group: 'صفحه اصلی', id: 'homeCatalog', key: 'catalog', label: 'کاتالوگ فنی' },
-  { group: 'صفحه اصلی', id: 'homeTimeline', key: 'timeline', label: 'مراحل تولید' },
 
   { group: 'توانمندی‌ها', id: 'capabilitiesContent', key: 'capabilities', label: 'خطوط و توانمندی‌ها' },
   { group: 'درباره ما', id: 'about', key: 'about', label: 'محتوای صفحه درباره ما' },
-  { group: 'محصولات', id: 'products', key: 'products', label: 'متن‌های کاتالوگ محصولات' },
-  { group: 'محصولات', id: 'productFilters', key: 'categories', label: 'فیلترهای کاتالوگ' },
   { group: 'نمونه‌کارها', id: 'projects', key: 'projects', label: 'نمونه‌کارها و پروژه‌ها' },
-  { group: 'نمونه‌کارها', id: 'brandTitle', key: 'brands', label: 'عنوان مشتریان و شرکا' },
   { group: 'گواهینامه‌ها', id: 'certificates', key: 'certificates', label: 'گواهینامه‌ها و افتخارات' },
-  { group: 'مقالات', id: 'blog', key: 'blog', label: 'محتوای صفحه مقالات' },
   { group: 'تماس با ما', id: 'contact', key: 'contact', label: 'اطلاعات تماس' },
 ];
 
-const GROUP_ORDER = ['هدر صفحات و فوتر', 'صفحه اصلی', 'توانمندی‌ها', 'درباره ما', 'محصولات', 'نمونه‌کارها', 'گواهینامه‌ها', 'مقالات', 'تماس با ما', 'متفرقه'];
+const GROUP_ORDER = ['هدر صفحات و فوتر', 'صفحه اصلی', 'توانمندی‌ها', 'درباره ما', 'نمونه‌کارها', 'گواهینامه‌ها', 'تماس با ما', 'متفرقه'];
 
 const SECTION_ALLOWED_KEYS: Record<string, string[]> = {
   hero: ['title', 'subtitle', 'primaryCta', 'secondaryCta', 'image', 'images', 'metrics'],
-  services: ['title', 'subtitle', 'items'],
-  faq: ['title', 'subtitle', 'supportTitle', 'supportText', 'items'],
+  services: ['items'],
+  faq: ['items'],
   about: ['storyTitle', 'storyParagraphs', 'facilityImage', 'stats', 'missionTitle', 'missionCards', 'valuesTitle', 'values'],
   capabilities: ['allLinesLabel', 'lines'],
   products: ['viewDetailLabel', 'requestQuoteLabel', 'backToCatalogLabel', 'structureLabel', 'thicknessLabel', 'barrierLabel', 'minOrderLabel', 'applicationsLabel'],
-  projects: ['filterAll', 'filters', 'inspectLabel', 'clientLabel', 'materialLabel', 'items'],
-  certificates: ['items', 'auditTitle', 'auditItems', 'milestonesTitle', 'milestones'],
-  blog: ['readMore', 'allCategoriesLabel', 'searchPlaceholder', 'emptySearch'],
-  catalog: ['title', 'subtitle', 'button', 'downloadPdfLabel'],
-  timeline: ['title', 'subtitle'],
+  projects: ['filters', 'items'],
+  certificates: ['items', 'auditItems', 'milestones'],
   categories: ['allLabel'],
   brands: ['title', 'subtitle'],
   modal: ['close'],
-  contact: ['addressLabel', 'addressValue', 'phoneLabel', 'phoneValue', 'emailLabel', 'emailValue', 'hoursLabel', 'hoursValue', 'formTitle', 'nameLabel', 'namePlaceholder', 'companyLabel', 'companyPlaceholder', 'phoneInputLabel', 'phonePlaceholder', 'emailInputLabel', 'emailPlaceholder', 'productLabel', 'productPlaceholder', 'quantityLabel', 'quantityPlaceholder', 'messageLabel', 'messagePlaceholder', 'submitButton', 'successMessage', 'errors'],
+  contact: ['addressValue', 'phoneValue', 'emailValue', 'hoursValue'],
 };
 
 const LABELS: Record<string, string> = {
@@ -120,11 +106,16 @@ const IMAGE_KEY = /image|images|gallery|logo|photo|cover|avatar|favicon|facility
 
 function isHiddenAdminField(key: string): boolean {
   const normalized = key.toLowerCase();
-  // Hide only internal database identifiers. Codes, numbers and step labels are
-  // visible site content (e.g. ISO codes and production-line identifiers).
+  const displayLabel = LABELS[key] || '';
+  // Hide internal identifiers, every field explicitly presented as a label,
+  // and all editable button-caption fields throughout the CMS.
   return normalized === 'id'
     || normalized === 'createdat'
-    || normalized === 'updatedat';
+    || normalized === 'updatedat'
+    || key === 'label'
+    || displayLabel.includes('برچسب')
+    || displayLabel.startsWith('متن دکمه')
+    || ['button', 'primaryCta', 'secondaryCta', 'submitButton'].includes(key);
 }
 
 function isObject(value: unknown): value is AnyRecord {
