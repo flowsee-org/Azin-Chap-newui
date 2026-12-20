@@ -142,44 +142,17 @@ export function HomeClient() {
       <section id="hero" onTouchStart={onHeroTouchStart} onTouchEnd={onHeroTouchEnd} className="w-full relative overflow-hidden touch-pan-y">
         <div className="relative w-full min-h-[520px] lg:min-h-[600px] flex flex-col justify-center">
           {heroSources.map((src, index) => <img key={src + index} src={withBasePath(src)} alt={lang === 'fa' ? 'خط چاپ روتوگراور ۷ و ۸ رنگ آذین چاپ البرز' : 'Azin Chap Alborz Rotogravure Line'} className={'absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ' + (siteContentReady && index === heroSlide ? 'opacity-100' : 'opacity-0')} fetchPriority={index === 0 ? 'high' : 'auto'} />)}
-          {heroSources.length > 1 && <>
-            <button type="button" onClick={() => setHeroSlide((v) => (v + 1) % heroSources.length)} aria-label={lang === 'fa' ? 'تصویر بعدی' : 'Next image'} className="absolute z-20 right-5 top-1/2 -translate-y-1/2 hidden md:grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-black/40 text-white backdrop-blur-sm hover:bg-black/60 transition"><ArrowRight className="h-5 w-5" /></button>
-            <button type="button" onClick={() => setHeroSlide((v) => (v - 1 + heroSources.length) % heroSources.length)} aria-label={lang === 'fa' ? 'تصویر قبلی' : 'Previous image'} className="absolute z-20 left-5 top-1/2 -translate-y-1/2 hidden md:grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-black/40 text-white backdrop-blur-sm hover:bg-black/60 transition"><ArrowLeft className="h-5 w-5" /></button>
-            <div className="absolute z-20 bottom-5 inset-x-0 hidden md:flex justify-center gap-2">{heroSources.map((_, index) => <button key={index} type="button" aria-label={'Go to hero image ' + (index + 1)} onClick={() => setHeroSlide(index)} className={'h-2 rounded-full transition-all ' + (index === heroSlide ? 'w-7 bg-white' : 'w-2 bg-white/55')} />)}</div>
-          </>}
           
 
           <div className="relative z-10 shell w-full py-14 lg:py-20 flex-1 flex items-center justify-center text-center">
-            <div className="w-[calc(100%-1rem)] max-w-3xl mx-auto translate-y-6 rounded-2xl border border-white/30 bg-black/25 px-4 py-5 text-white backdrop-blur-xl sm:px-8 sm:py-8">
+            <div className="w-[calc(100%-1rem)] max-w-3xl mx-auto translate-y-6 rounded-2xl border border-white/35 bg-white/[0.12] px-4 py-5 text-black backdrop-blur-md sm:px-8 sm:py-8">
               <div className="space-y-5">
                 <h1 className="text-xl sm:text-3xl lg:text-[34px] font-black leading-[1.4] tracking-tight">
                   {t.hero.title}
                 </h1>
-                <p className="text-xs sm:text-lg text-white/95 leading-7 sm:leading-8 max-w-3xl mx-auto">
+                <p className="text-xs sm:text-lg text-black/90 leading-7 sm:leading-8 max-w-3xl mx-auto">
                   {t.hero.subtitle}
                 </p>
-                {(t.hero.primaryCta || t.hero.secondaryCta) && (
-                  <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3.5 pt-1 w-full">
-                    {t.hero.primaryCta && (
-                      <button
-                        type="button"
-                        onClick={() => openQuote()}
-                        className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] active:scale-[0.98] transition shadow-lg shadow-[#AB052D]/30 min-h-[44px]"
-                      >
-                        <span>{t.hero.primaryCta}</span>
-                        {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
-                      </button>
-                    )}
-                    {t.hero.secondaryCta && (
-                      <a
-                        href={buttonUrl('homeSecondaryHero', '#projects')}
-                        className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-bold bg-white/15 hover:bg-white/25 text-white border border-white/25 backdrop-blur-md transition min-h-[44px]"
-                      >
-                        <span>{t.hero.secondaryCta}</span>
-                      </a>
-                    )}
-                  </div>
-                )}
               </div>
             </div>
           </div>

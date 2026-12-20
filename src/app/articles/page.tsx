@@ -30,7 +30,6 @@ export default function ArticlesPage() {
   const { lang, dir, t } = useSite();
   const isRtl = dir === 'rtl';
 
-  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [articles, setArticles] = useState<PublicArticle[]>([]);
   const [loading, setLoading] = useState(true);
@@ -38,7 +37,6 @@ export default function ArticlesPage() {
 
   useEffect(() => {
     let cancelled = false;
-    setSelectedCategory('ALL');
     setSearchQuery('');
     setLoading(true);
 
@@ -68,18 +66,15 @@ export default function ArticlesPage() {
     return () => { cancelled = true; };
   }, [lang]);
 
-  const categories = Array.from(new Set(articles.map((a) => a.category).filter(Boolean)));
   const q = searchQuery.trim().toLowerCase();
 
   const filtered = articles.filter((post) => {
-    const matchesCat = selectedCategory === 'ALL' || post.category === selectedCategory;
     const matchesQuery =
       !q ||
       post.title.toLowerCase().includes(q) ||
       post.excerpt.toLowerCase().includes(q) ||
-      post.content.toLowerCase().includes(q) ||
-      post.category.toLowerCase().includes(q);
-    return matchesCat && matchesQuery;
+      post.content.toLowerCase().includes(q);
+    return matchesQuery;
   });
 
   if (loading) {
@@ -117,36 +112,8 @@ export default function ArticlesPage() {
 
       <section className="section-space bg-[var(--bg-main)]">
         <div className="shell space-y-10">
-          {/* Search & Category Filter */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => setSelectedCategory('ALL')}
-                className={`px-4 py-2.5 rounded-full text-xs font-bold transition min-h-[40px] ${
-                  selectedCategory === 'ALL'
-                    ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                    : 'bg-[var(--bg-ash)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                {t.blog.allCategoriesLabel}
-              </button>
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2.5 rounded-full text-xs font-bold transition min-h-[40px] ${
-                    selectedCategory === cat
-                      ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                      : 'bg-[var(--bg-ash)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-
+          {/* Article search */}
+          <div className="flex justify-end">
             <div className="relative w-full lg:w-80">
               <Search className="w-4 h-4 text-[var(--text-muted)] absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none" />
               <input
@@ -168,12 +135,11 @@ export default function ArticlesPage() {
               <button
                 type="button"
                 onClick={() => {
-                  setSelectedCategory('ALL');
                   setSearchQuery('');
                 }}
                 className="px-5 py-2.5 rounded-full text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)]"
               >
-                {t.blog.allCategoriesLabel}
+                {lang === 'fa' ? 'پاک‌کردن جستجو' : 'Clear search'}
               </button>
             </div>
           ) : (
@@ -195,8 +161,7 @@ export default function ArticlesPage() {
                       />
                     </div>
                     <div className="p-7 space-y-3">
-                      <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
-                        <span className="font-bold text-[var(--accent)]">{post.category}</span>
+                      <div className="flex justify-end text-xs text-[var(--text-muted)]">
                         <span>{post.readTime}</span>
                       </div>
                       <h2 className="text-xl font-extrabold leading-snug group-hover:text-[var(--accent)] transition-colors">

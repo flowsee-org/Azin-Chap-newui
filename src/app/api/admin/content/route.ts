@@ -198,46 +198,12 @@ async function migrateProductCategories() {
   });
 }
 
-const isRepeatedPlaceholderCategory = (value: string) =>
-  /^(?:دسته‌بندی\s*\(فارسی\)\s*){2,}$/.test(value.replace(/\s+/g, ' ').trim());
-
-async function removeRepeatedPlaceholderArticleCategories() {
-  const categories = await prisma.articleCategory.findMany({ include: { texts: true } });
-  const invalidIds = categories
-    .filter((category) => category.texts.some((entry) => isRepeatedPlaceholderCategory(entry.name)))
-    .map((category) => category.id);
-  if (invalidIds.length) {
-    // Article.categoryId uses onDelete:SetNull, so articles remain intact.
-    await prisma.articleCategory.deleteMany({ where: { id: { in: invalidIds } } });
-  }
+async function removeArticleCategories() {
+  // Keep every article intact, but detach and remove the entire article taxonomy.
+  await prisma.article.updateMany({ data: { categoryId: null } });
+  await prisma.articleCategory.deleteMany({});
 }
 
-async function ensureArticleCategory(nameFa: string, nameEn: string) {
-  const labelFa = nameFa || nameEn;
-  if (!labelFa || isRepeatedPlaceholderCategory(labelFa)) return null;
-  const slug = slugify(nameEn || nameFa);
-  const category = await prisma.articleCategory.upsert({
-    where: { slug },
-    update: {},
-    create: { slug, texts: { create: [
-      { locale: 'fa', name: labelFa },
-      { locale: 'en', name: nameEn || labelFa },
-    ] } },
-  });
-  await Promise.all([
-    prisma.articleCategoryText.upsert({
-      where: { categoryId_locale: { categoryId: category.id, locale: 'fa' } },
-      create: { categoryId: category.id, locale: 'fa', name: labelFa },
-      update: { name: labelFa },
-    }),
-    prisma.articleCategoryText.upsert({
-      where: { categoryId_locale: { categoryId: category.id, locale: 'en' } },
-      create: { categoryId: category.id, locale: 'en', name: nameEn || labelFa },
-      update: { name: nameEn || labelFa },
-    }),
-  ]);
-  return category;
-}
 export async function GET(request: NextRequest) {
   try {
     await requireAdmin();
@@ -255,7 +221,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json(jsonSafe({ items, categories }));
     }
     if (type === 'articles') {
-      await removeRepeatedPlaceholderArticleCategories();
+      await removeArticleCategories();
       const [items, categories] = await Promise.all([
         prisma.article.findMany({
           orderBy: [{ updatedAt: 'desc' }],
@@ -312,12 +278,11 @@ export async function POST(request: NextRequest) {
       const titleFa = text(body.titleFa, 180);
       const contentFa = sanitizeArticleHtml(text(body.contentFa, 50000));
       if (!titleFa || !contentFa) return NextResponse.json({ error: 'عنوان و متن مقاله فارسی الزامی است.' }, { status: 400 });
-      const category = await ensureArticleCategory(text(body.categoryFa, 100), text(body.categoryEn, 100));
       const slug = slugify(text(body.slug, 120) || text(body.titleEn, 180) || titleFa);
       const status = body.status === 'PUBLISHED' ? 'PUBLISHED' : 'DRAFT';
       const article = await prisma.article.create({
         data: {
-          slug, categoryId: category?.id, authorId: admin.id, coverId: optionalId(body.coverId),
+          slug, categoryId: null, authorId: admin.id, coverId: optionalId(body.coverId),
           status, readingMinutes: Math.max(1, Math.min(180, Number(body.readingMinutes) || 3)),
           publishedAt: status === 'PUBLISHED' ? new Date() : null,
           texts: { create: [
@@ -408,7 +373,7 @@ export async function PATCH(request: NextRequest) {
           where: { id },
           data: {
             slug: slugify(text(body.slug, 120) || text(body.titleEn, 180) || titleFa),
-            categoryId: category?.id ?? null, status, coverId: optionalId(body.coverId),
+            categoryId: null, status, coverId: optionalId(body.coverId),
             readingMinutes: Math.max(1, Math.min(180, Number(body.readingMinutes) || 3)),
             publishedAt: status === 'PUBLISHED' ? new Date() : null,
             texts: { upsert: [

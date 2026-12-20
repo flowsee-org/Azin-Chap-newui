@@ -23,7 +23,7 @@ const emptyProduct = {
   featured: false, coverId: '', imageIds: [],
 };
 const emptyArticle = {
-  type: 'article', titleFa: '', titleEn: '', slug: '', categoryFa: '', categoryEn: '',
+  type: 'article', titleFa: '', titleEn: '', slug: '',
   excerptFa: '', excerptEn: '', contentFa: '', contentEn: '', authorName: '',
   readingMinutes: 4, status: 'DRAFT', coverId: '', tagsText: '',
   metaTitleFa: '', metaTitleEn: '', metaDescriptionFa: '', metaDescriptionEn: '',
@@ -119,11 +119,6 @@ export default function AdminPage() {
   }), [items]);
 
   const currentItems = section === 'products' ? items.products : section === 'articles' ? items.articles : items.clients;
-  const sectionCategories = section === 'products' ? categories.products : section === 'articles' ? categories.articles : [];
-  const categoryLabel = (cat: ContentItem, lang: 'fa' | 'en') => {
-    const t = cat.texts?.find((entry: ContentItem) => entry.locale === lang);
-    return t?.name || cat.name || (lang === 'fa' ? 'بدون دسته‌بندی' : 'No category');
-  };
   const availableLabelCategories = LABEL_PRODUCT_CATEGORIES;
   const productCategoryOptions: Array<{ fa: string; en: string }> = availableLabelCategories.map((item) => ({ fa: item.fa, en: item.en }));
   if (form.categoryGroup !== 'cylinder' && form.categoryFa) {
@@ -166,9 +161,7 @@ export default function AdminPage() {
     } else if (section === 'articles') {
       const fa = item.texts?.find((entry: ContentItem) => entry.locale === 'fa') || {};
       const en = item.texts?.find((entry: ContentItem) => entry.locale === 'en') || {};
-      const catFa = item.category?.texts?.find((entry: ContentItem) => entry.locale === 'fa') || {};
-      const catEn = item.category?.texts?.find((entry: ContentItem) => entry.locale === 'en') || {};
-      setForm({ ...emptyArticle, titleFa: fa.title || '', titleEn: en.title || '', slug: item.slug || '', categoryFa: catFa.name || '', categoryEn: catEn.name || '', excerptFa: fa.excerpt || '', excerptEn: en.excerpt || '', contentFa: fa.content || '', contentEn: en.content || '', authorName: fa.authorName || '', readingMinutes: item.readingMinutes || 4, status: item.status, coverId: item.coverId || '', coverPreview: item.cover?.publicUrl || '', tagsText: item.tags?.map((tag: ContentItem) => tag.name).join(', ') || '', metaTitleFa: item.seo?.metaTitleFa || '', metaTitleEn: item.seo?.metaTitleEn || '', metaDescriptionFa: item.seo?.metaDescriptionFa || '', metaDescriptionEn: item.seo?.metaDescriptionEn || '' });
+      setForm({ ...emptyArticle, titleFa: fa.title || '', titleEn: en.title || '', slug: item.slug || '', excerptFa: fa.excerpt || '', excerptEn: en.excerpt || '', contentFa: fa.content || '', contentEn: en.content || '', authorName: fa.authorName || '', readingMinutes: item.readingMinutes || 4, status: item.status, coverId: item.coverId || '', coverPreview: item.cover?.publicUrl || '', tagsText: item.tags?.map((tag: ContentItem) => tag.name).join(', ') || '', metaTitleFa: item.seo?.metaTitleFa || '', metaTitleEn: item.seo?.metaTitleEn || '', metaDescriptionFa: item.seo?.metaDescriptionFa || '', metaDescriptionEn: item.seo?.metaDescriptionEn || '' });
     } else {
       setForm({ ...emptyClient, name: item.name || '', websiteUrl: item.websiteUrl || '', industryFa: item.industryFa || '', industryEn: item.industryEn || '', descriptionFa: item.descriptionFa || '', descriptionEn: item.descriptionEn || '', logoId: item.logoId || '', logoPreview: item.logo?.publicUrl || '', featured: item.featured, active: item.active, sortOrder: item.sortOrder || 0 });
     }
@@ -240,6 +233,8 @@ export default function AdminPage() {
     try {
       const payload: Record<string, any> = { ...form, ...(section === 'articles' ? { tags: String(form.tagsText || '').split(',').map((tag: string) => tag.trim()).filter(Boolean) } : {}) };
       delete payload.tagsText;
+      delete payload.categoryFa;
+      delete payload.categoryEn;
       delete payload.coverPreview;
       delete payload.logoPreview;
       delete payload.imagePreviews;
@@ -418,8 +413,8 @@ export default function AdminPage() {
                 ].map((stat) => <div key={stat.label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div className="flex items-center justify-between"><span className="text-xs font-semibold text-slate-500">{stat.label}</span><span className="grid h-9 w-9 place-items-center rounded-xl bg-[#AB052D]/[0.060] text-[#AB052D]"><stat.icon size={18} /></span></div><p className="mt-4 text-3xl font-black text-slate-900">{stat.value}</p><p className="mt-1 text-[11px] text-slate-400">{stat.note}</p></div>)}
               </div>
               <div className="grid gap-5 xl:grid-cols-2">
-                <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><div className="mb-5 flex items-center justify-between"><div><h2 className="font-black">آخرین محصولات</h2><p className="mt-1 text-xs text-slate-400">موارد اخیر کاتالوگ</p></div><button onClick={() => setSection('products')} className="text-xs font-bold text-[#AB052D]">مشاهده همه</button></div>{items.products.slice(0, 4).map((item) => <div key={item.id} className="flex items-center gap-3 border-t border-slate-100 py-3"><div className="h-11 w-11 overflow-hidden rounded-lg bg-slate-100">{item.cover?.publicUrl && <img src={item.cover.publicUrl} alt={item.texts?.find((entry: ContentItem) => entry.locale === 'fa')?.title || 'تصویر مقاله'} className="h-full w-full object-cover" />}</div><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold">{item.texts?.find((entry: ContentItem) => entry.locale === 'fa')?.title}</p><p className="mt-1 text-[11px] text-slate-400">{item.category?.texts?.find((entry: ContentItem) => entry.locale === 'fa')?.name || 'بدون دسته‌بندی'}</p></div><Status status={item.status} /></div>)}{items.products.length === 0 && <p className="py-8 text-center text-sm text-slate-400">هنوز محصولی ثبت نشده است.</p>}</div>
-                <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><div className="mb-5 flex items-center justify-between"><div><h2 className="font-black">آخرین مقالات</h2><p className="mt-1 text-xs text-slate-400">محتوای خبری و آموزشی</p></div><button onClick={() => setSection('articles')} className="text-xs font-bold text-[#AB052D]">مشاهده همه</button></div>{items.articles.slice(0, 4).map((item) => <div key={item.id} className="flex items-center gap-3 border-t border-slate-100 py-3"><div className="grid h-11 w-11 place-items-center rounded-lg bg-[#AB052D]/[0.060] text-[#AB052D]"><FileText size={18} /></div><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold">{item.texts?.find((entry: ContentItem) => entry.locale === 'fa')?.title}</p><p className="mt-1 text-[11px] text-slate-400">{item.category?.texts?.find((entry: ContentItem) => entry.locale === 'fa')?.name || 'بدون دسته‌بندی'}</p></div><Status status={item.status} /></div>)}{items.articles.length === 0 && <p className="py-8 text-center text-sm text-slate-400">هنوز مقاله‌ای ثبت نشده است.</p>}</div>
+                <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><div className="mb-5 flex items-center justify-between"><div><h2 className="font-black">آخرین محصولات</h2><p className="mt-1 text-xs text-slate-400">موارد اخیر کاتالوگ</p></div><button onClick={() => setSection('products')} className="text-xs font-bold text-[#AB052D]">مشاهده همه</button></div>{items.products.slice(0, 4).map((item) => <div key={item.id} className="flex items-center gap-3 border-t border-slate-100 py-3"><div className="h-11 w-11 overflow-hidden rounded-lg bg-slate-100">{item.cover?.publicUrl && <img src={item.cover.publicUrl} alt={item.texts?.find((entry: ContentItem) => entry.locale === 'fa')?.title || 'تصویر مقاله'} className="h-full w-full object-cover" />}</div><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold">{item.texts?.find((entry: ContentItem) => entry.locale === 'fa')?.title}</p></div><Status status={item.status} /></div>)}{items.products.length === 0 && <p className="py-8 text-center text-sm text-slate-400">هنوز محصولی ثبت نشده است.</p>}</div>
+                <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><div className="mb-5 flex items-center justify-between"><div><h2 className="font-black">آخرین مقالات</h2><p className="mt-1 text-xs text-slate-400">محتوای خبری و آموزشی</p></div><button onClick={() => setSection('articles')} className="text-xs font-bold text-[#AB052D]">مشاهده همه</button></div>{items.articles.slice(0, 4).map((item) => <div key={item.id} className="flex items-center gap-3 border-t border-slate-100 py-3"><div className="grid h-11 w-11 place-items-center rounded-lg bg-[#AB052D]/[0.060] text-[#AB052D]"><FileText size={18} /></div><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold">{item.texts?.find((entry: ContentItem) => entry.locale === 'fa')?.title}</p></div><Status status={item.status} /></div>)}{items.articles.length === 0 && <p className="py-8 text-center text-sm text-slate-400">هنوز مقاله‌ای ثبت نشده است.</p>}</div>
               </div>
             </div>
           ) : section === 'site' ? (
@@ -438,7 +433,7 @@ export default function AdminPage() {
                     const fa = item.texts?.find((entry: ContentItem) => entry.locale === 'fa');
                     const image = section === 'clients' ? item.logo?.publicUrl : item.cover?.publicUrl;
                     const label = section === 'clients' ? item.name : fa?.title;
-                    const sub = section === 'products' ? item.category?.texts?.find((entry: ContentItem) => entry.locale === 'fa')?.name : section === 'articles' ? item.category?.texts?.find((entry: ContentItem) => entry.locale === 'fa')?.name || 'مقاله' : item.industryFa;
+                    const sub = section === 'products' ? item.category?.texts?.find((entry: ContentItem) => entry.locale === 'fa')?.name : section === 'articles' ? '' : item.industryFa;
                     return <div key={item.id} className="flex flex-col gap-3 px-4 py-4 transition hover:bg-slate-50/80 sm:flex-row sm:items-center sm:px-6">
                       <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-slate-100 bg-slate-100">{image ? <img src={image} alt={label || (section === 'clients' ? 'لوگوی مشتری' : 'تصویر فایل')} className="h-full w-full object-cover" /> : <div className="grid h-full w-full place-items-center text-slate-400">{section === 'clients' ? <Building2 size={20} /> : <FileImage size={20} />}</div>}</div>
                       <div className="min-w-0 flex-1"><p className="truncate text-sm font-bold text-slate-800">{label || 'بدون عنوان'}</p><p className="mt-1 truncate text-xs text-slate-400">{sub || item.slug || '—'}</p></div>
@@ -529,7 +524,6 @@ export default function AdminPage() {
               </>}
               {section === 'articles' && <>
                 <div className="grid gap-4 sm:grid-cols-2"><Field label="عنوان مقاله (فارسی) *"><TextInput required value={form.titleFa} onChange={(e) => setForm({ ...form, titleFa: e.target.value })} /></Field><Field label="Article title (English)"><TextInput dir="ltr" value={form.titleEn} onChange={(e) => setForm({ ...form, titleEn: e.target.value })} /></Field></div>
-                <div className="grid gap-4 sm:grid-cols-2"><Field label="دسته‌بندی (فارسی)"><TextInput list="article-categories-fa" value={form.categoryFa} onChange={(e) => setForm({ ...form, categoryFa: e.target.value })} placeholder="انتخاب یا افزودن دسته‌بندی" /><datalist id="article-categories-fa">{sectionCategories.map((cat) => <option key={cat.id} value={categoryLabel(cat, 'fa')} />)}</datalist></Field><Field label="Category (English)"><TextInput dir="ltr" list="article-categories-en" value={form.categoryEn} onChange={(e) => setForm({ ...form, categoryEn: e.target.value })} placeholder="Select or add a category" /><datalist id="article-categories-en">{sectionCategories.map((cat) => <option key={cat.id + '-en'} value={categoryLabel(cat, 'en')} />)}</datalist></Field></div>
                 <div className="grid gap-4 sm:grid-cols-2"><Field label="خلاصه مقاله (فارسی)"><TextArea rows={3} value={form.excerptFa} onChange={(e) => setForm({ ...form, excerptFa: e.target.value })} /></Field><Field label="Article excerpt (English)"><TextArea dir="ltr" rows={3} value={form.excerptEn} onChange={(e) => setForm({ ...form, excerptEn: e.target.value })} /></Field></div>
                 <Field label="متن کامل مقاله (فارسی) *"><ArticleRichTextEditor value={form.contentFa} onChange={(value) => setForm((current) => ({ ...current, contentFa: value }))} /></Field>
                 <Field label="Article body (English)"><ArticleRichTextEditor dir="ltr" value={form.contentEn} onChange={(value) => setForm((current) => ({ ...current, contentEn: value }))} /></Field>

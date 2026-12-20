@@ -14,7 +14,6 @@ export async function GET(request: NextRequest) {
       orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
       include: {
         texts: { where: { locale: { in: locale === 'fa' ? ['fa'] : ['en', 'fa'] } } },
-        category: { include: { texts: { where: { locale } } } },
         cover: true,
         tags: true,
       },
@@ -22,7 +21,6 @@ export async function GET(request: NextRequest) {
 
     const localized = items.map((item) => {
       const copy = item.texts.find((entry) => entry.locale === locale) || item.texts.find((entry) => entry.locale === 'fa');
-      const category = item.category?.texts.find((entry) => entry.locale === locale)?.name || item.category?.texts.find((entry) => entry.locale === 'fa')?.name || '';
       return {
         id: item.id,
         slug: item.slug,
@@ -32,7 +30,6 @@ export async function GET(request: NextRequest) {
         author: copy?.authorName || '',
         publishedAt: item.publishedAt?.toISOString() || item.createdAt.toISOString(),
         readTimeMinutes: item.readingMinutes || 3,
-        category,
         tags: item.tags.map((tag) => tag.name),
         coverImage: item.cover?.publicUrl || '',
       };
