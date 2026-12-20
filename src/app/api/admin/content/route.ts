@@ -366,7 +366,6 @@ export async function PATCH(request: NextRequest) {
       const titleFa = text(body.titleFa, 180);
       const contentFa = sanitizeArticleHtml(text(body.contentFa, 50000));
       if (!titleFa || !contentFa) return NextResponse.json({ error: 'عنوان و متن مقاله الزامی است.' }, { status: 400 });
-      const category = await ensureArticleCategory(text(body.categoryFa, 100), text(body.categoryEn, 100));
       const status = body.status === 'PUBLISHED' ? 'PUBLISHED' : 'DRAFT';
       const item = await prisma.$transaction(async (tx) => {
         await tx.article.update({
@@ -384,7 +383,7 @@ export async function PATCH(request: NextRequest) {
             seo: { upsert: { create: { metaTitleFa: text(body.metaTitleFa, 180), metaTitleEn: text(body.metaTitleEn, 180), metaDescriptionFa: text(body.metaDescriptionFa, 320), metaDescriptionEn: text(body.metaDescriptionEn, 320) }, update: { metaTitleFa: text(body.metaTitleFa, 180), metaTitleEn: text(body.metaTitleEn, 180), metaDescriptionFa: text(body.metaDescriptionFa, 320), metaDescriptionEn: text(body.metaDescriptionEn, 320) } } },
           },
         });
-        return tx.article.findUnique({ where: { id }, include: { texts: true, category: { include: { texts: true } }, cover: true, tags: true, seo: true } });
+        return tx.article.findUnique({ where: { id }, include: { texts: true, cover: true, tags: true, seo: true } });
       });
       await prisma.auditLog.create({ data: { userId: admin.id, action: 'UPDATE', entityType: 'Article', entityId: id, summary: `Updated article: ${titleFa}` } });
       return NextResponse.json({ item: jsonSafe(item) });
