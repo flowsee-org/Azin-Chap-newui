@@ -2,7 +2,6 @@
 
 import React, { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import { ArrowUpLeft, ArrowUpRight, LoaderCircle } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
@@ -31,7 +30,6 @@ const loc = (v: any, lang: string) =>
 
 function ProductsCatalogContent() {
   const { lang, dir, t } = useSite();
-  const searchParams = useSearchParams();
   const isRtl = dir === 'rtl';
 
   const [products, setProducts] = useState<PublicProduct[]>([]);
@@ -77,7 +75,7 @@ function ProductsCatalogContent() {
       })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [lang, searchParams]);
+  }, [lang]);
 
   const displayProducts = products;
 
