@@ -15,8 +15,6 @@ type PublicArticle = {
   content: string;
   author: string;
   publishedAt: string;
-  readTimeMinutes: number;
-  readTime: string;
   date: string;
   category: string;
   tags: string[];
@@ -48,7 +46,6 @@ export default function ArticlesPage() {
         if (cancelled) return;
         const databaseItems = Array.isArray(payload.items) ? payload.items.map((item: any) => ({
           ...item,
-          readTime: `${item.readTimeMinutes ?? 3} دقیقه`,
           date: new Date(item.publishedAt).toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
         })) : [];
         setArticles(databaseItems);
@@ -161,9 +158,6 @@ export default function ArticlesPage() {
                       />
                     </div>
                     <div className="p-7 space-y-3">
-                      <div className="flex justify-end text-xs text-[var(--text-muted)]">
-                        <span>{post.readTime}</span>
-                      </div>
                       <h2 className="text-xl font-extrabold leading-snug group-hover:text-[var(--accent)] transition-colors">
                         {post.title}
                       </h2>
