@@ -121,13 +121,6 @@ export default function AdminPage() {
   const currentItems = section === 'products' ? items.products : section === 'articles' ? items.articles : items.clients;
   const availableLabelCategories = LABEL_PRODUCT_CATEGORIES;
   const productCategoryOptions: Array<{ fa: string; en: string }> = availableLabelCategories.map((item) => ({ fa: item.fa, en: item.en }));
-  if (form.categoryGroup !== 'cylinder' && form.categoryFa) {
-    const currentFa = String(form.categoryFa);
-    const currentEn = String(form.categoryEn || currentFa);
-    if (!productCategoryOptions.some((item) => item.fa === currentFa && item.en === currentEn)) {
-      productCategoryOptions.unshift({ fa: currentFa, en: currentEn });
-    }
-  }
   const filteredItems = currentItems.filter((item) => {
     const label = section === 'products'
       ? item.texts?.map((entry: ContentItem) => entry.title).join(' ')
