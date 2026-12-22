@@ -269,7 +269,8 @@ export async function POST(request: NextRequest) {
           featured: Boolean(body.featured), coverId: optionalId(body.coverId),
           texts: { create: [
             { locale: 'fa', title: titleFa, summary: text(body.summaryFa, 500), description: text(body.descriptionFa, 12000) },
-            ...(text(body.titleEn, 180) ? [{ locale: 'en' as const, title: text(body.titleEn, 180), summary: text(body.summaryEn, 500), description: text(body.descriptionEn, 12000) }] : []),
+            // Always persist the English fields, even when the optional English title is omitted.
+            { locale: 'en', title: text(body.titleEn, 180) || titleFa, summary: text(body.summaryEn, 500), description: text(body.descriptionEn, 12000) },
           ] },
           images: { create: imageIds.map((mediaId, index) => ({ mediaId, sortOrder: index })) },
           publishedAt: body.status === 'PUBLISHED' ? new Date() : null,
@@ -354,7 +355,8 @@ export async function PATCH(request: NextRequest) {
             publishedAt: status === 'PUBLISHED' ? new Date() : null,
             texts: { upsert: [
               { where: { productId_locale: { productId: id, locale: 'fa' } }, create: { locale: 'fa', title: titleFa, summary: text(body.summaryFa, 500), description: text(body.descriptionFa, 12000) }, update: { title: titleFa, summary: text(body.summaryFa, 500), description: text(body.descriptionFa, 12000) } },
-              ...(text(body.titleEn, 180) ? [{ where: { productId_locale: { productId: id, locale: 'en' as const } }, create: { locale: 'en' as const, title: text(body.titleEn, 180), summary: text(body.summaryEn, 500), description: text(body.descriptionEn, 12000) }, update: { title: text(body.titleEn, 180), summary: text(body.summaryEn, 500), description: text(body.descriptionEn, 12000) } }] : []),
+              // Upsert English independently of the optional English title to avoid losing English copy.
+              { where: { productId_locale: { productId: id, locale: 'en' } }, create: { locale: 'en', title: text(body.titleEn, 180) || titleFa, summary: text(body.summaryEn, 500), description: text(body.descriptionEn, 12000) }, update: { title: text(body.titleEn, 180) || titleFa, summary: text(body.summaryEn, 500), description: text(body.descriptionEn, 12000) } },
             ] },
           },
         });
