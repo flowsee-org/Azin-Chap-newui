@@ -6,6 +6,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { QuoteModal } from '@/components/layout/QuoteModal';
 import { RevealObserver } from '@/components/shared/RevealObserver';
+import { ScrollRestoration } from '@/components/shared/ScrollRestoration';
 
 export const metadata: Metadata = {
   title: 'آذین چاپ البرز | چاپ و بسته‌بندی انعطاف‌پذیر، روتوگراور و لیبل شرینک',
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-fa antialiased bg-[var(--bg-main)] text-[var(--text-primary)] selection:bg-[#AB052D] selection:text-white">
         <SiteProvider>
           <RevealObserver />
+          <ScrollRestoration />
           <div className="min-h-screen flex flex-col">
             <Header />
             <main className="flex-1">{children}</main>

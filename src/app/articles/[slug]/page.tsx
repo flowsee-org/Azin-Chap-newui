@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { ArrowLeft, ArrowRight, CalendarDays, Clock3 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarDays } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
@@ -89,7 +89,6 @@ export default function ArticleDetailPage() {
           {image && <div className="overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-white"><img src={withBasePath(image)} alt={article.title} className="w-full max-h-[560px] object-cover" /></div>}
           <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-2"><CalendarDays className="h-4 w-4 text-[var(--accent)]" />{articleDate}</span>
-            {article.readTime && <span className="inline-flex items-center gap-2"><Clock3 className="h-4 w-4 text-[var(--accent)]" />{article.readTime}</span>}
             {(article as any).author && <span>{lang === 'fa' ? 'نویسنده:' : 'By:'} {(article as any).author}</span>}
           </div>
           <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-10">

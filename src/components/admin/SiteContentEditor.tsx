@@ -496,6 +496,12 @@ export function SiteContentEditor() {
 
   useEffect(() => { void load(); }, [load]);
 
+  useEffect(() => {
+    if (!notice) return;
+    const timeout = window.setTimeout(() => setNotice(''), 3500);
+    return () => window.clearTimeout(timeout);
+  }, [notice]);
+
   // Initialize collapsed state for all top-level keys so toggle works correctly
   useEffect(() => {
     const initial: Record<string, boolean> = {};
