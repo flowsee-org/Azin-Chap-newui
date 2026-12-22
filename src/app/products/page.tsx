@@ -35,6 +35,7 @@ function ProductsCatalogContent() {
   const [products, setProducts] = useState<PublicProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('ALL');
 
   useEffect(() => {
     let cancelled = false;
@@ -77,7 +78,15 @@ function ProductsCatalogContent() {
     return () => { cancelled = true; };
   }, [lang]);
 
-  const displayProducts = products;
+  const categoryFilters = Array.from(
+    products.reduce((map, item) => {
+      if (!map.has(item.category)) map.set(item.category, item.categoryLabel || item.category);
+      return map;
+    }, new Map<string, string>()),
+  ).map(([value, label]) => ({ value, label }));
+  const displayProducts = selectedCategory === 'ALL'
+    ? products
+    : products.filter((item) => item.category === selectedCategory);
 
   if (loading) {
     return (
@@ -115,10 +124,26 @@ function ProductsCatalogContent() {
       {/* Filterable Product Grid */}
       <section className="section-space bg-[var(--bg-main)]">
         <div className="shell space-y-8">
-          <div className={`flex ${isRtl ? "justify-end" : "justify-start"}`} dir={isRtl ? "rtl" : "ltr"}>
-            <span className="px-4 py-2.5 rounded-full text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] min-h-[40px] inline-flex items-center">
+          <div className="flex flex-wrap items-center gap-2" dir={isRtl ? "rtl" : "ltr"}>
+            <button
+              type="button"
+              onClick={() => setSelectedCategory('ALL')}
+              aria-pressed={selectedCategory === 'ALL'}
+              className={`px-4 py-2.5 rounded-full text-xs font-bold min-h-[40px] inline-flex items-center transition ${selectedCategory === 'ALL' ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent)]'}`}
+            >
               {t.categories.allLabel}
-            </span>
+            </button>
+            {categoryFilters.map((category) => (
+              <button
+                key={category.value}
+                type="button"
+                onClick={() => setSelectedCategory(category.value)}
+                aria-pressed={selectedCategory === category.value}
+                className={`px-4 py-2.5 rounded-full text-xs font-bold min-h-[40px] inline-flex items-center transition ${selectedCategory === category.value ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent)]'}`}
+              >
+                {category.label}
+              </button>
+            ))}
           </div>
 
           {error && <p className="rounded-xl border border-[#AB052D]/20 bg-[#AB052D]/5 px-4 py-3 text-sm text-[#AB052D]">{error}</p>}

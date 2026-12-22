@@ -37,8 +37,22 @@ export function ProductDetailClient({ slug }: { slug: string }) {
         if (!response.ok) throw new Error('Could not load published products');
         return response.json();
       })
-      .then((payload) => {
-        if (!cancelled) setPublicProducts(Array.isArray(payload?.items) ? payload.items : []);
+      .then(async (payload) => {
+        let items = Array.isArray(payload?.items) ? payload.items : [];
+        // Older products may not be returned by the slug-filtered endpoint after
+        // earlier CMS saves. Retry against the complete published catalog before
+        // treating the product as missing.
+        if (items.length === 0) {
+          const fallbackResponse = await fetch(`${BASE_PATH}/api/public/content?type=products`, {
+            cache: 'no-store',
+            headers: { 'Cache-Control': 'no-cache' },
+          });
+          if (fallbackResponse.ok) {
+            const fallbackPayload = await fallbackResponse.json();
+            items = Array.isArray(fallbackPayload?.items) ? fallbackPayload.items : [];
+          }
+        }
+        if (!cancelled) setPublicProducts(items);
       })
       .catch(() => { if (!cancelled) setPublicProducts([]); });
     return () => { cancelled = true; };
