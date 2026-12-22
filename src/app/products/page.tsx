@@ -2,6 +2,7 @@
 
 import React, { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { ArrowUpLeft, ArrowUpRight, LoaderCircle } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
@@ -30,12 +31,21 @@ const loc = (v: any, lang: string) =>
 
 function ProductsCatalogContent() {
   const { lang, dir, t } = useSite();
+  const searchParams = useSearchParams();
   const isRtl = dir === 'rtl';
 
   const [products, setProducts] = useState<PublicProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('ALL');
+
+  useEffect(() => {
+    const parentCategory = searchParams.get('category');
+    const subcategory = searchParams.get('subcategory');
+    if (subcategory) setSelectedCategory(subcategory);
+    else if (parentCategory === 'cylinder' || parentCategory === 'label') setSelectedCategory(parentCategory);
+    else setSelectedCategory('ALL');
+  }, [searchParams]);
 
   useEffect(() => {
     let cancelled = false;
@@ -86,7 +96,11 @@ function ProductsCatalogContent() {
   ).map(([value, label]) => ({ value, label }));
   const displayProducts = selectedCategory === 'ALL'
     ? products
-    : products.filter((item) => item.category === selectedCategory);
+    : selectedCategory === 'cylinder'
+      ? products.filter((item) => item.categoryGroup === 'cylinder')
+      : selectedCategory === 'label'
+        ? products.filter((item) => item.categoryGroup === 'label')
+        : products.filter((item) => item.category === selectedCategory);
 
   if (loading) {
     return (
