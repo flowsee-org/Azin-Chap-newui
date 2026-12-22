@@ -1,4 +1,7 @@
 import { PRODUCT_SLUGS } from '@/data/siteData';
+
+export const dynamicParams = true;
+export const revalidate = 0;
 import { ProductDetailClient } from '@/components/products/ProductDetailClient';
 
 export function generateStaticParams() {

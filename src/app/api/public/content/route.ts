@@ -4,6 +4,7 @@ import { APPROVED_PRODUCT_CATEGORY_SLUGS, PRODUCT_CATEGORY_MIGRATION, slugifyPro
 
 export const runtime = 'nodejs';
 export const revalidate = 0;
+export const dynamic = 'force-dynamic';
 
 const localized = <T extends { locale: 'fa' | 'en' }>(rows: T[], field: keyof T, fallback = '') => ({
   fa: String(rows.find((row) => row.locale === 'fa')?.[field] ?? fallback),
@@ -40,7 +41,7 @@ export async function GET(request: NextRequest) {
 
     if (type === 'products') {
       const rows = await prisma.product.findMany({
-        where: { status: 'PUBLISHED', publishedAt: { not: null } },
+        where: { status: 'PUBLISHED', publishedAt: { not: null }, ...(slug ? { slug } : {}) },
         orderBy: [{ featured: 'desc' }, { sortOrder: 'asc' }, { publishedAt: 'desc' }],
         include: {
           texts: true, category: { include: { texts: true } }, cover: true,

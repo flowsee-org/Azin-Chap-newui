@@ -64,11 +64,23 @@ export function PartnerLogosMarquee({
     return () => { cancelled = true; };
   }, []);
 
-  const items: PublicClient[] = clients && clients.length > 0 ? clients : PARTNER_LOGOS.map((item) => ({
+  const staticItems: PublicClient[] = PARTNER_LOGOS.map((item) => ({
     id: item.id,
     name: lang === 'fa' ? item.nameFa : item.nameEn,
     logoUrl: item.file,
   }));
+  // The legacy client records may still exist without their media relation after
+  // a CMS migration. Keep their names/links, but restore the original logo asset.
+  const items: PublicClient[] = clients && clients.length > 0
+    ? clients.map((client) => {
+        if (client.logoUrl) return client;
+        const normalized = client.name.trim().toLocaleLowerCase();
+        const fallback = staticItems.find((item) => item.name.trim().toLocaleLowerCase() === normalized);
+        return fallback ? { ...client, logoUrl: fallback.logoUrl } : client;
+      }).concat(staticItems.filter((fallback) => !clients.some((client) =>
+        client.name.trim().toLocaleLowerCase() === fallback.name.trim().toLocaleLowerCase()
+      )))
+    : staticItems;
   const splitAt = Math.ceil(items.length / 2);
   const firstHalf = items.slice(0, splitAt);
   const secondHalf = items.slice(splitAt);
