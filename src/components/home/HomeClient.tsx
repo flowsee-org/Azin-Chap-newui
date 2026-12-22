@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { type BlogItem } from '@/data/siteData';
+import { resolveArticleCategory, resolveArticleCover } from '@/lib/articleMedia';
 import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
 import { BASE_PATH } from '@/lib/assets';
 
@@ -67,16 +68,16 @@ export function HomeClient() {
       })
       .then((payload) => {
         if (cancelled) return;
-        const items = (Array.isArray(payload.items) ? payload.items : []).map((item: any) => ({
+        const items = (Array.isArray(payload.items) ? payload.items : []).map((item: any, index: number) => ({
           id: String(item.id),
           slug: String(item.slug || item.id),
-          category: String(item.category || ''),
+          category: String(item.category || resolveArticleCategory(item, lang === 'fa')),
           date: new Date(item.publishedAt).toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
           readTime: `${item.readTimeMinutes || 3} ${lang === 'fa' ? 'دقیقه' : 'min'}`,
           title: String(item.title || ''),
           excerpt: String(item.excerpt || ''),
           content: String(item.content || ''),
-          image: String(item.coverImage || '/images/blog-rotogravure.jpg'),
+          image: String(item.coverImage || resolveArticleCover(item, index)),
         }));
         setPublishedBlogs(items);
       })
@@ -84,8 +85,10 @@ export function HomeClient() {
     return () => { cancelled = true; };
   }, [lang]);
 
-  const staticBlogs: Array<BlogItem & { slug: string }> = t.blog.items.map((post) => ({
+  const staticBlogs: Array<BlogItem & { slug: string }> = t.blog.items.map((post, index) => ({
     ...post,
+    category: post.category || resolveArticleCategory(post, isFa),
+    image: post.image || resolveArticleCover(post, index),
     slug: (post as BlogItem & { slug?: string }).slug || post.id,
   }));
   const homeBlogs = (publishedBlogs && publishedBlogs.length > 0 ? publishedBlogs : staticBlogs).slice(0, 3);
@@ -161,7 +164,7 @@ export function HomeClient() {
       href: '/capabilities/#printing',
     },
     {
-      image: '/images/cylinder-engraving.jpg',
+      image: '/images/facility-drupa.jpg',
       title: isFa ? 'سیلندر و حکاکی' : 'Cylinder & Engraving',
       caption: isFa ? 'خط کامل سیلندرسازی اروپایی' : 'Complete European engraving line',
       href: '/capabilities/#capability-lines',
@@ -1130,6 +1133,7 @@ export function HomeClient() {
                 <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
                   <a
                     href="tel:+989107513004"
+                    aria-label={isFa ? 'تماس با کارشناس فروش: 09107513004' : 'Call sales expert: 09107513004'}
                     dir="ltr"
                     className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-3.5 text-sm font-extrabold text-[var(--accent-ink)] shadow-sm transition hover:bg-[var(--accent-hover)]"
                   >
@@ -1138,6 +1142,7 @@ export function HomeClient() {
                   </a>
                   <a
                     href="tel:+989107512005"
+                    aria-label={isFa ? 'تماس با کارشناس فروش: 09107512005' : 'Call sales expert: 09107512005'}
                     dir="ltr"
                     className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-3.5 text-sm font-extrabold text-[var(--accent-ink)] shadow-sm transition hover:bg-[var(--accent-hover)]"
                   >
@@ -1163,8 +1168,10 @@ export function HomeClient() {
                   >
                     <button
                       type="button"
+                      id={`faq-button-${idx}`}
                       onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
                       aria-expanded={isOpen}
+                      aria-controls={`faq-panel-${idx}`}
                       className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-start text-sm font-extrabold sm:px-6 sm:py-5 sm:text-base"
                     >
                       <span className="flex items-center gap-3.5">
@@ -1189,6 +1196,9 @@ export function HomeClient() {
                       />
                     </button>
                     <div
+                      id={`faq-panel-${idx}`}
+                      role="region"
+                      aria-labelledby={`faq-button-${idx}`}
                       className={`grid transition-[grid-template-rows] duration-200 ease-out ${
                         isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
                       }`}

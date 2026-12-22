@@ -8,6 +8,7 @@ import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
 import { sanitizeArticleHtml } from '@/lib/article-html';
+import { resolveArticleCategory, resolveArticleCover } from '@/lib/articleMedia';
 
 export default function ArticleDetailPage() {
   const params = useParams<{ slug: string }>();
@@ -95,7 +96,13 @@ export default function ArticleDetailPage() {
     );
   }
 
-  const image = (article as any).image || (article as any).coverImage || '';
+  const mediaInput = {
+    slug: String(params.slug || ''),
+    title: article.title,
+    category: (article as any).category,
+  };
+  const image = (article as any).image || (article as any).coverImage || resolveArticleCover(mediaInput, 0);
+  const resolvedCategory = (article as any).category || resolveArticleCategory(mediaInput, isFa);
   const articleDate = (article as any).date || ((article as any).publishedAt ? new Date((article as any).publishedAt).toLocaleDateString(isFa ? 'fa-IR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '');
   const author = (article as any).author;
   const tags: string[] = Array.isArray((article as any).tags) ? (article as any).tags : [];
@@ -104,7 +111,7 @@ export default function ArticleDetailPage() {
     <>
       <PageHero
         image={t.blog.heroImage}
-        eyebrow={article.category || t.blog.eyebrow}
+        eyebrow={resolvedCategory || t.blog.eyebrow}
         title={article.title}
         subtitle={article.excerpt}
         breadcrumbs={[

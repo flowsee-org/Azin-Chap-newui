@@ -184,9 +184,14 @@ export function Header() {
                       type="button"
                       aria-label={lang === 'fa' ? `باز کردن زیرمنوی ${item.labelFa}` : `Toggle ${item.labelEn} submenu`}
                       aria-expanded={openDesktopDropdown === item.id}
-                      onClick={() =>
-                        setOpenDesktopDropdown((current) => (current === item.id ? null : item.id))
-                      }
+                      onClick={(event) => {
+                        // Mouse hover already opened this dropdown before the click landed.
+                        // Keyboard activation (detail === 0) should still toggle it.
+                        setOpenDesktopDropdown((current) => {
+                          if (event.detail === 0 && current === item.id) return null;
+                          return item.id;
+                        });
+                      }}
                       className="grid h-8 w-7 place-items-center rounded-md text-[var(--text-muted)] transition hover:bg-[var(--bg-ash)] hover:text-[var(--accent)]"
                     >
                       <ChevronDown

@@ -6,6 +6,7 @@ import { ArrowUpLeft, ArrowUpRight, LoaderCircle, Search } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
+import { resolveArticleCategory, resolveArticleCover } from '@/lib/articleMedia';
 
 type PublicArticle = {
   id: string;
@@ -42,8 +43,10 @@ export default function ArticlesPage() {
         if (!response.ok) throw new Error('Public articles could not be loaded');
         const payload = await response.json();
         if (cancelled) return;
-        const databaseItems = Array.isArray(payload.items) ? payload.items.map((item: any) => ({
+        const databaseItems = Array.isArray(payload.items) ? payload.items.map((item: any, index: number) => ({
           ...item,
+          category: item.category || resolveArticleCategory(item, lang === 'fa'),
+          coverImage: item.coverImage || resolveArticleCover(item, index),
           date: new Date(item.publishedAt).toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
         })) : [];
         setArticles(databaseItems);
