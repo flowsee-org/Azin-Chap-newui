@@ -226,8 +226,11 @@ export default function AdminPage() {
     try {
       const payload: Record<string, any> = { ...form, ...(section === 'articles' ? { tags: String(form.tagsText || '').split(',').map((tag: string) => tag.trim()).filter(Boolean) } : {}) };
       delete payload.tagsText;
-      delete payload.categoryFa;
-      delete payload.categoryEn;
+      // Article categories were removed; product categories are still required by the API.
+      if (section === 'articles') {
+        delete payload.categoryFa;
+        delete payload.categoryEn;
+      }
       delete payload.coverPreview;
       delete payload.logoPreview;
       delete payload.imagePreviews;
