@@ -159,19 +159,19 @@ export function HomeClient() {
   const divisions = [
     {
       image: '/images/machine-gravure.jpg',
-      title: isFa ? 'چاپ روتوگراور ۷ و ۸ رنگ' : '7 & 8-Color Rotogravure',
+      title: isFa ? 'سالن چاپ روتوگراور' : 'Rotogravure Press Hall',
       caption: isFa ? 'خطوط تمام‌اتوماتیک با ثبت دقیق رنگ' : 'Fully automated lines with precision register',
       href: '/capabilities/#printing',
     },
     {
       image: '/images/facility-drupa.jpg',
-      title: isFa ? 'سیلندر و حکاکی' : 'Cylinder & Engraving',
+      title: isFa ? 'واحد سیلندرسازی و حکاکی' : 'Cylinder-Making & Engraving Unit',
       caption: isFa ? 'خط کامل سیلندرسازی اروپایی' : 'Complete European engraving line',
       href: '/capabilities/#capability-lines',
     },
     {
       image: '/images/machine-heliostar.jpg',
-      title: isFa ? 'لمینت و بسته‌بندی' : 'Lamination & Pouching',
+      title: isFa ? 'سالن لمینت و پاکت‌سازی' : 'Lamination & Pouching Hall',
       caption: isFa ? 'ساختارهای چندلایه با مانعیت بالا' : 'High-barrier multi-layer structures',
       href: '/capabilities/#lamination',
     },

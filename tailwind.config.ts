@@ -8,6 +8,14 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      colors: {
+        background: 'var(--bg-surface)',
+        foreground: 'var(--text-primary)',
+        primary: 'rgb(var(--accent-rgb) / <alpha-value>)',
+        'muted-foreground': 'var(--text-muted)',
+        border: 'var(--border-subtle)',
+        destructive: 'rgb(var(--accent-rgb) / <alpha-value>)',
+      },
       fontFamily: {
         fa: ['"IRANSansX"', 'sans-serif'],
         en: ['"IRANSansX"', 'sans-serif'],

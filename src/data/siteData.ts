@@ -380,7 +380,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       images: [],
       metrics: [
         { value: 'تاسیس ۱۳۸۳', label: 'بیش از ۲۲ سال تجربه تخصصی در صنعت چاپ و بسته‌بندی' },
-        { value: '۱۰۵۰ mm', label: 'تنها تولیدکننده فیلم PVC شرینک با عرض ۱۰۵۰ میلی‌متر در ایران' },
+        { value: '۱۰۵۰ mm', label: 'فیلم PVC شرینک خام با پهن‌ترین عرض تولید در کشور' },
         { value: '۷ و ۸ رنگ', label: 'خطوط چاپ روتوگراور تمام‌اتوماتیک و خط کامل سیلندرسازی' },
         { value: 'تندیس زرین', label: 'برترین چاپخانه منتخب جشنواره‌های صنعت چاپ ایران' },
       ],
@@ -466,7 +466,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           id: 'proj-2',
           slug: 'shrink-beverage-sleeve',
-          title: 'لیبل شرینک اسلیو شرینک ۷۰ درصد شرینک بطری نوشیدنی',
+          title: 'لیبل شرینک اسلیو ۷۰٪ برای بطری نوشیدنی',
           category: 'شرینک اسلیو',
           client: 'گروه نوشیدنی البرز',
           material: 'PVC Shrink Film 45μ',
@@ -535,15 +535,15 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           num: '۰۲',
-          title: 'تنها تولیدکننده فیلم PVC شرینک ۱۰۵۰ میلی‌متر در ایران',
+          title: 'تأمین بی‌واسطه فیلم PVC شرینک از تولیدکننده',
           description:
             'خودکفایی در تولید فیلم خام PVC شرینک تک‌لایه و دولایه با ۱۰۰٪ مواد اولیه مناسب و شرینک‌پذیری تا ۵۸٪ برای لیبل و کپ‌سیل.',
         },
         {
           num: '۰۳',
-          title: 'چاپ روتوگراور ۷ و ۸ رنگ و لمینیت چندلایه',
+          title: 'کیفیت یکدست از اولین تا آخرین متر تیراژ',
           description:
-            'چاپ و لمینیت انواع فیلم‌های BOPP، CPP، PET، PE، PP، PVC، کاغذ و فویل آلومینیوم برای صنایع غذایی، لبنی، دارویی و شوینده.',
+            'چاپ روتوگراور ۷ و ۸ رنگ و لمینت چندلایه؛ تحویل یکدست برای صنایع غذایی، لبنی، دارویی و شوینده.',
         },
         {
           num: '۰۴',
@@ -692,7 +692,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           id: 'pouch',
           specCode: 'SPEC // 01',
-          title: 'چاپ و لمینیت پلی‌استر (PET) و CPP چندلایه',
+          title: 'چاپ و لمینت پلی‌استر (PET) و CPP چندلایه',
           shortLabel: 'پلی‌استر (PET) و CPP',
           subtitle: 'مناسب قهوه، خشکبار، ادویه، چای و غذای حیوانات خانگی',
           description:
@@ -798,7 +798,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           category: 'sleeve',
           categoryLabel: 'لیبل شرینک اسلیو',
           specCode: 'S-01',
-          title: 'لیبل شرینک اسلیو PVC ۷۰ درصد شرینک',
+          title: 'لیبل شرینک اسلیو PVC با جمع‌شوندگی ۷۰٪',
           subtitle: 'پوشش کامل بدنه و درب بطری با پرفراژ آسان‌بازشو (Tamper-Evident)',
           summary:
             'چاپ معکوس روتوگراور با مرکب‌های مقاوم در برابر رطوبت و سایش، درزگیری لیزری یکنواخت و جمع‌شوندگی عرضی ۵۲ تا ۶۰ درصد.',
@@ -1074,16 +1074,16 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       milestones: [
         { year: '۱۳۸۳', title: 'تأسیس شرکت صنایع بسته‌بندی آذین چاپ البرز', desc: 'تأسیس کامل‌ترین مجموعه تخصصی تولید فیلم PVC شرینک با عرض ۱۰۵۰ میلی‌متر (به‌عنوان تنها تولیدکننده در ایران).' },
         { year: '۱۳۹۰', title: 'راه‌اندازی خط کامل سیلندرسازی اروپایی', desc: 'تجهیز کارخانه به ماشین‌آلات حکاکی سیلندر و کاهش حداقل ۲۰٪ هزینه تمام‌شده سیلندر برای مشتریان.' },
-        { year: '۱۳۹۷', title: 'توسعه خطوط چاپ روتوگراور ۷ و ۸ رنگ و لمینیت', desc: 'گسترش چاپ و لمینیت چندلایه فیلم‌های BOPP، CPP، PET، PE، کاغذ و فویل آلومینیوم.' },
+        { year: '۱۳۹۷', title: 'توسعه خطوط چاپ روتوگراور ۷ و ۸ رنگ و لمینت', desc: 'گسترش چاپ و لمینت چندلایه فیلم‌های BOPP، CPP، PET، PE، کاغذ و فویل آلومینیوم.' },
         { year: '۱۴۰۵', title: 'برنده تندیس‌های زرین و شریک برندهای پیشرو', desc: 'انتخاب به‌عنوان برترین چاپخانه در جشنواره‌های صنعت چاپ ایران و همکاری با برندهای تبرک، کاله، پگاه، اویلا، فامیلا و...' },
       ],
     },
     faq: {
       eyebrow: 'FAQ // پرسش‌های متداول',
-      title: 'پاسخ به سوالات رایج مشتریان و مدیران خرید',
+      title: 'پاسخ به سؤالات رایج مشتریان و مدیران خرید',
       subtitle:
         'اطلاعات کاربردی درباره حداقل تیراژ سفارش، ساخت سیلندر، زمان تحویل و نحوه ارسال فایل‌های طراحی.',
-      supportTitle: 'سوال فنی دیگری دارید؟',
+      supportTitle: 'سؤال فنی دیگری دارید؟',
       supportText:
         'تیم پیش‌ازچاپ و مهندسی فروش ما آماده بررسی فایل طراحی یا نمونه بسته‌بندی فعلی شما هستند.',
       items: [
@@ -1093,7 +1093,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           q: 'آیا امکان ارسال نمونه فیزیکی ساختار فیلم قبل از تولید انبوه وجود دارد؟',
-          a: 'بله، پکیج نمونه فیلم‌ها، پاکت‌های لمینت شده و لیبل‌های شرینک تولیدی کارخانه جهت تست روی دستگاه بسته‌بندی شما ارسال می‌گردد.',
+          a: 'بله؛ پکیج نمونه شامل فیلم، پاکت‌های لمینت‌شده و لیبل‌های شرینک را برای تست روی دستگاه بسته‌بندی شما می‌فرستیم.',
         },
         {
           q: 'مدت زمان ساخت سیلندرهای روتوگراور و تحویل اولین پارت چقدر است؟',
@@ -1101,7 +1101,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           q: 'فایل‌های طراحی گرافیک را با چه فرمتی باید ارسال کنیم؟',
-          a: 'فایل‌های لایه‌باز برداری (Adobe Illustrator یا PDF/X-4) همراه با فونت‌های Convert شده، کدهای رنگ Pantone یا CMYK و نقشه دقیق فوتوسل و برش.',
+          a: 'فایل وکتور لایه‌باز (Adobe Illustrator یا PDF/X-4) را با فونت‌های تبدیل‌شده به Outline، کدهای رنگ Pantone یا CMYK و نقشه دقیق فوتوسل و برش ارسال کنید.',
         },
       ],
     },
@@ -1233,7 +1233,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           code: 'LINE // 05',
           category: 'برش و پاکت‌سازی',
           title: 'واحد اسلیتر پرسرعت و پاکت‌سازی چندکاره',
-          subtitle: 'چاپ و لمینیت لفاف‌های ۳۰ و ۳۵ میکرون و برش رول‌های اتوماتیک',
+          subtitle: 'چاپ و لمینت لفاف‌های ۳۰ و ۳۵ میکرون و برش رول‌های اتوماتیک',
           description:
             'برش دقیق رول‌های مادر به بوبین‌های آماده بسته‌بندی و تبدیل مستقیم به انواع پاکت‌های فروشگاهی و صنعتی.',
           specs: [
@@ -1328,7 +1328,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       images: [],
       metrics: [
         { value: 'Est. 2004', label: '22+ Years of Industrial Print & Packaging Expertise' },
-        { value: '1050 mm', label: 'Iran’s Sole Producer of 1050mm PVC Shrink Film' },
+        { value: '1050 mm', label: 'Widest PVC shrink film produced in Iran' },
         { value: '7 & 8 Color', label: 'Automated Rotogravure & In-House Cylinder Line' },
         { value: 'Gold Trophy', label: 'Top Printing House at Iran Print Industry Festival' },
       ],
