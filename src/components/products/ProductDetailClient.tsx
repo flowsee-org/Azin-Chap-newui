@@ -152,7 +152,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                 aria-label={lang === 'fa' ? 'گالری تصاویر محصول؛ برای دیدن تصاویر بیشتر پیمایش کنید' : 'Product image gallery; scroll to view more images'}
                 className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4"
               >
-                {galleryImages.map((src, index) => (
+                {galleryImages.length > 0 ? galleryImages.map((src, index) => (
                   <figure
                     key={`${src}-${index}`}
                     className="shrink-0 w-[88%] sm:w-[92%] snap-center rounded-3xl overflow-hidden border border-[var(--border-subtle)] bg-white shadow-sm"
@@ -169,7 +169,11 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                       {index + 1} / {galleryImages.length}
                     </figcaption>
                   </figure>
-                ))}
+                )) : (
+                  <div className="flex min-h-64 w-full items-center justify-center rounded-3xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-ash)] px-6 text-center text-sm text-[var(--text-muted)]">
+                    {lang === 'fa' ? 'تصویری برای این محصول ثبت نشده است.' : 'No product images have been added yet.'}
+                  </div>
+                )}
               </div>
               <p className="text-xs text-[var(--text-muted)]">
                 {lang === 'fa' ? 'برای مشاهده تصاویر دیگر، گالری را به چپ یا راست بکشید.' : 'Scroll horizontally to view every product image.'}
@@ -178,14 +182,14 @@ export function ProductDetailClient({ slug }: { slug: string }) {
 
             <div className="lg:col-span-7 space-y-6">
               <div className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-7 sm:p-9 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--bg-ash)] text-xs font-mono text-[var(--text-muted)]">
+                {product.specCode && <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--bg-ash)] text-xs font-mono text-[var(--text-muted)]">
                   <Layers className="w-3.5 h-3.5 text-[var(--accent)]" />
                   <span>{product.specCode}</span>
-                </div>
+                </div>}
 
-                <p className="text-sm sm:text-base text-[var(--text-muted)] leading-8">{product.summary}</p>
+                {product.summary && <p className="text-sm sm:text-base text-[var(--text-muted)] leading-8 whitespace-pre-line">{product.summary}</p>}
 
-                <div className="grid sm:grid-cols-2 gap-4">
+                {(product.layerStructure || product.thickness || product.barrierSpec || product.minOrder) && <div className="grid sm:grid-cols-2 gap-4">
                   <div className="rounded-2xl bg-[var(--bg-ash)] p-5 space-y-1">
                     <div className="text-xs text-[var(--text-muted)]">{t.products.structureLabel}</div>
                     <div className="text-sm font-bold font-mono" dir="ltr">{product.layerStructure}</div>
@@ -202,9 +206,9 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                     <div className="text-xs text-[var(--text-muted)]">{t.products.minOrderLabel}</div>
                     <div className="text-sm font-bold">{product.minOrder}</div>
                   </div>
-                </div>
+                </div>}
 
-                <div className="space-y-3 pt-2">
+                {product.applications.length > 0 && <div className="space-y-3 pt-2">
                   <h2 className="text-base font-extrabold">{t.products.applicationsLabel}</h2>
                   <div className="grid sm:grid-cols-2 gap-2.5">
                     {product.applications.map((app, i) => (
@@ -214,22 +218,22 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                       </div>
                     ))}
                   </div>
-                </div>
+                </div>}
 
-                <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-[var(--border-subtle)]">
+                {product.specs.length > 0 && <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-[var(--border-subtle)]">
                   {product.specs.map((sp, i) => (
                     <div key={i} className="space-y-1">
                       <div className="text-xs text-[var(--text-muted)]">{sp.label}</div>
                       <div className="text-sm font-bold">{sp.value}</div>
                     </div>
                   ))}
-                </div>
+                </div>}
               </div>
             </div>
           </div>
 
           {/* Related Products */}
-          <div className="pt-6 space-y-6">
+          {related.length > 0 && <div className="pt-6 space-y-6">
             <h2 className="text-2xl font-black">{lang === 'fa' ? 'سایر محصولات مرتبط' : 'Related Packaging Products'}</h2>
             <div className="grid md:grid-cols-3 gap-6">
               {related.map((item) => (
@@ -244,7 +248,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                 </Link>
               ))}
             </div>
-          </div>
+          </div>}
         </div>
       </section>
     </>
