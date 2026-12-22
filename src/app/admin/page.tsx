@@ -19,7 +19,7 @@ type MediaItem = { id: string; publicUrl: string; originalName?: string };
 
 const emptyProduct = {
   type: 'product', titleFa: '', titleEn: '', slug: '', categoryGroup: 'label', categoryFa: LABEL_PRODUCT_CATEGORIES[0].fa, categoryEn: LABEL_PRODUCT_CATEGORIES[0].en,
-  summaryFa: '', summaryEn: '', descriptionFa: '', descriptionEn: '', status: 'DRAFT',
+  summaryFa: '', summaryEn: '', descriptionFa: '', descriptionEn: '', status: 'PUBLISHED',
   featured: false, coverId: '', imageIds: [],
 };
 const emptyArticle = {
@@ -60,7 +60,11 @@ function Status({ status }: { status: string }) {
 }
 
 export default function AdminPage() {
-  const [section, setSection] = useState<Section>('overview');
+  const [section, setSection] = useState<Section>(() => {
+    if (typeof window === 'undefined') return 'overview';
+    const saved = window.sessionStorage.getItem('azin-admin-section');
+    return (['overview', 'site', 'inquiries', 'products', 'articles', 'clients'].includes(saved || '') ? saved : 'overview') as Section;
+  });
   const [authenticated, setAuthenticated] = useState(false);
   const [checking, setChecking] = useState(true);
   const [user, setUser] = useState<{ name: string; email: string } | null>(null);
@@ -99,6 +103,26 @@ export default function AdminPage() {
   }, [loadSection]);
 
   useEffect(() => {
+    window.sessionStorage.setItem('azin-admin-section', section);
+  }, [section]);
+
+  useEffect(() => {
+    const key = 'azin-admin-scroll';
+    const saved = window.sessionStorage.getItem(key);
+    if (saved) {
+      requestAnimationFrame(() => window.scrollTo(0, Number(saved) || 0));
+    }
+    const savePosition = () => window.sessionStorage.setItem(key, String(window.scrollY));
+    window.addEventListener('scroll', savePosition, { passive: true });
+    window.addEventListener('pagehide', savePosition);
+    return () => {
+      savePosition();
+      window.removeEventListener('scroll', savePosition);
+      window.removeEventListener('pagehide', savePosition);
+    };
+  }, []);
+
+  useEffect(() => {
     api(`${BASE_PATH}/api/admin/session`)
       .then((result) => {
         if (result.authenticated) {
@@ -110,6 +134,12 @@ export default function AdminPage() {
       .catch(() => undefined)
       .finally(() => setChecking(false));
   }, [loadAll]);
+
+  useEffect(() => {
+    if (!notice) return;
+    const timeout = window.setTimeout(() => setNotice(''), 3500);
+    return () => window.clearTimeout(timeout);
+  }, [notice]);
 
   const counts = useMemo(() => ({
     products: items.products.length,
@@ -331,7 +361,7 @@ export default function AdminPage() {
   );
 
   const nav = [
-    { id: 'overview', label: 'نمای کلی', icon: LayoutDashboard },
+    { id: 'overview', label: 'داشبورد', icon: LayoutDashboard },
     { id: 'inquiries', label: 'درخواست‌های استعلام', icon: Inbox },
     { id: 'site', label: 'محتوای سایت', icon: LayoutTemplate },
     { id: 'products', label: 'محصولات', icon: Boxes },
