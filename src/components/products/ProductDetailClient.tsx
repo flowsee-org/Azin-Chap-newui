@@ -32,7 +32,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
   useEffect(() => {
     let cancelled = false;
     setPublicProducts(null);
-    fetch(`${BASE_PATH}/api/public/content?type=products`, { cache: 'no-store' })
+    fetch(`${BASE_PATH}/api/public/content?type=products&slug=${encodeURIComponent(slug)}`, { cache: 'no-store', headers: { 'Cache-Control': 'no-cache' } })
       .then(async (response) => {
         if (!response.ok) throw new Error('Could not load published products');
         return response.json();
