@@ -3,7 +3,7 @@ import { isSameOrigin, requireAdmin } from '@/lib/admin-auth';
 import { prisma } from '@/lib/prisma';
 import { BASE_PATH } from '@/lib/assets';
 import { sanitizeArticleHtml } from '@/lib/article-html';
-import { APPROVED_PRODUCT_CATEGORY_SLUGS, PRODUCT_CATEGORY_MIGRATION, RETIRED_PRODUCT_CATEGORY_SLUGS } from '@/lib/productCategories';
+import { APPROVED_PRODUCT_CATEGORY_SLUGS, DEFAULT_PRODUCT_CATEGORY, PRODUCT_CATEGORY_MIGRATION } from '@/lib/productCategories';
 
 export const runtime = 'nodejs';
 
@@ -181,21 +181,27 @@ async function migrateProductCategories() {
   for (const [slug, names] of Object.entries(PRODUCT_CATEGORY_MIGRATION)) {
     const product = await prisma.product.findUnique({
       where: { slug },
-      select: { id: true, categoryId: true, category: { select: { slug: true } } },
+      select: { id: true, categoryId: true },
     });
     if (!product) continue;
-    if (APPROVED_PRODUCT_CATEGORY_SLUGS.has(product.category.slug)) continue;
     const category = await ensureProductCategory(names.fa, names.en);
     if (product.categoryId !== category.id) {
       await prisma.product.update({ where: { id: product.id }, data: { categoryId: category.id } });
     }
   }
-  await prisma.productCategory.deleteMany({
-    where: {
-      slug: { in: RETIRED_PRODUCT_CATEGORY_SLUGS },
-      products: { none: {} },
-    },
+
+  // Move any other legacy/unrecognized product to an approved category first.
+  const fallback = await ensureProductCategory(DEFAULT_PRODUCT_CATEGORY.fa, DEFAULT_PRODUCT_CATEGORY.en);
+  await prisma.product.updateMany({
+    where: { category: { slug: { notIn: Array.from(APPROVED_PRODUCT_CATEGORY_SLUGS) } } },
+    data: { categoryId: fallback.id },
   });
+
+  // Remove every non-approved category, including empty legacy categories.
+  await prisma.productCategory.deleteMany({
+    where: { slug: { notIn: Array.from(APPROVED_PRODUCT_CATEGORY_SLUGS) } },
+  });
+
 }
 
 async function removeArticleCategories() {
