@@ -2,7 +2,6 @@
 
 import React, { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import { ArrowUpLeft, ArrowUpRight, LoaderCircle } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
@@ -31,11 +30,8 @@ const loc = (v: any, lang: string) =>
 
 function ProductsCatalogContent() {
   const { lang, dir, t } = useSite();
-  const searchParams = useSearchParams();
   const isRtl = dir === 'rtl';
 
-  const [activeMainCategory, setActiveMainCategory] = useState<string>('ALL');
-  const [activeSubCategory, setActiveSubCategory] = useState<string>('ALL');
   const [products, setProducts] = useState<PublicProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -43,10 +39,6 @@ function ProductsCatalogContent() {
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    const requestedCategory = searchParams.get('category');
-    const requestedSubcategory = searchParams.get('subcategory');
-    setActiveMainCategory(requestedSubcategory ? 'label' : requestedCategory === 'cylinder' || requestedCategory === 'label' ? requestedCategory : 'ALL');
-    setActiveSubCategory(requestedSubcategory || 'ALL');
     fetch(`${BASE_PATH}/api/public/content?type=products`, { cache: 'no-store' })
       .then(async (response) => {
         const payload = await response.json().catch(() => ({}));
@@ -83,24 +75,9 @@ function ProductsCatalogContent() {
       })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [lang, searchParams]);
+  }, [lang]);
 
-  useEffect(() => {
-    if (!searchParams.get('category')) return;
-    const frame = window.requestAnimationFrame(() => document.getElementById('product-catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-    return () => window.cancelAnimationFrame(frame);
-  }, [activeMainCategory, searchParams]);
-
-  const displayProducts = products.filter((item) => {
-    if (activeMainCategory !== 'ALL' && item.categoryGroup !== activeMainCategory) return false;
-    if (activeMainCategory === 'label' && activeSubCategory !== 'ALL' && item.category !== activeSubCategory) return false;
-    return true;
-  });
-
-  const labelSubcategories = Array.from(new Map(
-    products.filter((item) => item.categoryGroup === 'label' && item.category)
-      .map((item) => [item.category, { slug: item.category, fa: item.categoryLabel || item.category, en: item.categoryLabel || item.category }]),
-  ).values());
+  const displayProducts = products;
 
   if (loading) {
     return (
@@ -138,33 +115,10 @@ function ProductsCatalogContent() {
       {/* Filterable Product Grid */}
       <section className="section-space bg-[var(--bg-main)]">
         <div className="shell space-y-8">
-          <div className="space-y-3" dir={isRtl ? "rtl" : "ltr"}>
-            <div className={`flex flex-wrap gap-2 ${isRtl ? "justify-end" : "justify-start"}`}>
-              {[
-                { key: 'ALL', label: t.categories.allLabel },
-                { key: 'cylinder', label: lang === 'fa' ? 'سیلندر' : 'Cylinder' },
-                { key: 'label', label: lang === 'fa' ? 'لیبل' : 'Labels' },
-              ].map((category) => (
-                <button key={category.key} type="button" onClick={() => { setActiveMainCategory(category.key); setActiveSubCategory('ALL'); }}
-                  className={`px-4 py-2.5 rounded-full text-xs font-bold transition min-h-[40px] ${activeMainCategory === category.key ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--bg-ash)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'}`}>
-                  {category.label}
-                </button>
-              ))}
-            </div>
-            {activeMainCategory === 'label' && (
-              <div className={`flex flex-wrap gap-2 ${isRtl ? "justify-end" : "justify-start"}`}>
-                <button type="button" onClick={() => setActiveSubCategory('ALL')}
-                  className={`px-3 py-2 rounded-full text-[11px] font-bold transition ${activeSubCategory === 'ALL' ? 'bg-slate-800 text-white' : 'bg-[var(--bg-ash)] text-[var(--text-muted)]'}`}>
-                  {lang === 'fa' ? 'همه لیبل‌ها' : 'All labels'}
-                </button>
-                {labelSubcategories.map((subcategory) => (
-                  <button key={subcategory.slug} type="button" onClick={() => setActiveSubCategory(subcategory.slug)}
-                    className={`px-3 py-2 rounded-full text-[11px] font-bold transition ${activeSubCategory === subcategory.slug ? 'bg-slate-800 text-white' : 'bg-[var(--bg-ash)] text-[var(--text-muted)]'}`}>
-                    {lang === 'fa' ? subcategory.fa : subcategory.en}
-                  </button>
-                ))}
-              </div>
-            )}
+          <div className={`flex ${isRtl ? "justify-end" : "justify-start"}`} dir={isRtl ? "rtl" : "ltr"}>
+            <span className="px-4 py-2.5 rounded-full text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] min-h-[40px] inline-flex items-center">
+              {t.categories.allLabel}
+            </span>
           </div>
 
           {error && <p className="rounded-xl border border-[#AB052D]/20 bg-[#AB052D]/5 px-4 py-3 text-sm text-[#AB052D]">{error}</p>}
@@ -183,9 +137,6 @@ function ProductsCatalogContent() {
                     ) : (
                       <PackagingArtwork type={item.categoryGroup === 'cylinder' ? 'laminate' : 'sleeve'} />
                     )}
-                    <span className="absolute top-3.5 start-3.5 px-3 py-1 rounded-full text-xs font-bold bg-[var(--bg-ash)]/95 text-[var(--text-primary)] border border-[var(--border-subtle)] backdrop-blur-sm">
-                      {item.category}
-                    </span>
                   </div>
 
                   <div className="p-3 sm:p-6 space-y-2 sm:space-y-3">
