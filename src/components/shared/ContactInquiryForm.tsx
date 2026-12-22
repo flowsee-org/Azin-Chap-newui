@@ -109,7 +109,10 @@ export function ContactInquiryForm({
         quantity,
         phone,
         email,
-        product: availableProducts.find((item) => item.slug === product)?.title || product,
+        product:
+          site.products.items.find((item) => item.slug === product)?.title ||
+          availableProducts.find((item) => item.slug === product)?.title ||
+          product,
         message,
         source: extended ? 'CONTACT_PAGE' : 'HOME_CONTACT',
         locale: lang,

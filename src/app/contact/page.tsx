@@ -125,7 +125,7 @@ function ContactContent() {
 
             <div className="reveal-card rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)] sm:p-9 lg:col-span-7 lg:p-10">
               <h2 className="section-title section-title--sm mb-7">{t.contact.formTitle}</h2>
-              <ContactInquiryForm initialProduct={matchedProduct} extended />
+              <ContactInquiryForm initialProduct={productSlug} extended />
             </div>
           </div>
 
