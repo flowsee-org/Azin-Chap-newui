@@ -1,30 +1,36 @@
 'use client';
 
-import React, { Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import { ArrowUpLeft, ArrowUpRight } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
+import { SearchParamsBridge } from '@/components/shared/SearchParamsBridge';
+import { withBasePath } from '@/lib/assets';
 
 function PortfolioContent() {
   const { lang, dir, openQuote, t } = useSite();
-  const searchParams = useSearchParams();
   const isRtl = dir === 'rtl';
+  const isFa = lang === 'fa';
 
   const [filter, setFilter] = useState<string>('ALL');
+  const [hasFilterParam, setHasFilterParam] = useState(false);
+
+  const handleQueryChange = useCallback(
+    (params: URLSearchParams) => {
+      const requestedFilter = params.get('filter');
+      setHasFilterParam(Boolean(requestedFilter));
+      setFilter(requestedFilter && t.projects.filters.includes(requestedFilter) ? requestedFilter : 'ALL');
+    },
+    [t.projects.filters],
+  );
 
   useEffect(() => {
-    const requestedFilter = searchParams.get('filter');
-    setFilter(requestedFilter && t.projects.filters.includes(requestedFilter) ? requestedFilter : 'ALL');
-  }, [lang, t.projects.filters, searchParams]);
-
-  useEffect(() => {
-    if (!searchParams.get('filter')) return;
+    if (!hasFilterParam) return;
     const frame = window.requestAnimationFrame(() => document.getElementById('portfolio-cases')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     return () => window.cancelAnimationFrame(frame);
-  }, [filter, searchParams]);
+  }, [filter, hasFilterParam]);
 
   const filtered =
     filter === 'ALL'
@@ -33,35 +39,37 @@ function PortfolioContent() {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <SearchParamsBridge onChange={handleQueryChange} refreshKey={lang} />
+      </Suspense>
       <PageHero
         image={t.projects.heroImage}
         eyebrow={t.projects.eyebrow}
         title={t.projects.title}
         subtitle={t.projects.subtitle}
         breadcrumbs={[
-          { label: lang === 'fa' ? 'صفحه اصلی' : 'Home', href: '/' },
-          { label: lang === 'fa' ? 'نمونه‌کارها و مشتریان' : 'Portfolio & Clients' },
+          { label: isFa ? 'صفحه اصلی' : 'Home', href: '/' },
+          { label: isFa ? 'نمونه‌کارها و مشتریان' : 'Portfolio & Clients' },
         ]}
         action={
           <button
             type="button"
             onClick={() => openQuote()}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition min-h-[44px]"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)]"
           >
             <span>{t.quoteCta}</span>
-            {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+            {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
           </button>
         }
       />
 
-      {/* Case Studies */}
-      <section id="portfolio-cases" className="section-space bg-[var(--bg-main)]">
-        <div className="shell space-y-10">
+      <section id="portfolio-cases" className="section-space scroll-mt-24 bg-[var(--bg-main)]">
+        <div className="shell space-y-9">
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => setFilter('ALL')}
-              className={`px-4 py-2.5 rounded-full text-xs font-bold min-h-[40px] ${
+              className={`min-h-[44px] rounded-lg px-4 py-2.5 text-xs font-bold transition ${
                 filter === 'ALL'
                   ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                   : 'bg-[var(--bg-ash)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -74,7 +82,8 @@ function PortfolioContent() {
                 key={cat}
                 type="button"
                 onClick={() => setFilter(cat)}
-                className={`px-4 py-2.5 rounded-full text-xs font-bold min-h-[40px] ${
+                aria-pressed={filter === cat}
+                className={`min-h-[44px] rounded-lg px-4 py-2.5 text-xs font-bold transition ${
                   filter === cat
                     ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                     : 'bg-[var(--bg-ash)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -85,37 +94,37 @@ function PortfolioContent() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-7 items-stretch">
+          <div className="grid auto-rows-fr grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((project) => (
               <Link
                 key={project.slug}
                 href={`/portfolio/${project.slug}/`}
-                className="reveal-card group rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden flex flex-col justify-between h-full shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
+                className="reveal-card group flex h-full flex-col justify-between overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/50 hover:shadow-[var(--shadow-card-hover)]"
               >
                 <div>
-                  <div className="relative aspect-[4/3] overflow-hidden bg-white border-b border-[var(--border-subtle)]">
+                  <div className="relative aspect-[4/3] overflow-hidden border-b border-[var(--border-subtle)] bg-white">
                     <img
-                      src={project.image}
+                      src={withBasePath(project.image)}
                       alt={project.title}
-                      className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500"
+                      className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                       decoding="async"
                     />
-                    <span className="absolute top-3.5 start-3.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[var(--bg-ash)]/95 text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-sm backdrop-blur-sm">
+                    <span className="absolute start-3 top-3 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-3 py-1 text-[11px] font-bold text-[var(--text-primary)] shadow-sm backdrop-blur-sm">
                       {project.category}
                     </span>
                   </div>
-                  <div className="p-6 pb-3 space-y-2.5">
-                    <div className="text-[11px] font-mono text-[var(--text-muted)]">{project.material}</div>
-                    <h2 className="text-lg font-extrabold leading-snug group-hover:text-[var(--accent)] transition-colors">
+                  <div className="space-y-2.5 p-6 pb-3">
+                    <div className="text-[11px] font-bold text-[var(--text-muted)]">{project.material}</div>
+                    <h2 className="text-lg font-extrabold leading-relaxed transition-colors group-hover:text-[var(--accent)]">
                       {project.title}
                     </h2>
-                    <p className="text-sm text-[var(--text-muted)] leading-7">{project.summary}</p>
+                    <p className="text-sm leading-7 text-[var(--text-muted)]">{project.summary}</p>
                   </div>
                 </div>
-                <div className="px-6 pb-6 pt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)]">
+                <div className="inline-flex items-center gap-1.5 px-6 pb-6 pt-3 text-xs font-bold text-[var(--accent)]">
                   <span>{t.projects.inspectLabel}</span>
-                  {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+                  {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
                 </div>
               </Link>
             ))}
@@ -123,24 +132,20 @@ function PortfolioContent() {
         </div>
       </section>
 
-      {/* Partner Brands */}
-      <section className="section-space bg-[var(--bg-ash)]">
-        <div className="shell space-y-10">
-          <div className="mb-8 md:mb-10 space-y-2.5 text-right md:text-center max-w-3xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight">{t.brands.title}</h2>
-            <p className="text-[var(--text-muted)] leading-8">{t.brands.subtitle}</p>
+      <section className="section-space bg-[var(--bg-soft)]">
+        <div className="shell">
+          <div className="mb-6">
+            <div className="section-eyebrow">{t.brands.eyebrow}</div>
+            <h2 className="section-title mt-3">{t.brands.title}</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-8 text-[var(--text-muted)]">{t.brands.subtitle}</p>
           </div>
-
-          <PartnerLogosMarquee lang={lang} fadeFrom="var(--bg-ash)" />
-
+          <PartnerLogosMarquee lang={lang} />
         </div>
       </section>
-
     </>
   );
 }
 
-
 export default function PortfolioPage() {
-  return <Suspense fallback={<div className="min-h-[40vh]" />}><PortfolioContent /></Suspense>;
+  return <PortfolioContent />;
 }

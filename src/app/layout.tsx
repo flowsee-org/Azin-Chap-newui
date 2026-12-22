@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
-      <body className="font-fa antialiased bg-[var(--bg-main)] text-[var(--text-primary)] selection:bg-[#AB052D] selection:text-white">
+      <body className="font-fa antialiased bg-[var(--bg-main)] text-[var(--text-primary)] selection:bg-[var(--accent)] selection:text-[var(--accent-ink)]">
         <SiteProvider>
           <RevealObserver />
           <ScrollRestoration />

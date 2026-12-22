@@ -154,7 +154,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.dir = dir;
     document.body.className = `${
       lang === 'fa' ? 'font-fa' : 'font-en'
-    } antialiased bg-[var(--bg-main)] text-[var(--text-primary)] selection:bg-[#AB052D] selection:text-white`;
+    } antialiased bg-[var(--bg-main)] text-[var(--text-primary)] selection:bg-[var(--accent)] selection:text-[var(--accent-ink)]`;
   }, [lang, dir]);
 
   const toggleLang = useCallback(() => {

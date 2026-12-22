@@ -98,6 +98,7 @@ function QuoteModalDialog({
   lang,
 }: QuoteModalDialogProps) {
   const t = MODAL_COPY[lang];
+  const { t: site } = useSite();
 
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -119,15 +120,24 @@ function QuoteModalDialog({
           slug: String(item.slug || ''),
           title: typeof item.title === 'object' ? String(item.title?.[lang] || item.title?.fa || '') : String(item.title || ''),
         })).filter((item: { slug: string; title: string }) => item.slug && item.title);
-        setAvailableProducts(items);
+        const nextProducts = items.length > 0
+          ? items
+          : site.products.items.map((item: { slug: string; title: string }) => ({ slug: item.slug, title: item.title }));
+        setAvailableProducts(nextProducts);
         if (preselectedProduct) {
-          const match = items.find((item: { slug: string; title: string }) => item.slug === preselectedProduct || item.title === preselectedProduct);
+          const match = nextProducts.find((item: { slug: string; title: string }) => item.slug === preselectedProduct || item.title === preselectedProduct);
           if (match) setProduct(match.title);
         }
       })
-      .catch(() => { if (!cancelled) setAvailableProducts([]); });
+      .catch(() => {
+        if (!cancelled) {
+          setAvailableProducts(
+            site.products.items.map((item) => ({ slug: item.slug, title: item.title })),
+          );
+        }
+      });
     return () => { cancelled = true; };
-  }, [lang, preselectedProduct]);
+  }, [lang, preselectedProduct, site.products.items]);
   const [attachments, setAttachments] = useState<File[]>([]);
   const [description, setDescription] = useState('');
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -220,26 +230,26 @@ function QuoteModalDialog({
   };
 
   const inputBase =
-    'w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)] transition';
+    'min-h-[48px] w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:bg-[var(--bg-surface)] focus:ring-2 focus:ring-[var(--accent-border)]';
 
   return (
     <div
       onClick={(e) => {
         if (e.target === e.currentTarget) closeQuote();
       }}
-      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(var(--overlay-rgb)/0.65)] p-4 backdrop-blur-sm"
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="quote-modal-title"
-        className="bg-[var(--bg-surface)] text-[var(--text-primary)] rounded-3xl max-w-lg w-full p-7 sm:p-9 shadow-2xl space-y-5 relative max-h-[90vh] overflow-y-auto"
+        className="relative max-h-[90vh] w-full max-w-xl space-y-5 overflow-y-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-[var(--text-primary)] shadow-[var(--shadow-card-hover)] sm:p-8"
       >
         <button
           type="button"
           onClick={closeQuote}
           aria-label={t.close}
-          className="p-2 rounded-full bg-[var(--bg-ash)] hover:opacity-80 transition absolute top-5 end-5"
+          className="absolute end-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--bg-ash)] text-[var(--text-primary)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
         >
           <X className="w-4 h-4" />
         </button>
@@ -252,14 +262,14 @@ function QuoteModalDialog({
         </div>
 
         {submitted ? (
-          <div className="rounded-2xl bg-[var(--bg-ash)] p-6 text-center space-y-3" role="status">
+          <div className="space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-6 text-center" role="status">
             <CircleCheck className="w-9 h-9 text-[var(--accent)] mx-auto" />
             <p className="text-sm font-bold">{t.successMessage}</p>
             {product && <p className="text-xs font-mono text-[var(--text-muted)]">{product}</p>}
             <button
               type="button"
               onClick={closeQuote}
-              className="mt-2 px-6 py-2 rounded-full text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition"
+              className="mt-2 inline-flex min-h-[44px] items-center rounded-lg bg-[var(--accent)] px-6 py-2.5 text-xs font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)]"
             >
               {t.close}
             </button>
@@ -282,10 +292,10 @@ function QuoteModalDialog({
                   }}
                   placeholder={t.firstNamePlaceholder}
                   aria-invalid={Boolean(errors.firstName)}
-                  className={`${inputBase} ${errors.firstName ? 'ring-1 ring-[#AB052D]' : ''}`}
+                  className={`${inputBase} ${errors.firstName ? 'ring-1 ring-[var(--accent)]' : ''}`}
                 />
                 {errors.firstName && (
-                  <p role="alert" className="text-xs text-[#AB052D] font-medium">
+                  <p role="alert" className="text-xs text-[var(--accent)] font-medium">
                     {errors.firstName}
                   </p>
                 )}
@@ -306,10 +316,10 @@ function QuoteModalDialog({
                   }}
                   placeholder={t.lastNamePlaceholder}
                   aria-invalid={Boolean(errors.lastName)}
-                  className={`${inputBase} ${errors.lastName ? 'ring-1 ring-[#AB052D]' : ''}`}
+                  className={`${inputBase} ${errors.lastName ? 'ring-1 ring-[var(--accent)]' : ''}`}
                 />
                 {errors.lastName && (
-                  <p role="alert" className="text-xs text-[#AB052D] font-medium">
+                  <p role="alert" className="text-xs text-[var(--accent)] font-medium">
                     {errors.lastName}
                   </p>
                 )}
@@ -332,10 +342,10 @@ function QuoteModalDialog({
                 }}
                 placeholder={t.phonePlaceholder}
                 aria-invalid={Boolean(errors.phone)}
-                className={`${inputBase} ${lang === 'fa' ? 'text-right' : 'text-left'} ${errors.phone ? 'ring-1 ring-[#AB052D]' : ''}`}
+                className={`${inputBase} ${lang === 'fa' ? 'text-end' : 'text-start'} ${errors.phone ? 'ring-1 ring-[var(--accent)]' : ''}`}
               />
               {errors.phone && (
-                <p role="alert" className="text-xs text-[#AB052D] font-medium">
+                <p role="alert" className="text-xs text-[var(--accent)] font-medium">
                   {errors.phone}
                 </p>
               )}
@@ -357,10 +367,10 @@ function QuoteModalDialog({
                 }}
                 placeholder={t.emailPlaceholder}
                 aria-invalid={Boolean(errors.email)}
-                className={`${inputBase} ${lang === 'fa' ? 'text-right' : 'text-left'} ${errors.email ? 'ring-1 ring-[#AB052D]' : ''}`}
+                className={`${inputBase} ${lang === 'fa' ? 'text-end' : 'text-start'} ${errors.email ? 'ring-1 ring-[var(--accent)]' : ''}`}
               />
               {errors.email && (
-                <p role="alert" className="text-xs text-[#AB052D] font-medium">
+                <p role="alert" className="text-xs text-[var(--accent)] font-medium">
                   {errors.email}
                 </p>
               )}
@@ -383,7 +393,7 @@ function QuoteModalDialog({
               </select>
             </div>
 
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-4 space-y-2.5">
+            <div className="space-y-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-4">
               <label htmlFor="quote-description" className="block text-sm font-extrabold">
                 {lang === 'fa' ? 'توضیحات درخواست شما' : 'Your request details'}
               </label>
@@ -396,9 +406,9 @@ function QuoteModalDialog({
                 placeholder={lang === 'fa'
                   ? 'جزئیات موردنیازتان را اینجا بنویسید؛ مثلاً نوع محصول، جنس، ابعاد، ضخامت، تیراژ یا هر توضیح دیگری...'
                   : 'Describe what you need, such as product type, material, dimensions, thickness, quantity or any other details...'}
-                className={`${inputBase} min-h-32 resize-y leading-7 ${lang === 'fa' ? 'text-right' : 'text-left'}`}
+                className={`${inputBase} min-h-32 resize-y leading-7 ${lang === 'fa' ? 'text-end' : 'text-start'}`}
               />
-              <label htmlFor="quote-attachments" className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs font-bold hover:border-[var(--accent)]">
+              <label htmlFor="quote-attachments" className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs font-bold transition hover:border-[var(--accent)] hover:text-[var(--accent)]">
                 {lang === 'fa' ? 'افزودن فایل یا تصویر' : 'Attach files or images'}
                 <input
                   id="quote-attachments"
@@ -427,7 +437,7 @@ function QuoteModalDialog({
             </div>
 
             {submitError && (
-              <p role="alert" className="rounded-xl bg-[#AB052D]/10 px-4 py-3 text-xs font-semibold text-[#AB052D]">
+              <p role="alert" className="rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 text-xs font-semibold text-[var(--accent)]">
                 {submitError}
               </p>
             )}
@@ -435,7 +445,7 @@ function QuoteModalDialog({
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3.5 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[var(--accent)] px-6 py-3.5 text-sm font-extrabold text-[var(--accent-ink)] shadow-sm transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting
                 ? lang === 'fa'

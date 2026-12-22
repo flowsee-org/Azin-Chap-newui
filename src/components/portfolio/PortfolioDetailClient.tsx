@@ -1,9 +1,19 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, Building2, Layers, PackageCheck } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpLeft,
+  ArrowUpRight,
+  Building2,
+  Layers,
+  PackageCheck,
+} from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
+import { PageHero } from '@/components/layout/PageHero';
+import { withBasePath } from '@/lib/assets';
 
 function sanitizeRichHtml(value: string): string {
   return value
@@ -14,27 +24,220 @@ function sanitizeRichHtml(value: string): string {
 }
 
 export function PortfolioDetailClient({ slug }: { slug: string }) {
- const {lang,dir,t,openQuote}=useSite(); const isRtl=dir==='rtl';
- const project=t.projects.items.find(item=>item.slug===slug)??t.projects.items[0];
- const related=t.projects.items.filter(item=>item.slug!==project.slug).slice(0,3);
- const images=Array.from(new Set([project.image,...(project.gallery||[])].filter((src):src is string=>Boolean(src))));
- const [activeImage,setActiveImage]=useState(images[0]||project.image);
- return <section className="min-h-[70vh] bg-[var(--bg-main)] py-8 sm:py-12 lg:py-16"><div className="shell">
- <div className="mb-6 flex items-center justify-between gap-3">
- <Link href="/portfolio/" className="inline-flex items-center gap-2 text-sm font-bold text-[var(--text-muted)] hover:text-[var(--accent)]">{isRtl?<ArrowRight className="h-4 w-4"/>:<ArrowLeft className="h-4 w-4"/>}{lang==='fa'?'بازگشت به نمونه‌کارها':'Back to portfolio'}</Link>
- <button type="button" onClick={()=>openQuote(project.title)} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-bold text-white">{t.quoteCta}{isRtl?<ArrowUpLeft className="h-4 w-4"/>:<ArrowUpRight className="h-4 w-4"/>}</button></div>
- <div dir={dir} className="grid grid-cols-1 gap-5 lg:grid-cols-[76px_minmax(0,1.2fr)_minmax(340px,0.95fr)] lg:items-start lg:gap-5">
- <div className="order-2 flex gap-3 overflow-x-auto pb-1 lg:order-1 lg:flex-col lg:overflow-visible">{images.map((src,index)=><button key={src+index} type="button" onClick={()=>setActiveImage(src)} aria-label={lang==='fa'?`نمایش تصویر ${index+1}`:`Show image ${index+1}`} className={`h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-white p-1 sm:h-[76px] sm:w-[76px] ${activeImage===src?'border-[var(--accent)] shadow-md':'border-[var(--border-subtle)] opacity-75 hover:opacity-100'}`}><img src={src} alt={project.title} className="h-full w-full object-contain" loading="lazy"/></button>)}</div>
- <div className="order-1 min-w-0 space-y-4 lg:order-2"><div className="flex aspect-square max-h-[620px] items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white p-5 sm:p-8"><img src={activeImage||project.image} alt={project.title} className="h-full w-full object-contain" decoding="async"/></div>
- {project.videos?.filter(Boolean).length?<div className="grid gap-3 sm:grid-cols-2">{project.videos.filter(Boolean).map((src,index)=><div key={src+index} className="aspect-video overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-black"><video src={src} controls playsInline className="h-full w-full"/></div>)}</div>:null}</div>
- <article className="order-3 min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-sm sm:p-7 lg:p-8">
- <div className="space-y-4"><div className="flex items-start gap-2 text-xs font-bold text-[var(--accent)]"><PackageCheck className="mt-0.5 h-4 w-4 shrink-0"/><span>{project.category}</span></div>
- <h1 className="break-words text-xl font-black leading-[1.8] text-[var(--text-primary)] sm:text-2xl">{project.title}</h1>{project.summary&&<p className="break-words text-sm leading-8 text-[var(--text-muted)]">{project.summary}</p>}</div>
- <div className="mt-6 space-y-4 border-t border-[var(--border-subtle)] pt-5"><h2 className="flex items-center gap-2 text-sm font-black"><Layers className="h-4 w-4 text-[var(--accent)]"/>{lang==='fa'?'مشخصات فنی':'Technical details'}</h2>
- <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
- {[[t.projects.materialLabel,project.material],[t.projects.clientLabel,project.client],[lang==='fa'?'دسته‌بندی':'Category',project.category],[lang==='fa'?'شناسه پروژه':'Project reference',project.id]].map(([label,value],i)=><div key={i} className="min-w-0 rounded-xl border border-[var(--border-subtle)] p-3"><div className="mb-1 text-[11px] text-[var(--text-muted)]">{label}</div><div className="break-words text-sm font-bold" dir="auto">{value||'—'}</div></div>)}
- </div></div>
- {project.content&&<div className="rich-content mt-6 min-w-0 break-words border-t border-[var(--border-subtle)] pt-5 text-sm leading-8 text-[var(--text-muted)]" dangerouslySetInnerHTML={{__html:sanitizeRichHtml(project.content)}}/>}
- <div className="mt-6 flex items-center gap-2 border-t border-[var(--border-subtle)] pt-5 text-xs text-[var(--text-muted)]"><Building2 className="h-4 w-4 shrink-0"/><span>{lang==='fa'?'نمونه‌کارهای اجرایی آذین چاپ البرز':'Azin Chap Alborz project portfolio'}</span></div></article></div>
- {related.length>0&&<div className="mt-14 space-y-6"><h2 className="text-xl font-black">{lang==='fa'?'نمونه‌کارهای مرتبط':'Related projects'}</h2><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{related.map(item=><Link key={item.slug} href={`/portfolio/${item.slug}/`} className="group overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition hover:-translate-y-1 hover:shadow-lg"><div className="aspect-[4/3] bg-white p-4"><img src={item.image} alt={item.title} className="h-full w-full object-contain transition-transform group-hover:scale-105" loading="lazy"/></div><div className="space-y-2 p-5"><div className="text-xs font-bold text-[var(--accent)]">{item.category}</div><h3 className="font-extrabold">{item.title}</h3><p className="line-clamp-2 text-xs leading-6 text-[var(--text-muted)]">{item.summary}</p></div></Link>)}</div></div>}</div></section>;
+  const { lang, dir, t, openQuote } = useSite();
+  const isRtl = dir === 'rtl';
+  const isFa = lang === 'fa';
+
+  const project = t.projects.items.find((item) => item.slug === slug) ?? t.projects.items[0];
+  const related = project
+    ? t.projects.items.filter((item) => item.slug !== project.slug).slice(0, 3)
+    : [];
+  const images = project
+    ? Array.from(new Set([project.image, ...(project.gallery || [])].filter((src): src is string => Boolean(src))))
+    : [];
+  const [activeImage, setActiveImage] = useState(images[0] || '');
+
+  useEffect(() => {
+    setActiveImage(images[0] || '');
+    // Reset gallery when navigating between project detail routes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slug]);
+
+  if (!project) return null;
+
+  const videos = project.videos?.filter(Boolean) ?? [];
+
+  return (
+    <>
+      <PageHero
+        image={t.projects.heroImage}
+        eyebrow={`${project.category} // ${isFa ? 'نمونه‌کار اجرایی' : 'Case Study'}`}
+        title={project.title}
+        subtitle={project.summary}
+        breadcrumbs={[
+          { label: isFa ? 'صفحه اصلی' : 'Home', href: '/' },
+          { label: isFa ? 'نمونه‌کارها و مشتریان' : 'Portfolio & Clients', href: '/portfolio/' },
+          { label: project.title },
+        ]}
+        action={
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => openQuote(project.title)}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 text-sm font-extrabold text-[var(--accent-ink)] shadow-lg transition hover:bg-[var(--accent-hover)] active:scale-[0.98]"
+            >
+              <span>{t.quoteCta}</span>
+              {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+            </button>
+            <Link
+              href="/portfolio/"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border-2 border-white/70 bg-white/10 px-6 py-3 text-sm font-extrabold text-white backdrop-blur-sm transition hover:bg-white hover:text-[var(--text-primary)]"
+            >
+              {isRtl ? <ArrowRight className="h-4 w-4" aria-hidden="true" /> : <ArrowLeft className="h-4 w-4" aria-hidden="true" />}
+              <span>{isFa ? 'بازگشت به نمونه‌کارها' : 'Back to portfolio'}</span>
+            </Link>
+          </div>
+        }
+      />
+
+      <section className="section-space bg-[var(--bg-main)]">
+        <div className="shell space-y-12">
+          <div dir={dir} className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start">
+            <div className="min-w-0 space-y-4 lg:col-span-7">
+              <div className="flex aspect-[4/3] max-h-[620px] items-center justify-center overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-4 shadow-[var(--shadow-card)] sm:p-8">
+                <img
+                  src={withBasePath(activeImage || project.image)}
+                  alt={project.title}
+                  className="h-full w-full object-contain"
+                  decoding="async"
+                />
+              </div>
+
+              {images.length > 1 && (
+                <div className="no-scrollbar flex gap-3 overflow-x-auto pb-1">
+                  {images.map((src, index) => (
+                    <button
+                      key={src + index}
+                      type="button"
+                      onClick={() => setActiveImage(src)}
+                      aria-label={isFa ? `نمایش تصویر ${index + 1}` : `Show image ${index + 1}`}
+                      aria-pressed={activeImage === src}
+                      className={`h-[76px] w-[76px] shrink-0 overflow-hidden rounded-lg border-2 bg-[var(--bg-surface)] p-1.5 transition ${
+                        activeImage === src
+                          ? 'border-[var(--accent)] shadow-md'
+                          : 'border-[var(--border-subtle)] opacity-75 hover:border-[var(--accent)]/50 hover:opacity-100'
+                      }`}
+                    >
+                      <img
+                        src={withBasePath(src)}
+                        alt={project.title}
+                        className="h-full w-full object-contain"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {videos.length > 0 && (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {videos.map((src, index) => (
+                    <div key={src + index} className="aspect-video overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-overlay)]">
+                      <video src={withBasePath(src)} controls playsInline className="h-full w-full" />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <article className="min-w-0 space-y-6 lg:col-span-5">
+              <div className="space-y-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+                <div className="inline-flex items-center gap-2 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-extrabold text-[var(--accent)]">
+                  <PackageCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{project.category}</span>
+                </div>
+                <h2 className="break-words text-xl font-black leading-[1.8] text-[var(--text-primary)] sm:text-2xl">
+                  {project.title}
+                </h2>
+                {project.summary && (
+                  <p className="break-words text-sm leading-8 text-[var(--text-muted)]">{project.summary}</p>
+                )}
+              </div>
+
+              <div className="space-y-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+                <h2 className="flex items-center gap-2 text-base font-black text-[var(--text-primary)]">
+                  <Layers className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                  {isFa ? 'مشخصات فنی' : 'Technical details'}
+                </h2>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {[
+                    [t.projects.materialLabel, project.material],
+                    [t.projects.clientLabel, project.client],
+                    [isFa ? 'دسته‌بندی' : 'Category', project.category],
+                    [isFa ? 'شناسه پروژه' : 'Project reference', project.id],
+                  ].map(([label, value], index) => (
+                    <div
+                      key={index}
+                      className="min-w-0 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-4"
+                    >
+                      <div className="mb-1 text-[11px] text-[var(--text-muted)]">{label}</div>
+                      <div className="break-words text-sm font-bold text-[var(--text-primary)]" dir="auto">
+                        {value || '—'}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {project.content && (
+                <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+                  <div
+                    className="rich-content min-w-0 break-words text-sm leading-8"
+                    dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(project.content) }}
+                  />
+                </div>
+              )}
+
+              <div className="flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] px-4 py-3 text-xs text-[var(--text-muted)]">
+                <Building2 className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+                <span>
+                  {isFa
+                    ? 'نمونه‌کارهای اجرایی آذین چاپ البرز'
+                    : 'Azin Chap Alborz project portfolio'}
+                </span>
+              </div>
+            </article>
+          </div>
+
+          {related.length > 0 && (
+            <div className="space-y-7 border-t border-[var(--border-subtle)] pt-12">
+              <div>
+                <div className="section-eyebrow">{isFa ? 'نمونه‌کارهای بیشتر' : 'More cases'}</div>
+                <h2 className="section-title section-title--sm mt-3">
+                  {isFa ? 'نمونه‌کارهای مرتبط' : 'Related projects'}
+                </h2>
+              </div>
+              <div className="grid auto-rows-fr grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {related.map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={`/portfolio/${item.slug}/`}
+                    className="reveal-card group flex h-full flex-col overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/50 hover:shadow-[var(--shadow-card-hover)]"
+                  >
+                    <div className="flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-ash)] p-4">
+                      <img
+                        src={withBasePath(item.image)}
+                        alt={item.title}
+                        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col gap-2 p-5">
+                      <div className="text-xs font-bold text-[var(--accent)]">{item.category}</div>
+                      <h3 className="text-base font-extrabold leading-7 text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
+                        {item.title}
+                      </h3>
+                      <p className="line-clamp-2 text-xs leading-6 text-[var(--text-muted)] sm:text-sm">
+                        {item.summary}
+                      </p>
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-xs font-bold text-[var(--accent)]">
+                        {t.projects.inspectLabel}
+                        {isRtl ? (
+                          <ArrowUpLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    </>
+  );
 }

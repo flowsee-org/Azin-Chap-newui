@@ -33,6 +33,7 @@ import { BASE_PATH } from '@/lib/assets';
 export function HomeClient() {
   const { lang, dir, openQuote, t, buttonUrl, siteContentReady } = useSite();
   const isRtl = dir === 'rtl';
+  const isFa = lang === 'fa';
 
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [heroSlide, setHeroSlide] = useState(0);
@@ -44,7 +45,6 @@ export function HomeClient() {
   const heroTouchStartX = useRef<number | null>(null);
   const [projectScrollEdges, setProjectScrollEdges] = useState({ canScrollLeft: false, canScrollRight: false });
 
-  // Reset project filter when language changes so filter labels match
   useEffect(() => {
     setProjectFilter('ALL');
   }, [lang]);
@@ -56,6 +56,7 @@ export function HomeClient() {
 
   const homeServices = t.services.items;
   const activeService = homeServices[activeServiceIdx] ?? homeServices[0];
+
   useEffect(() => {
     let cancelled = false;
     setPublishedBlogs(null);
@@ -83,7 +84,11 @@ export function HomeClient() {
     return () => { cancelled = true; };
   }, [lang]);
 
-  const homeBlogs = (publishedBlogs || []).slice(0, 3);
+  const staticBlogs: Array<BlogItem & { slug: string }> = t.blog.items.map((post) => ({
+    ...post,
+    slug: (post as BlogItem & { slug?: string }).slug || post.id,
+  }));
+  const homeBlogs = (publishedBlogs && publishedBlogs.length > 0 ? publishedBlogs : staticBlogs).slice(0, 3);
 
   const visibleCertificates = (Array.isArray(t.certificates.items) ? t.certificates.items : [])
     .map((cert) => ({
@@ -96,8 +101,13 @@ export function HomeClient() {
 
   const heroImages = (t.hero.images || []).filter((src) => typeof src === 'string' && src.trim());
   const heroSources = Array.from(new Set([t.hero.image || '/images/machine-heliostar.jpg', ...heroImages]));
-  useEffect(() => { setHeroSlide(0); }, [heroSources.join('|')]);
-  const onHeroTouchStart = (event: React.TouchEvent<HTMLElement>) => { heroTouchStartX.current = event.changedTouches[0]?.clientX ?? null; };
+  const heroSourceKey = heroSources.join('|');
+
+  useEffect(() => { setHeroSlide(0); }, [heroSourceKey]);
+
+  const onHeroTouchStart = (event: React.TouchEvent<HTMLElement>) => {
+    heroTouchStartX.current = event.changedTouches[0]?.clientX ?? null;
+  };
   const onHeroTouchEnd = (event: React.TouchEvent<HTMLElement>) => {
     if (heroTouchStartX.current === null) return;
     const delta = event.changedTouches[0].clientX - heroTouchStartX.current;
@@ -130,77 +140,375 @@ export function HomeClient() {
     updateEdges();
     row.addEventListener('scroll', updateEdges, { passive: true });
     window.addEventListener('resize', updateEdges);
-  return () => {
+    return () => {
       row.removeEventListener('scroll', updateEdges);
       window.removeEventListener('resize', updateEdges);
     };
   }, [dir, filteredProjects.length, projectFilter, lang]);
 
+  const categoryVisuals: Record<string, { image: string; href: string }> = {
+    pouch: { image: '/images/project-coffee.jpg', href: '/products/stand-up-zipper-pouch/' },
+    sleeve: { image: '/images/project-shrink.jpg', href: '/products/shrink-sleeve-pvc-360/' },
+    roll: { image: '/images/project-snacks.jpg', href: '/products/ffs-snack-metallized-roll/' },
+    laminate: { image: '/images/project-dairy.jpg', href: '/products/high-barrier-alu-laminate/' },
+  };
+
+  const divisions = [
+    {
+      image: '/images/machine-gravure.jpg',
+      title: isFa ? 'چاپ روتوگراور ۷ و ۸ رنگ' : '7 & 8-Color Rotogravure',
+      caption: isFa ? 'خطوط تمام‌اتوماتیک با ثبت دقیق رنگ' : 'Fully automated lines with precision register',
+      href: '/capabilities/#printing',
+    },
+    {
+      image: '/images/cylinder-engraving.jpg',
+      title: isFa ? 'سیلندر و حکاکی' : 'Cylinder & Engraving',
+      caption: isFa ? 'خط کامل سیلندرسازی اروپایی' : 'Complete European engraving line',
+      href: '/capabilities/#capability-lines',
+    },
+    {
+      image: '/images/machine-heliostar.jpg',
+      title: isFa ? 'لمینت و بسته‌بندی' : 'Lamination & Pouching',
+      caption: isFa ? 'ساختارهای چندلایه با مانعیت بالا' : 'High-barrier multi-layer structures',
+      href: '/capabilities/#lamination',
+    },
+  ];
+
+  const whyUsIcons = [Layers, Disc, Printer, Sparkles, PackageCheck, Award];
+
   return (
     <>
       {/* 1. HERO */}
-      <section id="hero" onTouchStart={onHeroTouchStart} onTouchEnd={onHeroTouchEnd} className="w-full relative overflow-hidden touch-pan-y">
-        <div className="relative w-full min-h-[520px] lg:min-h-[600px] flex flex-col justify-center">
-          {heroSources.map((src, index) => <img key={src + index} src={withBasePath(src)} alt={lang === 'fa' ? 'خط چاپ روتوگراور ۷ و ۸ رنگ آذین چاپ البرز' : 'Azin Chap Alborz Rotogravure Line'} className={'absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ' + (siteContentReady && index === heroSlide ? 'opacity-100' : 'opacity-0')} fetchPriority={index === 0 ? 'high' : 'auto'} />)}
-          
-          {heroSources.length > 1 && <div className="absolute inset-x-0 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-between px-5 md:flex">
-            <button type="button" onClick={() => setHeroSlide((v) => (v + 1) % heroSources.length)} aria-label="Next hero image" className="grid h-11 w-11 place-items-center rounded-full border border-white/50 bg-black/25 text-white backdrop-blur-sm transition hover:bg-black/45"><ArrowRight className="h-6 w-6" /></button>
-            <button type="button" onClick={() => setHeroSlide((v) => (v - 1 + heroSources.length) % heroSources.length)} aria-label="Previous hero image" className="grid h-11 w-11 place-items-center rounded-full border border-white/50 bg-black/25 text-white backdrop-blur-sm transition hover:bg-black/45"><ArrowLeft className="h-6 w-6" /></button>
-          </div>}
-          {heroSources.length > 1 && <div className="absolute bottom-5 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2 md:flex">{heroSources.map((_,i)=><button key={i} type="button" onClick={() => setHeroSlide(i)} aria-label={`Show hero image ${i+1}`} className={`h-2 rounded-full transition-all ${i===heroSlide?'w-7 bg-white':'w-2 bg-white/60 hover:bg-white'}`} />)}</div>}
-          <div className="relative z-10 shell w-full py-14 lg:py-20 flex-1 flex items-center justify-center text-center">
-            <div className="w-[calc(100%-1rem)] max-w-3xl mx-auto translate-y-6 rounded-2xl border border-white/35 bg-white/[0.12] px-4 py-5 text-black backdrop-blur-md sm:px-8 sm:py-8">
-              <div className="space-y-5">
-                <h1 className="text-xl sm:text-3xl lg:text-[34px] font-black leading-[1.4] tracking-tight">
-                  {t.hero.title}
-                </h1>
-                <p className="text-xs sm:text-lg text-black/90 leading-7 sm:leading-8 max-w-3xl mx-auto">
-                  {t.hero.subtitle}
+      <section
+        id="hero"
+        onTouchStart={onHeroTouchStart}
+        onTouchEnd={onHeroTouchEnd}
+        className="hero-banner touch-pan-y"
+      >
+        {heroSources.map((src, index) => (
+          <img
+            key={src + index}
+            src={withBasePath(src)}
+            alt={isFa ? 'خط چاپ روتوگراور ۷ و ۸ رنگ آذین چاپ البرز' : 'Azin Chap Alborz Rotogravure Line'}
+            className={`hero-media ${siteContentReady && index === heroSlide ? 'opacity-100' : 'opacity-0'}`}
+            fetchPriority={index === 0 ? 'high' : 'auto'}
+            decoding="async"
+          />
+        ))}
+        <div className="hero-scrim" aria-hidden="true" />
+
+        {heroSources.length > 1 && (
+          <>
+            <div className="absolute inset-x-0 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-between px-5 md:flex">
+              <button
+                type="button"
+                onClick={() => setHeroSlide((v) => (v + 1) % heroSources.length)}
+                aria-label={isFa ? 'تصویر بعدی' : 'Next hero image'}
+                className="grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-black/25 text-white backdrop-blur-sm transition hover:bg-black/50"
+              >
+                <ArrowRight className="h-6 w-6" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setHeroSlide((v) => (v - 1 + heroSources.length) % heroSources.length)}
+                aria-label={isFa ? 'تصویر قبلی' : 'Previous hero image'}
+                className="grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-black/25 text-white backdrop-blur-sm transition hover:bg-black/50"
+              >
+                <ArrowLeft className="h-6 w-6" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
+              {heroSources.map((_, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  onClick={() => setHeroSlide(index)}
+                  aria-label={isFa ? `نمایش تصویر ${index + 1}` : `Show hero image ${index + 1}`}
+                  className={`h-2 rounded-full transition-all ${
+                    index === heroSlide ? 'w-7 bg-white' : 'w-2 bg-white/55 hover:bg-white'
+                  }`}
+                />
+              ))}
+            </div>
+          </>
+        )}
+
+        <div className="shell relative z-10 w-full pb-20 pt-14 md:pb-24 lg:pb-28 lg:pt-20">
+          <div className="max-w-3xl">
+            {t.hero.eyebrow && (
+              <div className="mb-4 text-xs font-extrabold uppercase tracking-[0.16em] text-[var(--accent-on-dark)]">
+                {t.hero.eyebrow}
+              </div>
+            )}
+            <h1 className="hero-title-shadow text-2xl font-black leading-[1.55] text-white sm:text-4xl sm:leading-[1.35] lg:text-[46px] lg:leading-[1.3]">
+              {t.hero.title}
+            </h1>
+            <p className="mt-5 max-w-2xl text-sm leading-8 text-white/85 sm:text-base sm:leading-9">
+              {t.hero.subtitle}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => openQuote()}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 text-sm font-extrabold text-[var(--accent-ink)] shadow-lg transition hover:bg-[var(--accent-hover)] active:scale-[0.98]"
+              >
+                <span>{t.hero.primaryCta}</span>
+                {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+              </button>
+              <Link
+                href={buttonUrl('heroPortfolio', '/portfolio/')}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border-2 border-white/70 bg-white/10 px-6 py-3 text-sm font-extrabold text-white backdrop-blur-sm transition hover:bg-white hover:text-[var(--text-primary)]"
+              >
+                <span>{t.hero.secondaryCta}</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* HERO METRICS */}
+      <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]" aria-label={isFa ? 'شاخص‌های کلیدی' : 'Key figures'}>
+        <div className="shell">
+          <div className="grid grid-cols-2 divide-x divide-x-reverse divide-[var(--border-subtle)] lg:grid-cols-4 rtl:divide-x-reverse ltr:divide-x">
+            {t.hero.metrics.map((metric, i) => (
+              <div key={i} className="px-4 py-6 sm:px-6 sm:py-7">
+                <div className="text-lg font-black text-[var(--accent)] sm:text-2xl">{metric.value}</div>
+                <div className="mt-1.5 text-xs leading-6 text-[var(--text-muted)] sm:text-sm">{metric.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 2. CLIENT LOGO STRIP */}
+      <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-4" aria-label={isFa ? 'برندهای همکار' : 'Partner brands'}>
+        <PartnerLogosMarquee lang={lang} variant="strip" />
+      </div>
+
+      {/* 3. LEAD PARAGRAPH */}
+      <section className="section-space bg-[var(--bg-main)]">
+        <div className="shell">
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-5">
+              <div className="section-eyebrow">{t.whyUs.eyebrow}</div>
+              <h2 className="section-title mt-4">{t.whyUs.title}</h2>
+            </div>
+            <div className="lg:col-span-7">
+              <p className="text-lg font-bold leading-[2] text-[var(--text-primary)] sm:text-2xl sm:leading-[1.9]">
+                {t.whyUs.subtitle}
+              </p>
+              {t.about.storyParagraphs[0] && (
+                <p className="mt-5 text-sm leading-8 text-[var(--text-muted)] sm:text-base sm:leading-9">
+                  {t.about.storyParagraphs[0]}
                 </p>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. TRENDING CATEGORIES + BRAND MARQUEE */}
+      <section id="categories" className="section-space bg-[var(--bg-soft)]">
+        <div className="shell">
+          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <div className="section-eyebrow">{t.categories.eyebrow}</div>
+              <h2 className="section-title mt-3">{t.categories.title}</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-8 text-[var(--text-muted)]">{t.categories.subtitle}</p>
+            </div>
+            <Link
+              href="/products/#product-catalog"
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-[var(--accent)] hover:underline"
+            >
+              <span>{t.categories.allLabel}</span>
+              {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {t.categories.items.map((category) => {
+              const visual = categoryVisuals[category.id] || categoryVisuals.pouch;
+              return (
+                <Link
+                  key={category.id}
+                  href={visual.href}
+                  className="trending-card group flex h-full flex-col"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[var(--bg-ash)]">
+                    <img
+                      src={withBasePath(visual.image)}
+                      alt={category.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="absolute top-3 start-3 rounded-md bg-[var(--bg-overlay)]/80 px-2.5 py-1 text-[11px] font-bold text-[var(--on-dark)] backdrop-blur-sm">
+                      {category.specCode}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col gap-2 p-5">
+                    <h3 className="text-base font-extrabold leading-7 text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
+                      {category.shortLabel}
+                    </h3>
+                    <p className="text-xs leading-6 text-[var(--text-muted)] sm:text-sm">{category.subtitle}</p>
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-xs font-bold text-[var(--accent)]">
+                      <span>{isFa ? 'مشاهده محصولات' : 'View products'}</span>
+                      {isRtl ? <ArrowUpLeft className="h-3.5 w-3.5" aria-hidden="true" /> : <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />}
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+
+          <div id="partners" className="mt-14 border-t border-[var(--border-subtle)] pt-10">
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+              <div>
+                <h3 className="text-xl font-extrabold text-[var(--text-primary)] sm:text-2xl">{t.brands.title}</h3>
+                <p className="mt-2 text-sm leading-7 text-[var(--text-muted)]">{t.brands.subtitle}</p>
+              </div>
+              <Link href="/portfolio/" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-[var(--accent)] hover:underline">
+                <span>{isFa ? 'همه مشتریان و نمونه‌کارها' : 'All clients & projects'}</span>
+                {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+              </Link>
+            </div>
+            <PartnerLogosMarquee lang={lang} />
+          </div>
+        </div>
+      </section>
+
+      {/* 5. VISION / WHY US SPLIT */}
+      <section id="why-us" className="section-space bg-[var(--bg-main)]">
+        <div className="shell">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <div className="section-eyebrow">{isFa ? 'چشم‌انداز و ماموریت' : 'Vision & Mission'}</div>
+              <h2 className="section-title mt-4">{t.about.missionTitle}</h2>
+              <p className="mt-4 text-sm font-medium leading-8 text-[var(--text-muted)] sm:text-base sm:leading-9">
+                {t.about.missionCards?.[0]?.description || t.whyUs.subtitle}
+              </p>
+              <Link
+                href={buttonUrl('homeAbout', '/about/')}
+                className="mt-6 inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] px-5 py-3 text-sm font-bold text-[var(--text-primary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                <span>{isFa ? 'درباره آذین چاپ البرز' : 'About Azin Chap Alborz'}</span>
+                {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+              </Link>
+            </div>
+            <div className="lg:col-span-8">
+              <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+                {t.whyUs.items.map((item, idx) => {
+                  const Icon = whyUsIcons[idx % whyUsIcons.length];
+                  return (
+                    <div key={item.num} className="flex flex-col gap-3">
+                      <div className="flex items-center gap-3">
+                        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <span className="text-sm font-black text-[var(--accent)]">{item.num}</span>
+                      </div>
+                      <h3 className="text-base font-extrabold leading-7 text-[var(--text-primary)]">{item.title}</h3>
+                      <p className="text-xs leading-7 text-[var(--text-muted)] sm:text-sm">{item.description}</p>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Bottom Hero Metrics Strip (Glassmorphic) */}
-      <div className="shell -mt-12 relative z-20">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {t.hero.metrics.map((metric, i) => (
-            <div
-              key={i}
-              className="group relative overflow-hidden rounded-2xl bg-white/85 backdrop-blur-xl border border-white/70 px-5 py-5 text-right shadow-[0_10px_35px_rgba(0,0,0,0.08)] hover:-translate-y-1.5 hover:bg-white/95 hover:border-[#AB052D]/40 hover:shadow-[0_18px_40px_rgba(171,5,45,0.14)] transition-all duration-300"
-            >
-              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#AB052D]/0 via-[#AB052D]/70 to-[#AB052D]/0 opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="text-xl sm:text-2xl font-black tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
-                {metric.value}
-              </div>
-              <div className="text-xs sm:text-sm text-[var(--text-muted)] mt-1.5 leading-6 text-right">{metric.label}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* 2. SERVICES */}
-      <section id="services" className="section-space bg-[var(--bg-main)]">
+      {/* 6. PRODUCT GRID */}
+      <section id="products" className="section-space bg-[var(--bg-ash)]">
         <div className="shell">
-          {/* Desktop: side-by-side layout */}
-          <div className="hidden md:flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div className="flex-1 space-y-2.5">
-              <h2 className="text-xl sm:text-3xl font-black tracking-tight">{t.services.title}</h2>
-              <p className="text-[var(--text-muted)] leading-8">{t.services.subtitle}</p>
+          <div className="mb-9 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <div className="section-eyebrow">{t.products.eyebrow}</div>
+              <h2 className="section-title mt-3">{t.products.title}</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-8 text-[var(--text-muted)]">{t.products.subtitle}</p>
             </div>
             <Link
-              href={buttonUrl("homeCapabilities", "/capabilities/")}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline shrink-0"
+              href={buttonUrl('homeProducts', '/products/')}
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-[var(--accent)] hover:underline"
             >
-              <span>{lang === 'fa' ? 'مشاهده کل ماشین‌آلات' : 'Explore All Machinery'}</span>
-              {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+              <span>{isFa ? 'کاتالوگ کامل محصولات' : 'Full product catalog'}</span>
+              {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
             </Link>
           </div>
 
-          <div className="hidden md:flex gap-8 items-stretch">
-            <div className="w-full md:w-[38%] md:flex-none min-w-0 space-y-3 lg:space-y-0 lg:h-full lg:flex lg:flex-col lg:justify-between gap-3">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {t.products.items.slice(0, 8).map((product) => (
+              <Link
+                key={product.slug}
+                href={`/products/${product.slug}/`}
+                className="reveal-card group flex h-full flex-col overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] transition duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/50 hover:shadow-[var(--shadow-card-hover)]"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden border-b border-[var(--border-subtle)] bg-white">
+                  <img
+                    src={withBasePath(product.image)}
+                    alt={product.title}
+                    className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="absolute top-3 start-3 rounded-md bg-[var(--bg-ash)] px-2.5 py-1 text-[11px] font-bold text-[var(--accent)]">
+                    {product.specCode}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col gap-2 p-5">
+                  <div className="text-[11px] font-bold text-[var(--accent)]">{product.categoryLabel}</div>
+                  <h3 className="text-base font-extrabold leading-7 text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
+                    {product.title}
+                  </h3>
+                  <p className="line-clamp-2 text-xs leading-6 text-[var(--text-muted)] sm:text-sm">{product.summary}</p>
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-xs font-bold text-[var(--accent)]">
+                    <span>{t.products.viewDetailLabel}</span>
+                    {isRtl ? <ArrowUpLeft className="h-3.5 w-3.5" aria-hidden="true" /> : <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />}
+                  </span>
+                </div>
+              </Link>
+            ))}
+
+            <Link
+              href="/products/#product-catalog"
+              className="group flex min-h-[320px] flex-col items-center justify-center gap-4 rounded-lg bg-[var(--accent)] p-8 text-center text-[var(--accent-ink)] shadow-[var(--shadow-card)] transition hover:bg-[var(--accent-hover)]"
+            >
+              <span className="grid h-14 w-14 place-items-center rounded-full bg-white/15">
+                <PackageCheck className="h-7 w-7" aria-hidden="true" />
+              </span>
+              <span className="text-lg font-black leading-8">{isFa ? 'مشاهده همه محصولات و ساختارها' : 'Browse all products & structures'}</span>
+              <span className="text-xs leading-6 text-white/85">
+                {isFa ? 'پاکت‌ها، شرینک اسلیو، رول‌های FFS و لفاف‌های مانعیت بالا' : 'Pouches, shrink sleeves, FFS rolls and high-barrier laminates'}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2.5 text-xs font-extrabold text-[var(--accent)]">
+                {isFa ? 'ورود به کاتالوگ' : 'Open catalog'}
+                {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. SERVICES / CAPABILITIES */}
+      <section id="services" className="section-space bg-[var(--bg-main)]">
+        <div className="shell">
+          <div className="mb-9 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <div className="section-eyebrow">{t.services.eyebrow}</div>
+              <h2 className="section-title mt-3">{t.services.title}</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-8 text-[var(--text-muted)]">{t.services.subtitle}</p>
+            </div>
+            <Link
+              href={buttonUrl('homeCapabilities', '/capabilities/')}
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-[var(--accent)] hover:underline"
+            >
+              <span>{isFa ? 'مشاهده کل ماشین‌آلات' : 'Explore all machinery'}</span>
+              {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+            </Link>
+          </div>
+
+          <div className="hidden items-stretch gap-6 md:flex">
+            <div className="flex w-[38%] shrink-0 flex-col justify-between gap-3">
               {homeServices.map((service, idx) => {
                 const selected = idx === activeServiceIdx;
                 return (
@@ -208,22 +516,18 @@ export function HomeClient() {
                     key={service.id}
                     type="button"
                     onClick={() => setActiveServiceIdx(idx)}
-                    className={`w-full text-start p-6 rounded-3xl transition-all duration-300 ${
+                    className={`w-full rounded-lg border p-5 text-start transition-all duration-300 ${
                       selected
-                        ? 'bg-[var(--accent)] text-[var(--accent-ink)] shadow-md scale-[1.01]'
-                        : 'bg-[var(--bg-ash)] text-[var(--text-primary)] hover:bg-[var(--accent-soft)]'
+                        ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)] shadow-md'
+                        : 'border-[var(--border-subtle)] bg-[var(--bg-ash)] text-[var(--text-primary)] hover:border-[var(--accent)]/40 hover:bg-[var(--accent-soft)]'
                     }`}
                   >
-                    <div className="flex items-center justify-between text-xs font-mono opacity-75 mb-2">
+                    <div className="mb-2 flex items-center justify-between text-xs font-bold opacity-75">
                       <span>{service.code}</span>
-                      {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+                      {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
                     </div>
                     <div className="text-lg font-extrabold">{service.title}</div>
-                    <div
-                      className={`text-sm mt-1 ${
-                        selected ? 'text-white/85' : 'text-[var(--text-muted)]'
-                      }`}
-                    >
+                    <div className={`mt-1 text-sm ${selected ? 'text-white/85' : 'text-[var(--text-muted)]'}`}>
                       {service.subtitle}
                     </div>
                   </button>
@@ -231,7 +535,7 @@ export function HomeClient() {
               })}
             </div>
 
-            <div className="min-w-0 flex-1 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-8 sm:p-10 shadow-[0_12px_40px_rgba(0,0,0,0.04)] overflow-hidden min-h-[750px] sm:min-h-[540px] lg:min-h-[460px] flex flex-col justify-between">
+            <div className="min-h-[460px] min-w-0 flex-1 overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-8 sm:p-10">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeService.id}
@@ -239,22 +543,21 @@ export function HomeClient() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.22, ease: 'easeOut' }}
-                  className="flex flex-col justify-between h-full flex-1"
+                  className="flex h-full flex-1 flex-col justify-between"
                 >
                   <div>
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--bg-ash)] text-xs font-mono text-[var(--text-muted)] mb-5">
-                      <Layers className="w-3.5 h-3.5 text-[var(--accent)]" />
+                    <div className="mb-5 inline-flex items-center gap-2 rounded-md bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-bold text-[var(--text-muted)]">
+                      <Layers className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
                       <span>{activeService.code}</span>
                     </div>
-
-                    <h3 className="text-2xl sm:text-3xl font-black mb-3">{activeService.title}</h3>
-                    <p className="text-[var(--text-muted)] leading-8 mb-8">{activeService.description}</p>
+                    <h3 className="mb-3 text-2xl font-black leading-relaxed sm:text-3xl">{activeService.title}</h3>
+                    <p className="mb-8 text-sm leading-8 text-[var(--text-muted)] sm:text-base">{activeService.description}</p>
                   </div>
 
-                  <div className="grid sm:grid-cols-2 gap-4 mt-auto">
+                  <div className="mt-auto grid gap-4 sm:grid-cols-2">
                     {activeService.specs.map((spec, idx) => (
-                      <div key={idx} className="rounded-2xl bg-[var(--bg-ash)] border border-[var(--border-subtle)]/60 p-5">
-                        <div className="text-xs text-[var(--text-muted)] mb-1">{spec.label}</div>
+                      <div key={idx} className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+                        <div className="mb-1 text-xs text-[var(--text-muted)]">{spec.label}</div>
                         <div className="text-sm font-bold">{spec.value}</div>
                       </div>
                     ))}
@@ -264,118 +567,142 @@ export function HomeClient() {
             </div>
           </div>
 
-          {/* Mobile: accordion layout */}
-          <div className="md:hidden space-y-3">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6">
-              <div className="flex-1 space-y-2.5">
-                <h2 className="text-xl sm:text-3xl font-black tracking-tight">{t.services.title}</h2>
-                <p className="text-[var(--text-muted)] leading-8">{t.services.subtitle}</p>
-              </div>
-              <Link
-                href="/capabilities/"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline shrink-0"
+          <div className="space-y-3 md:hidden">
+            {homeServices.map((service, idx) => (
+              <button
+                key={service.id}
+                type="button"
+                onClick={() => {
+                  setActiveServiceIdx(idx);
+                  setIsMobileServiceModalOpen(true);
+                }}
+                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-5 text-start transition-colors hover:border-[var(--accent)]/50"
               >
-                <span>{lang === 'fa' ? 'مشاهده کل ماشین‌آلات' : 'Explore All Machinery'}</span>
-                {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 gap-3">
-              {homeServices.map((service, idx) => (
-                <button key={service.id} type="button" onClick={() => { setActiveServiceIdx(idx); setIsMobileServiceModalOpen(true); }} className="w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-5 text-right transition-colors hover:border-[var(--accent)]/50">
-                  <div className="mb-2 text-[11px] font-mono text-[var(--text-muted)]">{service.code}</div>
-                  <div className="text-base font-extrabold">{service.title}</div>
-                  <div className="mt-1 text-sm leading-7 text-[var(--text-muted)]">{service.subtitle}</div>
-                </button>
-              ))}
-            </div>
+                <div className="mb-2 text-[11px] font-bold text-[var(--accent)]">{service.code}</div>
+                <div className="text-base font-extrabold">{service.title}</div>
+                <div className="mt-1 text-sm leading-7 text-[var(--text-muted)]">{service.subtitle}</div>
+              </button>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 3. PROJECTS (PORTFOLIO) */}
-      <section id="projects" className="section-space bg-[var(--bg-ash)]">
+      {/* 8. DIVISIONS */}
+      <section id="divisions" className="section-space bg-[var(--bg-soft)]">
         <div className="shell">
-          <div className="space-y-6 mb-12">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div className="flex-1 space-y-2.5">
-                <h2 className="text-xl sm:text-3xl font-black tracking-tight">{t.projects.title}</h2>
-                <p className="text-[var(--text-muted)] leading-8">{t.projects.subtitle}</p>
-              </div>
-              <Link
-                href={buttonUrl("homePortfolio", "/portfolio/")}
-                className="hidden md:inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline"
-              >
-                <span>{lang === 'fa' ? 'همه نمونه‌کارها و برندها' : 'Full Portfolio & Clients'}</span>
-                {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+          <div className="mb-8">
+            <div className="section-eyebrow">{isFa ? 'واحدهای تخصصی' : 'Specialized Units'}</div>
+            <h2 className="section-title mt-3">{isFa ? 'حوزه‌های تخصصی تولید' : 'Production Divisions'}</h2>
+          </div>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            {divisions.map((division) => (
+              <Link key={division.href + division.title} href={division.href} className="division-card group aspect-square">
+                <img
+                  src={withBasePath(division.image)}
+                  alt={division.title}
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 z-10 bg-[var(--bg-overlay)]/25 transition duration-300 group-hover:bg-[var(--bg-overlay)]/45"
+                />
+                <div className="absolute start-5 top-5 z-20 pe-5 lg:start-7 lg:top-7">
+                  <span className="division-title block text-xl font-black leading-8 lg:text-2xl">{division.title}</span>
+                  <span className="mt-1 block text-xs font-medium text-white/85 lg:text-sm">{division.caption}</span>
+                </div>
+                <span className="absolute bottom-5 end-5 z-20 inline-flex items-center gap-1.5 rounded-lg bg-white/90 px-3.5 py-2 text-xs font-extrabold text-[var(--text-primary)] transition group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-ink)]">
+                  <span>{isFa ? 'مشاهده جزئیات' : 'Explore'}</span>
+                  {isRtl ? <ArrowUpLeft className="h-3.5 w-3.5" aria-hidden="true" /> : <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />}
+                </span>
               </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
+      {/* 9. PROJECTS (PORTFOLIO) */}
+      <section id="projects" className="section-space bg-[var(--bg-main)]">
+        <div className="shell">
+          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <div className="section-eyebrow">{t.projects.eyebrow}</div>
+              <h2 className="section-title mt-3">{t.projects.title}</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-8 text-[var(--text-muted)]">{t.projects.subtitle}</p>
             </div>
+            <Link
+              href={buttonUrl('homePortfolio', '/portfolio/')}
+              className="hidden shrink-0 items-center gap-1.5 text-sm font-bold text-[var(--accent)] hover:underline md:inline-flex"
+            >
+              <span>{isFa ? 'همه نمونه‌کارها و برندها' : 'Full portfolio & clients'}</span>
+              {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+            </Link>
+          </div>
 
-            <div className="flex min-w-0 max-w-full flex-nowrap gap-2 overflow-x-auto overscroll-x-contain no-scrollbar pb-2 -mx-1 px-1">
+          <div className="no-scrollbar -mx-1 mb-6 flex max-w-full flex-nowrap gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2">
+            <button
+              type="button"
+              onClick={() => setProjectFilter('ALL')}
+              className={`min-h-[44px] rounded-lg px-4 py-2.5 text-xs font-bold transition ${
+                projectFilter === 'ALL'
+                  ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                  : 'bg-[var(--bg-ash)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              {t.projects.filterAll}
+            </button>
+            {t.projects.filters.map((cat) => (
               <button
+                key={cat}
                 type="button"
-                onClick={() => setProjectFilter('ALL')}
-                className={`px-4 py-2.5 rounded-full text-xs font-bold transition min-h-[40px] ${
-                  projectFilter === 'ALL'
+                onClick={() => setProjectFilter(cat)}
+                className={`min-h-[44px] max-w-[190px] shrink-0 whitespace-normal break-words rounded-lg px-3 py-2.5 text-center text-xs font-bold leading-5 transition sm:px-4 ${
+                  projectFilter === cat
                     ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                    : 'bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                    : 'bg-[var(--bg-ash)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                {t.projects.filterAll}
+                {cat}
               </button>
-              {t.projects.filters.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setProjectFilter(cat)}
-                  className={`shrink-0 max-w-[160px] whitespace-normal break-words text-center px-3 sm:px-4 py-2.5 rounded-full text-xs font-bold leading-5 transition min-h-[40px] ${
-                    projectFilter === cat
-                      ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                      : 'bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
+            ))}
           </div>
 
           <div className="relative overflow-visible">
             <div
               ref={projectsRowRef}
-              className="flex flex-nowrap overflow-x-auto gap-6 scroll-smooth snap-x py-5 -my-2 pb-8 no-scrollbar"
+              className="no-scrollbar -my-2 flex flex-nowrap gap-6 overflow-x-auto scroll-smooth py-5 pb-8"
             >
               {filteredProjects.map((project) => (
                 <Link
                   key={project.id}
                   href={`/portfolio/${project.slug}/`}
-                  className="reveal-card group flex flex-col justify-between w-[82%] sm:w-[48%] lg:w-[calc((100%-4.5rem)/4)] shrink-0 snap-start rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
+                  className="reveal-card group flex w-[82%] shrink-0 flex-col justify-between overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/50 hover:shadow-[var(--shadow-card-hover)] sm:w-[48%] lg:w-[calc((100%-4.5rem)/4)]"
                 >
                   <div>
-                    <div className="relative aspect-[4/3] overflow-hidden bg-white border-b border-[var(--border-subtle)]">
+                    <div className="relative aspect-[4/3] overflow-hidden border-b border-[var(--border-subtle)] bg-white">
                       <img
                         src={withBasePath(project.image)}
                         alt={project.title}
-                        className="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500"
+                        className="h-full w-full bg-white object-contain p-3 transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
                         decoding="async"
                       />
-                      <span className="absolute top-3.5 start-3.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/95 text-slate-900 border border-[var(--border-subtle)] shadow-sm backdrop-blur-sm">
+                      <span className="absolute top-3 start-3 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-3 py-1 text-[11px] font-bold text-[var(--text-primary)] shadow-sm backdrop-blur-sm">
                         {project.category}
                       </span>
                     </div>
-                    <div className="p-5 pb-3 space-y-2">
-                      <div className="text-[11px] font-mono text-[var(--text-muted)]">{project.material}</div>
-                      <h3 className="text-base font-extrabold leading-snug group-hover:text-[var(--accent)] transition-colors line-clamp-1">
+                    <div className="space-y-2 p-5 pb-3">
+                      <div className="text-[11px] font-bold text-[var(--text-muted)]">{project.material}</div>
+                      <h3 className="line-clamp-1 text-base font-extrabold leading-snug transition-colors group-hover:text-[var(--accent)]">
                         {project.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-6 line-clamp-2">{project.summary}</p>
+                      <p className="line-clamp-2 text-xs leading-6 text-[var(--text-muted)] sm:text-sm">{project.summary}</p>
                     </div>
                   </div>
-                  <div className="px-5 pb-5 pt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)]">
+                  <div className="inline-flex items-center gap-1.5 px-5 pb-5 pt-2 text-xs font-bold text-[var(--accent)]">
                     <span>{t.projects.inspectLabel}</span>
-                    {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+                    {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
                   </div>
                 </Link>
               ))}
@@ -383,119 +710,81 @@ export function HomeClient() {
             {projectScrollEdges.canScrollLeft && (
               <button
                 type="button"
-                aria-label={lang === 'fa' ? 'اسکرول به چپ' : 'Scroll Left'}
+                aria-label={isFa ? 'اسکرول به چپ' : 'Scroll left'}
                 onClick={() => projectsRowRef.current?.scrollBy({ left: -360, behavior: 'smooth' })}
-                className="absolute left-0 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-lg transition hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+                className="absolute start-0 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-lg transition hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
               >
-                <ArrowLeft className="w-4 h-4" />
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               </button>
             )}
             {projectScrollEdges.canScrollRight && (
               <button
                 type="button"
-                aria-label={lang === 'fa' ? 'اسکرول به راست' : 'Scroll Right'}
+                aria-label={isFa ? 'اسکرول به راست' : 'Scroll right'}
                 onClick={() => projectsRowRef.current?.scrollBy({ left: 360, behavior: 'smooth' })}
-                className="absolute right-0 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-lg transition hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+                className="absolute end-0 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-lg transition hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
               >
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             )}
           </div>
           <Link
             href="/portfolio/"
-            className="mt-8 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl md:hidden bg-[var(--accent)] px-5 py-3 text-center text-sm font-bold text-[var(--accent-ink)] shadow-sm transition hover:bg-[var(--accent-hover)]"
+            className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 text-center text-sm font-bold text-[var(--accent-ink)] shadow-sm transition hover:bg-[var(--accent-hover)] md:hidden"
           >
-            <span>{lang === 'fa' ? 'همه نمونه‌کارها و برندها' : 'Full Portfolio & Clients'}</span>
-            {isRtl ? <ArrowUpLeft className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
+            <span>{isFa ? 'همه نمونه‌کارها و برندها' : 'Full portfolio & clients'}</span>
+            {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
           </Link>
         </div>
       </section>
 
-      {/* 4. COMPACT 4-CARD PRODUCT BRANCHES (CYLINDER & LABEL) */}
-      <section id="why-us" className="section-space bg-[var(--bg-main)]">
+      {/* 10. LATEST NEWS */}
+      <section id="blog" className="section-space bg-[var(--bg-main)]">
         <div className="shell">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div className="flex-1 space-y-2">
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
-                {lang === 'fa' ? 'ساختار تخصصی سیلندر و لیبل' : 'Cylinder & Label Product Lines'}
-              </h2>
-              <p className="text-sm text-[var(--text-muted)] leading-7">
-                {lang === 'fa'
-                  ? 'تفکیک تخصصی خدمات به دو شاخه «سیلندر» و «لیبل» (PVC، OPP، پلی‌استر و CPP) در ضخامت‌های ۳۰ تا ۵۰ میکرون.'
-                  : 'Specialized production & rotogravure printing across Cylinder and Label (PVC, OPP, PET, CPP) from 30μ to 50μ.'}
-              </p>
+          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <div className="section-eyebrow">{t.blog.eyebrow}</div>
+              <h2 className="section-title mt-3">{t.blog.title}</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-8 text-[var(--text-muted)]">{t.blog.subtitle}</p>
             </div>
             <Link
-              href={buttonUrl("homeProducts", "/products/")}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline shrink-0"
+              href="/articles/"
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-[var(--accent)] hover:underline"
             >
-              <span>{lang === 'fa' ? 'مشاهده کاتالوگ کامل محصولات' : 'Full Product Catalog'}</span>
-              {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+              <span>{isFa ? 'آرشیو مقالات و اخبار' : 'All articles & news'}</span>
+              {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {[
-              {
-                href: '/products/ffs-snack-metallized-roll/',
-                tag: lang === 'fa' ? 'لیبل • OPP / BOPP' : 'LABEL • OPP / BOPP',
-                title: lang === 'fa' ? 'چاپ لیبل رول OPP و BOPP' : 'OPP & BOPP Roll Printing',
-                desc:
-                  lang === 'fa'
-                    ? 'چاپ روتوگراور ۸ رنگ رول‌های صدفی، متالایز و شفاف برای صنایع غذایی، آرایشی و شوینده.'
-                    : '8-color rotogravure on pearlized, metallized & clear OPP/BOPP.',
-                featured: false,
-              },
-              {
-                href: '/products/stand-up-zipper-pouch/',
-                tag: lang === 'fa' ? 'لیبل • پلی‌استر و CPP' : 'LABEL • PET & CPP',
-                title: lang === 'fa' ? 'چاپ پلی‌استر ۷۰٪ شرینک و CPP' : 'PET 70% Shrink & CPP',
-                desc:
-                  lang === 'fa'
-                    ? 'اسلیو شرینک ۷۰ درصد شرینک، لفاف چندلایه ۳۰ و ۳۵ میکرون با آلومینیوم و محافظ داخلی.'
-                    : '70% shrink PET sleeves & multi-layer 30μ/35μ CPP foil laminates.',
-                featured: false,
-              },
-              {
-                href: '/capabilities/',
-                tag: lang === 'fa' ? 'سیلندر • حکاکی' : 'CYLINDER • ENGRAVING',
-                title: lang === 'fa' ? 'ساخت و حکاکی سیلندر چاپ' : 'Cylinder Manufacturing',
-                desc:
-                  lang === 'fa'
-                    ? 'خط کامل سیلندرسازی اروپایی با حداقل ۲۰٪ کاهش قیمت تمام‌شده سیلندر برای مشتریان.'
-                    : 'In-house European cylinder engraving line cutting cylinder cost by 20%.',
-                featured: false,
-              },
-            ].map((card, i) => (
+          <div className="no-scrollbar flex snap-x gap-5 overflow-x-auto pb-3 md:grid md:grid-cols-3 md:overflow-visible md:pb-0">
+            {homeBlogs.map((post) => (
               <Link
-                key={i}
-                href={card.href}
-                className={`reveal-card group rounded-3xl p-6 flex flex-col justify-between space-y-4 transition-all hover:-translate-y-1 ${
-                  card.featured
-                    ? 'bg-[var(--accent)] text-white shadow-lg shadow-[#AB052D]/25 ring-2 ring-[#AB052D]'
-                    : 'bg-[var(--bg-ash)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent)]'
-                }`}
+                key={post.id}
+                href={`/articles/${post.slug}/`}
+                className="news-card group flex w-[84%] shrink-0 snap-start flex-col sm:w-[60%] md:w-auto"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-bold ${
-                        card.featured
-                          ? 'bg-white text-[var(--accent)]'
-                          : 'bg-[var(--bg-surface)] text-[var(--accent)]'
-                      }`}
-                    >
-                      {card.tag}
-                    </span>
-                    {isRtl ? <ArrowUpLeft className="w-4 h-4 opacity-80" /> : <ArrowUpRight className="w-4 h-4 opacity-80" />}
-                  </div>
-                  <h3 className="text-base font-black leading-snug">{card.title}</h3>
-                  <p className={`text-xs leading-6 ${card.featured ? 'text-white/90' : 'text-[var(--text-muted)]'}`}>
-                    {card.desc}
-                  </p>
+                <div className="aspect-[16/10] overflow-hidden rounded-lg bg-[var(--bg-ash)]">
+                  <img
+                    src={withBasePath(post.image || '/images/blog-rotogravure.jpg')}
+                    alt={post.title || (isFa ? 'تصویر مقاله آذین چاپ' : 'Azin Chap article image')}
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
-                <div className={`text-[11px] font-bold ${card.featured ? 'text-white' : 'text-[var(--accent)]'}`}>
-                  {lang === 'fa' ? 'مشاهده جزئیات ←' : 'View Details →'}
+                <div className="news-card-box relative z-10 -mt-10 ms-3 me-3 flex flex-1 flex-col gap-2.5 p-5 shadow-sm sm:ms-4 sm:me-4 sm:p-6">
+                  <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
+                    <span className="font-bold text-[var(--accent)]">{post.category}</span>
+                    <span>{post.date}</span>
+                  </div>
+                  <h3 className="line-clamp-2 text-base font-extrabold leading-7 text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)] sm:text-lg sm:leading-8">
+                    {post.title}
+                  </h3>
+                  <p className="line-clamp-2 text-xs leading-6 text-[var(--text-muted)] sm:text-sm">{post.excerpt}</p>
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-xs font-bold text-[var(--accent)]">
+                    <span>{t.blog.readMore}</span>
+                    {isRtl ? <ArrowUpLeft className="h-3.5 w-3.5" aria-hidden="true" /> : <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />}
+                  </span>
                 </div>
               </Link>
             ))}
@@ -503,33 +792,54 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 5. CATALOG CTA */}
-      <section id="catalog-cta" className="py-12 bg-[var(--bg-main)]">
+      {/* 11. CATALOG CTA */}
+      <section id="catalog-cta" className="bg-[var(--bg-main)] py-12">
         <div className="shell">
-          <div className="catalog-banner reveal-card rounded-3xl bg-[var(--bg-ash)] p-6 sm:p-12 lg:p-16 flex flex-col lg:grid lg:grid-cols-12 gap-6 lg:gap-10 items-center overflow-hidden">
-            <div className={`order-1 lg:col-span-7 w-full ${lang === 'en' ? 'text-left' : 'text-right'}`}>
-              <h2 className="text-xl sm:text-3xl font-black leading-tight">{t.catalog.title}</h2>
+          <div className="catalog-banner reveal-card flex flex-col items-center gap-6 overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-6 sm:p-10 lg:grid lg:grid-cols-12 lg:gap-10 lg:p-14">
+            <div className="order-1 w-full text-start lg:col-span-7">
+              <div className="section-eyebrow">{t.catalog.eyebrow}</div>
+              <h2 className="mt-3 text-xl font-black leading-tight sm:text-3xl">{t.catalog.title}</h2>
             </div>
-            <div className="order-2 lg:col-span-5 lg:row-span-2 flex items-center justify-center py-2 lg:py-6">
+            <div className="order-2 items-center justify-center py-2 lg:col-span-5 lg:row-span-2 lg:flex lg:py-6">
               <div className="swatch-stage scale-[0.82] sm:scale-100">
-                <div className="swatch-card swatch-card-1 bg-[#E5E7EB] p-6 flex flex-col justify-between shadow-md">
-                  <span className="text-[11px] font-mono text-neutral-600">MET-PET 12μ</span><span className="text-xs font-mono text-neutral-700">BARRIER FILM</span>
+                <div className="swatch-card swatch-card-1 flex flex-col justify-between bg-[var(--bg-ash)] p-6 shadow-md">
+                  <span className="text-[11px] text-[var(--text-muted)]">MET-PET 12μ</span>
+                  <span className="text-xs font-bold text-[var(--text-primary)]">BARRIER FILM</span>
                 </div>
-                <div className="swatch-card swatch-card-2 bg-[#AB052D] text-white p-6 flex flex-col justify-between shadow-lg">
-                  <span className="text-[11px] font-mono text-white/75">BOPP PEARL 35μ</span><span className="text-xs font-mono text-white/95">ROTOGRAVURE</span>
+                <div className="swatch-card swatch-card-2 flex flex-col justify-between bg-[var(--accent)] p-6 text-white shadow-lg">
+                  <span className="text-[11px] text-white/75">BOPP PEARL 35μ</span>
+                  <span className="text-xs font-bold text-white/95">ROTOGRAVURE</span>
                 </div>
-                <div className="swatch-card swatch-card-3 bg-white text-[var(--text-primary)] p-7 flex flex-col justify-between shadow-xl border border-[var(--border-subtle)]">
-                  <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]"><span>2026</span><span>SPEC BOOK</span></div>
-                  <div className="space-y-2 text-end"><div className="w-10 h-1 rounded-full bg-[var(--accent)] ms-auto" /><div className="text-lg font-black">{t.brandName}</div></div>
-                  <div className="flex items-center justify-between"><span className="w-8 h-8 rounded-full bg-[var(--accent-soft)] flex items-center justify-center"><Download className="w-3.5 h-3.5 text-[var(--accent)]" /></span><span className="text-xs font-mono font-bold text-[var(--text-primary)]">PDF / 4.2MB</span></div>
+                <div className="swatch-card swatch-card-3 flex flex-col justify-between border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 text-[var(--text-primary)] shadow-xl">
+                  <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+                    <span>2026</span>
+                    <span>SPEC BOOK</span>
+                  </div>
+                  <div className="space-y-2 text-end">
+                    <div className="ms-auto h-1 w-10 rounded-full bg-[var(--accent)]" />
+                    <div className="text-lg font-black">{t.brandName}</div>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent-soft)]">
+                      <Download className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                    </span>
+                    <span className="text-xs font-bold text-[var(--text-primary)]">PDF / 4.2MB</span>
+                  </div>
                 </div>
               </div>
             </div>
-            <div className="order-3 lg:col-span-7 w-full space-y-4 text-right">
-              <p className={`text-[var(--text-muted)] leading-8 max-w-xl ${lang === 'en' ? 'text-left' : 'text-right'}`}>{t.catalog.subtitle}</p>
+            <div className="order-3 w-full space-y-4 text-start lg:col-span-7">
+              <p className="max-w-xl text-sm leading-8 text-[var(--text-muted)]">
+                {t.catalog.subtitle}
+              </p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <a href={withBasePath('/docs/azin-chap-catalog-2026.pdf')} download="azin-chap-catalog-2026.pdf" className="w-full lg:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition shadow-md min-h-[44px]">
-                  <Download className="w-4 h-4" /><span>{t.catalog.downloadPdfLabel || t.catalog.button}</span>
+                <a
+                  href={withBasePath('/docs/azin-chap-catalog-2026.pdf')}
+                  download="azin-chap-catalog-2026.pdf"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-lg bg-[var(--accent)] px-7 py-4 text-sm font-bold text-[var(--accent-ink)] shadow-md transition hover:bg-[var(--accent-hover)] lg:w-auto"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <span>{t.catalog.downloadPdfLabel || t.catalog.button}</span>
                 </a>
               </div>
             </div>
@@ -537,57 +847,56 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 6. VERTICAL 1-TO-7 EXECUTION TIMELINE */}
-      <section id="timeline" className="section-space bg-[var(--bg-main)]">
-        <div className="shell space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="flex-1 space-y-2.5">
-              <h2 className="text-xl sm:text-3xl font-black tracking-tight">{t.timeline.title}</h2>
-              <p className="text-[var(--text-muted)] leading-8">{t.timeline.subtitle}</p>
+      {/* 12. TIMELINE */}
+      <section id="timeline" className="section-space bg-[var(--bg-ash)]">
+        <div className="shell">
+          <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <div className="section-eyebrow">{t.timeline.eyebrow}</div>
+              <h2 className="section-title mt-3">{t.timeline.title}</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-8 text-[var(--text-muted)]">{t.timeline.subtitle}</p>
             </div>
-            <div className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent-border)] text-xs font-extrabold text-[var(--accent)] shrink-0">
-              <span>{lang === 'fa' ? 'جمع کل زمان‌بندی اجرا: ۲۵ تا ۴۵ روز کاری' : 'Total Lead Time: 25–45 Business Days'}</span>
+            <div className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-5 py-3 text-xs font-extrabold text-[var(--accent)]">
+              <span>{isFa ? 'جمع کل زمان‌بندی اجرا: ۲۵ تا ۴۵ روز کاری' : 'Total lead time: 25–45 business days'}</span>
             </div>
           </div>
 
           {(() => {
-            const steps =
-              lang === 'fa'
-                ? [
-                    { step: '۰۱', phase: 'فاز ۱ • سیلندرسازی', title: 'ارسال فایل و مشاوره مشتری', duration: '۱ تا ۲ روز کاری', desc: 'بررسی فایل طراحی توسط واحد گرافیک و تایید ساختار فیلم (PVC / OPP / PET / CPP).', icon: MessageSquareText },
-                    { step: '۰۲', phase: 'فاز ۱ • سیلندرسازی', title: 'ساخت لاشه سیلندر', duration: 'مرحله آماده‌سازی', desc: 'تولید و بالانس دقیق لاشه فلزی سیلندر متناسب با عرض ماشین چاپ.', icon: Disc },
-                    { step: '۰۳', phase: 'فاز ۱ • سیلندرسازی', title: 'آبکاری و حکاکی سیلندر', duration: '۴ تا ۱۰ روز کاری', desc: 'مس‌اندازی، حکاکی لیزری/الکترومکانیکی روی خط اروپایی و روکش کروم سخت.', icon: Sparkles },
-                    { step: '۰۴', phase: 'فاز ۱ • سیلندرسازی', title: 'گرفتن پروف و تحویل سیلندر چاپ', duration: 'تایید نهایی رنگ', desc: 'گرفتن نمونه پروف رنگ تاییدیه مشتری و ارسال سیلندر به سالن چاپ روتوگراور.', icon: CheckCircle2 },
-                    { step: '۰۵', phase: 'فاز ۲ • چاپ و بسته‌بندی', title: 'چاپ و لمینت', duration: '۱۰ تا ۱۵ روز کاری', desc: 'چاپ روتوگراور ۷ و ۸ رنگ و لمینت چندلایه فیلم‌های BOPP، PET، CPP، PVC و فویل آلومینیوم.', icon: Printer },
-                    { step: '۰۶', phase: 'فاز ۲ • چاپ و بسته‌بندی', title: 'کات و برش', duration: 'کنترل رجیستر و تنش', desc: 'برش دقیق رول‌ها برای لیبل‌انداز اتوماتیک یا برش‌خورده برای سیستم دستی و پرفراژ اسلیو.', icon: Scissors },
-                    { step: '۰۷', phase: 'فاز ۲ • چاپ و بسته‌بندی', title: 'بسته‌بندی و ارسال', duration: 'پالت / کیسه پالت / کارتن', desc: 'بسته‌بندی سفارش در ۳ حالت درخواستی مشتری (پالت، کیسه پالت و کارتن) و ارسال به خط تولید.', icon: PackageCheck },
-                  ]
-                : [
-                    { step: '01', phase: 'Phase 1 • Cylinder', title: 'Artwork & Consultation', duration: '1–2 Days', desc: 'Pre-press review and optimal film structure selection (PVC / OPP / PET / CPP).', icon: MessageSquareText },
-                    { step: '02', phase: 'Phase 1 • Cylinder', title: 'Cylinder Base Fabrication', duration: 'Base Prep', desc: 'Precision steel cylinder base manufacturing and dynamic balancing.', icon: Disc },
-                    { step: '03', phase: 'Phase 1 • Cylinder', title: 'Plating & Engraving', duration: '4–10 Days', desc: 'Copper plating, European engraving, and hard chrome finishing.', icon: Sparkles },
-                    { step: '04', phase: 'Phase 1 • Cylinder', title: 'Color Proof & Cylinder Delivery', duration: 'Sign-off', desc: 'Color proof approval and cylinder transfer to 7/8-color presses.', icon: CheckCircle2 },
-                    { step: '05', phase: 'Phase 2 • Production', title: 'Printing & Lamination', duration: '10–15 Days', desc: '7/8-color rotogravure printing and multi-layer lamination.', icon: Printer },
-                    { step: '06', phase: 'Phase 2 • Production', title: 'Cutting & Slitting', duration: 'Precision Finish', desc: 'Automatic roll slitting, sleeve seaming/perforation, or manual sheet cutting.', icon: Scissors },
-                    { step: '07', phase: 'Phase 2 • Production', title: 'Packaging & Dispatch', duration: 'Pallet / Bag / Carton', desc: 'Delivered in pallet, pallet-bag, or carton format per client request.', icon: PackageCheck },
-                  ];
+            const steps = isFa
+              ? [
+                  { step: '۰۱', phase: 'فاز ۱ • سیلندرسازی', title: 'ارسال فایل و مشاوره مشتری', duration: '۱ تا ۲ روز کاری', desc: 'بررسی فایل طراحی توسط واحد گرافیک و تایید ساختار فیلم (PVC / OPP / PET / CPP).', icon: MessageSquareText },
+                  { step: '۰۲', phase: 'فاز ۱ • سیلندرسازی', title: 'ساخت لاشه سیلندر', duration: 'مرحله آماده‌سازی', desc: 'تولید و بالانس دقیق لاشه فلزی سیلندر متناسب با عرض ماشین چاپ.', icon: Disc },
+                  { step: '۰۳', phase: 'فاز ۱ • سیلندرسازی', title: 'آبکاری و حکاکی سیلندر', duration: '۴ تا ۱۰ روز کاری', desc: 'مس‌اندازی، حکاکی لیزری/الکترومکانیکی روی خط اروپایی و روکش کروم سخت.', icon: Sparkles },
+                  { step: '۰۴', phase: 'فاز ۱ • سیلندرسازی', title: 'گرفتن پروف و تحویل سیلندر چاپ', duration: 'تایید نهایی رنگ', desc: 'گرفتن نمونه پروف رنگ تاییدیه مشتری و ارسال سیلندر به سالن چاپ روتوگراور.', icon: CheckCircle2 },
+                  { step: '۰۵', phase: 'فاز ۲ • چاپ و بسته‌بندی', title: 'چاپ و لمینت', duration: '۱۰ تا ۱۵ روز کاری', desc: 'چاپ روتوگراور ۷ و ۸ رنگ و لمینت چندلایه فیلم‌های BOPP، PET، CPP، PVC و فویل آلومینیوم.', icon: Printer },
+                  { step: '۰۶', phase: 'فاز ۲ • چاپ و بسته‌بندی', title: 'کات و برش', duration: 'کنترل رجیستر و تنش', desc: 'برش دقیق رول‌ها برای لیبل‌انداز اتوماتیک یا برش‌خورده برای سیستم دستی و پرفراژ اسلیو.', icon: Scissors },
+                  { step: '۰۷', phase: 'فاز ۲ • چاپ و بسته‌بندی', title: 'بسته‌بندی و ارسال', duration: 'پالت / کیسه پالت / کارتن', desc: 'بسته‌بندی سفارش در ۳ حالت درخواستی مشتری (پالت، کیسه پالت و کارتن) و ارسال به خط تولید.', icon: PackageCheck },
+                ]
+              : [
+                  { step: '01', phase: 'Phase 1 • Cylinder', title: 'Artwork & Consultation', duration: '1–2 Days', desc: 'Pre-press review and optimal film structure selection (PVC / OPP / PET / CPP).', icon: MessageSquareText },
+                  { step: '02', phase: 'Phase 1 • Cylinder', title: 'Cylinder Base Fabrication', duration: 'Base Prep', desc: 'Precision steel cylinder base manufacturing and dynamic balancing.', icon: Disc },
+                  { step: '03', phase: 'Phase 1 • Cylinder', title: 'Plating & Engraving', duration: '4–10 Days', desc: 'Copper plating, European engraving, and hard chrome finishing.', icon: Sparkles },
+                  { step: '04', phase: 'Phase 1 • Cylinder', title: 'Color Proof & Cylinder Delivery', duration: 'Sign-off', desc: 'Color proof approval and cylinder transfer to 7/8-color presses.', icon: CheckCircle2 },
+                  { step: '05', phase: 'Phase 2 • Production', title: 'Printing & Lamination', duration: '10–15 Days', desc: '7/8-color rotogravure printing and multi-layer lamination.', icon: Printer },
+                  { step: '06', phase: 'Phase 2 • Production', title: 'Cutting & Slitting', duration: 'Precision Finish', desc: 'Automatic roll slitting, sleeve seaming/perforation, or manual sheet cutting.', icon: Scissors },
+                  { step: '07', phase: 'Phase 2 • Production', title: 'Packaging & Dispatch', duration: 'Pallet / Bag / Carton', desc: 'Delivered in pallet, pallet-bag, or carton format per client request.', icon: PackageCheck },
+                ];
 
             return (
-              <div className="relative max-w-6xl mx-auto py-4">
-                {/* Center Vertical Rail on Desktop / Side Rail on Mobile */}
+              <div className="relative mx-auto max-w-6xl py-4">
                 <motion.div
                   initial={{ scaleY: 0 }}
                   whileInView={{ scaleY: 1 }}
                   viewport={{ once: true, amount: 0.1 }}
                   transition={{ duration: 0.9, ease: 'easeOut' }}
                   style={{ originY: 0 }}
-                  className="hidden md:block absolute left-1/2 -translate-x-1/2 top-6 bottom-6 w-0.5 bg-gradient-to-b from-[var(--accent)] via-[var(--accent)]/40 to-[var(--border-subtle)]"
+                  className="absolute bottom-6 left-1/2 top-6 hidden w-0.5 -translate-x-1/2 bg-gradient-to-b from-[var(--accent)] via-[var(--accent)]/40 to-[var(--border-subtle)] md:block"
                 />
 
-                <div className="grid grid-cols-2 gap-3 md:space-y-5 md:grid-cols-1 md:gap-0">
+                <div className="space-y-4 md:space-y-6">
                   {steps.map((st, idx) => {
                     const IconComp = st.icon;
-                    const textOnRight = idx % 2 === 0;
+                    const textOnLeft = idx % 2 === 0;
                     return (
                       <motion.div
                         key={st.step}
@@ -595,37 +904,30 @@ export function HomeClient() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.2 }}
                         transition={{ duration: 0.4, delay: idx * 0.06 }}
-                        className={"relative grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-16 items-stretch " + (idx === 6 ? "col-span-2 md:col-span-1" : "")}
+                        className="relative grid grid-cols-1 items-stretch gap-3 md:grid-cols-2 md:gap-16"
                       >
-                        {/* Center Glowing Node Dot */}
-                        <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-[var(--accent)] text-white items-center justify-center text-xs font-black ring-8 ring-[var(--bg-main)] shadow-md shadow-[#AB052D]/25">
+                        <div className="absolute left-1/2 top-1/2 z-10 hidden h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--accent)] text-xs font-black text-white shadow-md ring-8 ring-[var(--bg-ash)] md:flex">
                           {st.step}
                         </div>
 
-                        {/* Text Block */}
                         <div
-                          className={`${
-                            textOnRight ? 'md:order-1 md:text-start' : 'md:order-2 md:text-start'
-                          } rounded-2xl md:rounded-3xl bg-[var(--bg-ash)] border border-[var(--border-subtle)] p-3 sm:p-7 space-y-2 md:space-y-2.5 text-right hover:border-[var(--accent)]/50 hover:shadow-md transition-all ${idx < 6 ? "h-[280px] md:h-auto" : ""}`}
+                          className={`space-y-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-all hover:border-[var(--accent)]/50 hover:shadow-md sm:p-7 ${
+                            textOnLeft ? 'md:order-1' : 'md:order-2'
+                          }`}
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="text-[11px] font-bold text-[var(--accent)]">{st.phase}</span>
-                            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[var(--bg-surface)] text-[var(--accent)] border border-[var(--accent-border)]">
+                            <span className="rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1 text-[11px] font-bold text-[var(--accent)]">
                               {st.duration}
                             </span>
                           </div>
                           <h3 className="text-lg font-black text-[var(--text-primary)]">{st.title}</h3>
-                          <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-7">{st.desc}</p>
+                          <p className="text-xs leading-7 text-[var(--text-muted)] sm:text-sm">{st.desc}</p>
                         </div>
 
-                        {/* Expressive Icon Visual on Opposite Side */}
-                        <div
-                          className={`${
-                            textOnRight ? 'md:order-2 md:justify-start' : 'md:order-1 md:justify-end'
-                          } hidden md:flex items-center`}
-                        >
-                          <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#AB052D]/10 to-[#AB052D]/5 border border-[#AB052D]/20 flex items-center justify-center shadow-sm group hover:scale-105 transition-transform">
-                            <IconComp className="w-11 h-11 text-[var(--accent)] stroke-[1.75]" />
+                        <div className={`hidden items-center md:flex ${textOnLeft ? 'md:order-2 md:justify-start' : 'md:order-1 md:justify-end'}`}>
+                          <div className="flex h-24 w-24 items-center justify-center rounded-lg border border-[var(--accent)]/20 bg-[var(--accent-soft)] shadow-sm transition-transform hover:scale-105">
+                            <IconComp className="h-11 w-11 text-[var(--accent)]" aria-hidden="true" />
                           </div>
                         </div>
                       </motion.div>
@@ -638,78 +940,68 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 7. QUICK QUOTE DIRECT CALL BOX */}
-      <section id="contact" className="section-space bg-[var(--bg-ash)]">
+      {/* 13. CONTACT BOX */}
+      <section id="contact" className="section-space bg-[var(--bg-main)]">
         <div className="shell">
-          <div className="reveal-card rounded-[28px] bg-[#730620] text-white p-6 sm:p-10 lg:p-12 grid lg:grid-cols-12 gap-8 items-stretch shadow-xl">
-            <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
+          <div className="grid items-stretch gap-8 overflow-hidden rounded-lg bg-[var(--bg-overlay)] p-6 text-[var(--on-dark)] shadow-xl sm:p-10 lg:grid-cols-12 lg:p-12">
+            <div className="flex flex-col justify-between space-y-6 lg:col-span-7">
               <div className="space-y-2">
-                <h2 className="text-xl sm:text-2xl lg:text-[28px] font-black leading-[1.5] tracking-tight text-white">
-                  {lang === 'fa'
-                    ? 'استعلام قیمت و تماس مستقیم با کارشناس فروش'
-                    : 'Price Inquiry & Direct Sales Consultation'}
+                <h2 className="text-xl font-black leading-[1.5] tracking-tight text-white sm:text-2xl lg:text-[28px]">
+                  {isFa ? 'استعلام قیمت و تماس مستقیم با کارشناس فروش' : 'Price Inquiry & Direct Sales Consultation'}
                 </h2>
-                <p className="text-sm text-white/80 leading-7">
-                  {lang === 'fa'
-                    ? 'پاسخگویی مستقیم شنبه تا چهارشنبه ۸ الی ۱۶:۳۰'
-                    : 'Sat–Wed 08:00–16:30 Direct Response'}
+                <p className="text-sm leading-7 text-white/80">
+                  {isFa ? 'پاسخگویی مستقیم شنبه تا چهارشنبه ۸ الی ۱۶:۳۰' : 'Sat–Wed 08:00–16:30 Direct Response'}
                 </p>
               </div>
 
               <div className="space-y-3.5">
-                <div className="rounded-2xl bg-white/10 border border-white/10 px-2.5 py-3 flex items-center gap-2">
-                  <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5 text-white" />
+                <div className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-4 py-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-white/10">
+                    <MapPin className="h-5 w-5 text-white" aria-hidden="true" />
                   </div>
-                  <div className="flex-1 flex flex-wrap items-center justify-between gap-1.5 text-sm">
-                    <div className="font-bold text-white whitespace-nowrap">
-                      {lang === 'fa' ? 'قزوین، کاسپین ۱، میدان دهخدا، خیابان نهم' : 'Caspian 1, 9th St., Qazvin'}
+                  <div className="flex flex-1 flex-wrap items-center justify-between gap-1.5 text-sm">
+                    <div className="font-bold text-white">
+                      {isFa ? 'قزوین، کاسپین ۱، میدان دهخدا، خیابان نهم' : 'Caspian 1, 9th St., Qazvin'}
                     </div>
-                    <div className="text-base font-mono font-bold text-white" dir="ltr">
-                      {lang === 'fa' ? 'صندوق پستی: ۳۱۴۱-۳۴۱۸۵' : 'P.O. Box: 34185-3141'}
+                    <div className="text-sm font-bold text-white/80" dir="ltr">
+                      {isFa ? 'صندوق پستی: ۳۱۴۱-۳۴۱۸۵' : 'P.O. Box: 34185-3141'}
                     </div>
                   </div>
                 </div>
 
-                <a
-                  href="tel:+982832848164"
-                  className="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 px-4 py-3 flex items-center gap-3 transition-colors"
-                >
-                  <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                    <Phone className="w-5 h-5 text-white" />
+                <a href="tel:+982832848164" className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-4 py-3 transition-colors hover:bg-white/10">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-white/10">
+                    <Phone className="h-5 w-5 text-white" aria-hidden="true" />
                   </div>
-                  <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <div className="font-bold text-white">
-                      {lang === 'fa' ? 'شماره تماس شرکت' : 'Company Phone'}
-                    </div>
-                    <div className="font-mono font-bold text-white text-base" dir="ltr">
-                      {lang === 'fa' ? '۰۲۸ - ۳۲ ۸۴ ۸۱۶۴' : '028 - 32 84 8164'}
+                  <div className="flex flex-1 flex-wrap items-center justify-between gap-2 text-sm">
+                    <div className="font-bold text-white">{isFa ? 'شماره تماس شرکت' : 'Company Phone'}</div>
+                    <div className="text-base font-bold text-white" dir="ltr">
+                      {isFa ? '۰۲۸ - ۳۲ ۸۴ ۸۱۶۴' : '028 - 32 84 8164'}
                     </div>
                   </div>
                 </a>
 
-                <div className="rounded-2xl bg-white/10 border border-white/10 px-4 py-3 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0"><Phone className="w-4 h-4 text-white" /></div>
-                  <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <span className="font-bold text-white">{lang === 'fa' ? 'شماره تماس کارشناس فروش' : 'Sales Expert Mobile'}</span>
-                    <span className="font-mono font-bold text-white text-sm" dir="ltr"><a href="tel:+989107513004" className="hover:underline">09107513004</a> - <a href="tel:+989107512005" className="hover:underline">09107512005</a></span>
+                <div className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-4 py-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-white/10">
+                    <Phone className="h-4 w-4 text-white" aria-hidden="true" />
+                  </div>
+                  <div className="flex flex-1 flex-wrap items-center justify-between gap-2 text-sm">
+                    <span className="font-bold text-white">{isFa ? 'شماره تماس کارشناس فروش' : 'Sales Expert Mobile'}</span>
+                    <span className="text-sm font-bold text-white" dir="ltr">
+                      <a href="tel:+989107513004" className="hover:underline">09107513004</a>
+                      {' - '}
+                      <a href="tel:+989107512005" className="hover:underline">09107512005</a>
+                    </span>
                   </div>
                 </div>
 
-                <a
-                  href={`mailto:${t.contact.emailValue}`}
-                  className="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 px-4 py-3 flex items-center gap-3 transition-colors"
-                >
-                  <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5 text-white" />
+                <a href={`mailto:${t.contact.emailValue}`} className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-4 py-3 transition-colors hover:bg-white/10">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-white/10">
+                    <Mail className="h-5 w-5 text-white" aria-hidden="true" />
                   </div>
-                  <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <div className="font-bold text-white">
-                      {lang === 'fa' ? 'آدرس ایمیل' : 'Email Address'}
-                    </div>
-                    <div className="font-mono font-bold text-white text-base" dir="ltr">
-                      {t.contact.emailValue}
-                    </div>
+                  <div className="flex flex-1 flex-wrap items-center justify-between gap-2 text-sm">
+                    <div className="font-bold text-white">{isFa ? 'آدرس ایمیل' : 'Email Address'}</div>
+                    <div className="text-base font-bold text-white" dir="ltr">{t.contact.emailValue}</div>
                   </div>
                 </a>
               </div>
@@ -719,32 +1011,32 @@ export function HomeClient() {
               href="https://maps.app.goo.gl/eyqmVhkZWXWiCa399"
               target="_blank"
               rel="noopener noreferrer"
-              className="lg:col-span-5 min-h-[260px] rounded-2xl overflow-hidden border border-white/15 bg-[#f4f5f7] relative flex flex-col items-center justify-center p-6 text-center group hover:border-white/40 transition-colors"
+              className="group relative flex min-h-[260px] flex-col items-center justify-center overflow-hidden rounded-lg border border-white/15 bg-[var(--bg-ash)] p-6 text-center transition-colors hover:border-white/40 lg:col-span-5"
             >
               <div
                 aria-hidden="true"
-                className="absolute inset-0 opacity-35"
+                className="absolute inset-0 opacity-50"
                 style={{
                   backgroundImage:
-                    'linear-gradient(to right, #cbd5e1 1px, transparent 1px), linear-gradient(to bottom, #cbd5e1 1px, transparent 1px)',
+                    'linear-gradient(to right, var(--border-subtle) 1px, transparent 1px), linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px)',
                   backgroundSize: '28px 28px',
                 }}
               />
               <div className="relative z-10 flex flex-col items-center gap-3">
-                <div className="w-14 h-14 rounded-full bg-[#AB052D] text-white flex items-center justify-center shadow-lg shadow-[#AB052D]/35 group-hover:scale-110 transition-transform">
-                  <MapPin className="w-7 h-7" />
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--accent-ink)] shadow-lg transition-transform group-hover:scale-110">
+                  <MapPin className="h-7 w-7" aria-hidden="true" />
                 </div>
-                <div className="bg-white/95 backdrop-blur-sm px-4 py-2 rounded-xl shadow-sm border border-slate-200">
-                  <div className="text-xs font-black text-slate-900">
-                    {lang === 'fa' ? 'کارخانه آذین چاپ البرز' : 'Azin Chap Alborz Factory'}
+                <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-4 py-2 shadow-sm backdrop-blur-sm">
+                  <div className="text-xs font-black text-[var(--text-primary)]">
+                    {isFa ? 'کارخانه آذین چاپ البرز' : 'Azin Chap Alborz Factory'}
                   </div>
-                  <div className="text-[11px] text-slate-500 mt-0.5">
-                    {lang === 'fa' ? 'شهرک صنعتی کاسپین ۱، قزوین' : 'Caspian 1 Industrial Park, Qazvin'}
+                  <div className="mt-0.5 text-[11px] text-[var(--text-muted)]">
+                    {isFa ? 'شهرک صنعتی کاسپین ۱، قزوین' : 'Caspian 1 Industrial Park, Qazvin'}
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#AB052D] text-white text-xs font-bold shadow-md">
-                  <ArrowUpLeft className="w-3.5 h-3.5" />
-                  <span>{lang === 'fa' ? 'مسیریابی روی نقشه گوگل' : 'Open in Google Maps'}</span>
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-bold text-[var(--accent-ink)] shadow-md">
+                  {isRtl ? <ArrowUpLeft className="h-3.5 w-3.5" aria-hidden="true" /> : <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />}
+                  <span>{isFa ? 'مسیریابی روی نقشه گوگل' : 'Open in Google Maps'}</span>
                 </span>
               </div>
             </a>
@@ -752,134 +1044,65 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 8. PARTNER BRANDS WITH LOGO BADGES */}
-      <section id="partners" className="section-space bg-[var(--bg-main)]">
-        <div className="shell">
-          <div className="mb-8 md:mb-10 space-y-2.5 text-right md:text-center max-w-3xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
-              {t.brands.title}
-            </h2>
-            <p className="text-[var(--text-muted)] leading-8">
-              {t.brands.subtitle}
-            </p>
-          </div>
-
-          <PartnerLogosMarquee lang={lang} />
-        </div>
-      </section>
-
-      {/* 9. BLOG (Smooth 3-Col Grid without Text Reflow) */}
-      <section id="blog" className="section-space bg-[var(--bg-ash)]">
-        <div className="shell">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div className="flex-1 space-y-2.5">
-              <h2 className="text-xl sm:text-3xl font-black tracking-tight">{t.blog.title}</h2>
-              <p className="text-[var(--text-muted)] leading-8">{t.blog.subtitle}</p>
-            </div>
-            <Link
-              href="/articles/"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline shrink-0"
-            >
-              <span>{lang === 'fa' ? 'آرشیو مقالات و اخبار' : 'All Articles & News'}</span>
-              {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
-            </Link>
-          </div>
-
-          <div className="flex md:grid md:grid-cols-3 gap-4 md:gap-7 overflow-x-auto md:overflow-visible no-scrollbar pb-3 md:pb-0 snap-x">
-            {homeBlogs.map((post) => (
-              <Link
-                key={post.id}
-                href={`/articles/${(post as any).slug || post.id}/`}
-                className="group flex flex-col shrink-0 w-[84%] md:w-auto snap-start cursor-pointer rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)] hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(171,5,45,0.1)] hover:border-[var(--accent)]/40 transition-all duration-300"
-              >
-                <div className="h-56 overflow-hidden">
-                    <img
-                      src={withBasePath(post.image || '/images/blog-rotogravure.jpg')}
-                      alt={post.title || (lang === 'fa' ? 'تصویر مقاله آذین چاپ' : 'Azin Chap article image')}
-                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                </div>
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-                      <span className="font-bold text-[var(--accent)]">{post.category}</span>
-                      <span>{post.readTime}</span>
-                    </div>
-                    <h3 className="text-lg font-extrabold leading-snug group-hover:text-[var(--accent)] transition-colors">
-                      {post.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-7">
-                      {post.excerpt}
-                    </p>
-                  </div>
-                  <div className="pt-2 flex items-center justify-between text-xs font-bold">
-                    <span className="text-[var(--text-muted)] font-normal">{post.date}</span>
-                    <span className="inline-flex items-center gap-1 text-[var(--accent)]">
-                      {t.blog.readMore}
-                      {isRtl ? (
-                        <ArrowUpLeft className="w-3.5 h-3.5" />
-                      ) : (
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      )}
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 10. CERTIFICATES */}
+      {/* 14. CERTIFICATES */}
       {visibleCertificates.length > 0 && (
-        <section id="certificates" className="section-space bg-[var(--bg-main)]">
+        <section id="certificates" className="section-space bg-[var(--bg-ash)]">
           <div className="shell">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-              <div className="flex-1 space-y-2.5">
-                <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
-                  {t.certificates.title}
-                </h2>
-                <p className="text-[var(--text-muted)] leading-8">{t.certificates.subtitle}</p>
+            <div className="mb-9 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <div className="section-eyebrow">{t.certificates.eyebrow}</div>
+                <h2 className="section-title mt-3">{t.certificates.title}</h2>
+                <p className="mt-3 max-w-2xl text-sm leading-8 text-[var(--text-muted)]">{t.certificates.subtitle}</p>
               </div>
               <Link
                 href="/certifications/"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline shrink-0"
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-[var(--accent)] hover:underline"
               >
-                <span>{lang === 'fa' ? 'مشاهده افتخارات و ممیزی‌ها' : 'Honors & Certifications'}</span>
-                {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+                <span>{isFa ? 'مشاهده افتخارات و ممیزی‌ها' : 'Honors & certifications'}</span>
+                {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
               </Link>
             </div>
 
-            <div className="flex gap-4 overflow-x-auto no-scrollbar pb-3 snap-x items-stretch">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {visibleCertificates.map((cert, idx) => {
                 const cardImage = cert.image;
                 const hasBody = Boolean(cert.title || cert.issuer || (!cardImage && cert.code));
                 return (
                   <div
                     key={idx}
-                    className="reveal-card group shrink-0 w-[82%] sm:w-[48%] lg:w-[32%] snap-start rounded-3xl bg-[var(--bg-surface)] overflow-hidden border border-[var(--border-subtle)] flex flex-col justify-between shadow-[0_8px_28px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(171,5,45,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
+                    className="reveal-card group flex flex-col justify-between overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/50 hover:shadow-[var(--shadow-card-hover)]"
                   >
                     {cardImage && (
-                      <div className="aspect-[4/3] overflow-hidden relative bg-white border-b border-[var(--border-subtle)] flex items-center justify-center p-4">
-                        <img src={withBasePath(cardImage)} alt={cert.title || cert.code || (lang === 'fa' ? 'گواهینامه آذین چاپ' : 'Azin Chap certification')} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
-                        {cert.code && <span className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] shadow-sm"><Award className="w-3.5 h-3.5" /><span>{cert.code}</span></span>}
+                      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-[var(--border-subtle)] bg-white p-4">
+                        <img
+                          src={withBasePath(cardImage)}
+                          alt={cert.title || cert.code || (isFa ? 'گواهینامه آذین چاپ' : 'Azin Chap certification')}
+                          className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        {cert.code && (
+                          <span className="absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 text-[11px] font-extrabold text-[var(--accent)] shadow-sm">
+                            <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{cert.code}</span>
+                          </span>
+                        )}
                       </div>
                     )}
                     {hasBody && (
-                      <div className="p-6 space-y-2 text-center flex-1 flex flex-col justify-center">
+                      <div className="flex flex-1 flex-col justify-center gap-2 p-5 text-center">
                         {!cardImage && cert.code && (
                           <div className="flex justify-center">
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] shadow-sm"><Award className="w-3.5 h-3.5" /><span>{cert.code}</span></span>
+                            <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 text-[11px] font-extrabold text-[var(--accent)] shadow-sm">
+                              <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>{cert.code}</span>
+                            </span>
                           </div>
                         )}
                         {cert.title && (
-                          <h3 className="font-extrabold text-base text-[var(--text-primary)] leading-snug">
-                            {cert.title}
-                          </h3>
+                          <h3 className="text-base font-extrabold leading-snug text-[var(--text-primary)]">{cert.title}</h3>
                         )}
-                        {cert.issuer && <p className="text-xs text-[var(--text-muted)] leading-6">{cert.issuer}</p>}
+                        {cert.issuer && <p className="text-xs leading-6 text-[var(--text-muted)]">{cert.issuer}</p>}
                       </div>
                     )}
                   </div>
@@ -890,42 +1113,51 @@ export function HomeClient() {
         </section>
       )}
 
-      {/* 11. FAQ (Two-Column Sticky Support + Numbered Accordion) */}
-      <section id="faq" className="section-space bg-[var(--bg-ash)]">
+      {/* 15. FAQ */}
+      <section id="faq" className="section-space bg-[var(--bg-main)]">
         <div className="shell">
-          <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-            <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
-              <div className="space-y-3">
-                <h2 className="text-xl sm:text-3xl font-black leading-[1.4] tracking-tight">
-                  {t.faq.title}
-                </h2>
-                <p className="text-sm text-[var(--text-muted)] leading-7">{t.faq.subtitle}</p>
+          <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-10">
+            <div className="space-y-6 lg:sticky lg:top-24 lg:col-span-4">
+              <div>
+                <div className="section-eyebrow">{t.faq.eyebrow}</div>
+                <h2 className="section-title mt-4">{t.faq.title}</h2>
+                <p className="mt-3 text-sm leading-7 text-[var(--text-muted)]">{t.faq.subtitle}</p>
               </div>
 
-              <div className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 space-y-4 shadow-sm">
-                <h3 className="text-base font-extrabold text-[var(--text-primary)]">
-                  {t.faq.supportTitle}
-                </h3>
-                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-7">
-                  {t.faq.supportText}
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                  <a href="tel:+989107513004" dir="ltr" className="w-full min-h-[58px] inline-flex items-center justify-center gap-2 px-4 py-4 rounded-2xl text-sm font-extrabold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition shadow-sm"><Phone className="w-4 h-4" /><span>09107513004</span></a>
-                  <a href="tel:+989107512005" dir="ltr" className="w-full min-h-[58px] inline-flex items-center justify-center gap-2 px-4 py-4 rounded-2xl text-sm font-extrabold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition shadow-sm"><Phone className="w-4 h-4" /><span>09107512005</span></a>
+              <div className="space-y-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-6 shadow-sm">
+                <h3 className="text-base font-extrabold text-[var(--text-primary)]">{t.faq.supportTitle}</h3>
+                <p className="text-xs leading-7 text-[var(--text-muted)] sm:text-sm">{t.faq.supportText}</p>
+                <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
+                  <a
+                    href="tel:+989107513004"
+                    dir="ltr"
+                    className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-3.5 text-sm font-extrabold text-[var(--accent-ink)] shadow-sm transition hover:bg-[var(--accent-hover)]"
+                  >
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    <span>09107513004</span>
+                  </a>
+                  <a
+                    href="tel:+989107512005"
+                    dir="ltr"
+                    className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-3.5 text-sm font-extrabold text-[var(--accent-ink)] shadow-sm transition hover:bg-[var(--accent-hover)]"
+                  >
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    <span>09107512005</span>
+                  </a>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-8 space-y-5 md:space-y-3">
+            <div className="space-y-3 lg:col-span-8">
               {t.faq.items.map((item, idx) => {
                 const isOpen = openFaqIdx === idx;
                 const numLabel = String(idx + 1).padStart(2, '0');
                 return (
                   <div
                     key={idx}
-                    className={`rounded-2xl bg-[var(--bg-surface)] border transition-all duration-200 overflow-hidden ${
+                    className={`overflow-hidden rounded-lg border bg-[var(--bg-surface)] transition-all duration-200 ${
                       isOpen
-                        ? 'border-[var(--accent)]/50 shadow-[0_8px_24px_rgba(171,5,45,0.06)]'
+                        ? 'border-[var(--accent)]/50 shadow-[var(--shadow-card)]'
                         : 'border-[var(--border-subtle)] hover:border-[var(--accent)]/30'
                     }`}
                   >
@@ -933,13 +1165,13 @@ export function HomeClient() {
                       type="button"
                       onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
                       aria-expanded={isOpen}
-                      className="w-full px-5 sm:px-6 py-4.5 sm:py-5 text-start flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base min-h-[56px]"
+                      className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-start text-sm font-extrabold sm:px-6 sm:py-5 sm:text-base"
                     >
                       <span className="flex items-center gap-3.5">
                         <span
-                          className={`w-8 h-8 rounded-xl text-xs font-mono font-black flex items-center justify-center shrink-0 transition-colors ${
+                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-xs font-black transition-colors ${
                             isOpen
-                              ? 'bg-[var(--accent)] text-white'
+                              ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                               : 'bg-[var(--bg-ash)] text-[var(--text-muted)]'
                           }`}
                         >
@@ -950,9 +1182,10 @@ export function HomeClient() {
                         </span>
                       </span>
                       <ChevronDown
-                        className={`w-5 h-5 shrink-0 transition-transform duration-300 ${
+                        className={`h-5 w-5 shrink-0 transition-transform duration-300 ${
                           isOpen ? 'rotate-180 text-[var(--accent)]' : 'text-[var(--text-muted)]'
                         }`}
+                        aria-hidden="true"
                       />
                     </button>
                     <div
@@ -961,7 +1194,7 @@ export function HomeClient() {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="px-5 sm:px-6 pb-5 ps-16 sm:ps-[4.25rem] text-sm text-[var(--text-muted)] leading-8 border-t border-[var(--border-subtle)]/50 pt-3">
+                        <div className="border-t border-[var(--border-subtle)]/60 px-5 pb-5 pt-3 text-sm leading-8 text-[var(--text-muted)] sm:px-6 sm:ps-[4.25rem]">
                           {item.a}
                         </div>
                       </div>
@@ -976,21 +1209,41 @@ export function HomeClient() {
 
       {/* MOBILE SERVICE DETAIL MODAL */}
       {isMobileServiceModalOpen && activeService && (
-        <div role="presentation" onClick={(e) => { if (e.target === e.currentTarget) setIsMobileServiceModalOpen(false); }} className="md:hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-3">
-          <div role="dialog" aria-modal="true" aria-labelledby="mobile-service-title" className="relative w-full max-h-[85vh] overflow-y-auto rounded-3xl bg-[var(--bg-surface)] p-6 shadow-2xl">
-            <button type="button" onClick={() => setIsMobileServiceModalOpen(false)} aria-label={t.modal.close} className="absolute top-4 end-4 rounded-full bg-[var(--bg-ash)] p-2 text-[var(--text-primary)]"><X className="h-5 w-5" /></button>
-            <div className="mb-4 pe-12 text-xs font-mono text-[var(--accent)]">{activeService.code}</div>
-            <h3 id="mobile-service-title" className="mb-3 text-xl font-black text-right">{activeService.title}</h3>
-            <p className="mb-6 text-right text-sm leading-8 text-[var(--text-muted)]">{activeService.description}</p>
+        <div
+          role="presentation"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsMobileServiceModalOpen(false);
+          }}
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-[rgba(var(--overlay-rgb)/0.65)] p-3 backdrop-blur-sm md:hidden"
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="mobile-service-title"
+            className="relative max-h-[85vh] w-full overflow-y-auto rounded-lg bg-[var(--bg-surface)] p-6 shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={() => setIsMobileServiceModalOpen(false)}
+              aria-label={t.modal.close}
+              className="absolute end-4 top-4 rounded-full bg-[var(--bg-ash)] p-2 text-[var(--text-primary)]"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <div className="mb-4 pe-12 text-xs font-bold text-[var(--accent)]">{activeService.code}</div>
+            <h3 id="mobile-service-title" className="mb-3 text-start text-xl font-black">{activeService.title}</h3>
+            <p className="mb-6 text-start text-sm leading-8 text-[var(--text-muted)]">{activeService.description}</p>
             <div className="grid grid-cols-1 gap-3">
               {activeService.specs.map((spec, idx) => (
-                <div key={idx} className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-4 text-right"><div className="mb-1 text-xs text-[var(--text-muted)]">{spec.label}</div><div className="text-sm font-bold">{spec.value}</div></div>
+                <div key={idx} className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-4 text-start">
+                  <div className="mb-1 text-xs text-[var(--text-muted)]">{spec.label}</div>
+                  <div className="text-sm font-bold">{spec.value}</div>
+                </div>
               ))}
             </div>
           </div>
         </div>
       )}
-
     </>
   );
 }

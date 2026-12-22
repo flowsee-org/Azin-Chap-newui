@@ -150,11 +150,11 @@ export function ContactInquiryForm({
   };
 
   const inputBase =
-    'w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)] transition';
+    'min-h-[48px] w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] px-4 py-3.5 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:bg-[var(--bg-surface)] focus:ring-2 focus:ring-[var(--accent-border)]';
 
   if (submitted) {
     return (
-      <div className="rounded-2xl bg-[var(--bg-ash)] p-8 text-center space-y-3" role="status">
+      <div className="space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-8 text-center" role="status">
         <CheckCircle2 className="w-10 h-10 text-[var(--accent)] mx-auto" />
         <p className="font-bold text-[var(--text-primary)]">{t.successMessage}</p>
         {product && <p className="text-xs font-mono text-[var(--text-muted)]">{product}</p>}
@@ -180,10 +180,10 @@ export function ContactInquiryForm({
             }}
             placeholder={t.namePlaceholder}
             aria-invalid={Boolean(errors.name)}
-            className={`${inputBase} ${errors.name ? 'ring-1 ring-[#AB052D]' : ''}`}
+            className={`${inputBase} ${errors.name ? 'ring-1 ring-[var(--accent)]' : ''}`}
           />
           {errors.name && (
-            <p role="alert" className="text-xs text-[#AB052D] font-medium">
+            <p role="alert" className="text-xs text-[var(--accent)] font-medium">
               {errors.name}
             </p>
           )}
@@ -204,12 +204,12 @@ export function ContactInquiryForm({
             }}
             placeholder={t.phonePlaceholder}
             aria-invalid={Boolean(errors.phone)}
-            className={`${inputBase} ${isRtl ? 'text-right' : 'text-left'} ${
-              errors.phone ? 'ring-1 ring-[#AB052D]' : ''
+            className={`${inputBase} ${isRtl ? 'text-end' : 'text-start'} ${
+              errors.phone ? 'ring-1 ring-[var(--accent)]' : ''
             }`}
           />
           {errors.phone && (
-            <p role="alert" className="text-xs text-[#AB052D] font-medium">
+            <p role="alert" className="text-xs text-[var(--accent)] font-medium">
               {errors.phone}
             </p>
           )}
@@ -218,8 +218,8 @@ export function ContactInquiryForm({
         {extended && (
           <div className="space-y-1.5">
             <label htmlFor="inq-company" className="block text-xs font-semibold text-[var(--text-primary)]">{t.companyLabel}</label>
-            <input id="inq-company" name="company" type="text" value={company} onChange={(e) => { setCompany(e.target.value); if (errors.company) setErrors((p) => ({ ...p, company: undefined })); }} placeholder={t.companyPlaceholder} aria-invalid={Boolean(errors.company)} className={`${inputBase} ${errors.company ? 'ring-1 ring-[#AB052D]' : ''}`} />
-            {errors.company && <p role="alert" className="text-xs text-[#AB052D] font-medium">{errors.company}</p>}
+            <input id="inq-company" name="company" type="text" value={company} onChange={(e) => { setCompany(e.target.value); if (errors.company) setErrors((p) => ({ ...p, company: undefined })); }} placeholder={t.companyPlaceholder} aria-invalid={Boolean(errors.company)} className={`${inputBase} ${errors.company ? 'ring-1 ring-[var(--accent)]' : ''}`} />
+            {errors.company && <p role="alert" className="text-xs text-[var(--accent)] font-medium">{errors.company}</p>}
           </div>
         )}
         {extended ? (
@@ -239,10 +239,10 @@ export function ContactInquiryForm({
               }}
               placeholder={t.emailPlaceholder}
               aria-invalid={Boolean(errors.email)}
-              className={`${inputBase} ${isRtl ? 'text-right' : 'text-left'} ${errors.email ? 'ring-1 ring-[#AB052D]' : ''}`}
+              className={`${inputBase} ${isRtl ? 'text-end' : 'text-start'} ${errors.email ? 'ring-1 ring-[var(--accent)]' : ''}`}
             />
             {errors.email && (
-              <p role="alert" className="text-xs text-[#AB052D] font-medium">
+              <p role="alert" className="text-xs text-[var(--accent)] font-medium">
                 {errors.email}
               </p>
             )}
@@ -268,7 +268,7 @@ export function ContactInquiryForm({
             </label>
             <select id="inq-product-ext" name="product" value={product} onChange={(e) => setProduct(e.target.value)} className={inputBase}>
               <option value="">{t.productPlaceholder}</option>
-              {site.products.items.map((item) => <option key={item.slug} value={item.title}>{item.title}</option>)}
+              {site.products.items.map((item) => <option key={item.slug} value={item.slug}>{item.title}</option>)}
             </select>
           </div>
         </div>
@@ -286,10 +286,10 @@ export function ContactInquiryForm({
           <label htmlFor="inq-artwork" className="block text-xs font-semibold text-[var(--text-primary)]">
             {lang === 'fa' ? 'آپلود فایل‌ها، تصاویر یا اسناد طرح و نمونه (PDF یا تصویر)' : 'Upload Artwork, Images or Documents (PDF or Image)'}
           </label>
-          <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-[var(--bg-ash)] px-4 py-3 border border-dashed border-[var(--border-subtle)]">
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-ash)] px-4 py-3">
             <label
               htmlFor="inq-artwork"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer transition min-h-[36px]"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-bold text-[var(--text-primary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <Paperclip className="w-3.5 h-3.5 text-[var(--accent)]" />
               <span>{lang === 'fa' ? 'انتخاب چند فایل (PDF / PNG / JPG)' : 'Choose Files (PDF / PNG / JPG)'}</span>
@@ -348,7 +348,7 @@ export function ContactInquiryForm({
       </div>
 
       {submitError && (
-        <p role="alert" className="rounded-2xl bg-[#AB052D]/10 px-4 py-3 text-xs font-semibold text-[#AB052D]">
+        <p role="alert" className="rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 text-xs font-semibold text-[var(--accent)]">
           {submitError}
         </p>
       )}

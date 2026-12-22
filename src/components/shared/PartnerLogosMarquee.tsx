@@ -14,39 +14,82 @@ type PublicClient = {
   websiteUrl?: string;
 };
 
-function LogoCard({ item, lang }: { item: PublicClient; lang: LangMode }) {
+type MarqueeVariant = 'cards' | 'strip';
+
+function ClientItem({
+  item,
+  lang,
+  variant,
+}: {
+  item: PublicClient;
+  lang: LangMode;
+  variant: MarqueeVariant;
+}) {
   const industry = item.industry?.[lang] || '';
   const description = item.description?.[lang] || '';
   const label = [item.name, industry, description].filter(Boolean).join(' — ');
   const safeWebsiteUrl = /^https?:\/\//i.test(item.websiteUrl || '') ? item.websiteUrl : '';
-  const card = (
-      <div
+
+  const image = item.logoUrl ? (
+    <img
+      src={withBasePath(item.logoUrl)}
+      alt={item.name ? `${item.name} logo` : lang === 'fa' ? 'نشان مشتری آذین چاپ' : 'Azin Chap client logo'}
+      loading="lazy"
+      decoding="async"
+      className={variant === 'strip' ? 'client-strip-logo' : undefined}
+    />
+  ) : null;
+
+  const content =
+    variant === 'strip' ? (
+      image ?? (
+        <span className="text-center text-xs font-bold leading-5 text-[var(--text-primary)]">
+          {item.name}
+        </span>
+      )
+    ) : (
+      <span className="niaar-brand-card">
+        <span className="niaar-brand-logo">
+          {image ?? (
+            <span className="text-center text-sm font-black leading-5 text-[var(--text-primary)]">
+              {item.name}
+            </span>
+          )}
+        </span>
+        <span className="niaar-brand-name">{item.name}</span>
+      </span>
+    );
+
+  const className = variant === 'strip' ? 'client-strip-item' : 'niaar-brand-item';
+
+  if (safeWebsiteUrl) {
+    return (
+      <a
+        href={safeWebsiteUrl}
+        target="_blank"
+        rel="noopener noreferrer"
         title={label}
         aria-label={label}
-        className="group/logo shrink-0 w-24 h-16 sm:w-32 sm:h-20 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-1.5 flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:border-[var(--accent)]/50 hover:shadow-[0_10px_28px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300"
+        className={className}
       >
-        {item.logoUrl ? (
-          <img
-            src={withBasePath(item.logoUrl)}
-            alt={item.name ? `${item.name} logo` : (lang === 'fa' ? 'نشان مشتری آذین چاپ' : 'Azin Chap client logo')}
-            loading="lazy"
-            decoding="async"
-            className="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-300 group-hover/logo:scale-105"
-          />
-        ) : (
-          <span className="text-center text-xs font-bold leading-5 text-[var(--text-primary)]">{item.name}</span>
-        )}
-      </div>
+        {content}
+      </a>
     );
-  return safeWebsiteUrl ? <a href={safeWebsiteUrl} target="_blank" rel="noopener noreferrer" aria-label={label}>{card}</a> : card;
+  }
+
+  return (
+    <div title={label} aria-label={label} className={className}>
+      {content}
+    </div>
+  );
 }
 
 export function PartnerLogosMarquee({
   lang,
-  fadeFrom = 'var(--bg-main)',
+  variant = 'cards',
 }: {
   lang: LangMode;
-  fadeFrom?: string;
+  variant?: MarqueeVariant;
 }) {
   const [clients, setClients] = useState<PublicClient[] | null>(null);
 
@@ -60,8 +103,12 @@ export function PartnerLogosMarquee({
       .then((payload) => {
         if (!cancelled) setClients(Array.isArray(payload.items) ? payload.items : []);
       })
-      .catch(() => { if (!cancelled) setClients(null); });
-    return () => { cancelled = true; };
+      .catch(() => {
+        if (!cancelled) setClients(null);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const staticItems: PublicClient[] = PARTNER_LOGOS.map((item) => ({
@@ -69,35 +116,65 @@ export function PartnerLogosMarquee({
     name: lang === 'fa' ? item.nameFa : item.nameEn,
     logoUrl: item.file,
   }));
-  // The legacy client records may still exist without their media relation after
-  // a CMS migration. Keep their names/links, but restore the original logo asset.
-  const items: PublicClient[] = clients && clients.length > 0
-    ? clients.map((client) => {
-        if (client.logoUrl) return client;
-        const normalized = client.name.trim().toLocaleLowerCase();
-        const fallback = staticItems.find((item) => item.name.trim().toLocaleLowerCase() === normalized);
-        return fallback ? { ...client, logoUrl: fallback.logoUrl } : client;
-      }).concat(staticItems.filter((fallback) => !clients.some((client) =>
-        client.name.trim().toLocaleLowerCase() === fallback.name.trim().toLocaleLowerCase()
-      )))
-    : staticItems;
-  const splitAt = Math.ceil(items.length / 2);
-  const firstHalf = items.slice(0, splitAt);
-  const secondHalf = items.slice(splitAt);
-  const rows = [firstHalf, secondHalf.length ? secondHalf : firstHalf];
 
-  return (
-    <div className="space-y-4 select-none" dir="ltr">
-      {rows.map((row, rowIndex) => (
-        <div key={rowIndex} className="marquee-wrap relative overflow-hidden py-6">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10" style={{ background: `linear-gradient(to right, ${fadeFrom}, transparent)` }} />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10" style={{ background: `linear-gradient(to left, ${fadeFrom}, transparent)` }} />
-          <div className={`marquee-track${rowIndex === 1 ? '-reverse' : ''} items-center gap-3 sm:gap-4 pr-4`}>
-            {row.map((item) => <LogoCard key={`r${rowIndex}-a-${item.id}`} item={item} lang={lang} />)}
-            {row.map((item) => <LogoCard key={`r${rowIndex}-b-${item.id}`} item={item} lang={lang} />)}
+  // Legacy client records may still exist without their media relation after a
+  // CMS migration. Keep their names/links, but restore the original logo asset.
+  const items: PublicClient[] =
+    clients && clients.length > 0
+      ? clients
+          .map((client) => {
+            if (client.logoUrl) return client;
+            const normalized = client.name.trim().toLocaleLowerCase();
+            const fallback = staticItems.find(
+              (item) => item.name.trim().toLocaleLowerCase() === normalized,
+            );
+            return fallback ? { ...client, logoUrl: fallback.logoUrl } : client;
+          })
+          .concat(
+            staticItems.filter(
+              (fallback) =>
+                !clients.some(
+                  (client) =>
+                    client.name.trim().toLocaleLowerCase() ===
+                    fallback.name.trim().toLocaleLowerCase(),
+                ),
+            ),
+          )
+      : staticItems;
+
+  const loop = [...items, ...items];
+
+  if (variant === 'strip') {
+    return (
+      <div className="client-strip select-none" dir="ltr">
+        <div className="marquee-wrap overflow-hidden">
+          <div className="marquee-track">
+            {loop.map((item, index) => (
+              <ClientItem
+                key={`strip-${item.id}-${index}`}
+                item={item}
+                lang={lang}
+                variant="strip"
+              />
+            ))}
           </div>
         </div>
-      ))}
+      </div>
+    );
+  }
+
+  return (
+    <div className="niaar-brand-row select-none" dir="ltr">
+      <div className="niaar-brand-track">
+        {loop.map((item, index) => (
+          <ClientItem
+            key={`card-${item.id}-${index}`}
+            item={item}
+            lang={lang}
+            variant="cards"
+          />
+        ))}
+      </div>
     </div>
   );
 }
