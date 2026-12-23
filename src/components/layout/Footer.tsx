@@ -3,89 +3,177 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Send as Mail, MessageCircle, Call as Phone } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
-import { FOOTER_PRODUCT_LINKS, NAV_ITEMS } from '@/data/navigation';
+import { FOOTER_PRODUCT_LINKS, NAV_ITEMS, SITE_COPY } from '@/data/navigation';
 import { withBasePath } from '@/lib/assets';
+
+const CATEGORY_HREFS: Record<string, string> = {
+  pouch: '/products/stand-up-zipper-pouch/',
+  sleeve: '/products/shrink-sleeve-pvc-360/',
+  roll: '/products/ffs-snack-metallized-roll/',
+  laminate: '/products/high-barrier-alu-laminate/',
+};
 
 export function Footer() {
   const { lang, t } = useSite();
   const pathname = usePathname();
-  const copy = { brandName: t.brandName, footer: t.footer, contact: t.contact };
 
   if (pathname?.startsWith('/admin')) return null;
 
-  return (
-    <footer className="relative bg-[var(--bg-footer)] text-white pt-16 pb-10 overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="honeycomb-texture pointer-events-none absolute inset-0 opacity-[0.025]"
-      />
+  const copy = SITE_COPY[lang];
+  const contact = t.contact;
+  const isFa = lang === 'fa';
+  const telHref = 'tel:+982832848164';
+  const mobileHref = 'tel:+989107513004';
+  const whatsappHref = 'https://wa.me/989107513004';
 
-      <div className="shell relative z-10">
-        <div className="grid grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 lg:pb-14 border-b border-white/10">
-          <div className="col-span-2 lg:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
+  const floatingLinks = [
+    {
+      key: 'email',
+      href: `mailto:${contact.emailValue}`,
+      label: isFa ? 'ارسال ایمیل' : 'Email us',
+      className: 'floating-contact-email',
+      icon: <Mail aria-hidden="true" />,
+    },
+    {
+      key: 'call',
+      href: telHref,
+      label: isFa ? 'تماس مستقیم' : 'Call us',
+      className: 'floating-contact-call',
+      icon: <Phone aria-hidden="true" />,
+    },
+    {
+      key: 'whatsapp',
+      href: whatsappHref,
+      label: isFa ? 'واتساپ' : 'WhatsApp',
+      className: 'floating-contact-whatsapp',
+      icon: <MessageCircle aria-hidden="true" />,
+      external: true,
+    },
+  ];
+
+  const productCategoryLinks = [
+    ...t.categories.items.map((category) => ({
+      id: `category-${category.id}`,
+      href: CATEGORY_HREFS[category.id] || '/products/#product-catalog',
+      label: category.shortLabel,
+    })),
+    ...FOOTER_PRODUCT_LINKS.map((item) => ({
+      id: item.id,
+      href: item.href,
+      label: lang === 'fa' ? item.labelFa : item.labelEn,
+    })),
+  ];
+
+  return (
+    <>
+      <div
+        className="floating-contact"
+        role="complementary"
+        aria-label={isFa ? 'راه‌های ارتباط سریع' : 'Quick contact'}
+      >
+        {floatingLinks.map((item) => (
+          <a
+            key={item.key}
+            href={item.href}
+            aria-label={item.label}
+            className={`floating-contact-link ${item.className}`}
+            {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
+            <span className="floating-contact-icon">{item.icon}</span>
+            <span className="floating-contact-label">{item.label}</span>
+          </a>
+        ))}
+      </div>
+
+      <footer className="site-footer">
+        <div className="site-footer-main">
+          <div className="shell">
+            <Link href="/" aria-label={t.brandName} className="footer-brand">
               <img
                 src={withBasePath(t.brandLogo)}
-                alt={copy.brandName}
-                width={44}
-                height={44}
-                className="w-11 h-11 rounded-xl bg-white p-1 object-contain"
+                alt={t.brandName}
+                width={190}
+                height={50}
+                className="footer-logo"
+                loading="lazy"
+                decoding="async"
               />
-              <span className="text-lg font-black">{copy.brandName}</span>
-            </div>
-            <p className="text-sm text-white/70 leading-8 max-w-md text-justify">{copy.footer.description}</p>
-          </div>
+            </Link>
 
-          <div className="lg:col-span-2 space-y-3">
-            <div className="text-xs font-mono uppercase tracking-wider text-white/50">
-              {copy.footer.quickLinksTitle}
-            </div>
-            <ul className="space-y-2.5 text-sm text-white/80">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.id}>
-                  <Link href={item.href} className="hover:text-white transition-colors">
-                    {lang === 'fa' ? item.labelFa : item.labelEn}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-6">
+              <div className="md:col-span-4">
+                <div className="footer-contact">
+                  <div className="footer-contact-address">{contact.addressValue}</div>
+                  <div className="footer-contact-line">
+                    <a href={telHref} className="footer-contact-link" dir="ltr">
+                      {isFa ? '۰۲۸-۳۲۸۴۸۱۶۴-۷' : '+98 28 3284 8164-7'}
+                    </a>
+                  </div>
+                  <div className="footer-contact-line">
+                    <a href={mobileHref} className="footer-contact-link" dir="ltr">
+                      {isFa ? '۰۹۱۰۷۵۱۳۰۰۴' : '+98 910 751 3004'}
+                    </a>
+                  </div>
+                  <div className="footer-contact-line">
+                    <a href={`mailto:${contact.emailValue}`} className="footer-contact-link" dir="ltr">
+                      {contact.emailValue}
+                    </a>
+                  </div>
+                  <p className="footer-contact-note">{t.footer.description}</p>
+                </div>
+              </div>
 
-          <div className="lg:col-span-2 space-y-3">
-            <div className="text-xs font-mono uppercase tracking-wider text-white/50">
-              {copy.footer.productsTitle}
-            </div>
-            <ul className="space-y-2.5 text-sm text-white/80">
-              {FOOTER_PRODUCT_LINKS.map((item) => (
-                <li key={item.id}>
-                  <Link href={item.href} className="hover:text-white transition-colors">
-                    {lang === 'fa' ? item.labelFa : item.labelEn}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+              <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 md:col-span-8">
+                <div>
+                  <div className="footer-menu-title">{t.footer.quickLinksTitle}</div>
+                  <ul className="footer-menu-list">
+                    {NAV_ITEMS.map((item) => (
+                      <li key={item.id}>
+                        <Link href={item.href}>{lang === 'fa' ? item.labelFa : item.labelEn}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-          <div className="col-span-2 lg:col-span-3 space-y-3">
-            <div className="text-xs font-mono uppercase tracking-wider text-white/50">
-              {copy.footer.contactTitle}
+                <div>
+                  <div className="footer-menu-title">
+                    {isFa ? 'خطوط تولید' : 'Production Lines'}
+                  </div>
+                  <ul className="footer-menu-list">
+                    {t.capabilities.lines.slice(0, 5).map((line) => (
+                      <li key={line.id}>
+                        <Link href="/capabilities/#capability-lines">{line.title}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <div className="footer-menu-title">
+                    {isFa ? 'دسته‌بندی محصولات' : 'Product Categories'}
+                  </div>
+                  <ul className="footer-menu-list">
+                    {productCategoryLinks.map((item) => (
+                      <li key={item.id}>
+                        <Link href={item.href}>{item.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </div>
-            <p className="text-sm text-white/75 leading-7">{copy.contact.addressValue}</p>
-            <p className="text-sm font-mono text-white/90 text-right" dir="rtl">
-              {copy.contact.phoneValue}
-            </p>
-            <a href={`mailto:${copy.contact.emailValue}`} className="block text-sm font-mono text-white/75 hover:text-white" dir="ltr">{copy.contact.emailValue}</a>
           </div>
         </div>
 
-        <div
-          aria-hidden="true"
-          className="mt-10 select-none text-center font-fa font-black tracking-[0.22em] text-white/[0.06] text-5xl sm:text-7xl lg:text-[116px] leading-none"
-        >
-          {copy.footer.watermark}
+        <div className="site-footer-bottom">
+          <div className="shell flex flex-wrap items-center justify-between gap-2 text-center sm:text-start">
+            <p>{copy.footer.copyright}</p>
+            <span className="footer-bottom-tag">{t.brandSub}</span>
+          </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   );
 }

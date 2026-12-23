@@ -1,12 +1,12 @@
 'use client';
 
-import React, { Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import { ArrowUpLeft, ArrowUpRight, LoaderCircle } from 'lucide-react';
+import { ArrowLeft2 as ArrowUpLeft, ArrowRight2 as ArrowUpRight, RefreshCircle as LoaderCircle } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { PackagingArtwork } from '@/components/shared/PackagingArtwork';
+import { SearchParamsBridge } from '@/components/shared/SearchParamsBridge';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
 
 type PublicProduct = {
@@ -27,25 +27,23 @@ type PublicProduct = {
 const loc = (v: any, lang: string) =>
   typeof v === 'object' && v !== null ? (v[lang] || v.fa || '') : String(v || '');
 
-
-
 function ProductsCatalogContent() {
   const { lang, dir, t } = useSite();
-  const searchParams = useSearchParams();
   const isRtl = dir === 'rtl';
+  const isFa = lang === 'fa';
 
   const [products, setProducts] = useState<PublicProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('ALL');
 
-  useEffect(() => {
-    const parentCategory = searchParams.get('category');
-    const subcategory = searchParams.get('subcategory');
+  const handleQueryChange = useCallback((params: URLSearchParams) => {
+    const parentCategory = params.get('category');
+    const subcategory = params.get('subcategory');
     if (subcategory) setSelectedCategory(subcategory);
     else if (parentCategory === 'cylinder' || parentCategory === 'label') setSelectedCategory(parentCategory);
     else setSelectedCategory('ALL');
-  }, [searchParams]);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -94,6 +92,7 @@ function ProductsCatalogContent() {
       return map;
     }, new Map<string, string>()),
   ).map(([value, label]) => ({ value, label }));
+
   const displayProducts = selectedCategory === 'ALL'
     ? products
     : selectedCategory === 'cylinder'
@@ -102,21 +101,30 @@ function ProductsCatalogContent() {
         ? products.filter((item) => item.categoryGroup === 'label')
         : products.filter((item) => item.category === selectedCategory);
 
+  const breadcrumbs = [
+    { label: isFa ? 'صفحه اصلی' : 'Home', href: '/' },
+    { label: isFa ? 'کاتالوگ محصولات' : 'Product Catalog' },
+  ];
+
   if (loading) {
     return (
       <>
+        <Suspense fallback={null}>
+          <SearchParamsBridge onChange={handleQueryChange} />
+        </Suspense>
         <PageHero
-        image={t.products.heroImage}
+          image={t.products.heroImage}
           eyebrow={t.products.eyebrow}
           title={t.products.title}
           subtitle={t.products.subtitle}
-          breadcrumbs={[
-            { label: lang === 'fa' ? 'صفحه اصلی' : 'Home', href: '/' },
-            { label: lang === 'fa' ? 'کاتالوگ محصولات' : 'Product Catalog' },
-          ]}
+          breadcrumbs={breadcrumbs}
         />
         <section id="product-catalog" className="section-space bg-[var(--bg-main)]">
-          <div className="shell"><div className="grid min-h-64 place-items-center"><LoaderCircle className="h-7 w-7 animate-spin text-[#AB052D]" /></div></div>
+          <div className="shell">
+            <div className="grid min-h-64 place-items-center">
+              <LoaderCircle className="h-7 w-7 animate-spin text-[var(--accent)]" aria-hidden="true" />
+            </div>
+          </div>
         </section>
       </>
     );
@@ -124,26 +132,29 @@ function ProductsCatalogContent() {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <SearchParamsBridge onChange={handleQueryChange} />
+      </Suspense>
       <PageHero
         image={t.products.heroImage}
         eyebrow={t.products.eyebrow}
         title={t.products.title}
         subtitle={t.products.subtitle}
-        breadcrumbs={[
-          { label: lang === 'fa' ? 'صفحه اصلی' : 'Home', href: '/' },
-          { label: lang === 'fa' ? 'کاتالوگ محصولات' : 'Product Catalog' },
-        ]}
+        breadcrumbs={breadcrumbs}
       />
 
-      {/* Filterable Product Grid */}
-      <section className="section-space bg-[var(--bg-main)]">
+      <section id="product-catalog" className="section-space scroll-mt-24 bg-[var(--bg-main)]">
         <div className="shell space-y-8">
-          <div className="flex flex-wrap items-center gap-2" dir={isRtl ? "rtl" : "ltr"}>
+          <div className="flex flex-wrap items-center gap-2" dir={isRtl ? 'rtl' : 'ltr'}>
             <button
               type="button"
               onClick={() => setSelectedCategory('ALL')}
               aria-pressed={selectedCategory === 'ALL'}
-              className={`px-4 py-2.5 rounded-full text-xs font-bold min-h-[40px] inline-flex items-center transition ${selectedCategory === 'ALL' ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent)]'}`}
+              className={`inline-flex min-h-[44px] items-center rounded-lg px-4 py-2.5 text-xs font-bold transition ${
+                selectedCategory === 'ALL'
+                  ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                  : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
+              }`}
             >
               {t.categories.allLabel}
             </button>
@@ -153,54 +164,81 @@ function ProductsCatalogContent() {
                 type="button"
                 onClick={() => setSelectedCategory(category.value)}
                 aria-pressed={selectedCategory === category.value}
-                className={`px-4 py-2.5 rounded-full text-xs font-bold min-h-[40px] inline-flex items-center transition ${selectedCategory === category.value ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent)]'}`}
+                className={`inline-flex min-h-[44px] items-center rounded-lg px-4 py-2.5 text-xs font-bold transition ${
+                  selectedCategory === category.value
+                    ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                    : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
+                }`}
               >
                 {category.label}
               </button>
             ))}
           </div>
 
-          {error && <p className="rounded-xl border border-[#AB052D]/20 bg-[#AB052D]/5 px-4 py-3 text-sm text-[#AB052D]">{error}</p>}
+          {error && (
+            <p className="rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 text-sm text-[var(--accent)]">
+              {error}
+            </p>
+          )}
 
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-3 sm:gap-6 items-stretch">
-            {displayProducts.map((item) => (
+          <div className="grid auto-rows-fr grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {displayProducts.map((item) => {
+              const cardImage = item.coverImage
+                || item.gallery[0]
+                || t.products.items.find((product) => product.slug === item.slug)?.image
+                || '';
+              return (
               <Link
                 key={item.slug}
                 href={`/products/${item.slug}/`}
-                className="reveal-card group rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden flex flex-col justify-between h-full shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300 text-inherit no-underline"
+                className="reveal-card group flex h-full flex-col justify-between overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-inherit no-underline shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/50 hover:shadow-[var(--shadow-card-hover)]"
               >
                 <div>
-                  <div className="relative aspect-square sm:aspect-[4/3] overflow-hidden bg-white border-b border-[var(--border-subtle)]">
-                    {item.coverImage || item.gallery[0] ? (
-                      <img src={withBasePath(item.coverImage || item.gallery[0])} alt={item.title || 'محصول بسته‌بندی آذین چاپ'} className="w-full h-full object-contain p-2 sm:p-4 group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
+                  <div className="relative aspect-[4/3] overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+                    {cardImage ? (
+                      <img
+                        src={withBasePath(cardImage)}
+                        alt={item.title || (isFa ? 'محصول بسته‌بندی آذین چاپ' : 'Azin Chap packaging product')}
+                        className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                        decoding="async"
+                      />
                     ) : (
                       <PackagingArtwork type={item.categoryGroup === 'cylinder' ? 'laminate' : 'sleeve'} />
                     )}
+                    {item.featured && (
+                      <span className="absolute start-3 top-3 rounded-md bg-[var(--accent)] px-2.5 py-1 text-[11px] font-bold text-[var(--accent-ink)]">
+                        {isFa ? 'ویژه' : 'Featured'}
+                      </span>
+                    )}
                   </div>
 
-                  <div className="p-3 sm:p-6 space-y-2 sm:space-y-3">
-                    <div className="flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
-                      <span>{item.id}</span>
-                      <span>{item.minOrderQuantity ? `حداقل ${item.minOrderQuantity}` : ''}</span>
+                  <div className="space-y-2.5 p-5 sm:p-6">
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[var(--text-muted)]">
+                      <span className="text-[var(--accent)]">{item.categoryLabel}</span>
+                      <span>{item.minOrderQuantity ? (isFa ? `حداقل ${item.minOrderQuantity}` : `MOQ ${item.minOrderQuantity}`) : ''}</span>
                     </div>
-                    <h3 className="text-lg font-extrabold leading-snug group-hover:text-[var(--accent)] transition-colors">
+                    <h2 className="text-lg font-extrabold leading-relaxed transition-colors group-hover:text-[var(--accent)]">
                       {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-7">
-                      {item.shortDescription}
-                    </p>
+                    </h2>
+                    <p className="text-xs leading-7 text-[var(--text-muted)] sm:text-sm">{item.shortDescription}</p>
                   </div>
                 </div>
 
-                <div className="px-6 pb-6 pt-2">
-                  <div className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-full text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] min-h-[44px]">
+                <div className="px-5 pb-5 pt-1 sm:px-6 sm:pb-6">
+                  <span className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 text-xs font-bold text-[var(--accent)] transition group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-ink)]">
                     <span>{t.products.viewDetailLabel}</span>
-                    {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
-                  </div>
+                    {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+                  </span>
                 </div>
               </Link>
-            ))}
-            {displayProducts.length === 0 && <p className="py-8 text-center text-sm text-slate-400">محصولی در این دسته‌بندی پیدا نشد.</p>}
+              );
+            })}
+            {displayProducts.length === 0 && (
+              <p className="col-span-full py-8 text-center text-sm text-[var(--text-muted)]">
+                {isFa ? 'محصولی در این دسته‌بندی پیدا نشد.' : 'No products found in this category.'}
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -208,7 +246,6 @@ function ProductsCatalogContent() {
   );
 }
 
-
 export default function ProductsCatalogPage() {
-  return <Suspense fallback={<div className="min-h-[40vh]" />}><ProductsCatalogContent /></Suspense>;
+  return <ProductsCatalogContent />;
 }

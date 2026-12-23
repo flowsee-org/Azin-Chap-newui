@@ -2,21 +2,21 @@
 
 import React, { useEffect, useState } from "react";
 import {
-  ArrowUpLeft,
-  ArrowUpRight,
-  CheckCircle2,
-  ChevronDown,
-  Download,
-  FileText,
-  Globe,
-  Layers,
-  Mail,
-  MapPin,
+  ArrowLeft2 as ArrowUpLeft,
+  ArrowRight2 as ArrowUpRight,
+  TickCircle as CheckCircle2,
+  ArrowDown2 as ChevronDown,
+  Import as Download,
+  DocumentText as FileText,
+  Global as Globe,
+  Layer as Layers,
+  Send as Mail,
+  Location as MapPin,
   Menu,
-  Palette,
-  Phone,
-  X
-} from "lucide-react";
+  ColorsSquare as Palette,
+  Call as Phone,
+  CloseSquare as X,
+} from 'iconsax-react';
 import {
   BlogItem,
   Lang,
@@ -231,12 +231,12 @@ export default function AzinChapApp() {
             />
 
             <div className="relative z-10 shell w-full py-14 lg:py-20 flex-1 flex items-center justify-center">
-              <div className="w-full max-w-4xl rounded-2xl border border-white/25 bg-black/60 px-6 py-8 text-center text-white shadow-2xl backdrop-blur-md sm:px-10 sm:py-10">
+              <div className="w-full max-w-4xl rounded-2xl border border-white/25 bg-black/60 px-6 py-8 text-center text-[var(--on-dark)] shadow-2xl backdrop-blur-md sm:px-10 sm:py-10">
                 <div className="space-y-5">
                   <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-black leading-[1.4] tracking-tight">
                     {t.hero.title}
                   </h1>
-                  <p className="mx-auto max-w-3xl text-sm sm:text-lg text-white/90 leading-8">
+                  <p className="mx-auto max-w-3xl text-sm sm:text-lg text-[var(--on-dark)]/90 leading-8">
                     {t.hero.subtitle}
                   </p>
                 </div>
@@ -298,7 +298,7 @@ export default function AzinChapApp() {
                       <div className="text-lg font-extrabold">{service.title}</div>
                       <div
                         className={`text-sm mt-1 ${
-                          selected ? "text-white/80" : "text-[var(--text-muted)]"
+                          selected ? "text-[var(--on-dark)]/80" : "text-[var(--text-muted)]"
                         }`}
                       >
                         {service.subtitle}
@@ -392,7 +392,7 @@ export default function AzinChapApp() {
                       alt={project.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
-                    <span className="absolute top-4 start-4 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/90 text-neutral-900 backdrop-blur-sm">
+                    <span className="absolute top-4 start-4 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[var(--bg-surface)]/90 text-[var(--text-primary)] backdrop-blur-sm">
                       {project.category}
                     </span>
                   </div>
@@ -483,18 +483,18 @@ export default function AzinChapApp() {
                   }}
                 >
                   {/* Card 1 */}
-                  <div className="swatch-card swatch-card-1 bg-[#E5E7EB] p-6 flex flex-col justify-between shadow-md">
-                    <span className="text-[11px] font-mono text-neutral-600">MET-PET 12μ</span>
-                    <span className="text-xs font-mono text-neutral-700">BARRIER FILM</span>
+                  <div className="swatch-card swatch-card-1 bg-[var(--border-subtle)] p-6 flex flex-col justify-between shadow-md">
+                    <span className="text-[11px] font-mono text-[var(--text-muted)]">MET-PET 12μ</span>
+                    <span className="text-xs font-mono text-[var(--text-primary)]">BARRIER FILM</span>
                   </div>
                   {/* Card 2 */}
-                  <div className="swatch-card swatch-card-2 bg-[#1A1C20] text-white p-6 flex flex-col justify-between shadow-lg">
-                    <span className="text-[11px] font-mono text-white/60">BOPP PEARL 35μ</span>
-                    <span className="text-xs font-mono text-white/85">ROTOGRAVURE</span>
+                  <div className="swatch-card swatch-card-2 bg-[var(--bg-footer)] text-[var(--on-dark)] p-6 flex flex-col justify-between shadow-lg">
+                    <span className="text-[11px] font-mono text-[var(--on-dark)]/60">BOPP PEARL 35μ</span>
+                    <span className="text-xs font-mono text-[var(--on-dark)]/85">ROTOGRAVURE</span>
                   </div>
                   {/* Card 3 (Top Spec Book) */}
-                  <div className="swatch-card swatch-card-3 bg-white text-neutral-900 p-7 flex flex-col justify-between shadow-xl">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-neutral-500">
+                  <div className="swatch-card swatch-card-3 bg-[var(--bg-surface)] text-[var(--text-primary)] p-7 flex flex-col justify-between shadow-xl">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
                       <span>2026</span>
                       <span>SPEC BOOK</span>
                     </div>
@@ -503,10 +503,10 @@ export default function AzinChapApp() {
                       <div className="text-lg font-black">{t.brandName}</div>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center">
-                        <Download className="w-3.5 h-3.5 text-neutral-900" />
+                      <span className="w-8 h-8 rounded-full bg-[var(--bg-ash)] flex items-center justify-center">
+                        <Download className="w-3.5 h-3.5 text-[var(--text-primary)]" />
                       </span>
-                      <span className="text-xs font-mono font-bold text-neutral-700">
+                      <span className="text-xs font-mono font-bold text-[var(--text-primary)]">
                         PDF / 4.2MB
                       </span>
                     </div>
@@ -640,7 +640,7 @@ export default function AzinChapApp() {
                         required
                         type="tel"
                         placeholder={t.contact.phonePlaceholder}
-                        className="w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3.5 text-sm text-right outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                        className="w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3.5 text-sm text-start outline-none focus:ring-2 focus:ring-[var(--accent)]"
                       />
                       <input
                         type="text"
@@ -833,7 +833,7 @@ export default function AzinChapApp() {
                         <span>{item.q}</span>
                         <ChevronDown
                           className={`w-5 h-5 shrink-0 transition-transform duration-[750ms] ${
-                            isOpen ? "rotate-180 text-[#AB052D]" : ""
+                            isOpen ? "rotate-180 text-[var(--accent)]" : ""
                           }`}
                         />
                       </button>
@@ -858,7 +858,7 @@ export default function AzinChapApp() {
       </main>
 
       {/* 15. FOOTER */}
-      <footer className="relative bg-[var(--bg-footer)] text-white pt-16 pb-10 overflow-hidden">
+      <footer className="relative bg-[var(--bg-footer)] text-[var(--on-dark)] pt-16 pb-10 overflow-hidden">
         <div
           aria-hidden="true"
           className="honeycomb-texture pointer-events-none absolute inset-0 opacity-[0.09]"
@@ -867,22 +867,22 @@ export default function AzinChapApp() {
           <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
             <div className="lg:col-span-5 space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-[var(--accent)] text-white flex items-center justify-center font-black">
+                <div className="w-10 h-10 rounded-2xl bg-[var(--accent)] text-[var(--on-dark)] flex items-center justify-center font-black">
                   AC
                 </div>
                 <span className="text-lg font-black">{t.brandName}</span>
               </div>
-              <p className="text-sm text-white/70 leading-8 max-w-md">{t.footer.description}</p>
+              <p className="text-sm text-[var(--on-dark)]/70 leading-8 max-w-md">{t.footer.description}</p>
             </div>
 
             <div className="lg:col-span-2 space-y-3">
-              <div className="text-xs font-mono uppercase tracking-wider text-white/50">
+              <div className="text-xs font-mono uppercase tracking-wider text-[var(--on-dark)]/50">
                 {t.footer.quickLinksTitle}
               </div>
-              <ul className="space-y-2.5 text-sm text-white/80">
+              <ul className="space-y-2.5 text-sm text-[var(--on-dark)]/80">
                 {t.nav.map((item) => (
                   <li key={item.id}>
-                    <a href={`#${item.id}`} className="hover:text-white transition-colors">
+                    <a href={`#${item.id}`} className="hover:text-[var(--on-dark)] transition-colors">
                       {item.label}
                     </a>
                   </li>
@@ -891,13 +891,13 @@ export default function AzinChapApp() {
             </div>
 
             <div className="lg:col-span-2 space-y-3">
-              <div className="text-xs font-mono uppercase tracking-wider text-white/50">
+              <div className="text-xs font-mono uppercase tracking-wider text-[var(--on-dark)]/50">
                 {t.footer.productsTitle}
               </div>
-              <ul className="space-y-2.5 text-sm text-white/80">
+              <ul className="space-y-2.5 text-sm text-[var(--on-dark)]/80">
                 {t.categories.items.map((c) => (
                   <li key={c.id}>
-                    <a href="#projects" className="hover:text-white transition-colors">
+                    <a href="#projects" className="hover:text-[var(--on-dark)] transition-colors">
                       {c.title.split("(")[0]}
                     </a>
                   </li>
@@ -906,23 +906,23 @@ export default function AzinChapApp() {
             </div>
 
             <div className="lg:col-span-3 space-y-3">
-              <div className="text-xs font-mono uppercase tracking-wider text-white/50">
+              <div className="text-xs font-mono uppercase tracking-wider text-[var(--on-dark)]/50">
                 {t.footer.contactTitle}
               </div>
-              <p className="text-sm text-white/75 leading-7">{t.contact.addressValue}</p>
-              <p className="text-sm font-mono text-white/90" dir="ltr">
+              <p className="text-sm text-[var(--on-dark)]/75 leading-7">{t.contact.addressValue}</p>
+              <p className="text-sm font-mono text-[var(--on-dark)]/90" dir="ltr">
                 {t.contact.phoneValue}
               </p>
-              <p className="text-sm font-mono text-white/75">{t.contact.emailValue}</p>
+              <p className="text-sm font-mono text-[var(--on-dark)]/75">{t.contact.emailValue}</p>
             </div>
           </div>
 
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/55">
+          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--on-dark)]/55">
             <span>{t.footer.copyright}</span>
             <button
               type="button"
               onClick={toggleLang}
-              className="px-4 py-1.5 rounded-full bg-white/10 text-white hover:bg-white/20 transition"
+              className="px-4 py-1.5 rounded-full bg-[var(--bg-surface)]/10 text-[var(--on-dark)] hover:bg-[var(--bg-surface)]/20 transition"
             >
               {lang === "fa" ? "English Version" : "نسخه فارسی"}
             </button>
@@ -931,7 +931,7 @@ export default function AzinChapApp() {
           {/* Architectural Oversized Watermark */}
           <div
             aria-hidden="true"
-            className="mt-10 select-none text-center font-black tracking-tighter text-white/[0.04] text-6xl sm:text-8xl lg:text-[132px] leading-none"
+            className="mt-10 select-none text-center font-black tracking-tighter text-[var(--on-dark)]/[0.04] text-6xl sm:text-8xl lg:text-[132px] leading-none"
           >
             {t.footer.watermark}
           </div>
@@ -1012,7 +1012,7 @@ export default function AzinChapApp() {
                 setSelectedBlog(null);
               }}
               aria-label={t.modal.close}
-              className="p-2.5 rounded-full bg-white/90 text-neutral-900 shadow absolute top-4 end-4 z-10"
+              className="p-2.5 rounded-full bg-[var(--bg-surface)]/90 text-[var(--text-primary)] shadow absolute top-4 end-4 z-10"
             >
               <X className="w-4 h-4" />
             </button>

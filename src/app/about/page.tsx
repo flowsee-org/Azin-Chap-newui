@@ -2,14 +2,16 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowUpLeft, ArrowUpRight, Factory, ShieldCheck } from 'lucide-react';
+import { ArrowLeft2 as ArrowUpLeft, ArrowRight2 as ArrowUpRight, Building3 as Factory, ShieldTick as ShieldCheck } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
+import { withBasePath } from '@/lib/assets';
 
 export default function AboutPage() {
   const { lang, dir, openQuote, t, buttonUrl } = useSite();
   const a = t.about;
   const isRtl = dir === 'rtl';
+  const isFa = lang === 'fa';
 
   return (
     <>
@@ -19,113 +21,109 @@ export default function AboutPage() {
         title={a.title}
         subtitle={a.subtitle}
         breadcrumbs={[
-          { label: lang === 'fa' ? 'صفحه اصلی' : 'Home', href: '/' },
-          { label: lang === 'fa' ? 'درباره شرکت' : 'About Company' },
+          { label: isFa ? 'صفحه اصلی' : 'Home', href: '/' },
+          { label: isFa ? 'درباره شرکت' : 'About Company' },
         ]}
         action={
           <div className="flex flex-wrap gap-3">
             <button
               type="button"
               onClick={() => openQuote()}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition min-h-[44px]"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)]"
             >
               <span>{t.quoteCta}</span>
-              {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+              {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
             </button>
             <Link
-              href={buttonUrl("aboutCapabilities", "/capabilities/")}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:opacity-85 transition min-h-[44px]"
+              href={buttonUrl('aboutCapabilities', '/capabilities/')}
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-white/70 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white hover:text-[var(--text-primary)]"
             >
-              <span>{lang === 'fa' ? 'ماشین‌آلات و توانمندی‌ها' : 'Capabilities & Machinery'}</span>
+              <span>{isFa ? 'ماشین‌آلات و توانمندی‌ها' : 'Capabilities & Machinery'}</span>
             </Link>
           </div>
         }
       />
 
-      {/* Story + Facility */}
       <section className="section-space bg-[var(--bg-main)]">
         <div className="shell space-y-12">
-          <div className="grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 space-y-5 reveal-card">
-              <h2 className="text-2xl sm:text-4xl font-black tracking-tight" style={{ lineHeight: 1.65 }}>
-                {a.storyTitle}
-              </h2>
-              <div className="space-y-2 text-[var(--text-muted)] text-justify text-sm sm:text-base" style={{ lineHeight: 2.5 }}>
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="space-y-5 lg:col-span-6">
+              <div className="section-eyebrow">{a.storyEyebrow}</div>
+              <h2 className="section-title">{a.storyTitle}</h2>
+              <div className="space-y-3 text-justify text-sm leading-9 text-[var(--text-muted)] sm:text-base">
                 {a.storyParagraphs.map((p, idx) => (
                   <p key={idx}>{p}</p>
                 ))}
               </div>
             </div>
 
-            <div className="lg:col-span-6 reveal-card rounded-3xl overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.06)]">
+            <div className="overflow-hidden rounded-lg border border-[var(--border-subtle)] shadow-[var(--shadow-card)] lg:col-span-6">
               <img
-                src={a.facilityImage}
-                alt={lang === 'fa' ? 'نمای کارخانه آذین چاپ البرز' : 'Azin Chap Alborz factory'}
-                className="w-full h-72 sm:h-96 object-cover"
+                src={withBasePath(a.facilityImage)}
+                alt={isFa ? 'نمای کارخانه آذین چاپ البرز' : 'Azin Chap Alborz factory'}
+                className="h-72 w-full object-cover sm:h-96"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
             {a.stats.map((st, idx) => (
               <div
                 key={idx}
-                className="hover-lift-card reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 sm:p-7 space-y-2 shadow-[0_6px_20px_rgba(0,0,0,0.02)]"
+                className="hover-lift-card reveal-card space-y-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-card)] sm:p-7"
               >
-                <div className="text-2xl sm:text-3xl font-black text-[var(--accent)]">
-                  {st.value}
-                </div>
-                <div className="text-xs sm:text-sm text-[var(--text-muted)]">{st.label}</div>
+                <div className="text-xl font-black text-[var(--accent)] sm:text-3xl">{st.value}</div>
+                <div className="text-xs leading-6 text-[var(--text-muted)] sm:text-sm">{st.label}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Mission & Vision */}
-      <section className="section-space bg-[var(--bg-ash)]">
+      <section className="section-space bg-[var(--bg-soft)]">
         <div className="shell">
-          <div className="max-w-2xl mb-12 space-y-3 reveal-card">
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight">{a.missionTitle}</h2>
+          <div className="mb-10 space-y-3">
+            <div className="section-eyebrow">{a.missionEyebrow}</div>
+            <h2 className="section-title">{a.missionTitle}</h2>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-7">
+          <div className="grid gap-5 md:grid-cols-2 lg:gap-7">
             {a.missionCards.map((card, idx) => (
               <div
                 key={idx}
-                className="hover-lift-card reveal-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-8 sm:p-10 space-y-4"
+                className="hover-lift-card reveal-card space-y-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 shadow-[var(--shadow-card)] sm:p-9"
               >
-                <div className="w-11 h-11 rounded-2xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center">
-                  {idx === 0 ? <Factory className="w-5 h-5" /> : <ShieldCheck className="w-5 h-5" />}
+                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                  {idx === 0 ? <Factory className="h-6 w-6" aria-hidden="true" /> : <ShieldCheck className="h-6 w-6" aria-hidden="true" />}
                 </div>
-                <h3 className="text-xl font-extrabold">{card.title}</h3>
-                <p className="text-sm sm:text-base text-[var(--text-muted)] leading-8">
-                  {card.description}
-                </p>
+                <h3 className="text-xl font-extrabold leading-relaxed">{card.title}</h3>
+                <p className="text-sm leading-8 text-[var(--text-muted)] sm:text-base">{card.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Core Values */}
       <section className="section-space bg-[var(--bg-main)]">
         <div className="shell">
-          <div className="max-w-2xl mb-12 space-y-3 reveal-card">
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight">{a.valuesTitle}</h2>
+          <div className="mb-10 space-y-3">
+            <div className="section-eyebrow">{a.valuesEyebrow}</div>
+            <h2 className="section-title">{a.valuesTitle}</h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid gap-5 md:grid-cols-3 lg:gap-6">
             {a.values.map((val) => (
               <div
                 key={val.num}
-                className="hover-lift-card reveal-card rounded-3xl bg-[var(--bg-ash)] p-8 space-y-4"
+                className="hover-lift-card reveal-card space-y-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-7"
               >
-                <div className="w-11 h-11 rounded-2xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center font-mono text-sm font-black">
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[var(--accent)] text-sm font-black text-[var(--accent-ink)]">
                   {val.num}
                 </div>
-                <h3 className="text-lg font-extrabold">{val.title}</h3>
-                <p className="text-sm text-[var(--text-muted)] leading-7">{val.description}</p>
+                <h3 className="text-lg font-extrabold leading-relaxed">{val.title}</h3>
+                <p className="text-sm leading-7 text-[var(--text-muted)]">{val.description}</p>
               </div>
             ))}
           </div>

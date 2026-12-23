@@ -2,10 +2,11 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpLeft, ArrowUpRight, LoaderCircle, Search } from 'lucide-react';
+import { ArrowLeft2 as ArrowUpLeft, ArrowRight2 as ArrowUpRight, RefreshCircle as LoaderCircle, SearchNormal1 as Search } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
+import { resolveArticleCategory, resolveArticleCover } from '@/lib/articleMedia';
 
 type PublicArticle = {
   id: string;
@@ -21,12 +22,10 @@ type PublicArticle = {
   coverImage: string;
 };
 
-const loc = (v: any, lang: string) =>
-  typeof v === 'object' && v !== null ? (v[lang] || v.fa || '') : String(v || '');
-
 export default function ArticlesPage() {
   const { lang, dir, t } = useSite();
   const isRtl = dir === 'rtl';
+  const isFa = lang === 'fa';
 
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [articles, setArticles] = useState<PublicArticle[]>([]);
@@ -44,8 +43,10 @@ export default function ArticlesPage() {
         if (!response.ok) throw new Error('Public articles could not be loaded');
         const payload = await response.json();
         if (cancelled) return;
-        const databaseItems = Array.isArray(payload.items) ? payload.items.map((item: any) => ({
+        const databaseItems = Array.isArray(payload.items) ? payload.items.map((item: any, index: number) => ({
           ...item,
+          category: item.category || resolveArticleCategory(item, lang === 'fa'),
+          coverImage: item.coverImage || resolveArticleCover(item, index),
           date: new Date(item.publishedAt).toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
         })) : [];
         setArticles(databaseItems);
@@ -74,21 +75,27 @@ export default function ArticlesPage() {
     return matchesQuery;
   });
 
+  const breadcrumbs = [
+    { label: isFa ? 'صفحه اصلی' : 'Home', href: '/' },
+    { label: isFa ? 'مقالات و اخبار' : 'Articles & News' },
+  ];
+
   if (loading) {
     return (
       <>
         <PageHero
-        image={t.blog.heroImage}
+          image={t.blog.heroImage}
           eyebrow={t.blog.eyebrow}
           title={t.blog.title}
           subtitle={t.blog.subtitle}
-          breadcrumbs={[
-            { label: lang === 'fa' ? 'صفحه اصلی' : 'Home', href: '/' },
-            { label: lang === 'fa' ? 'مقالات و اخبار' : 'Articles & News' },
-          ]}
+          breadcrumbs={breadcrumbs}
         />
         <section className="section-space bg-[var(--bg-main)]">
-          <div className="shell"><div className="grid min-h-64 place-items-center"><LoaderCircle className="h-7 w-7 animate-spin text-[#AB052D]" /></div></div>
+          <div className="shell">
+            <div className="grid min-h-64 place-items-center">
+              <LoaderCircle className="h-7 w-7 animate-spin text-[var(--accent)]" aria-hidden="true" />
+            </div>
+          </div>
         </section>
       </>
     );
@@ -101,78 +108,78 @@ export default function ArticlesPage() {
         eyebrow={t.blog.eyebrow}
         title={t.blog.title}
         subtitle={t.blog.subtitle}
-        breadcrumbs={[
-          { label: lang === 'fa' ? 'صفحه اصلی' : 'Home', href: '/' },
-          { label: lang === 'fa' ? 'مقالات و اخبار' : 'Articles & News' },
-        ]}
+        breadcrumbs={breadcrumbs}
       />
 
       <section className="section-space bg-[var(--bg-main)]">
-        <div className="shell space-y-10">
-          {/* Article search */}
-          <div className="flex justify-end">
-            <div className="relative w-full lg:w-80">
-              <Search className="w-4 h-4 text-[var(--text-muted)] absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none" />
+        <div className="shell space-y-9">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="section-title section-title--sm">{t.blog.allCategoriesLabel}</h2>
+            </div>
+            <div className="relative w-full sm:w-96">
+              <Search className="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" aria-hidden="true" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t.blog.searchPlaceholder}
                 aria-label={t.blog.searchPlaceholder}
-                className="w-full rounded-full bg-[var(--bg-ash)] ps-10 pe-4 py-3 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-[var(--accent)] transition"
+                className="min-h-[48px] w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] py-3 pe-4 ps-11 text-xs outline-none transition focus:border-[var(--accent)] focus:bg-[var(--bg-surface)] sm:text-sm"
               />
             </div>
           </div>
 
-          {error && <p className="rounded-xl border border-[#AB052D]/20 bg-[#AB052D]/5 px-4 py-3 text-sm text-[#AB052D]">{error}</p>}
+          {error && (
+            <p className="rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 text-sm text-[var(--accent)]">
+              {error}
+            </p>
+          )}
 
           {filtered.length === 0 ? (
-            <div className="rounded-3xl bg-[var(--bg-ash)] p-10 text-center space-y-4">
-              <p className="text-sm text-[var(--text-muted)]">{t.blog.emptySearch}</p>
+            <div className="space-y-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-10 text-center">
+              <p className="text-sm leading-8 text-[var(--text-muted)]">{t.blog.emptySearch}</p>
               <button
                 type="button"
-                onClick={() => {
-                  setSearchQuery('');
-                }}
-                className="px-5 py-2.5 rounded-full text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)]"
+                onClick={() => setSearchQuery('')}
+                className="inline-flex min-h-[44px] items-center rounded-lg bg-[var(--accent)] px-5 py-2.5 text-xs font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)]"
               >
-                {lang === 'fa' ? 'پاک‌کردن جستجو' : 'Clear search'}
+                {isFa ? 'پاک‌کردن جستجو' : 'Clear search'}
               </button>
             </div>
           ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
+            <div className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filtered.map((post) => (
                 <Link
                   key={post.id}
                   href={`/articles/${post.slug || post.id}/`}
-                  className="reveal-card group cursor-pointer rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden flex flex-col justify-between h-full shadow-[0_8px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_45px_rgba(171,5,45,0.08)] hover:border-[var(--accent)]/40 hover:-translate-y-1 transition-all duration-300"
+                  className="reveal-card group flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/50 hover:shadow-[var(--shadow-card-hover)]"
                 >
                   <div>
-                    <div className="h-60 overflow-hidden">
+                    <div className="aspect-[16/10] overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-ash)]">
                       <img
-                        src={withBasePath(post.coverImage || '/images/blog-rotogravure.jpg')}
+                        src={withBasePath(post.coverImage || '/images/machine-gravure.jpg')}
                         alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                         loading="lazy"
                         decoding="async"
                       />
                     </div>
-                    <div className="p-7 space-y-3">
-                      <h2 className="text-xl font-extrabold leading-snug group-hover:text-[var(--accent)] transition-colors">
+                    <div className="space-y-3 p-6 sm:p-7">
+                      <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
+                        <span className="font-bold text-[var(--accent)]">{post.category}</span>
+                        <span>{post.date}</span>
+                      </div>
+                      <h2 className="text-xl font-extrabold leading-relaxed transition-colors group-hover:text-[var(--accent)]">
                         {post.title}
                       </h2>
-                      <p className="text-sm text-[var(--text-muted)] leading-7">{post.excerpt}</p>
+                      <p className="line-clamp-3 text-sm leading-7 text-[var(--text-muted)]">{post.excerpt}</p>
                     </div>
                   </div>
-                  <div className="px-7 pb-6 pt-2 flex items-center justify-between text-xs font-bold">
-                    <span className="text-[var(--text-muted)] font-normal">{post.date}</span>
+                  <div className="flex items-center justify-between px-6 pb-6 pt-2 text-xs font-bold sm:px-7">
                     <span className="inline-flex items-center gap-1 text-[var(--accent)]">
                       {t.blog.readMore}
-                      {isRtl ? (
-                        <ArrowUpLeft className="w-3.5 h-3.5" />
-                      ) : (
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      )}
+                      {isRtl ? <ArrowUpLeft className="h-3.5 w-3.5" aria-hidden="true" /> : <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />}
                     </span>
                   </div>
                 </Link>
@@ -181,7 +188,6 @@ export default function ArticlesPage() {
           )}
         </div>
       </section>
-
     </>
   );
 }
