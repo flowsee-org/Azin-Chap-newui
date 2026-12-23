@@ -609,8 +609,11 @@ export default function AzinChapApp() {
               <div className="lg:col-span-7 reveal-card h-full flex flex-col rounded-3xl bg-[var(--bg-surface)] p-8 sm:p-10 shadow-[0_12px_35px_rgba(0,0,0,0.03)]">
                 <h3 className="text-xl font-extrabold mb-6">{t.contact.formTitle}</h3>
                 {contactSubmitted ? (
-                  <div className="rounded-2xl bg-[var(--bg-ash)] p-8 text-center space-y-3">
-                    <CheckCircle2 className="w-10 h-10 text-[var(--accent)] mx-auto" />
+                  <div className="rounded-2xl bg-[var(--bg-ash)] p-8 text-center space-y-3" role="status">
+                    <CheckCircle2 className="w-12 h-12 text-[var(--accent)] mx-auto" />
+                    <p className="text-base font-black">
+                      {isRtl ? "درخواست شما با موفقیت ثبت شد" : "Your request was submitted successfully"}
+                    </p>
                     <p className="font-bold">{t.contact.successMessage}</p>
                   </div>
                 ) : (
@@ -625,29 +628,26 @@ export default function AzinChapApp() {
                       <input
                         required
                         type="text"
+                        autoComplete="name"
                         placeholder={t.contact.namePlaceholder}
                         className="w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]"
                       />
                       <input
                         required
-                        type="text"
-                        placeholder={t.contact.companyPlaceholder}
-                        className="w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]"
-                      />
-                    </div>
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <input
-                        required
                         type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
                         placeholder={t.contact.phonePlaceholder}
                         className="w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3.5 text-sm text-start outline-none focus:ring-2 focus:ring-[var(--accent)]"
                       />
-                      <input
-                        type="text"
-                        placeholder={t.contact.servicePlaceholder}
-                        className="w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]"
-                      />
                     </div>
+                    <input
+                      type="email"
+                      inputMode="email"
+                      autoComplete="email"
+                      placeholder={t.contact.emailPlaceholder}
+                      className="w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                    />
                     <textarea
                       rows={5}
                       placeholder={t.contact.messagePlaceholder}
@@ -959,8 +959,11 @@ export default function AzinChapApp() {
             </div>
 
             {quoteSubmitted ? (
-              <div className="rounded-2xl bg-[var(--bg-ash)] p-6 text-center space-y-3">
-                <CheckCircle2 className="w-9 h-9 text-[var(--accent)] mx-auto" />
+              <div className="rounded-2xl bg-[var(--bg-ash)] p-6 text-center space-y-3" role="status">
+                <CheckCircle2 className="w-12 h-12 text-[var(--accent)] mx-auto" />
+                <p className="text-base font-black">
+                  {isRtl ? "درخواست شما با موفقیت ثبت شد" : "Your request was submitted successfully"}
+                </p>
                 <p className="text-sm font-bold">{t.contact.successMessage}</p>
               </div>
             ) : (
@@ -974,19 +977,28 @@ export default function AzinChapApp() {
                 <input
                   required
                   type="text"
-                  placeholder="نام"
-                  className="w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3 text-sm outline-none"
-                />
-                <input
-                  required
-                  type="text"
-                  placeholder="نام خانوادگی"
+                  autoComplete="name"
+                  placeholder={t.contact.namePlaceholder}
                   className="w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3 text-sm outline-none"
                 />
                 <input
                   required
                   type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
                   placeholder={t.contact.phonePlaceholder}
+                  className="w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3 text-sm outline-none"
+                />
+                <input
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  placeholder={t.contact.emailPlaceholder}
+                  className="w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3 text-sm outline-none"
+                />
+                <textarea
+                  rows={4}
+                  placeholder={t.contact.messagePlaceholder}
                   className="w-full rounded-2xl bg-[var(--bg-ash)] px-4 py-3 text-sm outline-none"
                 />
                 <button
