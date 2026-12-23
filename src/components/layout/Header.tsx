@@ -5,6 +5,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronDown, Globe, Menu, X } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from '@/components/ui/navigation-menu';
 import { NAV_ITEMS } from '@/data/navigation';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
 
@@ -19,7 +26,6 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [openDesktopDropdown, setOpenDesktopDropdown] = useState<string | null>(null);
   const [productCategories, setProductCategories] = useState<Array<{ slug: string; label: string }>>([]);
 
   useEffect(() => {
@@ -57,7 +63,6 @@ export function Header() {
   useEffect(() => {
     setMobileOpen(false);
     setMobileGroup(null);
-    setOpenDesktopDropdown(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -148,93 +153,62 @@ export function Header() {
             )}
           </Link>
 
-          <nav
+          <NavigationMenu
+            key={normPath}
             aria-label={lang === 'fa' ? 'منوی اصلی' : 'Primary Navigation'}
-            className="hidden min-w-0 flex-1 items-center justify-center gap-4 lg:flex xl:gap-6"
+            className="hidden min-w-0 flex-1 justify-center lg:flex"
           >
-            {navItems.map((item) => {
-              const isActive = checkActive(item.href);
-              return item.children?.length ? (
-                <div
-                  key={item.id}
-                  className="relative"
-                  onMouseEnter={() => setOpenDesktopDropdown(item.id)}
-                  onMouseLeave={() =>
-                    setOpenDesktopDropdown((current) => (current === item.id ? null : current))
-                  }
-                  onFocusCapture={() => setOpenDesktopDropdown(item.id)}
-                  onBlurCapture={(event) => {
-                    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                      setOpenDesktopDropdown((current) => (current === item.id ? null : current));
-                    }
-                  }}
-                >
-                  <div className="flex items-center gap-0.5">
+            <NavigationMenuList className="gap-4 xl:gap-6">
+              {navItems.map((item) => {
+                const isActive = checkActive(item.href);
+                const itemLabel = lang === 'fa' ? item.labelFa : item.labelEn;
+                const linkClassName = `header-nav-link inline-flex min-h-10 items-center text-[12.5px] xl:text-[13.5px] ${
+                  lang === 'en' ? 'tracking-tight' : ''
+                } ${isActive ? 'is-active' : ''}`;
+                return item.children?.length ? (
+                  <NavigationMenuItem key={item.id} value={item.id}>
+                    <div className="flex items-center gap-0.5">
+                      <Link
+                        href={item.href}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={linkClassName}
+                      >
+                        {itemLabel}
+                      </Link>
+                      <NavigationMenuTrigger className="min-h-8 gap-0 rounded-md px-1.5 py-1 text-[var(--text-muted)] hover:bg-[var(--bg-ash)] hover:text-[var(--accent)]">
+                        <span className="sr-only">
+                          {lang === 'fa'
+                            ? `باز کردن زیرمنوی ${item.labelFa}`
+                            : `Toggle ${item.labelEn} submenu`}
+                        </span>
+                      </NavigationMenuTrigger>
+                    </div>
+                    <NavigationMenuContent className="min-w-60 shadow-xl">
+                      {item.children.map((child) => (
+                        <Link
+                          key={child.href + child.labelFa}
+                          href={child.href}
+                          className="flex items-center gap-2 rounded-md px-3.5 py-2.5 text-[13px] font-medium leading-6 text-foreground transition-colors duration-200 hover:bg-primary/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 motion-reduce:transition-none"
+                        >
+                          {lang === 'fa' ? child.labelFa : child.labelEn}
+                        </Link>
+                      ))}
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+                ) : (
+                  <NavigationMenuItem key={item.id} value={item.id}>
                     <Link
                       href={item.href}
-                      onClick={() => setOpenDesktopDropdown(null)}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`header-nav-link text-[12.5px] xl:text-[13.5px] ${
-                        lang === 'en' ? 'tracking-tight' : ''
-                      } ${isActive ? 'is-active' : ''}`}
+                      className={linkClassName}
                     >
-                      {lang === 'fa' ? item.labelFa : item.labelEn}
+                      {itemLabel}
                     </Link>
-                    <button
-                      type="button"
-                      aria-label={lang === 'fa' ? `باز کردن زیرمنوی ${item.labelFa}` : `Toggle ${item.labelEn} submenu`}
-                      aria-expanded={openDesktopDropdown === item.id}
-                      onClick={(event) => {
-                        // Mouse hover already opened this dropdown before the click landed.
-                        // Keyboard activation (detail === 0) should still toggle it.
-                        setOpenDesktopDropdown((current) => {
-                          if (event.detail === 0 && current === item.id) return null;
-                          return item.id;
-                        });
-                      }}
-                      className="grid h-8 w-7 place-items-center rounded-md text-[var(--text-muted)] transition hover:bg-[var(--bg-ash)] hover:text-[var(--accent)]"
-                    >
-                      <ChevronDown
-                        aria-hidden="true"
-                        className={`h-3.5 w-3.5 transition-transform ${
-                          openDesktopDropdown === item.id ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
-                  </div>
-                  <div
-                    className={`absolute top-full start-0 z-50 min-w-60 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 shadow-xl transition-all duration-150 ${
-                      openDesktopDropdown === item.id
-                        ? 'visible pointer-events-auto translate-y-1 opacity-100'
-                        : 'invisible pointer-events-none translate-y-3 opacity-0'
-                    }`}
-                  >
-                    {item.children.map((child) => (
-                      <Link
-                        key={child.href + child.labelFa}
-                        href={child.href}
-                        onClick={() => setOpenDesktopDropdown(null)}
-                        className="block rounded-md px-3.5 py-2.5 text-[13px] font-medium text-[var(--text-primary)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
-                      >
-                        {lang === 'fa' ? child.labelFa : child.labelEn}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`header-nav-link text-[12.5px] xl:text-[13.5px] ${
-                    lang === 'en' ? 'tracking-tight' : ''
-                  } ${isActive ? 'is-active' : ''}`}
-                >
-                  {lang === 'fa' ? item.labelFa : item.labelEn}
-                </Link>
-              );
-            })}
-          </nav>
+                  </NavigationMenuItem>
+                );
+              })}
+            </NavigationMenuList>
+          </NavigationMenu>
 
           <div dir="ltr" className="flex shrink-0 items-center gap-2">
             <button
