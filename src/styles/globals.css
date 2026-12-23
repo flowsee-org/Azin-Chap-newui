@@ -1092,6 +1092,13 @@ body.font-en .brand-nastaliq-word {
   padding-block: 7rem 0;
 }
 
+@media (max-width: 767px) {
+  .home-hero {
+    /* Keep hero CTAs clear of the floating contact rail on mobile. */
+    padding-bottom: 4.75rem;
+  }
+}
+
 @media (min-width: 768px) {
   .home-hero {
     min-height: 720px;
@@ -1266,119 +1273,6 @@ body.font-en .brand-nastaliq-word {
 .client-strip-item:hover .client-strip-logo {
   filter: grayscale(0);
   opacity: 1;
-}
-
-/* ---------- Niaar brand marquee cards ---------- */
-
-.niaar-brand-row {
-  margin-top: 1.875rem;
-  overflow: hidden;
-  padding: 2px 0;
-  mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
-}
-
-.niaar-brand-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 48s linear infinite;
-  will-change: transform;
-}
-
-.niaar-brand-row:hover .niaar-brand-track {
-  animation-play-state: paused;
-}
-
-.niaar-brand-item {
-  flex: 0 0 184px;
-  padding-inline-start: 16px;
-  box-sizing: border-box;
-}
-
-.niaar-brand-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 124px;
-  padding: 16px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  color: var(--text-primary);
-  text-align: center;
-  text-decoration: none;
-  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.niaar-brand-card:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.niaar-brand-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 54px;
-  margin-bottom: 12px;
-  overflow: hidden;
-}
-
-.niaar-brand-logo img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 130px;
-  max-height: 50px;
-  object-fit: contain;
-  margin-inline: auto;
-}
-
-.niaar-brand-name {
-  color: inherit;
-  font-size: 14px;
-  font-weight: 900;
-  line-height: 1.3;
-}
-
-@media (max-width: 767px) {
-  .niaar-brand-item {
-    flex-basis: 158px;
-  }
-  .niaar-brand-card {
-    min-height: 112px;
-    padding: 14px;
-  }
-}
-
-/* ---------- Home intro prose ---------- */
-
-.home-intro {
-  padding-block: 2.5rem;
-  background: var(--bg-surface);
-}
-
-@media (min-width: 768px) {
-  .home-intro {
-    padding-block: 2.5rem;
-  }
-}
-
-.home-intro-text {
-  color: var(--text-muted);
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 2.15;
-  text-align: start;
-}
-
-@media (min-width: 768px) {
-  .home-intro-text {
-    font-size: 1.125rem;
-    line-height: 2.1;
-  }
 }
 
 /* ---------- Niaar-style trending grey band ---------- */
@@ -1560,6 +1454,35 @@ html[dir="rtl"] .trending-card-shade {
 @media (min-width: 768px) {
   .home-vision {
     padding-block: 5rem;
+  }
+}
+
+.home-vision-head {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .home-vision-head {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+    gap: 3rem;
+    margin-bottom: 3.5rem;
+  }
+}
+
+.home-vision-story {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 2.15;
+  text-align: start;
+}
+
+@media (min-width: 768px) {
+  .home-vision-story {
+    font-size: 1.125rem;
+    line-height: 2.1;
   }
 }
 
@@ -2238,10 +2161,10 @@ html[dir="rtl"] .trending-card-shade {
 
 @media (max-width: 767px) {
   .floating-contact {
-    right: 10px;
+    right: 12px;
     left: auto;
     top: auto;
-    bottom: 22px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     flex-direction: row;
     align-items: center;
     gap: 2px;
@@ -2253,11 +2176,7 @@ html[dir="rtl"] .trending-card-shade {
   }
 
   .floating-contact::before {
-    right: 4px;
-    top: 4px;
-    bottom: 4px;
-    width: 4px;
-    border-radius: 0 10px 10px 0;
+    display: none;
   }
 
   .floating-contact-link,
@@ -2270,7 +2189,9 @@ html[dir="rtl"] .trending-card-shade {
     flex-basis: 44px;
   }
 
-  .floating-contact-link {
+  .floating-contact-link,
+  .floating-contact-link:first-child,
+  .floating-contact-link:last-child {
     flex-direction: row;
     border: 0;
     border-radius: 10px;
@@ -2417,7 +2338,7 @@ html body .hover-lift-card:hover h3 {
 }
 @media (prefers-reduced-motion: reduce) {
   .hover-lift-card, .hover-lift-card::before { transition: none; }
-  .niaar-brand-track, .client-strip .marquee-track { animation: none; }
+  .client-strip .marquee-track { animation: none; }
   html body .hover-lift-card:hover,
   html body .hover-lift-card.reveal-card:hover,
   html body .hover-lift-card.reveal-card.is-visible:hover { transform: none !important; }
