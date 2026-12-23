@@ -297,6 +297,7 @@ export interface SiteDataDictionary {
     storyTitle: string;
     storyParagraphs: string[];
     facilityImage: string;
+    gallery: { image: string; title: string; caption: string }[];
     stats: { value: string; label: string }[];
     missionEyebrow: string;
     missionTitle: string;
@@ -437,7 +438,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     projects: {
       heroImage: '/images/machine-heliostar.jpg',
-      heroImages: [],
+      heroImages: ['/images/azin-lineup.jpg', '/images/machine-gravure.jpg'],
       eyebrow: 'PORTFOLIO // نمونه‌کارهای منتخب',
       title: 'پروژه‌های اجرا شده برای صنایع مختلف',
       subtitle:
@@ -457,7 +458,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           material: 'BOPP 20μ + MET-BOPP 20μ + PE',
           image: '/images/machine-gravure.jpg',
           content: '',
-          gallery: [],
+          gallery: ['/images/machine-gravure.jpg', '/images/azin-cat-snacks.jpg', '/images/azin-film-closeup.jpg', '/images/azin-qc-lab.jpg'],
           videos: [],
           summary:
             'چاپ روتوگراور ۹ رنگ با لاک مات موضعی و مقاومت بالا در برابر نفوذ نور و اکسیژن برای حفظ تردی محصول. این ساختار سه‌لایه متالایز با سد نفوذپذیری تقویت‌شده، ثبات رنگ و چسبندگی لمینت را در خطوط بسته‌بندی پرسرعت تضمین می‌کند.',
@@ -472,7 +473,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           material: 'PVC Shrink Film 45μ',
           image: '/images/product-all.webp',
           content: '',
-          gallery: [],
+          gallery: ['/images/product-all.webp', '/images/azin-shrink-labels.webp', '/images/azin-cat-pvc.jpg', '/images/machine-gravure.jpg'],
           videos: [],
           summary:
             'چاپ معکوس با جوهرهای مقاوم در برابر سایش و رطوبت سردخانه به همراه پرفراژ درب بطری و درزگیری دقیق.',
@@ -486,7 +487,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           material: 'Matte BOPP + Aluminum Foil + LLDPE',
           image: '/images/facility-drupa.jpg',
           content: '',
-          gallery: [],
+          gallery: ['/images/facility-drupa.jpg', '/images/azin-cat-pouches.jpg', '/images/azin-cat-biscuits.jpg', '/images/azin-engraving-line.jpg'],
           videos: [],
           summary:
             'ساختار چهارلایه با سوپاپ یک‌طرفه خروج گاز و حس لمس مخملی (Soft-Touch Matte) جهت حفظ عطر دانه قهوه.',
@@ -500,7 +501,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           material: 'PET 12μ + High-Barrier PE 90μ',
           image: '/images/azin-shrink-labels.webp',
           content: '',
-          gallery: [],
+          gallery: ['/images/azin-shrink-labels.webp', '/images/azin-cat-pvc.jpg', '/images/azin-cat-bars.jpg', '/images/machine-gravure.jpg'],
           videos: [],
           summary:
             'مقاومت شیمیایی بالا در برابر مواد قلیایی و دوخت حرارتی تقویت‌شده برای اوزان بالا و خطوط پرکن اتوماتیک.',
@@ -514,7 +515,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           material: 'Pearlized BOPP 35μ + Cold-Seal',
           image: '/images/azin-film-rolls.webp',
           content: '',
-          gallery: [],
+          gallery: ['/images/azin-film-rolls.webp', '/images/azin-film-closeup.jpg', '/images/azin-cat-biscuits.jpg', '/images/azin-qc-lab.jpg'],
           videos: [],
           summary:
             'مجهز به چسب سرد (Cold Seal) جهت بسته‌بندی بدون حرارت و حفظ بافت محصولات منجمد در زنجیره سرد.',
@@ -612,13 +613,13 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     contact: {
       heroImage: '/images/machine-heliostar.jpg',
-      heroImages: [],
+      heroImages: ['/images/facility-drupa.jpg', '/images/azin-qc-lab.jpg'],
       eyebrow: 'CONTACT US // ارتباط مستقیم',
       title: 'ثبت درخواست استعلام قیمت و مشاوره فنی',
       subtitle:
         'کارشناسان فنی و فروش آذین چاپ البرز آماده بررسی مشخصات بسته‌بندی شما و ارائه پیش‌فاکتور دقیق هستند.',
       addressLabel: 'آدرس کارخانه',
-      addressValue: 'قزوین، شهرک صنعتی کاسپین ۱ — صندوق پستی: ۳۴۱۸۵-۳۱۴۱',
+      addressValue: 'قزوین، شهرک صنعتی کاسپین ۱ — صندوق پستی: ۳۴۴۵۱-۸۱۵۶',
       phoneLabel: 'شماره تماس شرکت',
       phoneValue: 'کارخانه: ۰۲۸-۳۲۸۴۸۱۶۴-۷ (فاکس: ۳۲۸۴۸۱۶۷)  |  دفتر تهران: ۰۲۱۶۶۰۱۶۹۴۴ / ۶۶۰۴۶۸۵۰',
       emailLabel: 'پست الکترونیک',
@@ -733,7 +734,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     products: {
       heroImage: '/images/machine-gravure.jpg',
-      heroImages: [],
+      heroImages: ['/images/azin-lineup.jpg', '/images/azin-film-rolls.webp'],
       eyebrow: 'PRODUCT CATALOG // کاتالوگ محصولات',
       title: 'محصولات و ساختارهای مهندسی بسته‌بندی',
       subtitle:
@@ -757,7 +758,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           summary:
             'طراحی‌شده برای حفظ حداکثری عطر و تردی محصول در قفسه فروشگاه با ایستایی دقیق کف کاست‌دار و چاپ روتوگراور ۷ و ۸ رنگ.',
           image: '/images/azin-labels-rolls.webp',
-          gallery: [],
+          gallery: ['/images/azin-labels-rolls.webp', '/images/azin-cat-pouches.jpg', '/images/machine-gravure.jpg', '/images/azin-qc-lab.jpg'],
           layerStructure: 'Matte BOPP 20μ + AL 7μ / MET-PET 12μ + LLDPE 80μ',
           thickness: '۱۰۰ الی ۱۳۵ میکرون (μ)',
           barrierSpec: 'OTR < 1.0 cc/m²·day | WVTR < 0.8 g/m²·day',
@@ -780,7 +781,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           summary:
             'ساختار PA/PE و PET/PA/PE با شفافیت یا چاپ معکوس جهت بسته‌بندی فرآورده‌های پروتئینی، ترشیجات و مواد غذایی آماده.',
           image: '/images/product-pvc.webp',
-          gallery: [],
+          gallery: ['/images/product-pvc.webp', '/images/azin-cat-metalized.jpg', '/images/facility-drupa.jpg', '/images/azin-qc-lab.jpg'],
           layerStructure: 'PET 12μ + Nylon (BOPA) 15μ + Cast PP / LLDPE 70μ',
           thickness: '۹۰ الی ۱۲۰ میکرون (μ)',
           barrierSpec: 'OTR < 18 cc/m²·day | مقاومت حرارتی تا ۱۲۱°C (در مدل ریتورت)',
@@ -803,7 +804,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           summary:
             'چاپ معکوس روتوگراور با مرکب‌های مقاوم در برابر رطوبت و سایش، درزگیری لیزری یکنواخت و جمع‌شوندگی عرضی ۵۲ تا ۶۰ درصد.',
           image: '/images/azin-shrink-labels.webp',
-          gallery: [],
+          gallery: ['/images/azin-shrink-labels.webp', '/images/azin-cat-pvc.jpg', '/images/azin-film-rolls.webp', '/images/machine-gravure.jpg'],
           layerStructure: 'PVC Cast Shrink Film (TD Shrink 55-60%)',
           thickness: '۳۰، ۳۵ الی ۵۰ میکرون (μ)',
           barrierSpec: 'مقاومت کامل در برابر بخار آب و زنجیره سرد ۴°C',
@@ -826,7 +827,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           summary:
             'فیلم PETG دوستدار محیط زیست و قابل بازیافت با شفافیت کریستالی و تطابق کامل روی ظروف آرایشی، بهداشتی و نوشیدنی‌های لوکس.',
           image: '/images/product-all.webp',
-          gallery: [],
+          gallery: ['/images/product-all.webp', '/images/azin-cat-pet.jpg', '/images/azin-shrink-labels.webp', '/images/azin-film-closeup.jpg'],
           layerStructure: 'High-Shrink PETG Film (TD Shrink up to 78%)',
           thickness: '۴۵ الی ۵۰ میکرون (μ)',
           barrierSpec: 'مقاومت شیمیایی بالا در برابر الکل و مواد شوینده',
@@ -849,7 +850,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           summary:
             'لفاف دولایه یا سه‌لایه متالایز مخصوص خطوط پرسرعت چیپس، پفک، بیسکویت و غلات صبحانه با دوخت حرارتی سریع.',
           image: '/images/product-opp.webp',
-          gallery: [],
+          gallery: ['/images/product-opp.webp', '/images/azin-cat-snacks.jpg', '/images/machine-gravure.jpg', '/images/azin-print-closeup.jpg'],
           layerStructure: 'BOPP 20μ + MET-BOPP 20μ / MET-PET 12μ + CPP 25μ',
           thickness: '۴۰ الی ۶۵ میکرون (μ)',
           barrierSpec: 'OTR < 1.5 cc/m²·day | ممانعت ۹۹.۸٪ از نور UV',
@@ -872,7 +873,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           summary:
             'تولیدشده روی فیلم BOPP صدفی حباب‌دار با پوشش رجیستر چسب سرد لاتکس/آکریلیک و لاک رهایی‌دهنده (Release Lacquer).',
           image: '/images/azin-film-rolls.webp',
-          gallery: [],
+          gallery: ['/images/azin-film-rolls.webp', '/images/azin-film-closeup.jpg', '/images/azin-cat-bars.jpg', '/images/facility-drupa.jpg'],
           layerStructure: 'Pearlized BOPP 35μ + Pattern Cold-Seal Coating',
           thickness: '۳۵ الی ۴۵ میکرون (μ)',
           barrierSpec: 'چسبندگی آنی در دمای محیط و پایداری در ۱۸- درجه سانتی‌گراد',
@@ -894,8 +895,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           subtitle: 'حداکثر سد نفوذپذیری اکسیژن و رطوبت برای صنایع دارویی و پودرها',
           summary:
             'ترکیب فویل آلومینیوم خالص با لایه‌های پلی‌استر و پلی‌اتیلن جهت بسته‌بندی ساشه‌های دارویی، پودرهای فوری و مکمل‌های ورزشی.',
-          image: '/images/facility-drupa.jpg',
-          gallery: [],
+          image: '/images/azin-cat-metalized.jpg',
+          gallery: ['/images/azin-cat-metalized.jpg', '/images/azin-cat-bars.jpg', '/images/facility-drupa.jpg', '/images/azin-qc-lab.jpg'],
           layerStructure: 'PET 12μ + PE 15μ + AL Foil 9μ + LLDPE 50μ',
           thickness: '۸۵ الی ۱۱۵ میکرون (μ)',
           barrierSpec: 'OTR ≈ 0.00 cc/m²·day | WVTR ≈ 0.00 g/m²·day',
@@ -917,8 +918,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           subtitle: 'مقاومت بالا در برابر مواد قلیایی، اسانس‌ها و فشار سقوط',
           summary:
             'ساختار تقویت‌شده PET/PE و BOPP/PE با ضخامت دوخت بالا برای بسته‌بندی پودرهای ماشین لباسشویی و محصولات بهداشتی سنگین.',
-          image: '/images/azin-shrink-labels.webp',
-          gallery: [],
+          image: '/images/azin-cat-pvc.jpg',
+          gallery: ['/images/azin-cat-pvc.jpg', '/images/product-pvc.webp', '/images/machine-gravure.jpg', '/images/azin-qc-lab.jpg'],
           layerStructure: 'PET 12μ + High-Tensile Co-Ex PE 90μ',
           thickness: '۱۰۰ الی ۱۳۰ میکرون (μ)',
           barrierSpec: 'مقاوم در برابر مهاجرت اسانس و پارگی در حمل‌ونقل',
@@ -951,7 +952,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     blog: {
       heroImage: '/images/machine-gravure.jpg',
-      heroImages: [],
+      heroImages: ['/images/azin-lineup.jpg', '/images/facility-drupa.jpg'],
       eyebrow: 'JOURNAL // دانشنامه چاپ و بسته‌بندی',
       title: 'مقالات تخصصی مهندسی چاپ و فیلم‌های پلیمری',
       subtitle:
@@ -1014,7 +1015,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     certificates: {
       heroImage: '/images/award-1.jpg',
-      heroImages: [],
+      heroImages: ['/images/award-2.jpg', '/images/award-3.jpg'],
       eyebrow: 'CERTIFICATIONS // گواهینامه‌ها و استانداردها',
       title: 'تضمین کیفیت و انطباق با استانداردهای بین‌المللی',
       subtitle:
@@ -1107,7 +1108,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     about: {
       heroImage: '/images/machine-heliostar.jpg',
-      heroImages: [],
+      heroImages: ['/images/azin-lineup.jpg', '/images/facility-drupa.jpg'],
       eyebrow: 'ABOUT COMPANY // درباره شرکت',
       title: 'درباره مجتمع چاپ و بسته‌بندی آذین چاپ البرز',
       subtitle:
@@ -1119,6 +1120,38 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         'این مجموعه به‌عنوان تنها تولیدکننده فیلم خام PVC شرینک با عرض ۱۰۵۰ میلی‌متر در ایران و با بهره‌مندی از ماشین‌آلات چاپ روتوگراور ۷ و ۸ رنگ، خط کامل سیلندرسازی اروپایی و واحد گرافیک تخصصی، توانسته در جشنواره‌های صنعت چاپ ایران به‌عنوان برترین چاپخانه انتخاب و برنده تندیس‌های زرین شود. برندهای معتبری همچون تبرک، کاله، میهن، پگاه، زرین غزال (دایتی)، کشت و صنعت کوروش، اویلا، فامیلا، سمیرا، بینالود، بیدستان، می‌ماس، اتکا، مجید، پرژک و معجزه از مشتریان این مجموعه هستند.',
       ],
       facilityImage: '/images/facility-drupa.jpg',
+      gallery: [
+        {
+          image: '/images/machine-gravure.jpg',
+          title: 'خط چاپ روتوگراور ۷ و ۸ رنگ',
+          caption: 'چاپ هم‌زمان چند رنگ روی فیلم‌های BOPP، PET، PVC و فویل آلومینیوم با کنترل رجیستر اتوماتیک.',
+        },
+        {
+          image: '/images/facility-drupa.jpg',
+          title: 'خط لمینت چندلایه',
+          caption: 'ترکیب ۲ تا ۴ لایه با لمینت حلالی و بدون حلال و اتاق کیورینگ کنترل‌شده.',
+        },
+        {
+          image: '/images/azin-engraving-line.jpg',
+          title: 'خط کامل سیلندرسازی اروپایی',
+          caption: 'حکاکی سیلندر با تجهیزات اروپایی و کاهش حداقل ۲۰٪ هزینه سیلندر برای مشتریان.',
+        },
+        {
+          image: '/images/azin-qc-lab.jpg',
+          title: 'آزمایشگاه کنترل کیفیت',
+          caption: 'پایش رنگ، ضخامت، ضریب اصطکاک و استحکام دوخت پیش از ارسال هر سفارش.',
+        },
+        {
+          image: '/images/machine-heliostar.jpg',
+          title: 'ناوگان ماشین‌آلات چاپ',
+          caption: 'خطوط چاپ و تبـدیل مجهز در شهرک صنعتی کاسپین ۱ قزوین برای تیراژهای صنعتی.',
+        },
+        {
+          image: '/images/award-1.jpg',
+          title: 'تندیس‌های زرین صنعت چاپ',
+          caption: 'برترین چاپخانه منتخب جشنواره‌های صنعت چاپ ایران با تندیس‌های زرین.',
+        },
+      ],
       stats: [
         { value: 'تاسیس ۱۳۸۳', label: 'بیش از ۲۲ سال سابقه تخصصی چاپ و بسته‌بندی' },
         { value: '۱۰۵۰ mm', label: 'تنها تولیدکننده فیلم PVC شرینک ۱۰۵۰ میلی‌متر در ایران' },
@@ -1161,7 +1194,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     capabilities: {
       heroImage: '/images/machine-heliostar.jpg',
-      heroImages: [],
+      heroImages: ['/images/azin-engraving-line.jpg', '/images/machine-gravure.jpg'],
       eyebrow: '',
       title: 'توانمندی‌های تولیدی و ناوگان ماشین‌آلات',
       subtitle:
@@ -1385,7 +1418,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     projects: {
       heroImage: '/images/machine-heliostar.jpg',
-      heroImages: [],
+      heroImages: ['/images/azin-lineup.jpg', '/images/machine-gravure.jpg'],
       eyebrow: 'PORTFOLIO // SELECTED CASE STUDIES',
       title: 'Industrial Packaging Delivered Across Key Sectors',
       subtitle:
@@ -1405,7 +1438,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           material: 'BOPP 20μ + MET-BOPP 20μ + PE',
           image: '/images/machine-gravure.jpg',
           content: '',
-          gallery: [],
+          gallery: ['/images/machine-gravure.jpg', '/images/azin-cat-snacks.jpg', '/images/azin-film-closeup.jpg', '/images/azin-qc-lab.jpg'],
           videos: [],
           summary:
             '9-color rotogravure print with spot matte varnish and high oxygen/UV barrier to preserve crunch and shelf freshness on high-speed VFFS lines.',
@@ -1420,7 +1453,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           material: 'PVC Shrink Film 45μ',
           image: '/images/product-all.webp',
           content: '',
-          gallery: [],
+          gallery: ['/images/product-all.webp', '/images/azin-shrink-labels.webp', '/images/azin-cat-pvc.jpg', '/images/machine-gravure.jpg'],
           videos: [],
           summary:
             'Reverse-printed scuff-resistant inks engineered for chilled supply chains with tamper-evident cap perforation.',
@@ -1434,7 +1467,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           material: 'Matte BOPP + Aluminum Foil + LLDPE',
           image: '/images/facility-drupa.jpg',
           content: '',
-          gallery: [],
+          gallery: ['/images/facility-drupa.jpg', '/images/azin-cat-pouches.jpg', '/images/azin-cat-biscuits.jpg', '/images/azin-engraving-line.jpg'],
           videos: [],
           summary:
             '4-ply structure with one-way degassing valve and soft-touch matte finish for specialty roasted coffee.',
@@ -1448,7 +1481,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           material: 'PET 12μ + High-Barrier PE 90μ',
           image: '/images/azin-shrink-labels.webp',
           content: '',
-          gallery: [],
+          gallery: ['/images/azin-shrink-labels.webp', '/images/azin-cat-pvc.jpg', '/images/azin-cat-bars.jpg', '/images/machine-gravure.jpg'],
           videos: [],
           summary:
             'High chemical resistance against alkaline powders with reinforced heat-seal strength for heavy retail packs.',
@@ -1462,7 +1495,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           material: 'Pearlized BOPP 35μ + Cold-Seal',
           image: '/images/azin-film-rolls.webp',
           content: '',
-          gallery: [],
+          gallery: ['/images/azin-film-rolls.webp', '/images/azin-film-closeup.jpg', '/images/azin-cat-biscuits.jpg', '/images/azin-qc-lab.jpg'],
           videos: [],
           summary:
             'Pattern-applied cold-seal adhesive enabling heat-free flow-pack sealing for frozen dairy products.',
@@ -1560,7 +1593,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     contact: {
       heroImage: '/images/machine-heliostar.jpg',
-      heroImages: [],
+      heroImages: ['/images/facility-drupa.jpg', '/images/azin-qc-lab.jpg'],
       eyebrow: 'CONTACT US // DIRECT INQUIRY',
       title: 'Request a Packaging Quotation & Technical Consultation',
       subtitle:
@@ -1568,7 +1601,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       addressLabel: 'Factory Address',
       addressValue: 'Caspian Industrial City 1, Qazvin, Iran — P.O.Box: 34451-8156',
       phoneLabel: 'Company Phone',
-      phoneValue: 'Factory: +98 28 3284 8164-7 (Fax: 32848167)  |  Tehran: +98 21 6601 6944',
+      phoneValue: 'Factory: +98 28 3284 8164-7 (Fax: 32848167)  |  Tehran: +98 21 6601 6944 / 6604 6850',
       emailLabel: 'Email Address',
       emailValue: 'info@azinchap.ir',
       hoursLabel: 'Working Hours',
@@ -1681,7 +1714,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     products: {
       heroImage: '/images/machine-gravure.jpg',
-      heroImages: [],
+      heroImages: ['/images/azin-lineup.jpg', '/images/azin-film-rolls.webp'],
       eyebrow: 'PRODUCT CATALOG // ENGINEERED PACKAGING',
       title: 'Flexible Packaging Products & Film Structures',
       subtitle:
@@ -1891,7 +1924,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     blog: {
       heroImage: '/images/machine-gravure.jpg',
-      heroImages: [],
+      heroImages: ['/images/azin-lineup.jpg', '/images/facility-drupa.jpg'],
       eyebrow: 'JOURNAL // PACKAGING INSIGHTS',
       title: 'Technical Articles on Printing & Polymer Engineering',
       subtitle:
@@ -1954,7 +1987,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     certificates: {
       heroImage: '/images/award-1.jpg',
-      heroImages: [],
+      heroImages: ['/images/award-2.jpg', '/images/award-3.jpg'],
       eyebrow: 'CERTIFICATIONS // QUALITY & STANDARDS',
       title: 'Quality Assurance & International Compliance',
       subtitle:
@@ -2047,7 +2080,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     about: {
       heroImage: '/images/machine-heliostar.jpg',
-      heroImages: [],
+      heroImages: ['/images/azin-lineup.jpg', '/images/facility-drupa.jpg'],
       eyebrow: 'ABOUT COMPANY // AZIN CHAP ALBORZ',
       title: 'About Azin Chap Alborz Flexible Packaging',
       subtitle:
@@ -2059,6 +2092,38 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         'As Iran’s sole producer of 1050mm raw PVC shrink film—equipped with 7 & 8 color rotogravure presses, an in-house European cylinder engraving line (reducing cylinder cost by 20%), and a dedicated packaging graphics unit—Azin Chap Alborz has won Golden Statuettes at Iran Print Industry Festivals and supplies top brands including Tabarok, Kalleh, Mihan, Pegah, Zarrin Ghazal (Daity), Kourosh, Oila, Famila, Binalood, Bidestan, Etka, and Porzhak.',
       ],
       facilityImage: '/images/facility-drupa.jpg',
+      gallery: [
+        {
+          image: '/images/machine-gravure.jpg',
+          title: '7 & 8-Color Rotogravure Press Line',
+          caption: 'Multi-color printing on BOPP, PET, PVC, and aluminum foil with automatic registration control.',
+        },
+        {
+          image: '/images/facility-drupa.jpg',
+          title: 'Multi-Layer Lamination Line',
+          caption: '2-to-4 ply solvent and solventless lamination with a controlled curing room.',
+        },
+        {
+          image: '/images/azin-engraving-line.jpg',
+          title: 'Complete European Cylinder Engraving Line',
+          caption: 'In-house engraving with European machinery, reducing cylinder costs by at least 20%.',
+        },
+        {
+          image: '/images/azin-qc-lab.jpg',
+          title: 'Quality Control Laboratory',
+          caption: 'Color, thickness, COF, and seal-strength verification before every shipment.',
+        },
+        {
+          image: '/images/machine-heliostar.jpg',
+          title: 'Industrial Printing Machinery Fleet',
+          caption: 'Integrated printing and converting lines in Caspian Industrial City 1, Qazvin.',
+        },
+        {
+          image: '/images/award-1.jpg',
+          title: 'Golden Statuettes of Iran Print Industry',
+          caption: 'Selected as the top printing house at Iran print industry festivals.',
+        },
+      ],
       stats: [
         { value: 'Est. 2004', label: '22+ Years of Specialized Experience' },
         { value: '1050 mm', label: 'Sole Iranian Producer of 1050mm PVC Shrink Film' },
@@ -2101,25 +2166,25 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     capabilities: {
       heroImage: '/images/machine-heliostar.jpg',
-      heroImages: [],
+      heroImages: ['/images/azin-engraving-line.jpg', '/images/machine-gravure.jpg'],
       eyebrow: '',
       title: 'Production Lines, Machinery & QC Laboratory',
       subtitle:
-        'Explore our 8-color rotogravure, CI flexo, solventless lamination, shrink sleeve seaming, slitting, and QC testing capabilities.',
+        'Explore our 7 & 8-color rotogravure lines, solventless lamination, shrink sleeve seaming, slitting, pouch converting, and QC laboratory capabilities.',
       allLinesLabel: 'All Production Lines',
       lines: [
         {
           id: 'roto-10',
           code: 'LINE // 01',
           category: 'Printing',
-          title: '10-Color Automated Rotogravure Press',
+          title: '7 & 8-Color Fully Automatic Rotogravure Press',
           subtitle: 'Auto-register control and online web-video inspection',
           description:
             'High-speed printing on BOPP, PET, PVC, and aluminum foil with dual-zone controlled drying tunnels.',
           specs: [
             { label: 'Max Print Width', value: '1300 mm' },
             { label: 'Line Speed', value: 'Up to 300 m/min' },
-            { label: 'Stations', value: '10 Colors + Reverse/Surface Lacquer' },
+            { label: 'Stations', value: '7 & 8 Colors + Reverse/Surface Lacquer' },
             { label: 'Color QC', value: 'X-Rite Spectrophotometer (ΔE < 1.5)' },
           ],
         },
@@ -2127,15 +2192,15 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           id: 'flexo-8',
           code: 'LINE // 02',
           category: 'Printing',
-          title: '8-Color Central Impression (CI) Flexo Press',
-          subtitle: 'Ideal for extensible PE films and agile production runs',
+          title: '8-Color Rotogravure Press for Roll Films',
+          subtitle: 'Ideal for extensible polyethylene films and agile production runs',
           description:
-            'Tight registration on LDPE, LLDPE, and shrink films with cost-effective plate pre-press.',
+            'High-quality printing on LDPE, LLDPE, and shrink films with high dimensional stability and economical pre-press cost.',
           specs: [
-            { label: 'Color Stations', value: '8 Central Drum Colors' },
-            { label: 'Web Width', value: '1200 mm' },
-            { label: 'Substrate Range', value: '20 – 150 μm PE / BOPP' },
-            { label: 'Repeat Length', value: '350 – 900 mm' },
+            { label: 'Colors', value: '8 Central Colors' },
+            { label: 'Working Width', value: '1200 mm' },
+            { label: 'Film Range', value: '20 – 150 μm PE / BOPP' },
+            { label: 'Print Repeat', value: '350 – 900 mm' },
           ],
         },
         {

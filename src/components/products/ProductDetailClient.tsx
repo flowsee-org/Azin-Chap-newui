@@ -100,22 +100,28 @@ export function ProductDetailClient({ slug }: { slug: string }) {
     subtitle: localize(publicProduct.shortDescription) || fallbackProduct.subtitle,
     summary: localize(publicProduct.fullDescription) || localize(publicProduct.shortDescription) || fallbackProduct.summary,
     image: publicProduct.coverImage || fallbackProduct.image,
-    gallery: Array.isArray(publicProduct.gallery) ? publicProduct.gallery : fallbackProduct.gallery,
+    gallery: (publicProduct.gallery || []).filter(Boolean).length
+      ? (publicProduct.gallery || []).filter(Boolean)
+      : fallbackProduct.gallery,
     layerStructure: findSpec(/structure|ساختار/i) || fallbackProduct.layerStructure,
     thickness: findSpec(/thickness|ضخامت/i) || fallbackProduct.thickness,
     barrierSpec: findSpec(/barrier|مانع|سدکنندگی/i) || fallbackProduct.barrierSpec,
     minOrder: publicProduct.minOrderQuantity ? String(publicProduct.minOrderQuantity) : fallbackProduct.minOrder,
-    applications: publicProduct.features?.[lang] || publicProduct.features?.fa || fallbackProduct.applications,
+    applications: (publicProduct.features?.[lang]?.length
+      ? publicProduct.features[lang]
+      : publicProduct.features?.fa?.length
+        ? publicProduct.features.fa
+        : publicProduct.features?.en) || fallbackProduct.applications,
     specs: publicSpecs.length ? publicSpecs : fallbackProduct.specs,
   } : fallbackProduct;
 
   const galleryImages = useMemo(() => {
     const cover = publicProduct?.coverImage || product.image;
-    const gallery = Array.isArray(publicProduct?.gallery) ? publicProduct.gallery : product.gallery || [];
+    const gallery = (product.gallery || []).filter(Boolean);
     return Array.from(new Set([cover, ...gallery].filter(
       (src): src is string => typeof src === 'string' && src.trim().length > 0,
     ))).map(withBasePath);
-  }, [publicProduct, product.image, product.gallery]);
+  }, [publicProduct?.coverImage, product.image, product.gallery]);
 
   const related = publicProducts
     ? publicProducts.filter((item) => item.slug !== slug).slice(0, 3).map((item) => ({
