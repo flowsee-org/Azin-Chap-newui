@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Mail, MessageCircle, Phone } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { FOOTER_PRODUCT_LINKS, NAV_ITEMS, SITE_COPY } from '@/data/navigation';
 import { withBasePath } from '@/lib/assets';
@@ -18,9 +19,54 @@ export function Footer() {
   const isFa = lang === 'fa';
   const telHref = 'tel:+982832848164';
   const mobileHref = 'tel:+989107513004';
+  const whatsappHref = 'https://wa.me/989107513004';
+
+  const floatingLinks = [
+    {
+      key: 'email',
+      href: `mailto:${contact.emailValue}`,
+      label: isFa ? 'ارسال ایمیل' : 'Email us',
+      className: 'floating-contact-email',
+      icon: <Mail aria-hidden="true" />,
+    },
+    {
+      key: 'call',
+      href: telHref,
+      label: isFa ? 'تماس مستقیم' : 'Call us',
+      className: 'floating-contact-call',
+      icon: <Phone aria-hidden="true" />,
+    },
+    {
+      key: 'whatsapp',
+      href: whatsappHref,
+      label: isFa ? 'واتساپ' : 'WhatsApp',
+      className: 'floating-contact-whatsapp',
+      icon: <MessageCircle aria-hidden="true" />,
+      external: true,
+    },
+  ];
 
   return (
     <>
+      <div
+        className="floating-contact"
+        role="complementary"
+        aria-label={isFa ? 'راه‌های ارتباط سریع' : 'Quick contact'}
+      >
+        {floatingLinks.map((item) => (
+          <a
+            key={item.key}
+            href={item.href}
+            aria-label={item.label}
+            className={`floating-contact-link ${item.className}`}
+            {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
+            <span className="floating-contact-icon">{item.icon}</span>
+            <span className="floating-contact-label">{item.label}</span>
+          </a>
+        ))}
+      </div>
+
       <footer className="site-footer">
         <div className="site-footer-main">
           <div className="shell">

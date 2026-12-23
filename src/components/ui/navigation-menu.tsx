@@ -230,12 +230,7 @@ export const NavigationMenuTrigger = React.forwardRef<
   };
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    // Hover already opened the panel (mouseenter on the item), so a mouse
-    // click landing on the open trigger must not immediately close it.
-    // Keyboard activation (detail === 0) toggles as usual.
-    if (!(open && event.detail > 0)) {
-      setOpenValue(open ? null : value);
-    }
+    setOpenValue(open ? null : value);
     onClick?.(event);
   };
 

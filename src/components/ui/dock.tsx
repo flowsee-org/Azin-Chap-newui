@@ -38,12 +38,6 @@ export interface DockItemData {
   /** Shows the active dot indicator under the icon. */
   active?: boolean;
   href?: string;
-  /** Anchor target for `href` items (e.g. `_blank` for external links). */
-  target?: string;
-  /** Anchor `rel` for `href` items. */
-  rel?: string;
-  /** Download the `href` target instead of navigating to it. */
-  download?: boolean;
   onClick?: (event: React.MouseEvent) => void;
 }
 
@@ -89,7 +83,12 @@ export function Dock({
   // re-center the dock (and shift icon centers) in the layout.
   React.useEffect(() => {
     const el = containerRef.current;
-    if (el) setRestWidth(Math.round(el.getBoundingClientRect().width));
+    if (el && restWidth == null) setRestWidth(el.scrollWidth);
+  }, [restWidth, items.length, baseSize]);
+
+  React.useEffect(() => {
+    sizesRef.current = items.map(() => baseSize);
+    setRestWidth(undefined);
   }, [items.length, baseSize]);
 
   // Icon centers are measured at rest (before magnification shifts layout).
@@ -240,9 +239,6 @@ export function Dock({
               <a
                 {...commonProps}
                 href={item.href}
-                target={item.target}
-                rel={item.rel}
-                download={item.download || undefined}
                 aria-current={item.active ? 'page' : undefined}
                 ref={(el) => {
                   buttonRefs.current[index] = el;

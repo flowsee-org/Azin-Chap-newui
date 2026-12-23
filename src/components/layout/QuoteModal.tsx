@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from 'react';
 import { CircleCheck, X } from 'lucide-react';
 import { type LangMode, useSite } from '@/context/SiteContext';
-import { Field, Input } from '@/components/ui/input';
 import { BASE_PATH } from '@/lib/assets';
 
 type FieldErrors = {
@@ -277,72 +276,105 @@ function QuoteModalDialog({
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-              <Field label={t.firstNameLabel} htmlFor="quote-first-name" error={errors.firstName}>
-                <Input
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="space-y-1.5">
+                <label htmlFor="quote-first-name" className="block text-xs font-semibold">
+                  {t.firstNameLabel}
+                </label>
+                <input
                   id="quote-first-name"
                   name="firstName"
                   type="text"
-                  autoComplete="given-name"
                   value={firstName}
                   onChange={(e) => {
                     setFirstName(e.target.value);
                     if (errors.firstName) setErrors((p) => ({ ...p, firstName: undefined }));
                   }}
                   placeholder={t.firstNamePlaceholder}
-                  className="h-[50px] rounded-lg bg-[var(--bg-ash)] focus-within:bg-[var(--bg-surface)]"
+                  aria-invalid={Boolean(errors.firstName)}
+                  className={`${inputBase} ${errors.firstName ? 'ring-1 ring-[var(--accent)]' : ''}`}
                 />
-              </Field>
+                {errors.firstName && (
+                  <p role="alert" className="text-xs text-[var(--accent)] font-medium">
+                    {errors.firstName}
+                  </p>
+                )}
+              </div>
 
-              <Field label={t.lastNameLabel} htmlFor="quote-last-name" error={errors.lastName}>
-                <Input
+              <div className="space-y-1.5">
+                <label htmlFor="quote-last-name" className="block text-xs font-semibold">
+                  {t.lastNameLabel}
+                </label>
+                <input
                   id="quote-last-name"
                   name="lastName"
                   type="text"
-                  autoComplete="family-name"
                   value={lastName}
                   onChange={(e) => {
                     setLastName(e.target.value);
                     if (errors.lastName) setErrors((p) => ({ ...p, lastName: undefined }));
                   }}
                   placeholder={t.lastNamePlaceholder}
-                  className="h-[50px] rounded-lg bg-[var(--bg-ash)] focus-within:bg-[var(--bg-surface)]"
+                  aria-invalid={Boolean(errors.lastName)}
+                  className={`${inputBase} ${errors.lastName ? 'ring-1 ring-[var(--accent)]' : ''}`}
                 />
-              </Field>
+                {errors.lastName && (
+                  <p role="alert" className="text-xs text-[var(--accent)] font-medium">
+                    {errors.lastName}
+                  </p>
+                )}
+              </div>
             </div>
 
-            <Field label={t.phoneLabel} htmlFor="quote-phone" error={errors.phone}>
-              <Input
+            <div className="space-y-1.5">
+              <label htmlFor="quote-phone" className="block text-xs font-semibold">
+                {t.phoneLabel}
+              </label>
+              <input
                 id="quote-phone"
                 name="phone"
                 type="tel"
-                inputMode="tel"
-                autoComplete="tel"
+                dir="ltr"
                 value={phone}
                 onChange={(e) => {
                   setPhone(normalizeDigits(e.target.value).replace(/[^0-9+]/g, ''));
                   if (errors.phone) setErrors((p) => ({ ...p, phone: undefined }));
                 }}
                 placeholder={t.phonePlaceholder}
-                className="h-[50px] rounded-lg bg-[var(--bg-ash)] focus-within:bg-[var(--bg-surface)]"
+                aria-invalid={Boolean(errors.phone)}
+                className={`${inputBase} ${lang === 'fa' ? 'text-end' : 'text-start'} ${errors.phone ? 'ring-1 ring-[var(--accent)]' : ''}`}
               />
-            </Field>
+              {errors.phone && (
+                <p role="alert" className="text-xs text-[var(--accent)] font-medium">
+                  {errors.phone}
+                </p>
+              )}
+            </div>
 
-            <Field label={t.emailLabel} htmlFor="quote-email" error={errors.email}>
-              <Input
+            <div className="space-y-1.5">
+              <label htmlFor="quote-email" className="block text-xs font-semibold">
+                {t.emailLabel}
+              </label>
+              <input
                 id="quote-email"
                 name="email"
                 type="email"
-                autoComplete="email"
+                dir="ltr"
                 value={email}
                 onChange={(e) => {
                   setEmail(e.target.value);
                   if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
                 }}
                 placeholder={t.emailPlaceholder}
-                className="h-[50px] rounded-lg bg-[var(--bg-ash)] focus-within:bg-[var(--bg-surface)]"
+                aria-invalid={Boolean(errors.email)}
+                className={`${inputBase} ${lang === 'fa' ? 'text-end' : 'text-start'} ${errors.email ? 'ring-1 ring-[var(--accent)]' : ''}`}
               />
-            </Field>
+              {errors.email && (
+                <p role="alert" className="text-xs text-[var(--accent)] font-medium">
+                  {errors.email}
+                </p>
+              )}
+            </div>
 
             <div className="space-y-1.5">
               <label htmlFor="quote-product" className="block text-xs font-semibold">

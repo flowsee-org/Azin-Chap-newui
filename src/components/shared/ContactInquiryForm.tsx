@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpLeft, ArrowUpRight, CheckCircle2, Paperclip, X } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { Field, Input } from '@/components/ui/input';
 import { BASE_PATH } from '@/lib/assets';
 
 type InquiryErrors = {
@@ -168,69 +167,89 @@ export function ContactInquiryForm({
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex h-full flex-col justify-between gap-5">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={t.nameLabel} htmlFor="inq-name" error={errors.name}>
-          <Input
+      <div className="grid sm:grid-cols-2 gap-4">
+        <div className="space-y-1.5">
+          <label htmlFor="inq-name" className="block text-xs font-semibold text-[var(--text-primary)]">
+            {t.nameLabel}
+          </label>
+          <input
             id="inq-name"
             name="name"
             type="text"
-            autoComplete="name"
             value={name}
             onChange={(e) => {
               setName(e.target.value);
               if (errors.name) setErrors((p) => ({ ...p, name: undefined }));
             }}
             placeholder={t.namePlaceholder}
-            className="h-[50px] rounded-lg bg-[var(--bg-ash)] focus-within:bg-[var(--bg-surface)]"
+            aria-invalid={Boolean(errors.name)}
+            className={`${inputBase} ${errors.name ? 'ring-1 ring-[var(--accent)]' : ''}`}
           />
-        </Field>
-        <Field label={t.phoneInputLabel} htmlFor="inq-phone" error={errors.phone}>
-          <Input
+          {errors.name && (
+            <p role="alert" className="text-xs text-[var(--accent)] font-medium">
+              {errors.name}
+            </p>
+          )}
+        </div>
+        <div className="space-y-1.5">
+          <label htmlFor="inq-phone" className="block text-xs font-semibold text-[var(--text-primary)]">
+            {t.phoneInputLabel}
+          </label>
+          <input
             id="inq-phone"
             name="phone"
             type="tel"
-            inputMode="tel"
-            autoComplete="tel"
+            dir="ltr"
             value={phone}
             onChange={(e) => {
               setPhone(normalizeDigits(e.target.value).replace(/[^0-9+]/g, ''));
               if (errors.phone) setErrors((p) => ({ ...p, phone: undefined }));
             }}
             placeholder={t.phonePlaceholder}
-            className="h-[50px] rounded-lg bg-[var(--bg-ash)] focus-within:bg-[var(--bg-surface)]"
+            aria-invalid={Boolean(errors.phone)}
+            className={`${inputBase} ${isRtl ? 'text-end' : 'text-start'} ${
+              errors.phone ? 'ring-1 ring-[var(--accent)]' : ''
+            }`}
           />
-        </Field>
+          {errors.phone && (
+            <p role="alert" className="text-xs text-[var(--accent)] font-medium">
+              {errors.phone}
+            </p>
+          )}
+        </div>
 
         {extended && (
-          <Field label={t.companyLabel} htmlFor="inq-company" error={errors.company}>
-            <Input
-              id="inq-company"
-              name="company"
-              type="text"
-              autoComplete="organization"
-              value={company}
-              onChange={(e) => { setCompany(e.target.value); if (errors.company) setErrors((p) => ({ ...p, company: undefined })); }}
-              placeholder={t.companyPlaceholder}
-              className="h-[50px] rounded-lg bg-[var(--bg-ash)] focus-within:bg-[var(--bg-surface)]"
-            />
-          </Field>
+          <div className="space-y-1.5">
+            <label htmlFor="inq-company" className="block text-xs font-semibold text-[var(--text-primary)]">{t.companyLabel}</label>
+            <input id="inq-company" name="company" type="text" value={company} onChange={(e) => { setCompany(e.target.value); if (errors.company) setErrors((p) => ({ ...p, company: undefined })); }} placeholder={t.companyPlaceholder} aria-invalid={Boolean(errors.company)} className={`${inputBase} ${errors.company ? 'ring-1 ring-[var(--accent)]' : ''}`} />
+            {errors.company && <p role="alert" className="text-xs text-[var(--accent)] font-medium">{errors.company}</p>}
+          </div>
         )}
         {extended ? (
-          <Field label={t.emailInputLabel} htmlFor="inq-email" error={errors.email}>
-            <Input
+          <div className="space-y-1.5">
+            <label htmlFor="inq-email" className="block text-xs font-semibold text-[var(--text-primary)]">
+              {t.emailInputLabel}
+            </label>
+            <input
               id="inq-email"
               name="email"
               type="email"
-              autoComplete="email"
+              dir="ltr"
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
                 if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
               }}
               placeholder={t.emailPlaceholder}
-              className="h-[50px] rounded-lg bg-[var(--bg-ash)] focus-within:bg-[var(--bg-surface)]"
+              aria-invalid={Boolean(errors.email)}
+              className={`${inputBase} ${isRtl ? 'text-end' : 'text-start'} ${errors.email ? 'ring-1 ring-[var(--accent)]' : ''}`}
             />
-          </Field>
+            {errors.email && (
+              <p role="alert" className="text-xs text-[var(--accent)] font-medium">
+                {errors.email}
+              </p>
+            )}
+          </div>
         ) : (
           <div className="space-y-1.5">
             <label htmlFor="inq-product" className="block text-xs font-semibold text-[var(--text-primary)]">
@@ -259,17 +278,10 @@ export function ContactInquiryForm({
       )}
 
       {extended && (
-        <Field label={t.quantityLabel} htmlFor="inq-quantity">
-          <Input
-            id="inq-quantity"
-            name="quantity"
-            type="text"
-            value={quantity}
-            onChange={(e) => setQuantity(e.target.value)}
-            placeholder={t.quantityPlaceholder}
-            className="h-[50px] rounded-lg bg-[var(--bg-ash)] focus-within:bg-[var(--bg-surface)]"
-          />
-        </Field>
+        <div className="space-y-1.5">
+          <label htmlFor="inq-quantity" className="block text-xs font-semibold text-[var(--text-primary)]">{t.quantityLabel}</label>
+          <input id="inq-quantity" name="quantity" type="text" value={quantity} onChange={(e) => setQuantity(e.target.value)} placeholder={t.quantityPlaceholder} className={inputBase} />
+        </div>
       )}
 
       {extended && (
