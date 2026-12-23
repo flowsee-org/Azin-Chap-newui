@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { PARTNER_LOGOS } from '@/data/partnerLogos';
+import { PARTNER_LOGOS, resolveBrandSlug } from '@/data/partnerLogos';
+import { BrandIcon } from '@/components/BrandIcon';
 import type { LangMode } from '@/context/SiteContext';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
 
@@ -30,10 +31,22 @@ function ClientItem({
   const label = [item.name, industry, description].filter(Boolean).join(' — ');
   const safeWebsiteUrl = /^https?:\/\//i.test(item.websiteUrl || '') ? item.websiteUrl : '';
 
-  const image = item.logoUrl ? (
+  const brandSlug = resolveBrandSlug(item.name);
+  const logoAlt = item.name
+    ? `${item.name} logo`
+    : lang === 'fa'
+      ? 'نشان مشتری آذین چاپ'
+      : 'Azin Chap client logo';
+  const image = brandSlug ? (
+    <BrandIcon
+      name={brandSlug}
+      alt={logoAlt}
+      className={variant === 'strip' ? 'client-strip-logo' : undefined}
+    />
+  ) : item.logoUrl ? (
     <img
       src={withBasePath(item.logoUrl)}
-      alt={item.name ? `${item.name} logo` : lang === 'fa' ? 'نشان مشتری آذین چاپ' : 'Azin Chap client logo'}
+      alt={logoAlt}
       loading="lazy"
       decoding="async"
       className={variant === 'strip' ? 'client-strip-logo' : undefined}
