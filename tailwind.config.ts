@@ -21,6 +21,16 @@ const config: Config = {
         en: ['"IRANSansX"', 'sans-serif'],
         mono: ['"IRANSansX"', 'sans-serif'],
       },
+      // Niaar-matched industrial sharpness: flatten the standard radius scale to
+      // 2px. `rounded-full`/`rounded-none` keep their defaults for circles/squares.
+      borderRadius: {
+        DEFAULT: '2px',
+        md: '2px',
+        lg: '2px',
+        xl: '2px',
+        '2xl': '2px',
+        '3xl': '2px',
+      },
     },
   },
   plugins: [],

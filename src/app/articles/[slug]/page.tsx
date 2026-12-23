@@ -161,7 +161,7 @@ export default function ArticleDetailPage() {
               {tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-ash)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-muted)]"
+                  className="rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-ash)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-muted)]"
                 >
                   {tag}
                 </span>

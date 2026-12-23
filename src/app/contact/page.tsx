@@ -100,7 +100,7 @@ function ContactContent() {
               </div>
 
               <div className="reveal-card flex flex-col items-center justify-center gap-3.5 rounded-lg bg-gradient-to-br from-[var(--accent)] to-[var(--accent-hover)] p-6 text-center text-white shadow-lg sm:p-7">
-                <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold tracking-wide text-white/95">
+                <div className="inline-flex items-center gap-2 rounded-sm bg-white/15 px-3 py-1 text-[11px] font-bold tracking-wide text-white/95">
                   <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{isFa ? 'استعلام سریع قیمت — تماس مستقیم کارشناس فروش' : 'Quick Quote — Direct Sales Desk'}</span>
                 </div>

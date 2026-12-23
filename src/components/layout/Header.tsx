@@ -241,7 +241,7 @@ export function Header() {
               type="button"
               onClick={toggleLang}
               aria-label="Toggle Language"
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--bg-ash)] px-3.5 py-2 text-xs font-bold text-[var(--text-primary)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] active:scale-[0.98]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-sm bg-[var(--bg-ash)] px-3.5 py-2 text-xs font-bold text-[var(--text-primary)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] active:scale-[0.98]"
             >
               <Globe className="h-4 w-4" aria-hidden="true" />
               <span>{copy.langSwitchLabel}</span>
@@ -250,7 +250,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => openQuote()}
-              className="hidden min-h-[44px] items-center justify-center whitespace-nowrap rounded-full bg-[var(--accent)] px-5 py-2.5 text-xs font-bold text-[var(--accent-ink)] shadow-sm transition hover:bg-[var(--accent-hover)] active:scale-[0.98] sm:inline-flex"
+              className="hidden min-h-[44px] items-center justify-center whitespace-nowrap rounded-sm bg-[var(--accent)] px-5 py-2.5 text-xs font-bold text-[var(--accent-ink)] shadow-sm transition hover:bg-[var(--accent-hover)] active:scale-[0.98] sm:inline-flex"
             >
               <span>{copy.quoteCta}</span>
             </button>
@@ -368,14 +368,14 @@ export function Header() {
                   setMobileOpen(false);
                   openQuote();
                 }}
-                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)]"
+                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-sm bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)]"
               >
                 {copy.quoteCta}
               </button>
               <button
                 type="button"
                 onClick={toggleLang}
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[var(--border-on-dark)] px-6 py-3 text-sm font-bold text-[var(--on-dark)] transition hover:border-[var(--accent-on-dark)] hover:text-[var(--accent-on-dark)]"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-sm border border-[var(--border-on-dark)] px-6 py-3 text-sm font-bold text-[var(--on-dark)] transition hover:border-[var(--accent-on-dark)] hover:text-[var(--accent-on-dark)]"
               >
                 <Globe className="h-4 w-4" aria-hidden="true" />
                 <span>{copy.langSwitchLabel}</span>

@@ -243,7 +243,7 @@ export function HomeClient() {
                 {t.hero.eyebrow}
               </div>
             )}
-            <h1 className="hero-title-shadow text-2xl font-black leading-[1.55] text-white sm:text-4xl sm:leading-[1.35] lg:text-[46px] lg:leading-[1.3]">
+            <h1 className="hero-title-shadow text-2xl font-black leading-[1.55] text-white sm:text-4xl sm:leading-[1.35] lg:text-[54px] lg:leading-[1.3]">
               {t.hero.title}
             </h1>
             <p className="mt-5 max-w-2xl text-sm leading-8 text-white/85 sm:text-base sm:leading-9">

@@ -114,7 +114,7 @@ export default function CertificationsPage() {
 
                     {item.status && (
                       <div className="flex justify-center px-5 pb-5 sm:px-6 sm:pb-6">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 text-[11px] font-bold text-[var(--accent)]">
+                        <span className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 text-[11px] font-bold text-[var(--accent)]">
                           <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>{item.status}</span>
                         </span>

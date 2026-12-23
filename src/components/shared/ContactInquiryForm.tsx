@@ -359,7 +359,7 @@ export function ContactInquiryForm({
       <button
         type="submit"
         disabled={submitting}
-        className={`inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition min-h-[44px] disabled:cursor-not-allowed disabled:opacity-60 ${
+        className={`inline-flex items-center justify-center gap-2 px-8 py-4 rounded-sm text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition min-h-[44px] disabled:cursor-not-allowed disabled:opacity-60 ${
           isRtl ? 'ms-auto' : 'me-auto'
         }`}
       >

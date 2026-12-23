@@ -386,14 +386,15 @@
 :root {
   --font-vazirmatn: "IRANSansX", "Vazirmatn", sans-serif;
   --font-jakarta: "IRANSansX", "Plus Jakarta Sans", sans-serif;
-  --accent: #ab052d;
-  --accent-rgb: 171 5 45;
-  --accent-hover: #890424;
-  --accent-soft: #fdf2f4;
-  --accent-border: #f8d0d8;
+  /* Niaar-matched bright industrial red (niaar.net primary #EF3F34). */
+  --accent: #ef3f34;
+  --accent-rgb: 239 63 52;
+  --accent-hover: #d22f26;
+  --accent-soft: #fdeceb;
+  --accent-border: #f9c6c1;
   --accent-ink: #ffffff;
   /* Bright brand accent used for text over dark media surfaces (AA contrast). */
-  --accent-on-dark: #ff5c72;
+  --accent-on-dark: #ff7d72;
   --on-dark: #ffffff;
   --on-dark-muted: rgba(255, 255, 255, 0.76);
   --border-on-dark: rgba(255, 255, 255, 0.14);
@@ -404,7 +405,7 @@
   --bg-news: #f9f9f9;
   --text-primary: #16181c;
   --text-muted: #5c616a;
-  --border-subtle: #e4e6ea;
+  --border-subtle: #dedede;
   --bg-footer: #111214;
   --bg-footer-rgb: 17 18 20;
   --bg-overlay: #0b0c0e;

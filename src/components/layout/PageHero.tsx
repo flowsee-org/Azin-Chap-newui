@@ -161,7 +161,7 @@ export function PageHero({ eyebrow, title, subtitle, breadcrumbs, action, image 
               {eyebrow}
             </div>
           )}
-          <h1 className="hero-title-shadow text-2xl font-black leading-[1.55] text-white sm:text-4xl sm:leading-[1.4] lg:text-[44px] lg:leading-[1.3]">
+          <h1 className="hero-title-shadow text-2xl font-black leading-[1.55] text-white sm:text-4xl sm:leading-[1.4] lg:text-[54px] lg:leading-[1.3]">
             {title}
           </h1>
           {subtitle?.trim() && (
