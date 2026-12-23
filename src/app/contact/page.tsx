@@ -6,6 +6,7 @@ import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { ContactInquiryForm } from '@/components/shared/ContactInquiryForm';
 import { SearchParamsBridge } from '@/components/shared/SearchParamsBridge';
+import { withBasePath } from '@/lib/assets';
 
 function ContactContent() {
   const { lang, t, buttonUrl } = useSite();
@@ -148,12 +149,33 @@ function ContactContent() {
                 {isFa ? 'مسیریابی روی نقشه' : 'Open in Maps'}
               </a>
             </div>
-            <iframe
-              title={isFa ? 'نقشه کارخانه آذین چاپ البرز' : 'Azin Chap Alborz Factory Map'}
-              src="https://www.google.com/maps?q=36.1942247,50.2802217&z=16&hl=fa&output=embed"
-              className="h-72 w-full border-0 sm:h-80"
-              loading="lazy"
-            />
+            <div className="relative h-72 w-full overflow-hidden bg-[#edf0ee] sm:h-80">
+              <img
+                src={withBasePath('/images/azin-factory-map.jpg')}
+                alt={isFa ? 'نقشه موقعیت کارخانه آذین چاپ البرز در شهرک صنعتی کاسپین ۱ قزوین' : 'Map location of Azin Chap Alborz factory in Caspian Industrial City 1, Qazvin'}
+                className="h-full w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" aria-hidden="true" />
+              <div className="pointer-events-none absolute bottom-3 start-3 max-w-[calc(100%-1.5rem)] rounded-md bg-white/95 px-3 py-2 text-[11px] font-bold text-slate-800 shadow-md backdrop-blur sm:text-xs">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+                  <span>{isFa ? 'شهرک صنعتی کاسپین ۱، میدان دهخدا، خیابان نهم، قزوین' : 'Caspian Industrial City 1, Dehkhoda Sq., 9th St., Qazvin'}</span>
+                </span>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] px-4 py-2.5 text-[11px] text-[var(--text-muted)] sm:px-5">
+              <span dir="ltr">36.1942° N, 50.2802° E</span>
+              <a
+                href="https://www.openstreetmap.org/copyright"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-[var(--accent)]"
+              >
+                © OpenStreetMap contributors
+              </a>
+            </div>
           </div>
         </div>
       </section>
