@@ -23,7 +23,7 @@ import { cn } from '@/lib/utils';
  *   className="fixed bottom-4 inset-x-0 mx-auto w-fit"
  *   items={[
  *     { id: 'home', label: 'خانه', icon: <Home className="h-full w-full" />, active: true },
- *     { id: 'search', label: 'جستجو', icon: <Search className="h-full w-full" /> },
+ *     { id: 'search', label: 'جست‌وجو', icon: <Search className="h-full w-full" /> },
  *   ]}
  * />
  * ```

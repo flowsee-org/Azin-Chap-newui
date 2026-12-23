@@ -39,7 +39,8 @@ const isLikelySpam = (body: Record<string, unknown>) => Boolean(text(body.websit
 
 export async function POST(request: NextRequest) {
   const writtenFiles: string[] = [];
-  const uploadDirectory = path.resolve(process.env.UPLOAD_DIR || path.join(process.cwd(), 'public', 'uploads'));
+  // Vercel serverless filesystem is read-only except /tmp. Store uploads there.
+  const uploadDirectory = path.resolve(process.env.UPLOAD_DIR || '/tmp/uploads');
 
   try {
     let body: Record<string, unknown>;
@@ -166,9 +167,9 @@ export async function POST(request: NextRequest) {
     await Promise.all(writtenFiles.map((filePath) => unlink(filePath).catch(() => undefined)));
 
     const failure = error as NodeJS.ErrnoException & { code?: string };
-    let message = 'خطای غیرمنتظره هنگام ثبت درخواست رخ داد. لطفاً چند دقیقه بعد دوباره تلاش کنید.';
+    let message = 'خطای غیرمنتظره هنگام ثبت درخواست رخ داد. چند دقیقه بعد دوباره تلاش کنید.';
     if (failure.code === 'ENOSPC' || failure.code === 'EACCES' || failure.code === 'EROFS') {
-      message = 'فضای ذخیره‌سازی فایل‌ها در دسترس نیست. لطفاً بدون فایل تلاش کنید یا با پشتیبانی تماس بگیرید.';
+      message = 'فضای ذخیره‌سازی فایل‌ها در دسترس نیست. بدون فایل تلاش کنید یا با پشتیبانی تماس بگیرید.';
     } else if (failure.code?.startsWith('P')) {
       message = `پایگاه داده نتوانست درخواست را ذخیره کند (کد ${failure.code}). اطلاعات فرم ثبت نشده است.`;
     } else if (error instanceof Error && /formdata|multipart|body/i.test(error.message)) {

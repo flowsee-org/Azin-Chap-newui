@@ -30,12 +30,12 @@ const MODAL_COPY = {
     productPlaceholder: 'انتخاب نوع محصول',
     submit: 'ارسال درخواست استعلام',
     successMessage:
-      'درخواست استعلام شما با موفقیت ثبت شد. کارشناسان فروش در اولین زمان کاری با شما تماس می‌گیرند.',
+      'درخواست استعلام شما ثبت شد. کارشناسان فروش در اولین زمان کاری با شما تماس می‌گیرند.',
     errors: {
-      requiredFirstName: 'لطفاً نام خود را وارد کنید.',
-      requiredLastName: 'لطفاً نام خانوادگی خود را وارد کنید.',
-      invalidPhone: 'شماره تماس معتبر وارد کنید (حداقل ۷ رقم).',
-      invalidEmail: 'فرمت پست الکترونیک صحیح نیست.',
+      requiredFirstName: 'نام خود را وارد کنید.',
+      requiredLastName: 'نام خانوادگی خود را وارد کنید.',
+      invalidPhone: 'شماره تماس باید حداقل ۷ رقم باشد.',
+      invalidEmail: 'پست الکترونیک باید به‌صورت name@company.com باشد.',
     },
   },
   en: {
@@ -208,12 +208,12 @@ function QuoteModalDialog({
           : response.status === 415
             ? (lang === 'fa' ? 'فرمت یکی از فایل‌ها پشتیبانی نمی‌شود.' : 'One of the file formats is not supported.')
             : response.status >= 500
-              ? (lang === 'fa' ? 'خطای سرور هنگام ثبت درخواست رخ داد. لطفاً بدون فایل هم امتحان کنید.' : 'The server failed while saving the request. Please try once without attachments.')
+              ? (lang === 'fa' ? 'خطای سرور هنگام ثبت درخواست رخ داد. بدون فایل هم امتحان کنید.' : 'The server failed while saving the request. Please try once without attachments.')
               : '';
         throw new Error(data.error || statusMessage || (lang === 'fa' ? `ثبت درخواست انجام نشد (کد ${response.status}).` : `Request failed (HTTP ${response.status}).`));
       }
       if (data.ok !== true || typeof data.trackingCode !== 'string' || !data.trackingCode.trim()) {
-        throw new Error(lang === 'fa' ? 'درخواست در سرور ثبت نشد. لطفاً دوباره تلاش کنید.' : 'The server did not confirm that your request was saved. Please try again.');
+        throw new Error(lang === 'fa' ? 'درخواست در سرور ثبت نشد. دوباره تلاش کنید.' : 'The server did not confirm that your request was saved. Please try again.');
       }
       setSubmitted(true);
     } catch (error) {
@@ -449,7 +449,7 @@ function QuoteModalDialog({
             >
               {submitting
                 ? lang === 'fa'
-                  ? 'در حال ارسال...'
+                  ? 'در حال ارسال…'
                   : 'Sending...'
                 : t.submit}
             </button>

@@ -14,6 +14,17 @@
        url("/fonts/IRANSansXV.woff2") format("woff2");
 }
 
+/* Noto Nastaliq Urdu — Persian/Arabic Nastaliq wordmark beside the logo.
+   Arabic-subset WOFF2 only; loaded when Nastaliq text is rendered. */
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/noto-nastaliq-urdu-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EE8D-1EE9E, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
 /* ==========================================================================
    Vendored Fonts — Vazirmatn (300..900) & Plus Jakarta Sans (400..800)
    Mapped locally to /fonts/*.woff2 (no runtime Google Fonts network fetch)
@@ -457,6 +468,15 @@ textarea:focus-visible {
   font-family: "IRANSansX", sans-serif !important;
 }
 
+/* iOS zooms inputs under 16px — keep form controls at 16px on small screens. */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
 /* ==========================================================================
    Layout Shell & Section Rhythm (Reduced Side Margins)
    ========================================================================== */
@@ -682,7 +702,6 @@ textarea:focus-visible {
 .section-eyebrow {
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
   color: var(--accent);
 }
 
@@ -785,6 +804,62 @@ textarea:focus-visible {
   padding: 0.3rem 0.65rem;
   background: var(--bg-surface);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+/* Persian Nastaliq wordmark lockup beside the logo (آذین چاپ).
+   Nastaliq glyphs sit small on a tall ascent/descent, hence the large
+   size and line-height. The logo always sits on a light pill/surface,
+   so the word stays in the primary ink colour in every header state. */
+/* The .font-fa/.font-en * rules force IRANSansX on everything with
+   !important — carve the Nastaliq wordmark back out (higher specificity). */
+body.font-fa .brand-nastaliq-word,
+body.font-en .brand-nastaliq-word {
+  font-family: "Noto Nastaliq Urdu", "IRANSansX", serif !important;
+  font-feature-settings: normal;
+  -moz-font-feature-settings: normal;
+  -webkit-font-feature-settings: normal;
+}
+
+.brand-nastaliq-word {
+  font-family: "Noto Nastaliq Urdu", "IRANSansX", serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.9;
+  letter-spacing: 0;
+  color: var(--text-primary);
+  white-space: nowrap;
+  margin-inline-start: 0.7rem;
+  padding-block-end: 0.18em;
+}
+
+.site-header.is-scrolled .brand-nastaliq-word {
+  font-size: 1.3rem;
+}
+
+.footer-brand .brand-nastaliq-word {
+  font-size: 1.65rem;
+}
+
+@media (max-width: 639px) {
+  .brand-nastaliq-word {
+    font-size: 1.15rem;
+  }
+
+  .site-header.is-scrolled .brand-nastaliq-word {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .brand-nastaliq-word {
+    font-size: 1rem;
+    margin-inline-start: 0.45rem;
+  }
+
+  /* Keep room for the wordmark + actions on very small screens. */
+  .header-logo {
+    max-width: 100px;
+  }
 }
 
 .header-nav-link {
@@ -1067,10 +1142,19 @@ textarea:focus-visible {
   margin-bottom: 1rem;
   font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--on-dark);
   opacity: 0.85;
+}
+
+/* Tracking/uppercase eyebrows are Latin-only styling — letter-spacing
+   breaks Persian letter joining, so scope them to English. */
+:lang(en) .section-eyebrow {
+  letter-spacing: 0.08em;
+}
+
+:lang(en) .home-hero-eyebrow {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 .home-hero-title {
@@ -1150,7 +1234,7 @@ textarea:focus-visible {
 }
 
 .client-strip .marquee-track {
-  animation-duration: 38s;
+  animation-duration: 90s;
   align-items: center;
 }
 
@@ -2023,6 +2107,18 @@ html[dir="rtl"] .trending-card-shade {
   font-size: 12px;
 }
 
+.footer-credit-link {
+  color: var(--text-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.footer-credit-link:hover {
+  color: var(--accent);
+}
+
 /* ---------- Floating contact rail ---------- */
 
 .floating-contact {
@@ -2203,7 +2299,9 @@ html[dir="rtl"] .trending-card-shade {
   color: var(--text-muted);
   font-size: 0.95rem;
   line-height: 2;
-  text-align: justify;
+  text-align: start;
+  /* Persian has no true italic in these fonts — never synthesize oblique/bold. */
+  font-synthesis: none;
 }
 
 .rich-content h2,

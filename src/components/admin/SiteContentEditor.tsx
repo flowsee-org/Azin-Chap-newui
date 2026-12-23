@@ -95,7 +95,7 @@ const LABELS: Record<string, string> = {
   layerStructure: 'ساختار لایه‌ها', thickness: 'ضخامت', barrierSpec: 'مشخصات سد نفوذ',
   minOrder: 'حداقل سفارش', applications: 'کاربردها', allLabel: 'متن همه',
   shortLabel: 'برچسب کوتاه', films: 'فیلم‌ها', readMore: 'متن ادامه مطلب',
-  allCategoriesLabel: 'همه دسته‌ها', searchPlaceholder: 'راهنمای جستجو', emptySearch: 'نتیجه خالی',
+  allCategoriesLabel: 'همه دسته‌ها', searchPlaceholder: 'راهنمای جست‌وجو', emptySearch: 'نتیجه خالی',
   issuer: 'صادرکننده', status: 'وضعیت', scope: 'دامنه', note: 'یادداشت', auditEyebrow: 'برچسب ممیزی',
   auditTitle: 'عنوان ممیزی', auditItems: 'موارد ممیزی', milestonesEyebrow: 'برچسب افتخارات',
   milestonesTitle: 'عنوان افتخارات', milestones: 'افتخارات', year: 'سال', desc: 'توضیح',
@@ -239,7 +239,7 @@ function ImageField({ value, onChange }: { value: string; onChange: (next: strin
         )}
         <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 px-3.5 py-2.5 text-xs font-bold text-slate-600 transition hover:border-[#EF3F34]/50 hover:bg-[#EF3F34]/5">
           {busy ? <LoaderCircle size={15} className="animate-spin" /> : <UploadCloud size={15} />}
-          {busy ? 'در حال بارگذاری...' : 'بارگذاری تصویر'}
+          {busy ? 'در حال بارگذاری…' : 'بارگذاری تصویر'}
           <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" onChange={(e) => void upload(e.target.files?.[0])} />
         </label>
         {value && (
@@ -282,7 +282,7 @@ function HeroImagesField({ value, images, onChange }: { value: string; images: s
       <div className="flex flex-wrap items-center gap-2">
         <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 px-3.5 py-2.5 text-xs font-bold text-slate-600 transition hover:border-[#EF3F34]/50 hover:bg-[#EF3F34]/5">
           {busy ? <LoaderCircle size={15} className="animate-spin" /> : <UploadCloud size={15} />}
-          {busy ? 'در حال بارگذاری تصاویر...' : 'افزودن تصویر (امکان انتخاب چند تصویر)'}
+          {busy ? 'در حال بارگذاری تصاویر…' : 'افزودن تصویر (امکان انتخاب چند تصویر)'}
           <input type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" disabled={busy} onChange={(event) => { void upload(event.target.files); event.currentTarget.value = ''; }} />
         </label>
         <span className="text-[11px] text-slate-400">{sources.length} تصویر</span>
@@ -320,7 +320,7 @@ function VideoField({ value, onChange }: { value: string; onChange: (next: strin
       {value && <video src={value} controls className="max-h-48 w-full rounded-xl bg-black" />}
       <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 px-3.5 py-2.5 text-xs font-bold text-slate-600 hover:border-[#EF3F34]/50">
         {busy ? <LoaderCircle size={15} className="animate-spin" /> : <UploadCloud size={15} />}
-        {busy ? 'در حال بارگذاری...' : 'بارگذاری ویدئو (MP4 / WebM)'}
+        {busy ? 'در حال بارگذاری…' : 'بارگذاری ویدئو (MP4 / WebM)'}
         <input type="file" accept="video/mp4,video/webm" className="hidden" onChange={(e) => void upload(e.target.files?.[0])} />
       </label>
       <input dir="ltr" value={value} onChange={(e) => onChange(e.target.value)} placeholder="URL ویدئو" className={inputClass} />
@@ -558,10 +558,10 @@ export function SiteContentEditor() {
       const publicResponse = await fetch(`${BASE_PATH}/api/public/site-content`, { cache: 'no-store' });
       const publicPayload = await publicResponse.json().catch(() => ({}));
       if (!publicResponse.ok || stableStringify(publicPayload.content) !== stableStringify(payload.content)) {
-        throw new Error('اطلاعات ذخیره شد اما نسخه عمومی سایت هنوز همان محتوا را دریافت نمی‌کند. لطفاً دوباره تلاش کنید.');
+        throw new Error('اطلاعات ذخیره شد اما نسخه عمومی سایت هنوز همان محتوا را دریافت نمی‌کند. دوباره تلاش کنید.');
       }
       await refreshSiteContent();
-      setNotice('ذخیره‌سازی و بررسی نسخه عمومی سایت با موفقیت انجام شد.');
+      setNotice('ذخیره شد. نسخه عمومی سایت بررسی شد.');
       // Notify public site to re-fetch CMS content (cross-tab)
       try {
         localStorage.setItem('azin_site_content_updated', Date.now().toString());
@@ -651,7 +651,7 @@ export function SiteContentEditor() {
           </button>
           <button type="button" onClick={() => void save()} disabled={saving} className="inline-flex items-center gap-1.5 rounded-xl bg-[#EF3F34] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#d22f26] disabled:opacity-60">
             {saving ? <LoaderCircle size={15} className="animate-spin" /> : <Check size={15} />}
-            {saving ? 'در حال ذخیره...' : 'ذخیره تغییرات'}
+            {saving ? 'در حال ذخیره…' : 'ذخیره تغییرات'}
           </button>
         </div>
       </div>
@@ -661,7 +661,7 @@ export function SiteContentEditor() {
 
       <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
         <aside className="rounded-2xl border border-slate-200 bg-white p-2.5">
-          <p className="px-2.5 py-2 text-[10px] font-black tracking-[.12em] text-slate-400">صفحات و بخش‌های سایت</p>
+          <p className="px-2.5 py-2 text-[10px] font-black text-slate-400">صفحات و بخش‌های سایت</p>
           <div className="space-y-1">
             {grouped.map((g) => {
               const active = activeGroup === g.group;
@@ -675,7 +675,7 @@ export function SiteContentEditor() {
                     setNotice('');
                     setError('');
                   }}
-                  className={`w-full rounded-xl px-3.5 py-3 text-right text-sm font-bold transition ${active ? 'bg-[#EF3F34] text-white shadow-sm' : 'text-slate-700 hover:bg-slate-50'}`}
+                  className={`w-full rounded-xl px-3.5 py-3 text-start text-sm font-bold transition ${active ? 'bg-[#EF3F34] text-white shadow-sm' : 'text-slate-700 hover:bg-slate-50'}`}
                 >
                   {g.group}
                   <span className={`float-left text-[11px] ${active ? 'text-white/75' : 'text-slate-400'}`}>{g.sections.length}</span>

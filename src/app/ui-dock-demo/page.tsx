@@ -20,7 +20,7 @@ export default function UiDockDemoPage() {
       <Dock
         items={[
           { id: 'home', label: 'خانه', active: true, icon: <span className={tile}><Home className="h-1/2 w-1/2" /></span> },
-          { id: 'search', label: 'جستجو', icon: <span className={tile}><Search className="h-1/2 w-1/2" /></span> },
+          { id: 'search', label: 'جست‌وجو', icon: <span className={tile}><Search className="h-1/2 w-1/2" /></span> },
           { id: 'camera', label: 'دوربین', icon: <span className={tile}><Camera className="h-1/2 w-1/2" /></span> },
           { id: 'music', label: 'موسیقی', icon: <span className={tile}><Music className="h-1/2 w-1/2" /></span> },
           { id: 'calendar', label: 'تقویم', active: true, icon: <span className={tile}><Calendar className="h-1/2 w-1/2" /></span> },

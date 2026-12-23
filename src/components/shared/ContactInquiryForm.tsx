@@ -137,12 +137,12 @@ export function ContactInquiryForm({
           : response.status === 415
             ? (lang === 'fa' ? 'فرمت فایل پشتیبانی نمی‌شود.' : 'This file format is not supported.')
             : response.status >= 500
-              ? (lang === 'fa' ? 'خطای سرور هنگام ثبت درخواست رخ داد.' : 'The server failed while saving the request.')
+              ? (lang === 'fa' ? 'خطای سرور هنگام ثبت درخواست رخ داد. دوباره تلاش کنید.' : 'The server failed while saving the request. Please try again.')
               : '';
         throw new Error(data.error || statusMessage || (lang === 'fa' ? `ثبت درخواست انجام نشد (کد ${response.status}).` : `Request failed (HTTP ${response.status}).`));
       }
       if (data.ok !== true || typeof data.trackingCode !== 'string' || !data.trackingCode.trim()) {
-        throw new Error(lang === 'fa' ? 'درخواست در سرور ثبت نشد. لطفاً دوباره تلاش کنید.' : 'The server did not confirm that your request was saved. Please try again.');
+        throw new Error(lang === 'fa' ? 'درخواست در سرور ثبت نشد. دوباره تلاش کنید.' : 'The server did not confirm that your request was saved. Please try again.');
       }
       setSubmitted(true);
     } catch (error) {
@@ -372,7 +372,7 @@ export function ContactInquiryForm({
         <span>
           {submitting
             ? lang === 'fa'
-              ? 'در حال ارسال...'
+              ? 'در حال ارسال…'
               : 'Sending...'
             : t.submitButton}
         </span>

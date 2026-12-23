@@ -69,7 +69,7 @@ export default function ArticleDetailPage() {
       <section className="section-space">
         <div className="shell grid min-h-64 place-items-center">
           <span className="text-sm text-[var(--text-muted)]">
-            {isFa ? 'در حال دریافت مقاله...' : 'Loading article...'}
+            {isFa ? 'در حال دریافت مقاله…' : 'Loading article...'}
           </span>
         </div>
       </section>
@@ -80,7 +80,6 @@ export default function ArticleDetailPage() {
     return (
       <section className="section-space">
         <div className="shell flex min-h-[40vh] flex-col items-center justify-center text-center">
-          <div className="section-eyebrow">{t.blog.eyebrow}</div>
           <h1 className="mt-4 text-2xl font-black text-[var(--text-primary)] sm:text-3xl">
             {isFa ? 'مقاله پیدا نشد' : 'Article not found'}
           </h1>
@@ -111,7 +110,6 @@ export default function ArticleDetailPage() {
     <>
       <PageHero
         image={t.blog.heroImage}
-        eyebrow={resolvedCategory || t.blog.eyebrow}
         title={article.title}
         subtitle={article.excerpt}
         breadcrumbs={[

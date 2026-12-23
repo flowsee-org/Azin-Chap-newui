@@ -17,7 +17,6 @@ export default function AboutPage() {
     <>
       <PageHero
         image={a.heroImage}
-        eyebrow={a.eyebrow}
         title={a.title}
         subtitle={a.subtitle}
         breadcrumbs={[
@@ -48,9 +47,8 @@ export default function AboutPage() {
         <div className="shell space-y-12">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="space-y-5 lg:col-span-6">
-              <div className="section-eyebrow">{a.storyEyebrow}</div>
               <h2 className="section-title">{a.storyTitle}</h2>
-              <div className="space-y-3 text-justify text-sm leading-9 text-[var(--text-muted)] sm:text-base">
+              <div className="space-y-3 text-sm leading-9 text-[var(--text-muted)] sm:text-base">
                 {a.storyParagraphs.map((p, idx) => (
                   <p key={idx}>{p}</p>
                 ))}
@@ -86,7 +84,6 @@ export default function AboutPage() {
         <div className="shell">
           <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div className="space-y-3">
-              <div className="section-eyebrow">{isFa ? 'Azin Chap // نمای کارخانه' : 'Azin Chap // Inside the Plant'}</div>
               <h2 className="section-title">{isFa ? 'نگاهی به خطوط تولید و زیرساخت‌های آذین چاپ البرز' : 'A Look Inside Azin Chap Alborz'}</h2>
             </div>
             <p className="max-w-xl text-sm leading-8 text-[var(--text-muted)]">
@@ -130,7 +127,6 @@ export default function AboutPage() {
       <section className="section-space bg-[var(--bg-soft)]">
         <div className="shell">
           <div className="mb-10 space-y-3">
-            <div className="section-eyebrow">{a.missionEyebrow}</div>
             <h2 className="section-title">{a.missionTitle}</h2>
           </div>
 
@@ -154,7 +150,6 @@ export default function AboutPage() {
       <section className="section-space bg-[var(--bg-main)]">
         <div className="shell">
           <div className="mb-10 space-y-3">
-            <div className="section-eyebrow">{a.valuesEyebrow}</div>
             <h2 className="section-title">{a.valuesTitle}</h2>
           </div>
 

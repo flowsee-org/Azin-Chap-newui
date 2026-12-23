@@ -182,7 +182,7 @@ export function InquiriesInbox() {
           { key: 'ALL', label: 'همه درخواست‌ها', value: total },
           ...STATUSES.map((status) => ({ key: status, label: STATUS_META[status].label, value: counts[status] || 0 })),
         ].map((stat) => (
-          <button key={stat.key} type="button" onClick={() => setFilter(stat.key)} className={`rounded-2xl border p-4 text-right transition ${filter === stat.key ? 'border-[#EF3F34]/40 bg-[#EF3F34]/5' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+          <button key={stat.key} type="button" onClick={() => setFilter(stat.key)} className={`rounded-2xl border p-4 text-start transition ${filter === stat.key ? 'border-[#EF3F34]/40 bg-[#EF3F34]/5' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
             <div className="text-xs font-semibold text-slate-500">{stat.label}</div>
             <div className="mt-2 text-2xl font-black text-slate-900">{stat.value}</div>
           </button>
@@ -194,7 +194,7 @@ export function InquiriesInbox() {
           <div className="text-xs text-slate-400">{filtered.length} درخواست نمایش داده می‌شود</div>
           <div className="relative w-full sm:max-w-xs">
             <Search size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="جستجو در نام، تلفن، کد پیگیری..." className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 pr-9 text-sm outline-none focus:border-[#EF3F34] focus:ring-4 focus:ring-[#EF3F34]/10" />
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="جست‌وجو در نام، تلفن، کد پیگیری…" className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 pr-9 text-sm outline-none focus:border-[#EF3F34] focus:ring-4 focus:ring-[#EF3F34]/10" />
           </div>
         </div>
 
@@ -214,7 +214,7 @@ export function InquiriesInbox() {
               const meta = STATUS_META[item.status] || STATUS_META.NEW;
               return (
                 <div key={item.id} className="flex flex-col gap-3 px-4 py-4 transition hover:bg-slate-50/80 sm:flex-row sm:items-center sm:px-6">
-                  <button type="button" onClick={() => open(item)} className="min-w-0 flex-1 text-right">
+                  <button type="button" onClick={() => open(item)} className="min-w-0 flex-1 text-start">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ${meta.className}`}><span className={`h-1.5 w-1.5 rounded-full ${meta.dot}`} />{meta.label}</span>
                       <span className="font-mono text-[11px] text-slate-400" dir="ltr">{item.trackingCode}</span>

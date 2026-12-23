@@ -633,22 +633,22 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       companyPlaceholder: 'مثلاً: کاله',
       phoneInputLabel: 'شماره تماس مستقیم *',
       phonePlaceholder: '۰۹۱۲۷۸۰۱۲۴۱',
-      emailInputLabel: 'پست الکترونیک',
+      emailInputLabel: 'پست الکترونیک (اختیاری)',
       emailPlaceholder: 'name@company.com',
       productLabel: 'نوع محصول یا ساختار فیلم',
       productPlaceholder: 'مثلاً: تولید فیلم PVC شرینک، چاپ لیبل OPP / BOPP، پلی‌استر ۷۰٪ شرینک...',
       quantityLabel: 'تیراژ یا وزن تقریبی',
-      quantityPlaceholder: 'مثلاً: ۵۰۰ کیلوگرم یا ۵۰,۰۰۰ عدد',
+      quantityPlaceholder: 'مثلاً: ۵۰۰ کیلوگرم یا ۵۰٬۰۰۰ عدد',
       messageLabel: 'توضیحات فنی و ابعاد',
       messagePlaceholder: 'ابعاد تقریبی، نوع دستگاه بسته‌بندی یا توضیحات فنی مورد نظر...',
       submitButton: 'ارسال درخواست استعلام',
       successMessage:
-        'درخواست شما با موفقیت ثبت شد. کارشناسان فنی آذین چاپ به‌زودی با شما تماس می‌گیرند.',
+        'درخواست شما ثبت شد. کارشناسان فنی آذین چاپ به‌زودی با شما تماس می‌گیرند.',
       errors: {
-        name: 'لطفاً نام و نام خانوادگی خود را وارد کنید (حداقل ۲ کاراکتر).',
-        company: 'لطفاً نام شرکت یا برند را وارد کنید.',
-        phone: 'شماره تماس معتبر وارد کنید (حداقل ۷ رقم).',
-        email: 'فرمت پست الکترونیک صحیح نیست.',
+        name: 'نام و نام خانوادگی خود را وارد کنید (حداقل ۲ کاراکتر).',
+        company: 'نام شرکت یا برند را وارد کنید.',
+        phone: 'شماره تماس باید حداقل ۷ رقم باشد.',
+        email: 'پست الکترونیک باید به‌صورت name@company.com باشد.',
       },
     },
     testimonials: {
@@ -762,7 +762,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           layerStructure: 'Matte BOPP 20μ + AL 7μ / MET-PET 12μ + LLDPE 80μ',
           thickness: '۱۰۰ الی ۱۳۵ میکرون (μ)',
           barrierSpec: 'OTR < 1.0 cc/m²·day | WVTR < 0.8 g/m²·day',
-          minOrder: '۱۰,۰۰۰ عدد پاکت اختصاصی',
+          minOrder: '۱۰٬۰۰۰ عدد پاکت اختصاصی',
           applications: ['دانه و پودر قهوه تخصصی', 'آجیل و خشکبار صادراتی', 'چای و دمنوش‌های گیاهی', 'غذای حیوانات خانگی'],
           specs: [
             { label: 'نوع چاپ', value: 'روتوگراور ۸ رنگ + لاک مات مخملی یا موضعی' },
@@ -785,7 +785,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           layerStructure: 'PET 12μ + Nylon (BOPA) 15μ + Cast PP / LLDPE 70μ',
           thickness: '۹۰ الی ۱۲۰ میکرون (μ)',
           barrierSpec: 'OTR < 18 cc/m²·day | مقاومت حرارتی تا ۱۲۱°C (در مدل ریتورت)',
-          minOrder: '۱۵,۰۰۰ عدد یا ۳۰۰ کیلوگرم',
+          minOrder: '۱۵٬۰۰۰ عدد یا ۳۰۰ کیلوگرم',
           applications: ['فرآورده‌های پروتئینی و سوسیس', 'زیتون و ترشیجات صنعتی', 'پنیر و لبنیات وکیوم', 'سبزیجات منجمد'],
           specs: [
             { label: 'مقاومت سوراخ‌شدگی', value: 'تقویت‌شده با لایه پلی‌آمید (BOPA)' },
@@ -808,7 +808,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           layerStructure: 'PVC Cast Shrink Film (TD Shrink 55-60%)',
           thickness: '۳۰، ۳۵ الی ۵۰ میکرون (μ)',
           barrierSpec: 'مقاومت کامل در برابر بخار آب و زنجیره سرد ۴°C',
-          minOrder: '۳۰۰ کیلوگرم رول یا ۵۰,۰۰۰ عدد شیت/برش',
+          minOrder: '۳۰۰ کیلوگرم رول یا ۵۰٬۰۰۰ عدد شیت/برش',
           applications: ['بطری‌های دوغ، شیر و آبمیوه', 'نوشابه‌های گازدار و انرژی‌زا', 'بطری‌های سس و سرکه', 'پلمپ درب ظروف دارویی'],
           specs: [
             { label: 'ضریب جمع‌شوندگی', value: '۵۵٪ تا ۶۰٪ در جهت عرضی (TD)' },
@@ -959,8 +959,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         'بررسی فنی تکنولوژی‌های چاپ، انتخاب ساختار فیلم و استانداردهای روز صنعت بسته‌بندی انعطاف‌پذیر.',
       readMore: 'مطالعه مقاله کامل',
       allCategoriesLabel: 'همه مقالات',
-      searchPlaceholder: 'جستجو در مقالات (مثلاً: روتوگراور، لمینت، شرینک)...',
-      emptySearch: 'مقاله‌ای با این عبارت یافت نشد. لطفاً عبارت دیگری جستجو کنید یا فیلتر را بازنشانی نمایید.',
+      searchPlaceholder: 'جست‌وجو در مقالات (مثلاً: روتوگراور، لمینت، شرینک)…',
+      emptySearch: 'مقاله‌ای با این عبارت یافت نشد. عبارت دیگری جست‌وجو کنید یا فیلتر را بازنشانی کنید.',
       items: [
         {
           id: 'blog-1',
@@ -1090,7 +1090,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       items: [
         {
           q: 'حداقل تیراژ سفارش برای چاپ روتوگراور و پاکت‌سازی چقدر است؟',
-          a: 'حداقل تیراژ بسته به عرض رول، تعداد رنگ و ساختار فیلم معمولاً از ۳۰۰ تا ۵۰۰ کیلوگرم برای رول‌های چاپی و حدود ۱۰,۰۰۰ عدد برای پاکت‌های اختصاصی آغاز می‌شود.',
+          a: 'حداقل تیراژ بسته به عرض رول، تعداد رنگ و ساختار فیلم معمولاً از ۳۰۰ تا ۵۰۰ کیلوگرم برای رول‌های چاپی و حدود ۱۰٬۰۰۰ عدد برای پاکت‌های اختصاصی آغاز می‌شود.',
         },
         {
           q: 'آیا امکان ارسال نمونه فیزیکی ساختار فیلم قبل از تولید انبوه وجود دارد؟',

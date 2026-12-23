@@ -225,7 +225,6 @@ export function HomeClient() {
 
         <div className="shell relative z-10 w-full">
           <div className="mb-10 text-white lg:mb-36">
-            {t.hero.eyebrow && <div className="home-hero-eyebrow">{t.hero.eyebrow}</div>}
             <h1 className="home-hero-title mb-6">{t.hero.title}</h1>
             <p className="home-hero-lede">{t.hero.subtitle}</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -240,9 +239,6 @@ export function HomeClient() {
           </div>
         </div>
       </section>
-
-      {/* 2. CLIENT LOGO STRIP */}
-      <PartnerLogosMarquee lang={lang} variant="strip" />
 
       {/* 3. INTRO PROSE */}
       <section
