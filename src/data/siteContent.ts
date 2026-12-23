@@ -225,14 +225,14 @@ export const siteContent: Record<Lang, SiteDictionary> = {
       eyebrow: "AZIN CHAP ALBORZ // CASPIAN INDUSTRIAL PARK",
       title: "مهندسی چاپ و بسته‌بندی انعطاف‌پذیر برای برندهای پیشرو",
       subtitle:
-        "تولید تخصصی لفاف‌های چندلایه، چاپ روتوگراور و فلکسو ۱۰ رنگ، لیبل‌های شرینک اسلیو ۳۶۰ درجه و پاکت‌های ایستاده با بالاترین استانداردهای بهداشتی و صنعتی.",
+        "تولید تخصصی لفاف‌های چندلایه، چاپ روتوگراور ۷ و ۸ رنگ، فیلم خام PVC شرینک ۱۰۵۰ میلی‌متری، لیبل‌های شرینک اسلیو ۳۶۰ درجه و پاکت‌های ایستاده با بالاترین استانداردهای بهداشتی و صنعتی.",
       primaryCta: "درخواست استعلام قیمت",
       secondaryCta: "مشاهده نمونه‌کارها",
       image:
-        "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=85",
+        "/images/azin-lineup.jpg",
       metrics: [
-        { value: "+۱۸ سال", label: "تجربه تخصصی در صنعت چاپ و بسته‌بندی" },
-        { value: "۸ رنگ", label: "خطوط چاپ روتوگراور و فلکسو تمام‌اتوماتیک" },
+        { value: "تأسیس ۱۳۸۳", label: "بیش از ۲۲ سال تجربه تخصصی در صنعت چاپ و بسته‌بندی" },
+        { value: "۷ و ۸ رنگ", label: "خطوط چاپ روتوگراور تمام‌اتوماتیک" },
         { value: "ISO 22000", label: "استاندارد ایمنی و بهداشت بسته‌بندی غذایی" },
         { value: "+۲۴۰ برند", label: "همکاری فعال با صنایع غذایی، دارویی و شوینده" }
       ]
@@ -246,12 +246,12 @@ export const siteContent: Record<Lang, SiteDictionary> = {
         {
           id: "rotogravure",
           code: "01",
-          title: "چاپ روتوگراور ۱۰ رنگ",
+          title: "چاپ روتوگراور ۷ و ۸ رنگ",
           subtitle: "وضوح تصویری بالا و ثبات رنگ در تیراژهای صنعتی",
           description:
             "مجهز به سیستم رجیستر اتوماتیک و خشک‌کن‌های کنترل‌شده جهت چاپ روی انواع فیلم‌های BOPP، PET، PVC و فویل آلومینیوم با دقت میکرونی.",
           specs: [
-            { label: "تعداد رنگ", value: "تا ۱۰ رنگ هم‌زمان + لاک مات/براق" },
+            { label: "تعداد رنگ", value: "۷ و ۸ رنگ هم‌زمان + لاک مات/براق" },
             { label: "عرض چاپ", value: "تا ۱۳۰۰ میلی‌متر" },
             { label: "سیستم کنترل", value: "Auto-Register & Web Video" },
             { label: "کاربرد اصلی", value: "صنایع غذایی، قهوه، لبنیات و شوینده" }
@@ -300,22 +300,22 @@ export const siteContent: Record<Lang, SiteDictionary> = {
           id: "proj-1",
           title: "لفاف سه‌لایه متالایز اسنک و چیپس",
           category: "بسته‌بندی غذایی",
-          client: "صنایع غذایی ستاره کاسپین",
+          client: 'مزمز',
           material: "BOPP 20μ + MET-BOPP 20μ + PE",
           image:
-            "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=1000&q=80",
+            "/images/machine-gravure.jpg",
           summary:
-            "چاپ روتوگراور ۹ رنگ با لاک مات موضعی و مقاومت بالا در برابر نفوذ نور و اکسیژن برای حفظ تردی محصول. این ساختار سه لایه متالایز با سد نفوذپذیری تقویت‌شده، علاوه بر حفظ عطر و طعم محصول، ثبات رنگ و چسبندگی لمینت را در تیراژهای بالا و خطوط بستهبندی پرسرعت تضمین میکند و عملکردی پایدار را در طول دوره نگهداری و در قفسه فروشگاه فراهم میآورد.",
+            "چاپ روتوگراور ۷ و ۸ رنگ با لاک مات موضعی و مقاومت بالا در برابر نفوذ نور و اکسیژن برای حفظ تردی محصول. این ساختار سه لایه متالایز با سد نفوذپذیری تقویت‌شده، علاوه بر حفظ عطر و طعم محصول، ثبات رنگ و چسبندگی لمینت را در تیراژهای بالا و خطوط بستهبندی پرسرعت تضمین میکند و عملکردی پایدار را در طول دوره نگهداری و در قفسه فروشگاه فراهم میآورد.",
           featured: true
         },
         {
           id: "proj-2",
           title: "لیبل شرینک اسلیو ۳۶۰ درجه بطری نوشیدنی",
           category: "شرینک اسلیو",
-          client: "گروه نوشیدنی البرز",
+          client: 'زمزم',
           material: "PVC Shrink Film 45μ",
           image:
-            "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1000&q=80",
+            "/images/product-all.webp",
           summary:
             "چاپ معکوس با جوهرهای مقاوم در برابر سایش و رطوبت سردخانه به همراه پرفراژ درب بطری."
         },
@@ -323,10 +323,10 @@ export const siteContent: Record<Lang, SiteDictionary> = {
           id: "proj-3",
           title: "پاکت ایستاده زیپ‌دار و سوپاپ‌دار قهوه تخصصی",
           category: "پاکت قهوه و خشکبار",
-          client: "رستری آروما",
+          client: 'هاراز',
           material: "Matte BOPP + Aluminum Foil + LLDPE",
           image:
-            "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=1000&q=80",
+            "/images/facility-drupa.jpg",
           summary:
             "ساختار چهارلایه با سوپاپ یک‌طرفه خروج گاز و حس لمس مخملی (Soft-Touch Matte)."
         },
@@ -334,10 +334,10 @@ export const siteContent: Record<Lang, SiteDictionary> = {
           id: "proj-4",
           title: "لفاف بسته‌بندی پودر شوینده و کپسول لباسشویی",
           category: "شوینده و بهداشتی",
-          client: "پاک‌شوما شیمی",
+          client: 'پاک‌نام',
           material: "PET 12μ + High-Barrier PE 90μ",
           image:
-            "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=1000&q=80",
+            "/images/azin-shrink-labels.webp",
           summary:
             "مقاومت شیمیایی بالا در برابر مواد قلیایی و دوخت حرارتی تقویت‌شده برای اوزان بالا."
         },
@@ -345,10 +345,10 @@ export const siteContent: Record<Lang, SiteDictionary> = {
           id: "proj-5",
           title: "لفاف بسته‌بندی بستنی و لبنیات سردخانه‌ای",
           category: "بسته‌بندی غذایی",
-          client: "لبنیات سپید",
+          client: 'میهن',
           material: "Pearlized BOPP 35μ + Cold-Seal",
           image:
-            "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1000&q=80",
+            "/images/azin-film-rolls.webp",
           summary:
             "مجهز به چسب سرد (Cold Seal) جهت بسته‌بندی بدون حرارت و حفظ بافت محصولات منجمد."
         }
@@ -548,14 +548,14 @@ export const siteContent: Record<Lang, SiteDictionary> = {
       subtitle:
         "همکاری مستمر با بیش از ۲۴۰ واحد تولیدی در حوزه‌های صنایع غذایی، نوشیدنی، لبنیات، دارویی و شوینده.",
       list: [
-        { name: "CASPIAN FOODS", sector: "صنایع غذایی و اسنک" },
-        { name: "ALBORZ DAIRY", sector: "فرآورده‌های لبنی" },
-        { name: "AROMA ROASTERY", sector: "قهوه و نوشیدنی گرم" },
-        { name: "PAKSHIMI", sector: "شوینده و بهداشتی" },
-        { name: "SEPID ICE", sector: "بستنی و منجمدات" },
-        { name: "KAVIR SNACK", sector: "خشکبار و غلات" },
-        { name: "NOVIN PHARMA", sector: "مکمل و دارویی" },
-        { name: "ZAGROS BEVERAGE", sector: "نوشیدنی‌های سرد" }
+        { name: "تبرک", sector: "صنایع غذایی" },
+        { name: "کاله", sector: "لبنیات و پروتئین" },
+        { name: "میهن", sector: "لبنیات و بستنی" },
+        { name: "پگاه", sector: "لبنیات" },
+        { name: "اویلا", sector: "لبنیات" },
+        { name: "فامیلا", sector: "لبنیات" },
+        { name: "زر ماکارون", sector: "صنایع غذایی" },
+        { name: "کشت و صنعت کوروش", sector: "گروه صنعتی غذایی" }
       ]
     },
     blog: {
@@ -576,7 +576,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
           content:
             "در صنعت بسته‌بندی انعطاف‌پذیر مدرن، انتخاب سیستم لمینت مناسب نقش تعیین‌کننده‌ای در ایمنی محصول و هزینه تمام‌شده دارد. لمینت بدون حلال (Solventless) به دلیل حذف کامل ترکیبات آلی فرار (VOC)، ایمنی بسیار بالایی برای تماس غیرمستقیم با مواد غذایی فراهم می‌کند و مصرف انرژی خشک‌کن را به صفر می‌رساند. در مقابل، برای ساختارهای بسیار حساس نظیر بسته‌بندی‌های استریل یا محصولات اسیدی با فویل آلومینیوم، لمینت حلالی همچنان بالاترین مقاومت شیمیایی و حرارتی را ارائه می‌دهد.",
           image:
-            "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1200&q=80",
+            "/images/facility-drupa.jpg",
           featured: true
         },
         {
@@ -590,7 +590,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
           content:
             "چاپ روتوگراور به دلیل انتقال مستقیم مرکب از سلول‌های حکاکی‌شده روی سیلندر فولادی به سطح فیلم، قادر است تراکم رنگ یکنواختی را از اولین متر تا آخرین متر یک سفارش چندصدهزار متری حفظ کند.",
           image:
-            "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80"
+            "/images/machine-gravure.jpg"
         },
         {
           id: "blog-3",
@@ -603,7 +603,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
           content:
             "هنگامی که یک لیبل شرینک اسلیو وارد تونل بخار یا هوای گرم می‌شود، در نقاط دارای انحنای بیشتر بطری جمع‌شوندگی بیشتری رخ می‌دهد. جبران‌سازی (Pre-distortion) گرافیک در مرحله پیش‌ازچاپ تضمین می‌کند که لوگو و تایپوگرافی پس از شرینک کاملاً متناسب دیده شوند.",
           image:
-            "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80"
+            "/images/azin-shrink-labels.webp"
         }
       ]
     },
@@ -701,14 +701,14 @@ export const siteContent: Record<Lang, SiteDictionary> = {
       eyebrow: "AZIN CHAP ALBORZ // CASPIAN INDUSTRIAL PARK",
       title: "Precision Flexible Packaging & Commercial Printing for Leading Brands",
       subtitle:
-        "10-color rotogravure & flexo printing, multi-layer solventless lamination, 360° shrink sleeve labels, and custom stand-up pouches engineered to food-grade standards.",
+        "7 & 8-color rotogravure printing, multi-layer solventless lamination, 360° shrink sleeve labels, and custom stand-up pouches engineered to food-grade standards.",
       primaryCta: "Request a Quote",
       secondaryCta: "Explore Projects",
       image:
-        "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=85",
+        "/images/azin-lineup.jpg",
       metrics: [
-        { value: "18+ Yrs", label: "Industrial Packaging & Print Expertise" },
-        { value: "8-Color", label: "Automated Rotogravure & Flexo Lines" },
+        { value: "Est. 2004", label: "22+ Years of Industrial Print & Packaging Expertise" },
+        { value: "7 & 8-Color", label: "Automated Rotogravure Lines" },
         { value: "ISO 22000", label: "Certified Food-Safe Packaging Hygiene" },
         { value: "240+ Brands", label: "Trusted Across Food, Dairy & Home Care" }
       ]
@@ -722,12 +722,12 @@ export const siteContent: Record<Lang, SiteDictionary> = {
         {
           id: "rotogravure",
           code: "01",
-          title: "10-Color Rotogravure Printing",
+          title: "7 & 8-Color Rotogravure Printing",
           subtitle: "Photographic clarity and color consistency at high volumes",
           description:
             "Equipped with automatic registration control and precision drying tunnels for BOPP, PET, PVC, and aluminum foil substrates.",
           specs: [
-            { label: "Color Stations", value: "Up to 10 Colors + Matte/Gloss Lacquer" },
+            { label: "Color Stations", value: "7 & 8 Colors + Matte/Gloss Lacquer" },
             { label: "Max Web Width", value: "Up to 1300 mm" },
             { label: "Inspection", value: "Auto-Register & Live Web Video" },
             { label: "Primary Sectors", value: "Food, Coffee, Dairy & Detergents" }
@@ -776,22 +776,22 @@ export const siteContent: Record<Lang, SiteDictionary> = {
           id: "proj-1",
           title: "3-Ply Metallized Snack & Chips Film",
           category: "Food Packaging",
-          client: "Caspian Star Foods",
+          client: 'MazMaz',
           material: "BOPP 20μ + MET-BOPP 20μ + PE",
           image:
-            "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=1000&q=80",
+            "/images/machine-gravure.jpg",
           summary:
-            "9-color rotogravure print with selective matte varnish and a high oxygen/light barrier to preserve crispness. The three-layer metallized structure adds reinforced barrier performance, locking in aroma and flavour while keeping colour consistency and laminate bond strength stable through high-volume runs and high-speed packaging lines, so the pack performs reliably throughout its shelf life and stands out on the retail shelf.",
+            "7 & 8-color rotogravure print with selective matte varnish and a high oxygen/light barrier to preserve crispness. The three-layer metallized structure adds reinforced barrier performance, locking in aroma and flavour while keeping colour consistency and laminate bond strength stable through high-volume runs and high-speed packaging lines, so the pack performs reliably throughout its shelf life and stands out on the retail shelf.",
           featured: true
         },
         {
           id: "proj-2",
           title: "360° Beverage Bottle Shrink Sleeve",
           category: "Shrink Sleeve",
-          client: "Alborz Beverage Group",
+          client: 'Zamzam',
           material: "PVC Shrink Film 45μ",
           image:
-            "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1000&q=80",
+            "/images/product-all.webp",
           summary:
             "Reverse-printed with cold-chain scuff-resistant inks and cap tamper-evident perforation."
         },
@@ -799,10 +799,10 @@ export const siteContent: Record<Lang, SiteDictionary> = {
           id: "proj-3",
           title: "Stand-Up Zipper & Valve Coffee Pouch",
           category: "Coffee & Nuts",
-          client: "Aroma Specialty Roastery",
+          client: 'Haraz',
           material: "Matte BOPP + Aluminum Foil + LLDPE",
           image:
-            "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=1000&q=80",
+            "/images/facility-drupa.jpg",
           summary:
             "4-layer aluminum barrier structure with one-way aroma valve and soft-touch matte finish."
         },
@@ -810,10 +810,10 @@ export const siteContent: Record<Lang, SiteDictionary> = {
           id: "proj-4",
           title: "Heavy-Duty Detergent & Pod Laminate",
           category: "Home & Personal Care",
-          client: "Pakshooma Chemical",
+          client: 'Paknam',
           material: "PET 12μ + High-Barrier PE 90μ",
           image:
-            "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=1000&q=80",
+            "/images/azin-shrink-labels.webp",
           summary:
             "High chemical resistance against alkaline formulations with reinforced heat-seal strength."
         },
@@ -821,10 +821,10 @@ export const siteContent: Record<Lang, SiteDictionary> = {
           id: "proj-5",
           title: "Cold-Seal Ice Cream & Dairy Wrapper",
           category: "Food Packaging",
-          client: "Sepid Dairy Co.",
+          client: 'Mihan',
           material: "Pearlized BOPP 35μ + Cold-Seal",
           image:
-            "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1000&q=80",
+            "/images/azin-film-rolls.webp",
           summary:
             "Patterned cold-seal adhesive enabling heat-free high-speed wrapping for frozen products."
         }
@@ -1024,14 +1024,14 @@ export const siteContent: Record<Lang, SiteDictionary> = {
       subtitle:
         "Ongoing supply partnerships with over 240 manufacturers across food, beverage, dairy, pharmaceutical, and home care.",
       list: [
-        { name: "CASPIAN FOODS", sector: "Snacks & Confectionery" },
-        { name: "ALBORZ DAIRY", sector: "Dairy Products" },
-        { name: "AROMA ROASTERY", sector: "Specialty Coffee" },
-        { name: "PAKSHIMI", sector: "Home & Detergent" },
-        { name: "SEPID ICE", sector: "Frozen & Ice Cream" },
-        { name: "KAVIR SNACK", sector: "Nuts & Grains" },
-        { name: "NOVIN PHARMA", sector: "Nutraceuticals" },
-        { name: "ZAGROS BEVERAGE", sector: "Cold Beverages" }
+        { name: "Tabarok", sector: "Food & Snacks" },
+        { name: "Kalleh", sector: "Dairy & Protein" },
+        { name: "Mihan", sector: "Dairy & Ice Cream" },
+        { name: "Pegah", sector: "Dairy" },
+        { name: "Oila", sector: "Dairy" },
+        { name: "Famila", sector: "Dairy" },
+        { name: "Zar Macaron", sector: "Pasta & Food" },
+        { name: "Kourosh Agro-Industry", sector: "Food & Beverage Group" }
       ]
     },
     blog: {
@@ -1052,7 +1052,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
           content:
             "In modern flexible packaging, selecting the right lamination method directly impacts food safety and production efficiency. Solventless lamination eliminates volatile organic compounds (VOCs) and reduces curing oven energy while offering high safety for indirect food contact. Conversely, solvent-based lamination remains essential for aggressive chemical contents, retort applications, and heavy aluminum foil structures.",
           image:
-            "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1200&q=80",
+            "/images/facility-drupa.jpg",
           featured: true
         },
         {
@@ -1066,7 +1066,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
           content:
             "Rotogravure transfers ink directly from precision-engraved cells on a steel cylinder onto the substrate, maintaining identical ink density from the first meter to the last across multi-hundred-thousand-meter production runs.",
           image:
-            "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80"
+            "/images/machine-gravure.jpg"
         },
         {
           id: "blog-3",
@@ -1079,7 +1079,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
           content:
             "When a shrink sleeve passes through a steam or hot-air tunnel, areas with sharper bottle curvature experience higher shrink percentages. Pre-distorting typography and logos in pre-press ensures balanced proportions once shrunk onto the container.",
           image:
-            "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80"
+            "/images/azin-shrink-labels.webp"
         }
       ]
     },
@@ -1146,7 +1146,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
     },
     footer: {
       description:
-        "Azin Chap Alborz — Specialist manufacturer of multi-layer flexible packaging, 10-color rotogravure printing, shrink sleeves, and industrial pouches in Caspian Industrial Park, Qazvin.",
+        "Azin Chap Alborz — Specialist manufacturer of multi-layer flexible packaging, 7 & 8-color rotogravure printing, 1050mm PVC shrink film, shrink sleeves, and industrial pouches in Caspian Industrial Park, Qazvin.",
       quickLinksTitle: "Navigation",
       productsTitle: "Capabilities",
       contactTitle: "Factory Contact",
