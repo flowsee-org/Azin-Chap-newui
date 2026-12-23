@@ -145,6 +145,7 @@ export interface SiteDictionary {
     namePlaceholder: string;
     companyPlaceholder: string;
     phonePlaceholder: string;
+    emailPlaceholder: string;
     servicePlaceholder: string;
     messagePlaceholder: string;
     submitButton: string;
@@ -457,6 +458,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
       namePlaceholder: "نام و نام خانوادگی",
       companyPlaceholder: "نام شرکت یا برند",
       phonePlaceholder: "شماره تماس مستقیم",
+      emailPlaceholder: "name@company.com",
       servicePlaceholder: "نوع محصول (لفاف، پاکت ایستاده، شرینک اسلیو...)",
       messagePlaceholder: "ابعاد تقریبی، تیراژ یا توضیحات فنی مورد نظر...",
       submitButton: "ارسال درخواست استعلام",
@@ -933,6 +935,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
       namePlaceholder: "Full Name",
       companyPlaceholder: "Company / Brand Name",
       phonePlaceholder: "Phone Number",
+      emailPlaceholder: "name@company.com",
       servicePlaceholder: "Product Type (Roll Film, Stand-Up Pouch, Shrink Sleeve...)",
       messagePlaceholder: "Approximate dimensions, order quantity, or technical notes...",
       submitButton: "Submit Quotation Request",

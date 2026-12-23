@@ -15,16 +15,12 @@ type PublicClient = {
   websiteUrl?: string;
 };
 
-type MarqueeVariant = 'cards' | 'strip';
-
 function ClientItem({
   item,
   lang,
-  variant,
 }: {
   item: PublicClient;
   lang: LangMode;
-  variant: MarqueeVariant;
 }) {
   const industry = item.industry?.[lang] || '';
   const description = item.description?.[lang] || '';
@@ -38,42 +34,22 @@ function ClientItem({
       ? 'نشان مشتری آذین چاپ'
       : 'Azin Chap client logo';
   const image = brandSlug ? (
-    <BrandIcon
-      name={brandSlug}
-      alt={logoAlt}
-      className={variant === 'strip' ? 'client-strip-logo' : undefined}
-    />
+    <BrandIcon name={brandSlug} alt={logoAlt} className="client-strip-logo" />
   ) : item.logoUrl ? (
     <img
       src={withBasePath(item.logoUrl)}
       alt={logoAlt}
       loading="lazy"
       decoding="async"
-      className={variant === 'strip' ? 'client-strip-logo' : undefined}
+      className="client-strip-logo"
     />
   ) : null;
 
-  const content =
-    variant === 'strip' ? (
-      image ?? (
-        <span className="text-center text-xs font-bold leading-5 text-[var(--text-primary)]">
-          {item.name}
-        </span>
-      )
-    ) : (
-      <span className="niaar-brand-card">
-        <span className="niaar-brand-logo">
-          {image ?? (
-            <span className="text-center text-sm font-black leading-5 text-[var(--text-primary)]">
-              {item.name}
-            </span>
-          )}
-        </span>
-        <span className="niaar-brand-name">{item.name}</span>
-      </span>
-    );
-
-  const className = variant === 'strip' ? 'client-strip-item' : 'niaar-brand-item';
+  const content = image ?? (
+    <span className="text-center text-xs font-bold leading-5 text-[var(--text-primary)]">
+      {item.name}
+    </span>
+  );
 
   if (safeWebsiteUrl) {
     return (
@@ -83,7 +59,7 @@ function ClientItem({
         rel="noopener noreferrer"
         title={label}
         aria-label={label}
-        className={className}
+        className="client-strip-item"
       >
         {content}
       </a>
@@ -91,19 +67,13 @@ function ClientItem({
   }
 
   return (
-    <div title={label} aria-label={label} className={className}>
+    <div title={label} aria-label={label} className="client-strip-item">
       {content}
     </div>
   );
 }
 
-export function PartnerLogosMarquee({
-  lang,
-  variant = 'cards',
-}: {
-  lang: LangMode;
-  variant?: MarqueeVariant;
-}) {
+export function PartnerLogosMarquee({ lang }: { lang: LangMode }) {
   const [clients, setClients] = useState<PublicClient[] | null>(null);
 
   useEffect(() => {
@@ -172,36 +142,14 @@ export function PartnerLogosMarquee({
 
   const loop = [...items, ...items];
 
-  if (variant === 'strip') {
-    return (
-      <div className="client-strip select-none" dir="ltr">
-        <div className="marquee-wrap overflow-hidden">
-          <div className="marquee-track">
-            {loop.map((item, index) => (
-              <ClientItem
-                key={`strip-${item.id}-${index}`}
-                item={item}
-                lang={lang}
-                variant="strip"
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="niaar-brand-row select-none" dir="ltr">
-      <div className="niaar-brand-track">
-        {loop.map((item, index) => (
-          <ClientItem
-            key={`card-${item.id}-${index}`}
-            item={item}
-            lang={lang}
-            variant="cards"
-          />
-        ))}
+    <div className="client-strip select-none" dir="ltr">
+      <div className="marquee-wrap overflow-hidden">
+        <div className="marquee-track">
+          {loop.map((item, index) => (
+            <ClientItem key={`strip-${item.id}-${index}`} item={item} lang={lang} />
+          ))}
+        </div>
       </div>
     </div>
   );

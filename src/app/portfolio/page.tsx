@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { ArrowLeft2 as ArrowUpLeft, ArrowRight2 as ArrowUpRight } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
-import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
 import { SearchParamsBridge } from '@/components/shared/SearchParamsBridge';
 import { withBasePath } from '@/lib/assets';
 
@@ -131,15 +130,6 @@ function PortfolioContent() {
         </div>
       </section>
 
-      <section className="section-space bg-[var(--bg-soft)]">
-        <div className="shell">
-          <div className="mb-6">
-            <h2 className="section-title mt-3">{t.brands.title}</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-8 text-[var(--text-muted)]">{t.brands.subtitle}</p>
-          </div>
-          <PartnerLogosMarquee lang={lang} />
-        </div>
-      </section>
     </>
   );
 }

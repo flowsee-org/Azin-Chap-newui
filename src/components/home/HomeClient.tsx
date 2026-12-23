@@ -13,7 +13,6 @@ import {
   RecordCircle as Disc,
 } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
-import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
 import { resolveArticleCover } from '@/lib/articleMedia';
 
@@ -240,17 +239,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 3. INTRO PROSE */}
-      <section
-        className="home-intro"
-        aria-label={isFa ? 'معرفی آذین چاپ البرز' : 'About Azin Chap Alborz'}
-      >
-        <div className="shell">
-          <p className="home-intro-text">{t.about.storyParagraphs?.[0]}</p>
-        </div>
-      </section>
-
-      {/* 4. TRENDING SERVICES + BRAND MARQUEE */}
+      {/* 3. TRENDING SERVICES + BRAND MARQUEE */}
       <section className="niaar-home-trending" aria-labelledby="home-services-title">
         <div className="shell">
           <h2 id="home-services-title" className="section-title mb-10">
@@ -283,10 +272,6 @@ export function HomeClient() {
               </Link>
             ))}
           </div>
-
-          <div role="region" aria-label={t.brands.title}>
-            <PartnerLogosMarquee lang={lang} variant="cards" />
-          </div>
         </div>
       </section>
 
@@ -302,12 +287,15 @@ export function HomeClient() {
 
       <section className="home-vision" aria-labelledby="home-vision-title">
         <div className="shell">
+          <div className="home-vision-head">
+            <h2 id="home-vision-title" className="section-title section-title--sm">
+              {isFa ? 'ماموریت و چشم‌انداز' : 'Vision & Missions'}
+            </h2>
+            <p className="home-vision-story">{t.about.storyParagraphs?.[0]}</p>
+          </div>
           <div className="home-vision-grid">
             <div className="home-vision-intro">
-              <h2 id="home-vision-title" className="section-title section-title--sm">
-                {isFa ? 'ماموریت و چشم‌انداز' : 'Vision & Missions'}
-              </h2>
-              <p className="mt-5 text-base font-medium leading-[2.05] text-[var(--text-primary)]">
+              <p className="text-base font-medium leading-[2.05] text-[var(--text-primary)]">
                 {t.about.missionTitle}
               </p>
               <p className="mt-4 text-sm leading-8 text-[var(--text-muted)]">
