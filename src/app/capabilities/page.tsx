@@ -5,6 +5,16 @@ import { ArrowLeft2 as ArrowUpLeft, ArrowRight2 as ArrowUpRight, Layer as Layers
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { SearchParamsBridge } from '@/components/shared/SearchParamsBridge';
+import { withBasePath } from '@/lib/assets';
+
+const LINE_IMAGES: Record<string, { src: string; contain?: boolean }> = {
+  'roto-10': { src: '/images/machine-gravure.jpg' },
+  'flexo-8': { src: '/images/machine-heliostar.jpg' },
+  'lam-solventless': { src: '/images/facility-drupa.jpg' },
+  'sleeve-unit': { src: '/images/azin-shrink-labels.webp', contain: true },
+  'slit-pouch': { src: '/images/azin-cat-pouches.jpg', contain: true },
+  'pvc-shrink-production': { src: '/images/azin-film-rolls.webp', contain: true },
+};
 
 function CapabilitiesContent() {
   const { lang, dir, openQuote, t } = useSite();
@@ -133,7 +143,7 @@ function CapabilitiesContent() {
                   key={line.id + line.category}
                   id={anchor}
                   data-capability-category={anchor ? 'selected' : undefined}
-                  className="hover-lift-card reveal-card flex scroll-mt-28 flex-col justify-between gap-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)] sm:p-8"
+                  className="hover-lift-card reveal-card group flex scroll-mt-28 flex-col justify-between gap-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)] sm:p-8"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-3">
@@ -143,6 +153,19 @@ function CapabilitiesContent() {
                         <span>{line.category}</span>
                       </span>
                     </div>
+
+                    {LINE_IMAGES[line.id] && (
+                      <div className={`relative h-44 overflow-hidden rounded-lg border border-[var(--border-subtle)] ${LINE_IMAGES[line.id].contain ? 'bg-white p-3' : 'bg-[var(--bg-ash)]'}`}>
+                        <img
+                          src={withBasePath(LINE_IMAGES[line.id].src)}
+                          alt={line.title}
+                          className={`h-full w-full transition duration-700 group-hover:scale-105 ${LINE_IMAGES[line.id].contain ? 'object-contain' : 'object-cover'}`}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/45 to-transparent" aria-hidden="true" />
+                      </div>
+                    )}
 
                     <div className="space-y-2">
                       <h2 className="text-xl font-black leading-relaxed sm:text-2xl">{line.title}</h2>
@@ -169,12 +192,24 @@ function CapabilitiesContent() {
       {cap.qcTests?.length > 0 && (
         <section className="section-space bg-[var(--bg-soft)]">
           <div className="shell">
-            <div className="mb-9">
-              <div className="section-eyebrow">{cap.qcEyebrow}</div>
-              <h2 className="section-title mt-3">{cap.qcTitle}</h2>
-              <p className="mt-3 max-w-2xl text-sm leading-8 text-[var(--text-muted)]">{cap.qcSubtitle}</p>
+            <div className="mb-9 grid items-center gap-6 lg:grid-cols-[1fr_360px]">
+              <div>
+                <div className="section-eyebrow">{cap.qcEyebrow}</div>
+                <h2 className="section-title mt-3">{cap.qcTitle}</h2>
+                <p className="mt-3 max-w-2xl text-sm leading-8 text-[var(--text-muted)]">{cap.qcSubtitle}</p>
+              </div>
+              <div className="relative hidden overflow-hidden rounded-lg border border-[var(--border-subtle)] shadow-[var(--shadow-card)] lg:block">
+                <img
+                  src={withBasePath('/images/azin-qc-lab.jpg')}
+                  alt={isFa ? 'آزمایشگاه کنترل کیفیت آذین چاپ البرز' : 'Azin Chap Alborz quality control laboratory'}
+                  className="h-44 w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--accent)]/35 via-transparent to-transparent" aria-hidden="true" />
+              </div>
             </div>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
               {cap.qcTests.map((test, idx) => (
                 <div
                   key={test.code || idx}

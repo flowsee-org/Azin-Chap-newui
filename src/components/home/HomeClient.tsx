@@ -41,7 +41,7 @@ const SERVICE_IMAGES: Record<string, string> = {
 const FEATURE_IMAGES = [
   '/images/machine-gravure.jpg',
   '/images/azin-shrink-labels.webp',
-  '/images/product-all.webp',
+  '/images/azin-labels-rolls.webp',
 ];
 
 export function HomeClient() {
