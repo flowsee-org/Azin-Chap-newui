@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { PARTNER_LOGOS, resolveBrandSlug } from '@/data/partnerLogos';
+import { PARTNER_LOGOS, normalizeBrandName, resolveBrandSlug } from '@/data/partnerLogos';
 import { BrandIcon } from '@/components/BrandIcon';
 import type { LangMode } from '@/context/SiteContext';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
@@ -132,27 +132,39 @@ export function PartnerLogosMarquee({
 
   // Legacy client records may still exist without their media relation after a
   // CMS migration. Keep their names/links, but restore the original logo asset.
+  // Match against both fa and en names so the fallback also works in English.
+  const fallbackByKey = new Map<string, (typeof PARTNER_LOGOS)[number]>();
+  for (const item of PARTNER_LOGOS) {
+    fallbackByKey.set(normalizeBrandName(item.nameFa), item);
+    fallbackByKey.set(normalizeBrandName(item.nameEn), item);
+  }
+
+  const clientKeys = new Set((clients ?? []).map((client) => normalizeBrandName(client.name)));
+  const missingStaticItems: PublicClient[] = PARTNER_LOGOS.filter(
+    (item) =>
+      !clientKeys.has(normalizeBrandName(item.nameFa)) &&
+      !clientKeys.has(normalizeBrandName(item.nameEn)),
+  ).map((item) => ({
+    id: item.id,
+    name: lang === 'fa' ? item.nameFa : item.nameEn,
+    logoUrl: item.file,
+  }));
+
   const items: PublicClient[] =
     clients && clients.length > 0
       ? clients
           .map((client) => {
             if (client.logoUrl) return client;
-            const normalized = client.name.trim().toLocaleLowerCase();
-            const fallback = staticItems.find(
-              (item) => item.name.trim().toLocaleLowerCase() === normalized,
-            );
-            return fallback ? { ...client, logoUrl: fallback.logoUrl } : client;
+            const fallback = fallbackByKey.get(normalizeBrandName(client.name));
+            return fallback
+              ? {
+                  ...client,
+                  name: lang === 'fa' ? fallback.nameFa : fallback.nameEn,
+                  logoUrl: fallback.file,
+                }
+              : client;
           })
-          .concat(
-            staticItems.filter(
-              (fallback) =>
-                !clients.some(
-                  (client) =>
-                    client.name.trim().toLocaleLowerCase() ===
-                    fallback.name.trim().toLocaleLowerCase(),
-                ),
-            ),
-          )
+          .concat(missingStaticItems)
       : staticItems;
 
   const loop = [...items, ...items];

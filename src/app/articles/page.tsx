@@ -158,7 +158,7 @@ export default function ArticlesPage() {
                   <div>
                     <div className="aspect-[16/10] overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-ash)]">
                       <img
-                        src={withBasePath(post.coverImage || '/images/blog-rotogravure.jpg')}
+                        src={withBasePath(post.coverImage || '/images/machine-gravure.jpg')}
                         alt={post.title}
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                         loading="lazy"

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowDown2 as ChevronDown, Global as Globe, Menu, CloseSquare as X } from 'iconsax-react';
+import { ArrowDown2 as ChevronDown, Global as Globe, Menu, CloseSquare as X, Call as Phone, Send as Mail } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { NAV_ITEMS } from '@/data/navigation';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
@@ -48,7 +48,7 @@ export function Header() {
   }, [lang, pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -58,6 +58,7 @@ export function Header() {
     setMobileOpen(false);
     setMobileGroup(null);
     setOpenDesktopDropdown(null);
+    setScrolled(window.scrollY > 20);
   }, [pathname]);
 
   useEffect(() => {
@@ -82,6 +83,7 @@ export function Header() {
   };
 
   const normPath = normalizePath(pathname);
+  const isHome = normPath === '/';
   const navItems = NAV_ITEMS.map((item) => {
     if (item.id === 'capabilities') {
       const categories = Array.from(new Set(t.capabilities.lines.map((line) => line.category).filter(Boolean)));
@@ -123,34 +125,40 @@ export function Header() {
 
   if (pathname?.startsWith('/admin')) return null;
 
+  const overlay = isHome && !scrolled;
+
   const checkActive = (href: string): boolean => {
     if (href === '/') return normPath === '/';
     return normPath.startsWith(href);
   };
 
   return (
-    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+    <header
+      className={`site-header ${isHome ? 'is-home' : ''} ${overlay ? 'is-overlay' : ''} ${
+        scrolled ? 'is-scrolled' : ''
+      }`}
+    >
       <div className="shell">
         <div className="header-bar flex items-center justify-between gap-3">
           <Link
             href="/"
-            className="flex shrink-0 items-center gap-2"
+            className="header-brand"
             aria-label={copy.brandName}
           >
             {t.brandLogo ? (
               <img
                 src={withBasePath(t.brandLogo)}
                 alt={copy.brandName}
-                className="h-11 w-auto max-w-[158px] object-contain transition-all duration-200 sm:h-14 sm:max-w-[190px] lg:h-12"
+                className="header-logo"
               />
             ) : (
-              <span className="text-lg font-black">{copy.brandName}</span>
+              <span className="px-2 text-lg font-black">{copy.brandName}</span>
             )}
           </Link>
 
           <nav
             aria-label={lang === 'fa' ? 'منوی اصلی' : 'Primary Navigation'}
-            className="hidden min-w-0 flex-1 items-center justify-center gap-4 lg:flex xl:gap-6"
+            className="hidden min-w-0 flex-1 items-center justify-center gap-3 lg:flex xl:gap-6"
           >
             {navItems.map((item) => {
               const isActive = checkActive(item.href);
@@ -174,9 +182,9 @@ export function Header() {
                       href={item.href}
                       onClick={() => setOpenDesktopDropdown(null)}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`header-nav-link text-[12.5px] xl:text-[13.5px] ${
-                        lang === 'en' ? 'tracking-tight' : ''
-                      } ${isActive ? 'is-active' : ''}`}
+                      className={`header-nav-link text-[12px] xl:text-[14px] 2xl:text-[15px] ${
+                        isActive ? 'is-active' : ''
+                      }`}
                     >
                       {lang === 'fa' ? item.labelFa : item.labelEn}
                     </Link>
@@ -192,7 +200,7 @@ export function Header() {
                           return item.id;
                         });
                       }}
-                      className="grid h-8 w-7 place-items-center rounded-md text-[var(--text-muted)] transition hover:bg-[var(--bg-ash)] hover:text-[var(--accent)]"
+                      className="header-nav-toggle"
                     >
                       <ChevronDown
                         aria-hidden="true"
@@ -203,7 +211,7 @@ export function Header() {
                     </button>
                   </div>
                   <div
-                    className={`absolute top-full start-0 z-50 min-w-60 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 shadow-xl transition-all duration-150 ${
+                    className={`absolute top-full start-0 z-50 min-w-60 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 text-start shadow-xl transition-all duration-150 ${
                       openDesktopDropdown === item.id
                         ? 'visible pointer-events-auto translate-y-1 opacity-100'
                         : 'invisible pointer-events-none translate-y-3 opacity-0'
@@ -214,7 +222,7 @@ export function Header() {
                         key={child.href + child.labelFa}
                         href={child.href}
                         onClick={() => setOpenDesktopDropdown(null)}
-                        className="block rounded-md px-3.5 py-2.5 text-[13px] font-medium text-[var(--text-primary)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
+                        className="block rounded-md px-3.5 py-2.5 text-[13.5px] font-medium text-[var(--text-primary)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
                       >
                         {lang === 'fa' ? child.labelFa : child.labelEn}
                       </Link>
@@ -226,9 +234,9 @@ export function Header() {
                   key={item.id}
                   href={item.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`header-nav-link text-[12.5px] xl:text-[13.5px] ${
-                    lang === 'en' ? 'tracking-tight' : ''
-                  } ${isActive ? 'is-active' : ''}`}
+                  className={`header-nav-link text-[12px] xl:text-[14px] 2xl:text-[15px] ${
+                    isActive ? 'is-active' : ''
+                  }`}
                 >
                   {lang === 'fa' ? item.labelFa : item.labelEn}
                 </Link>
@@ -236,24 +244,26 @@ export function Header() {
             })}
           </nav>
 
-          <div dir="ltr" className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={toggleLang}
-              aria-label="Toggle Language"
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-sm bg-[var(--bg-ash)] px-3.5 py-2 text-xs font-bold text-[var(--text-primary)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] active:scale-[0.98]"
-            >
-              <Globe className="h-4 w-4" aria-hidden="true" />
-              <span>{copy.langSwitchLabel}</span>
-            </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <div dir="ltr" className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleLang}
+                aria-label="Toggle Language"
+                className="header-lang-btn"
+              >
+                <Globe className="h-4 w-4" aria-hidden="true" />
+                <span>{copy.langSwitchLabel}</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => openQuote()}
-              className="hidden min-h-[44px] items-center justify-center whitespace-nowrap rounded-sm bg-[var(--accent)] px-5 py-2.5 text-xs font-bold text-[var(--accent-ink)] shadow-sm transition hover:bg-[var(--accent-hover)] active:scale-[0.98] sm:inline-flex"
-            >
-              <span>{copy.quoteCta}</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => openQuote()}
+                className="header-cta"
+              >
+                <span>{copy.quoteCta}</span>
+              </button>
+            </div>
 
             <button
               type="button"
@@ -261,7 +271,7 @@ export function Header() {
               aria-label={lang === 'fa' ? 'باز کردن منو' : 'Open menu'}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu-panel"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[var(--bg-ash)] p-2.5 text-[var(--text-primary)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] active:scale-[0.98] lg:hidden"
+              className="header-menu-btn"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -277,11 +287,11 @@ export function Header() {
           aria-label={lang === 'fa' ? 'منوی موبایل' : 'Mobile menu'}
           className="mobile-menu-panel fixed inset-0 z-[70] flex flex-col overflow-y-auto lg:hidden"
         >
-          <div className="shell flex h-20 shrink-0 items-center justify-between border-b border-[var(--border-on-dark)]">
+          <div className="shell flex h-[78px] shrink-0 items-center justify-between border-b border-[var(--border-on-dark)] sm:h-[88px]">
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex items-center rounded-lg bg-white px-3 py-2"
+              className="inline-flex items-center rounded-md bg-white px-3 py-2"
               aria-label={copy.brandName}
             >
               {t.brandLogo ? (
@@ -298,15 +308,15 @@ export function Header() {
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label={lang === 'fa' ? 'بستن منو' : 'Close menu'}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--border-on-dark)] p-2.5 text-[var(--on-dark)] transition hover:border-[var(--accent-on-dark)] hover:text-[var(--accent-on-dark)]"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--border-on-dark)] p-2.5 text-[var(--on-dark)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
-              <X className="h-5 w-5" aria-hidden="true" />
+              <X className="h-6 w-6" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="shell flex flex-1 flex-col py-8">
+          <div className="shell flex flex-1 flex-col py-10">
             <nav aria-label={lang === 'fa' ? 'منوی موبایل' : 'Mobile navigation'}>
-              <ul className="space-y-4">
+              <ul className="space-y-2">
                 {navItems.map((item) => {
                   const isActive = checkActive(item.href);
                   const expanded = mobileGroup === item.id;
@@ -331,7 +341,7 @@ export function Header() {
                                 ? `${expanded ? 'بستن' : 'باز کردن'} زیرمنوی ${item.fullLabelFa}`
                                 : `${expanded ? 'Close' : 'Open'} ${item.fullLabelEn} submenu`
                             }
-                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--border-on-dark)] text-[var(--on-dark)] transition hover:border-[var(--accent-on-dark)] hover:text-[var(--accent-on-dark)]"
+                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--border-on-dark)] text-[var(--on-dark)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
                           >
                             <ChevronDown
                               className={`h-5 w-5 transition-transform ${expanded ? 'rotate-180' : ''}`}
@@ -341,13 +351,13 @@ export function Header() {
                         ) : null}
                       </div>
                       {item.children?.length && expanded ? (
-                        <ul className="ms-3 mt-3 space-y-1.5 border-s-2 border-[var(--accent)] ps-4">
+                        <ul className="ms-2 mt-2 mb-4 space-y-1.5 border-s-2 border-[var(--accent)] ps-4">
                           {item.children.map((child) => (
                             <li key={child.href + child.labelFa}>
                               <Link
                                 href={child.href}
                                 onClick={() => setMobileOpen(false)}
-                                className="block py-2.5 text-base font-medium text-[var(--on-dark-muted)] transition hover:text-[var(--accent-on-dark)]"
+                                className="flex min-h-[44px] items-center py-1.5 text-base font-medium text-[var(--on-dark-muted)] transition hover:text-[var(--accent-on-dark)]"
                               >
                                 {lang === 'fa' ? child.labelFa : child.labelEn}
                               </Link>
@@ -361,7 +371,27 @@ export function Header() {
               </ul>
             </nav>
 
-            <div className="mt-auto space-y-3 pt-10">
+            <div className="mt-auto space-y-4 border-t border-[var(--border-on-dark)] pt-8">
+              <div className="space-y-2.5 text-sm leading-7 text-[var(--on-dark-muted)]">
+                <p className="max-w-md">{t.contact.addressValue}</p>
+                <a
+                  href={`mailto:${t.contact.emailValue}`}
+                  dir="ltr"
+                  className="inline-flex items-center gap-2 font-bold text-[var(--on-dark)] transition hover:text-[var(--accent-on-dark)]"
+                >
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <span>{t.contact.emailValue}</span>
+                </a>
+                <a
+                  href="tel:+982832848164"
+                  dir="ltr"
+                  className="flex items-center gap-2 font-bold text-[var(--on-dark)] transition hover:text-[var(--accent-on-dark)]"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  <span>{lang === 'fa' ? '۰۲۸-۳۲۸۴۸۱۶۴-۷' : '+98 28 3284 8164-7'}</span>
+                </a>
+              </div>
+
               <button
                 type="button"
                 onClick={() => {
@@ -375,7 +405,7 @@ export function Header() {
               <button
                 type="button"
                 onClick={toggleLang}
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-sm border border-[var(--border-on-dark)] px-6 py-3 text-sm font-bold text-[var(--on-dark)] transition hover:border-[var(--accent-on-dark)] hover:text-[var(--accent-on-dark)]"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-sm border border-[var(--border-on-dark)] px-6 py-3 text-sm font-bold text-[var(--on-dark)] transition hover:border-[var(--accent)] hover:text-[var(--accent-on-dark)]"
               >
                 <Globe className="h-4 w-4" aria-hidden="true" />
                 <span>{copy.langSwitchLabel}</span>

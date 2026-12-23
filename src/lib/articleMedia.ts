@@ -6,10 +6,10 @@ export type ArticleMediaInput = {
 };
 
 const COVER_FALLBACKS = [
-  '/images/blog-solventless.jpg',
-  '/images/blog-rotogravure.jpg',
-  '/images/blog-shrink.jpg',
-  '/images/project-snacks.jpg',
+  '/images/facility-drupa.jpg',
+  '/images/machine-gravure.jpg',
+  '/images/azin-shrink-labels.webp',
+  '/images/product-opp.webp',
 ];
 
 function articleKey(input: ArticleMediaInput): string {
@@ -18,10 +18,10 @@ function articleKey(input: ArticleMediaInput): string {
 
 export function resolveArticleCover(input: ArticleMediaInput, index = 0): string {
   const key = articleKey(input);
-  if (/solventless|solvent-based|solvent based|بدون حلال|حلالی/.test(key)) return '/images/blog-solventless.jpg';
-  if (/rotogravure|روتوگراو/.test(key)) return '/images/blog-rotogravure.jpg';
-  if (/shrink|pre-distortion|sleeve|شرینک|اسلیو/.test(key)) return '/images/blog-shrink.jpg';
-  if (/cof|friction|ffs|اصطکاک/.test(key)) return '/images/project-snacks.jpg';
+  if (/solventless|solvent-based|solvent based|بدون حلال|حلالی/.test(key)) return '/images/facility-drupa.jpg';
+  if (/rotogravure|روتوگراو/.test(key)) return '/images/machine-gravure.jpg';
+  if (/shrink|pre-distortion|sleeve|شرینک|اسلیو/.test(key)) return '/images/azin-shrink-labels.webp';
+  if (/cof|friction|ffs|اصطکاک/.test(key)) return '/images/product-opp.webp';
   return COVER_FALLBACKS[Math.abs(index) % COVER_FALLBACKS.length];
 }
 

@@ -8,6 +8,13 @@ import { useSite } from '@/context/SiteContext';
 import { FOOTER_PRODUCT_LINKS, NAV_ITEMS, SITE_COPY } from '@/data/navigation';
 import { withBasePath } from '@/lib/assets';
 
+const CATEGORY_HREFS: Record<string, string> = {
+  pouch: '/products/stand-up-zipper-pouch/',
+  sleeve: '/products/shrink-sleeve-pvc-360/',
+  roll: '/products/ffs-snack-metallized-roll/',
+  laminate: '/products/high-barrier-alu-laminate/',
+};
+
 export function Footer() {
   const { lang, t } = useSite();
   const pathname = usePathname();
@@ -46,6 +53,19 @@ export function Footer() {
     },
   ];
 
+  const productCategoryLinks = [
+    ...t.categories.items.map((category) => ({
+      id: `category-${category.id}`,
+      href: CATEGORY_HREFS[category.id] || '/products/#product-catalog',
+      label: category.shortLabel,
+    })),
+    ...FOOTER_PRODUCT_LINKS.map((item) => ({
+      id: item.id,
+      href: item.href,
+      label: lang === 'fa' ? item.labelFa : item.labelEn,
+    })),
+  ];
+
   return (
     <>
       <div
@@ -70,26 +90,21 @@ export function Footer() {
       <footer className="site-footer">
         <div className="site-footer-main">
           <div className="shell">
-            <div className="mb-8">
-              <Link href="/" aria-label={t.brandName} className="inline-flex rounded-xl bg-white px-4 py-2.5">
-                <img
-                  src={withBasePath(t.brandLogo)}
-                  alt={t.brandName}
-                  width={190}
-                  height={50}
-                  className="footer-logo"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </Link>
-            </div>
+            <Link href="/" aria-label={t.brandName} className="footer-brand">
+              <img
+                src={withBasePath(t.brandLogo)}
+                alt={t.brandName}
+                width={190}
+                height={50}
+                className="footer-logo"
+                loading="lazy"
+                decoding="async"
+              />
+            </Link>
 
             <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-6">
               <div className="md:col-span-4">
                 <div className="footer-contact">
-                  <p className="mb-5 max-w-md text-sm font-medium leading-8 text-[var(--on-dark-muted)]">
-                    {t.footer.description}
-                  </p>
                   <div className="footer-contact-address">{contact.addressValue}</div>
                   <div className="footer-contact-line">
                     <a href={telHref} className="footer-contact-link" dir="ltr">
@@ -106,6 +121,7 @@ export function Footer() {
                       {contact.emailValue}
                     </a>
                   </div>
+                  <p className="footer-contact-note">{t.footer.description}</p>
                 </div>
               </div>
 
@@ -122,11 +138,13 @@ export function Footer() {
                 </div>
 
                 <div>
-                  <div className="footer-menu-title">{t.footer.productsTitle}</div>
+                  <div className="footer-menu-title">
+                    {isFa ? 'خطوط تولید' : 'Production Lines'}
+                  </div>
                   <ul className="footer-menu-list">
-                    {FOOTER_PRODUCT_LINKS.map((item) => (
-                      <li key={item.id}>
-                        <Link href={item.href}>{lang === 'fa' ? item.labelFa : item.labelEn}</Link>
+                    {t.capabilities.lines.slice(0, 5).map((line) => (
+                      <li key={line.id}>
+                        <Link href="/capabilities/#capability-lines">{line.title}</Link>
                       </li>
                     ))}
                   </ul>
@@ -134,12 +152,12 @@ export function Footer() {
 
                 <div>
                   <div className="footer-menu-title">
-                    {lang === 'fa' ? 'خطوط تولید' : 'Production Lines'}
+                    {isFa ? 'دسته‌بندی محصولات' : 'Product Categories'}
                   </div>
                   <ul className="footer-menu-list">
-                    {t.capabilities.lines.slice(0, 5).map((line) => (
-                      <li key={line.id}>
-                        <Link href="/capabilities/#capability-lines">{line.title}</Link>
+                    {productCategoryLinks.map((item) => (
+                      <li key={item.id}>
+                        <Link href={item.href}>{item.label}</Link>
                       </li>
                     ))}
                   </ul>
@@ -150,9 +168,9 @@ export function Footer() {
         </div>
 
         <div className="site-footer-bottom">
-          <div className="shell flex flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-start">
+          <div className="shell flex flex-wrap items-center justify-between gap-2 text-center sm:text-start">
             <p>{copy.footer.copyright}</p>
-            <span className="text-xs text-[var(--on-dark-muted)]">{t.brandSub}</span>
+            <span className="footer-bottom-tag">{t.brandSub}</span>
           </div>
         </div>
       </footer>
