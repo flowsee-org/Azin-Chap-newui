@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { CircleCheck, X } from 'lucide-react';
+import { TickCircle as CircleCheck, CloseSquare as X } from 'iconsax-react';
 import { type LangMode, useSite } from '@/context/SiteContext';
 import { BASE_PATH } from '@/lib/assets';
 

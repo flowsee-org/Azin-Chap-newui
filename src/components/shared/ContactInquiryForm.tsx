@@ -1,7 +1,13 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { ArrowUpLeft, ArrowUpRight, CheckCircle2, Paperclip, X } from 'lucide-react';
+import {
+  ArrowLeft2 as ArrowUpLeft,
+  ArrowRight2 as ArrowUpRight,
+  TickCircle as CheckCircle2,
+  Paperclip,
+  CloseSquare as X,
+} from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { BASE_PATH } from '@/lib/assets';
 

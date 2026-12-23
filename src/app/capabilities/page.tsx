@@ -1,7 +1,7 @@
 'use client';
 
 import React, { Suspense, useCallback, useEffect, useState } from 'react';
-import { ArrowUpLeft, ArrowUpRight, Layers, ShieldCheck } from 'lucide-react';
+import { ArrowLeft2 as ArrowUpLeft, ArrowRight2 as ArrowUpRight, Layer as Layers, ShieldTick as ShieldCheck } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { SearchParamsBridge } from '@/components/shared/SearchParamsBridge';

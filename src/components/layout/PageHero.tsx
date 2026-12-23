@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft2 as ChevronLeft, ArrowRight2 as ChevronRight } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { withBasePath } from '@/lib/assets';
 

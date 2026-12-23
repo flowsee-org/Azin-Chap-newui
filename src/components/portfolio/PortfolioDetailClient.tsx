@@ -5,12 +5,12 @@ import Link from 'next/link';
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpLeft,
-  ArrowUpRight,
-  Building2,
-  Layers,
-  PackageCheck,
-} from 'lucide-react';
+  ArrowLeft2 as ArrowUpLeft,
+  ArrowRight2 as ArrowUpRight,
+  Buildings2 as Building2,
+  Layer as Layers,
+  BoxTick as PackageCheck,
+} from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { withBasePath } from '@/lib/assets';

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpLeft, ArrowUpRight, LoaderCircle, Search } from 'lucide-react';
+import { ArrowLeft2 as ArrowUpLeft, ArrowRight2 as ArrowUpRight, RefreshCircle as LoaderCircle, SearchNormal1 as Search } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { BASE_PATH, withBasePath } from '@/lib/assets';

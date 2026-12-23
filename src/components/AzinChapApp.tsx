@@ -2,21 +2,21 @@
 
 import React, { useEffect, useState } from "react";
 import {
-  ArrowUpLeft,
-  ArrowUpRight,
-  CheckCircle2,
-  ChevronDown,
-  Download,
-  FileText,
-  Globe,
-  Layers,
-  Mail,
-  MapPin,
+  ArrowLeft2 as ArrowUpLeft,
+  ArrowRight2 as ArrowUpRight,
+  TickCircle as CheckCircle2,
+  ArrowDown2 as ChevronDown,
+  Import as Download,
+  DocumentText as FileText,
+  Global as Globe,
+  Layer as Layers,
+  Send as Mail,
+  Location as MapPin,
   Menu,
-  Palette,
-  Phone,
-  X
-} from "lucide-react";
+  ColorsSquare as Palette,
+  Call as Phone,
+  CloseSquare as X,
+} from 'iconsax-react';
 import {
   BlogItem,
   Lang,

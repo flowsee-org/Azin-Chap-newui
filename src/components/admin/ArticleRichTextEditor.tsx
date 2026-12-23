@@ -1,7 +1,15 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import { Bold, Heading2, Italic, Link2, List, ListOrdered, RemoveFormatting } from 'lucide-react';
+import {
+  TextBold as Bold,
+  TextBlock as Heading2,
+  TextItalic as Italic,
+  Link2,
+  TextalignLeft as List,
+  TextalignJustifyleft as ListOrdered,
+  EraserSquare as RemoveFormatting,
+} from 'iconsax-react';
 import { sanitizeArticleHtml } from '@/lib/article-html';
 
 type Props = {
@@ -10,7 +18,7 @@ type Props = {
   dir?: 'auto' | 'rtl' | 'ltr';
 };
 
-const buttonClass = 'inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 transition hover:border-[#AB052D]/40 hover:bg-[#AB052D]/5 hover:text-[#AB052D]';
+const buttonClass = 'inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 transition hover:border-[#EF3F34]/40 hover:bg-[#EF3F34]/5 hover:text-[#EF3F34]';
 
 export function ArticleRichTextEditor({ value, onChange, dir = 'auto' }: Props) {
   const editorRef = useRef<HTMLDivElement>(null);
@@ -73,7 +81,7 @@ export function ArticleRichTextEditor({ value, onChange, dir = 'auto' }: Props) 
         dir={dir}
         onInput={emit}
         onPaste={handlePaste}
-        className="min-h-64 space-y-3 p-4 text-sm leading-8 text-slate-800 outline-none [&_h2]:my-3 [&_h2]:text-xl [&_h2]:font-black [&_h3]:my-2 [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:ps-6 [&_ol]:list-decimal [&_ol]:ps-6 [&_li]:my-1 [&_blockquote]:border-s-4 [&_blockquote]:border-[#AB052D] [&_blockquote]:ps-4 [&_a]:text-[#AB052D] [&_a]:underline"
+        className="min-h-64 space-y-3 p-4 text-sm leading-8 text-slate-800 outline-none [&_h2]:my-3 [&_h2]:text-xl [&_h2]:font-black [&_h3]:my-2 [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:ps-6 [&_ol]:list-decimal [&_ol]:ps-6 [&_li]:my-1 [&_blockquote]:border-s-4 [&_blockquote]:border-[#EF3F34] [&_blockquote]:ps-4 [&_a]:text-[#EF3F34] [&_a]:underline"
       />
       <div className="border-t border-slate-100 px-4 py-2 text-[11px] leading-6 text-slate-400">
         قالب‌بندی متن هنگام ذخیره حفظ می‌شود. برای لینک‌ها از نشانی کامل مانند https://example.com استفاده کنید.

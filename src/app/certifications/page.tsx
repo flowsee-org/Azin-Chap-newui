@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Award, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { Award, TickCircle as CheckCircle2, ShieldTick as ShieldCheck } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { withBasePath } from '@/lib/assets';

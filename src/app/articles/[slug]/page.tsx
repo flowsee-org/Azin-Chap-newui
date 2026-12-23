@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { ArrowLeft, ArrowRight, CalendarDays, UserRound } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar as CalendarDays, User as UserRound } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { BASE_PATH, withBasePath } from '@/lib/assets';

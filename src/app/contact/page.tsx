@@ -1,7 +1,7 @@
 'use client';
 
 import React, { Suspense, useCallback, useState } from 'react';
-import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { Clock, Send as Mail, Location as MapPin, Call as Phone } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { ContactInquiryForm } from '@/components/shared/ContactInquiryForm';

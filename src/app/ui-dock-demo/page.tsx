@@ -1,6 +1,15 @@
 'use client';
 
-import { Calendar, Camera, Home, Mail, Map, Music, Search, Settings } from 'lucide-react';
+import {
+  Calendar,
+  Camera,
+  Home,
+  Send as Mail,
+  Map,
+  Music,
+  SearchNormal1 as Search,
+  Setting as Settings,
+} from 'iconsax-react';
 import { Dock } from '@/components/ui/dock';
 
 const tile = 'flex h-full w-full items-center justify-center rounded-[28%] bg-primary/10 text-primary';

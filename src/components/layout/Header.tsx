@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronDown, Globe, Menu, X } from 'lucide-react';
+import { ArrowDown2 as ChevronDown, Global as Globe, Menu, CloseSquare as X } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { NAV_ITEMS } from '@/data/navigation';
 import { BASE_PATH, withBasePath } from '@/lib/assets';

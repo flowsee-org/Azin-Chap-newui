@@ -3,8 +3,17 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Archive, Check, FileText, Inbox, LoaderCircle, Mail, Phone, RefreshCw, Search, X,
-} from 'lucide-react';
+  Archive,
+  Check,
+  DocumentText as FileText,
+  DirectInbox as Inbox,
+  RefreshCircle as LoaderCircle,
+  Send as Mail,
+  Call as Phone,
+  Refresh as RefreshCw,
+  SearchNormal1 as Search,
+  CloseSquare as X,
+} from 'iconsax-react';
 import { BASE_PATH } from '@/lib/assets';
 
 type Inquiry = {
@@ -157,7 +166,7 @@ export function InquiriesInbox() {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="flex items-center gap-2 font-black text-slate-900"><Inbox size={18} className="text-[#AB052D]" /> صندوق درخواست‌های استعلام</h2>
+          <h2 className="flex items-center gap-2 font-black text-slate-900"><Inbox size={18} className="text-[#EF3F34]" /> صندوق درخواست‌های استعلام</h2>
           <p className="mt-1 text-xs text-slate-400">همه درخواست‌های ثبت‌شده از فرم‌های وب‌سایت در این بخش نگهداری می‌شوند.</p>
         </div>
         <button type="button" onClick={() => void load()} disabled={loading} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-500 hover:bg-slate-50 disabled:opacity-50">
@@ -166,14 +175,14 @@ export function InquiriesInbox() {
       </div>
 
       {notice && <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"><Check size={16} />{notice}</div>}
-      {error && <div className="rounded-xl border border-[#AB052D]/20 bg-[#AB052D]/5 px-4 py-3 text-sm text-[#AB052D]">{error}</div>}
+      {error && <div className="rounded-xl border border-[#EF3F34]/20 bg-[#EF3F34]/5 px-4 py-3 text-sm text-[#EF3F34]">{error}</div>}
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
         {[
           { key: 'ALL', label: 'همه درخواست‌ها', value: total },
           ...STATUSES.map((status) => ({ key: status, label: STATUS_META[status].label, value: counts[status] || 0 })),
         ].map((stat) => (
-          <button key={stat.key} type="button" onClick={() => setFilter(stat.key)} className={`rounded-2xl border p-4 text-right transition ${filter === stat.key ? 'border-[#AB052D]/40 bg-[#AB052D]/5' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+          <button key={stat.key} type="button" onClick={() => setFilter(stat.key)} className={`rounded-2xl border p-4 text-right transition ${filter === stat.key ? 'border-[#EF3F34]/40 bg-[#EF3F34]/5' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
             <div className="text-xs font-semibold text-slate-500">{stat.label}</div>
             <div className="mt-2 text-2xl font-black text-slate-900">{stat.value}</div>
           </button>
@@ -185,12 +194,12 @@ export function InquiriesInbox() {
           <div className="text-xs text-slate-400">{filtered.length} درخواست نمایش داده می‌شود</div>
           <div className="relative w-full sm:max-w-xs">
             <Search size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="جستجو در نام، تلفن، کد پیگیری..." className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 pr-9 text-sm outline-none focus:border-[#AB052D] focus:ring-4 focus:ring-[#AB052D]/10" />
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="جستجو در نام، تلفن، کد پیگیری..." className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 pr-9 text-sm outline-none focus:border-[#EF3F34] focus:ring-4 focus:ring-[#EF3F34]/10" />
           </div>
         </div>
 
         {loading ? (
-          <div className="grid min-h-64 place-items-center"><LoaderCircle className="h-7 w-7 animate-spin text-[#AB052D]" /></div>
+          <div className="grid min-h-64 place-items-center"><LoaderCircle className="h-7 w-7 animate-spin text-[#EF3F34]" /></div>
         ) : filtered.length === 0 ? (
           <div className="grid min-h-64 place-items-center px-5 text-center">
             <div>
@@ -223,7 +232,7 @@ export function InquiriesInbox() {
                     >
                       {STATUSES.map((status) => <option key={status} value={status}>{STATUS_META[status].label}</option>)}
                     </select>
-                    <button type="button" onClick={() => void archive(item)} disabled={busyId === item.id} className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-400 hover:border-[#AB052D]/30 hover:bg-[#AB052D]/5 hover:text-[#AB052D]" aria-label="بایگانی" title="بایگانی؛ حذف نمی‌شود">
+                    <button type="button" onClick={() => void archive(item)} disabled={busyId === item.id} className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-400 hover:border-[#EF3F34]/30 hover:bg-[#EF3F34]/5 hover:text-[#EF3F34]" aria-label="بایگانی" title="بایگانی؛ حذف نمی‌شود">
                       <Archive size={15} />
                     </button>
                   </div>
@@ -250,8 +259,8 @@ export function InquiriesInbox() {
             <div className="max-h-[72vh] space-y-4 overflow-y-auto p-5 sm:p-7">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-xl bg-slate-50 p-3.5"><div className="text-[11px] text-slate-400">نام</div><div className="mt-1 text-sm font-bold">{selected.fullName}</div></div>
-                <div className="rounded-xl bg-slate-50 p-3.5"><div className="text-[11px] text-slate-400">تلفن</div><a href={`tel:${selected.phoneNumber}`} className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold text-[#AB052D]" dir="ltr"><Phone size={13} />{selected.phoneNumber}</a></div>
-                <div className="rounded-xl bg-slate-50 p-3.5"><div className="text-[11px] text-slate-400">ایمیل</div>{selected.email ? <a href={`mailto:${selected.email}`} className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold text-[#AB052D]" dir="ltr"><Mail size={13} />{selected.email}</a> : <div className="mt-1 text-sm font-bold">—</div>}</div>
+                <div className="rounded-xl bg-slate-50 p-3.5"><div className="text-[11px] text-slate-400">تلفن</div><a href={`tel:${selected.phoneNumber}`} className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold text-[#EF3F34]" dir="ltr"><Phone size={13} />{selected.phoneNumber}</a></div>
+                <div className="rounded-xl bg-slate-50 p-3.5"><div className="text-[11px] text-slate-400">ایمیل</div>{selected.email ? <a href={`mailto:${selected.email}`} className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold text-[#EF3F34]" dir="ltr"><Mail size={13} />{selected.email}</a> : <div className="mt-1 text-sm font-bold">—</div>}</div>
                 <div className="rounded-xl bg-slate-50 p-3.5"><div className="text-[11px] text-slate-400">محصول / ساختار</div><div className="mt-1 text-sm font-bold">{selected.serviceSlug || '—'}</div></div>
                 <div className="rounded-xl bg-slate-50 p-3.5"><div className="text-[11px] text-slate-400">منبع</div><div className="mt-1 text-sm font-bold">{SOURCE_LABEL[selected.source] || selected.source}</div></div>
                 <div className="rounded-xl bg-slate-50 p-3.5"><div className="text-[11px] text-slate-400">تاریخ ثبت</div><div className="mt-1 text-sm font-bold">{formatDate(selected.submittedAt)}</div></div>
@@ -267,7 +276,7 @@ export function InquiriesInbox() {
                   <div className="mb-2 text-[11px] font-bold text-slate-400">فایل‌های ضمیمه</div>
                   <div className="flex flex-wrap gap-2">
                     {selected.attachments.map((attachment) => attachment.media?.publicUrl ? (
-                      <a key={attachment.id} href={attachment.media.publicUrl} target="_blank" rel="noreferrer" className="flex max-w-full items-center gap-3 rounded-xl border border-slate-200 p-2.5 text-xs font-bold text-[#AB052D] hover:border-[#AB052D]/40">
+                      <a key={attachment.id} href={attachment.media.publicUrl} target="_blank" rel="noreferrer" className="flex max-w-full items-center gap-3 rounded-xl border border-slate-200 p-2.5 text-xs font-bold text-[#EF3F34] hover:border-[#EF3F34]/40">
                         {attachment.media.mimeType?.startsWith('image/') ? (
                           <img src={attachment.media.publicUrl} alt={attachment.media.originalName || 'فایل ضمیمه'} className="h-14 w-16 rounded-lg bg-slate-50 object-contain" />
                         ) : (
@@ -287,7 +296,7 @@ export function InquiriesInbox() {
                 <div className="mb-2 text-[11px] font-bold text-slate-400">وضعیت درخواست</div>
                 <div className="flex flex-wrap gap-2">
                   {STATUSES.map((status) => (
-                    <button key={status} type="button" onClick={() => void update(selected.id, { status })} disabled={busyId === selected.id} className={`rounded-lg px-3 py-2 text-xs font-bold transition ${selected.status === status ? 'bg-[#AB052D] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}>
+                    <button key={status} type="button" onClick={() => void update(selected.id, { status })} disabled={busyId === selected.id} className={`rounded-lg px-3 py-2 text-xs font-bold transition ${selected.status === status ? 'bg-[#EF3F34] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}>
                       {STATUS_META[status].label}
                     </button>
                   ))}
@@ -296,8 +305,8 @@ export function InquiriesInbox() {
 
               <div className="space-y-2">
                 <label className="block text-[11px] font-bold text-slate-400">یادداشت داخلی</label>
-                <textarea rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} className="w-full resize-y rounded-xl border border-slate-200 px-4 py-3 text-sm leading-7 outline-none focus:border-[#AB052D] focus:ring-4 focus:ring-[#AB052D]/10" />
-                <button type="button" onClick={async () => { await update(selected.id, { internalNotes: notes }); setSelected(null); }} disabled={busyId === selected.id} className="inline-flex items-center gap-2 rounded-xl bg-[#AB052D] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-60">
+                <textarea rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} className="w-full resize-y rounded-xl border border-slate-200 px-4 py-3 text-sm leading-7 outline-none focus:border-[#EF3F34] focus:ring-4 focus:ring-[#EF3F34]/10" />
+                <button type="button" onClick={async () => { await update(selected.id, { internalNotes: notes }); setSelected(null); }} disabled={busyId === selected.id} className="inline-flex items-center gap-2 rounded-xl bg-[#EF3F34] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-60">
                   {busyId === selected.id ? <LoaderCircle size={14} className="animate-spin" /> : <Check size={14} />} ذخیره یادداشت و بسته شدن
                 </button>
               </div>

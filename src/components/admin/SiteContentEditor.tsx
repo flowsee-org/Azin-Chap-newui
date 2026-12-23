@@ -2,7 +2,17 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Check, ChevronDown, ChevronUp, ImagePlus, LoaderCircle, Plus, RefreshCw, Trash2, UploadCloud } from 'lucide-react';
+import {
+  Check,
+  ArrowDown2 as ChevronDown,
+  ArrowUp2 as ChevronUp,
+  GalleryAdd as ImagePlus,
+  RefreshCircle as LoaderCircle,
+  Add as Plus,
+  Refresh as RefreshCw,
+  Trash as Trash2,
+  DocumentUpload as UploadCloud,
+} from 'iconsax-react';
 import { siteData } from '@/data/siteData';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
 import { useSite } from '@/context/SiteContext';
@@ -193,7 +203,7 @@ function setAtPath(source: any, path: Array<string | number>, value: any): any {
   return { ...source, [head as string]: setAtPath(source?.[head as string], rest, value) };
 }
 
-const inputClass = 'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#AB052D] focus:ring-4 focus:ring-[#AB052D]/10';
+const inputClass = 'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#EF3F34] focus:ring-4 focus:ring-[#EF3F34]/10';
 
 function ImageField({ value, onChange }: { value: string; onChange: (next: string) => void }) {
   const [busy, setBusy] = useState(false);
@@ -227,7 +237,7 @@ function ImageField({ value, onChange }: { value: string; onChange: (next: strin
             <ImagePlus size={18} />
           </div>
         )}
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 px-3.5 py-2.5 text-xs font-bold text-slate-600 transition hover:border-[#AB052D]/50 hover:bg-[#AB052D]/5">
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 px-3.5 py-2.5 text-xs font-bold text-slate-600 transition hover:border-[#EF3F34]/50 hover:bg-[#EF3F34]/5">
           {busy ? <LoaderCircle size={15} className="animate-spin" /> : <UploadCloud size={15} />}
           {busy ? 'در حال بارگذاری...' : 'بارگذاری تصویر'}
           <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" onChange={(e) => void upload(e.target.files?.[0])} />
@@ -239,7 +249,7 @@ function ImageField({ value, onChange }: { value: string; onChange: (next: strin
         )}
       </div>
       <input dir="ltr" value={value} onChange={(e) => onChange(e.target.value)} placeholder="/images/... یا https://..." className={inputClass} />
-      {error && <p className="text-xs font-semibold text-[#AB052D]">{error}</p>}
+      {error && <p className="text-xs font-semibold text-[#EF3F34]">{error}</p>}
     </div>
   );
 }
@@ -270,7 +280,7 @@ function HeroImagesField({ value, images, onChange }: { value: string; images: s
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 px-3.5 py-2.5 text-xs font-bold text-slate-600 transition hover:border-[#AB052D]/50 hover:bg-[#AB052D]/5">
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 px-3.5 py-2.5 text-xs font-bold text-slate-600 transition hover:border-[#EF3F34]/50 hover:bg-[#EF3F34]/5">
           {busy ? <LoaderCircle size={15} className="animate-spin" /> : <UploadCloud size={15} />}
           {busy ? 'در حال بارگذاری تصاویر...' : 'افزودن تصویر (امکان انتخاب چند تصویر)'}
           <input type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" disabled={busy} onChange={(event) => { void upload(event.target.files); event.currentTarget.value = ''; }} />
@@ -279,12 +289,12 @@ function HeroImagesField({ value, images, onChange }: { value: string; images: s
       </div>
       {sources.length ? <div className="grid gap-3 sm:grid-cols-2">{sources.map((src, index) => (
         <div key={index} className="rounded-xl border border-slate-200 bg-slate-50 p-2.5">
-          <div className="mb-2 flex items-center justify-between gap-2"><span className="text-[11px] font-bold text-slate-500">{index === 0 ? 'تصویر اصلی' : `تصویر ${index + 1}`}</span><button type="button" onClick={() => remove(index)} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-500 hover:bg-[#AB052D]/5 hover:text-[#AB052D]"><Trash2 size={12} /> حذف</button></div>
+          <div className="mb-2 flex items-center justify-between gap-2"><span className="text-[11px] font-bold text-slate-500">{index === 0 ? 'تصویر اصلی' : `تصویر ${index + 1}`}</span><button type="button" onClick={() => remove(index)} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-500 hover:bg-[#EF3F34]/5 hover:text-[#EF3F34]"><Trash2 size={12} /> حذف</button></div>
           <img src={src} alt="پیش‌نمایش تصویر هدر" className="mb-2 h-28 w-full rounded-lg bg-white object-cover" />
           <input dir="ltr" value={src} onChange={(event) => updateUrl(index, event.target.value)} className={inputClass} />
         </div>
       ))}</div> : <p className="rounded-xl border border-dashed border-slate-200 p-4 text-xs text-slate-400">هنوز تصویری انتخاب نشده است.</p>}
-      {error && <p className="text-xs font-semibold text-[#AB052D]">{error}</p>}
+      {error && <p className="text-xs font-semibold text-[#EF3F34]">{error}</p>}
     </div>
   );
 }
@@ -308,13 +318,13 @@ function VideoField({ value, onChange }: { value: string; onChange: (next: strin
   return (
     <div className="space-y-2.5">
       {value && <video src={value} controls className="max-h-48 w-full rounded-xl bg-black" />}
-      <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 px-3.5 py-2.5 text-xs font-bold text-slate-600 hover:border-[#AB052D]/50">
+      <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 px-3.5 py-2.5 text-xs font-bold text-slate-600 hover:border-[#EF3F34]/50">
         {busy ? <LoaderCircle size={15} className="animate-spin" /> : <UploadCloud size={15} />}
         {busy ? 'در حال بارگذاری...' : 'بارگذاری ویدئو (MP4 / WebM)'}
         <input type="file" accept="video/mp4,video/webm" className="hidden" onChange={(e) => void upload(e.target.files?.[0])} />
       </label>
       <input dir="ltr" value={value} onChange={(e) => onChange(e.target.value)} placeholder="URL ویدئو" className={inputClass} />
-      {error && <p className="text-xs font-semibold text-[#AB052D]">{error}</p>}
+      {error && <p className="text-xs font-semibold text-[#EF3F34]">{error}</p>}
     </div>
   );
 }
@@ -324,7 +334,7 @@ function ScalarEditor({ value, fieldKey, onChange }: { value: any; fieldKey: str
   if (typeof value === 'boolean') {
     return (
       <label className="inline-flex items-center gap-2 text-sm text-slate-600">
-        <input type="checkbox" checked={value} onChange={(e) => onChange(e.target.checked)} className="accent-[#AB052D]" />
+        <input type="checkbox" checked={value} onChange={(e) => onChange(e.target.checked)} className="accent-[#EF3F34]" />
         {value ? 'فعال' : 'غیرفعال'}
       </label>
     );
@@ -381,12 +391,12 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }
                     <button
                       type="button"
                       onClick={() => setCollapsed((prev) => ({ ...prev, [itemPath]: isOpen ? true : false }))}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-bold text-slate-600 hover:border-[#AB052D]/30 hover:bg-[#AB052D]/5 hover:text-[#AB052D]"
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-bold text-slate-600 hover:border-[#EF3F34]/30 hover:bg-[#EF3F34]/5 hover:text-[#EF3F34]"
                     >
                       {isOpen ? 'بستن' : 'ویرایش'}
                     </button>
                   )}
-                  <button type="button" onClick={() => onChange(path, value.filter((_: any, i: number) => i !== index))} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-400 hover:bg-[#AB052D]/5 hover:text-[#AB052D]">
+                  <button type="button" onClick={() => onChange(path, value.filter((_: any, i: number) => i !== index))} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-400 hover:bg-[#EF3F34]/5 hover:text-[#EF3F34]">
                     <Trash2 size={12} /> حذف
                   </button>
                 </div>
@@ -401,7 +411,7 @@ function NodeEditor({ value, path, onChange, collapsed, setCollapsed, onlyKeys }
             </div>
           );
         })}
-        <button type="button" onClick={addItem} className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-slate-300 px-3.5 py-2 text-xs font-bold text-slate-600 hover:border-[#AB052D]/50 hover:bg-[#AB052D]/5">
+        <button type="button" onClick={addItem} className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-slate-300 px-3.5 py-2 text-xs font-bold text-slate-600 hover:border-[#EF3F34]/50 hover:bg-[#EF3F34]/5">
           <Plus size={14} /> افزودن مورد
         </button>
       </div>
@@ -618,7 +628,7 @@ export function SiteContentEditor() {
   const currentGroupSections = grouped.find((g) => g.group === activeGroup)?.sections ?? [];
 
   if (loading) {
-    return <div className="grid min-h-64 place-items-center rounded-2xl border border-slate-200 bg-white"><LoaderCircle className="h-7 w-7 animate-spin text-[#AB052D]" /></div>;
+    return <div className="grid min-h-64 place-items-center rounded-2xl border border-slate-200 bg-white"><LoaderCircle className="h-7 w-7 animate-spin text-[#EF3F34]" /></div>;
   }
 
   return (
@@ -631,7 +641,7 @@ export function SiteContentEditor() {
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex rounded-xl border border-slate-200 p-1">
             {(['fa', 'en'] as LangKey[]).map((code) => (
-              <button key={code} type="button" onClick={() => setActiveLang(code)} className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition ${activeLang === code ? 'bg-[#AB052D] text-white' : 'text-slate-500 hover:bg-slate-50'}`}>
+              <button key={code} type="button" onClick={() => setActiveLang(code)} className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition ${activeLang === code ? 'bg-[#EF3F34] text-white' : 'text-slate-500 hover:bg-slate-50'}`}>
                 {code === 'fa' ? 'فارسی' : 'English'}
               </button>
             ))}
@@ -639,7 +649,7 @@ export function SiteContentEditor() {
           <button type="button" onClick={reset} disabled={saving} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-500 hover:bg-slate-50 disabled:opacity-50">
             <RefreshCw size={14} /> بازنشانی
           </button>
-          <button type="button" onClick={() => void save()} disabled={saving} className="inline-flex items-center gap-1.5 rounded-xl bg-[#AB052D] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#8f0426] disabled:opacity-60">
+          <button type="button" onClick={() => void save()} disabled={saving} className="inline-flex items-center gap-1.5 rounded-xl bg-[#EF3F34] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#d22f26] disabled:opacity-60">
             {saving ? <LoaderCircle size={15} className="animate-spin" /> : <Check size={15} />}
             {saving ? 'در حال ذخیره...' : 'ذخیره تغییرات'}
           </button>
@@ -647,7 +657,7 @@ export function SiteContentEditor() {
       </div>
 
       {notice && <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"><Check size={16} />{notice}</div>}
-      {error && <div className="rounded-xl border border-[#AB052D]/20 bg-[#AB052D]/5 px-4 py-3 text-sm text-[#AB052D]">{error}</div>}
+      {error && <div className="rounded-xl border border-[#EF3F34]/20 bg-[#EF3F34]/5 px-4 py-3 text-sm text-[#EF3F34]">{error}</div>}
 
       <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
         <aside className="rounded-2xl border border-slate-200 bg-white p-2.5">
@@ -665,7 +675,7 @@ export function SiteContentEditor() {
                     setNotice('');
                     setError('');
                   }}
-                  className={`w-full rounded-xl px-3.5 py-3 text-right text-sm font-bold transition ${active ? 'bg-[#AB052D] text-white shadow-sm' : 'text-slate-700 hover:bg-slate-50'}`}
+                  className={`w-full rounded-xl px-3.5 py-3 text-right text-sm font-bold transition ${active ? 'bg-[#EF3F34] text-white shadow-sm' : 'text-slate-700 hover:bg-slate-50'}`}
                 >
                   {g.group}
                   <span className={`float-left text-[11px] ${active ? 'text-white/75' : 'text-slate-400'}`}>{g.sections.length}</span>
@@ -686,7 +696,7 @@ export function SiteContentEditor() {
                 key={section.id}
                 type="button"
                 onClick={() => { setActiveSection(section.id); setNotice(''); setError(''); }}
-                className={`rounded-xl border px-3.5 py-2 text-xs font-bold transition ${activeSection === section.id ? 'border-[#AB052D]/30 bg-[#AB052D]/[0.07] text-[#AB052D]' : 'border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50'}`}
+                className={`rounded-xl border px-3.5 py-2 text-xs font-bold transition ${activeSection === section.id ? 'border-[#EF3F34]/30 bg-[#EF3F34]/[0.07] text-[#EF3F34]' : 'border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50'}`}
               >
                 {section.label}
               </button>
