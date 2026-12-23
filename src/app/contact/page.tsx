@@ -28,7 +28,6 @@ function ContactContent() {
       </Suspense>
       <PageHero
         image={t.contact.heroImage}
-        eyebrow={t.contact.eyebrow}
         title={t.contact.title}
         subtitle={t.contact.subtitle}
         breadcrumbs={[
@@ -101,13 +100,13 @@ function ContactContent() {
               </div>
 
               <div className="reveal-card flex flex-col items-center justify-center gap-3.5 rounded-lg bg-gradient-to-br from-[var(--accent)] to-[var(--accent-hover)] p-6 text-center text-white shadow-lg sm:p-7">
-                <div className="inline-flex items-center gap-2 rounded-sm bg-white/15 px-3 py-1 text-[11px] font-bold tracking-wide text-white/95">
+                <div className="inline-flex items-center gap-2 rounded-sm bg-white/15 px-3 py-1 text-[11px] font-bold text-white/95">
                   <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{isFa ? 'استعلام سریع قیمت — تماس مستقیم کارشناس فروش' : 'Quick Quote — Direct Sales Desk'}</span>
                 </div>
                 <a
                   href="tel:+982832848164"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-lg bg-white px-6 py-3 text-lg font-black tracking-wide text-[var(--accent)] shadow-md transition hover:scale-[1.02] active:scale-[0.98]"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-lg bg-white px-6 py-3 text-lg font-black text-[var(--accent)] shadow-md transition hover:scale-[1.02] active:scale-[0.98]"
                   dir="ltr"
                 >
                   <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />

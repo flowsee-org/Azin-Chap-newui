@@ -7,6 +7,7 @@ import { Send as Mail, MessageCircle, Call as Phone } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { FOOTER_PRODUCT_LINKS, NAV_ITEMS, SITE_COPY } from '@/data/navigation';
 import { withBasePath } from '@/lib/assets';
+import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
 
 const CATEGORY_HREFS: Record<string, string> = {
   pouch: '/products/stand-up-zipper-pouch/',
@@ -87,6 +88,8 @@ export function Footer() {
         ))}
       </div>
 
+      <PartnerLogosMarquee lang={lang} variant="strip" />
+
       <footer className="site-footer">
         <div className="site-footer-main">
           <div className="shell">
@@ -100,6 +103,9 @@ export function Footer() {
                 loading="lazy"
                 decoding="async"
               />
+              <span className="brand-nastaliq-word" lang="fa" dir="rtl" aria-hidden="true">
+                آذین چاپ
+              </span>
             </Link>
 
             <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-6">
@@ -170,6 +176,18 @@ export function Footer() {
         <div className="site-footer-bottom">
           <div className="shell flex flex-wrap items-center justify-between gap-2 text-center sm:text-start">
             <p>{copy.footer.copyright}</p>
+            <p className="footer-credit">
+              {isFa ? 'طراحی و توسعه وب‌سایت توسط شرکت ' : 'Designed & developed by '}
+              <a
+                href="https://flowsee.ir"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-credit-link"
+                aria-label={isFa ? 'وب‌سایت استودیو فلوسی' : 'Flowsee Studio website'}
+              >
+                {isFa ? 'استودیو فلوسی' : 'Flowsee Studio'}
+              </a>
+            </p>
             <span className="footer-bottom-tag">{t.brandSub}</span>
           </div>
         </div>

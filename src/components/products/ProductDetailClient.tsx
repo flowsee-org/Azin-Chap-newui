@@ -137,7 +137,6 @@ export function ProductDetailClient({ slug }: { slug: string }) {
     <>
       <PageHero
         image={t.products.heroImage}
-        eyebrow={`${product.specCode} // ${product.categoryLabel}`}
         title={product.title}
         subtitle={product.subtitle}
         breadcrumbs={[

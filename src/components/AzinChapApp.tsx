@@ -120,7 +120,7 @@ export default function AzinChapApp() {
               className="w-10 h-10 rounded-2xl object-contain group-hover:scale-105 transition-transform"
             />
             <div>
-              <div className="font-extrabold text-base md:text-lg tracking-tight leading-tight">
+              <div className="font-extrabold text-base md:text-lg leading-tight">
                 {t.brandName}
               </div>
               <div className="text-[11px] text-[var(--text-muted)] hidden sm:block">
@@ -233,7 +233,7 @@ export default function AzinChapApp() {
             <div className="relative z-10 shell w-full py-14 lg:py-20 flex-1 flex items-center justify-center">
               <div className="w-full max-w-4xl rounded-2xl border border-white/25 bg-black/60 px-6 py-8 text-center text-[var(--on-dark)] shadow-2xl backdrop-blur-md sm:px-10 sm:py-10">
                 <div className="space-y-5">
-                  <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-black leading-[1.4] tracking-tight">
+                  <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-black leading-[1.4]">
                     {t.hero.title}
                   </h1>
                   <p className="mx-auto max-w-3xl text-sm sm:text-lg text-[var(--on-dark)]/90 leading-8">
@@ -253,7 +253,7 @@ export default function AzinChapApp() {
                 key={i}
                 className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-5 py-4 shadow-[0_10px_30px_rgba(0,0,0,0.03)]"
               >
-                <div className="text-xl sm:text-2xl font-black tracking-tight text-[var(--text-primary)]">
+                <div className="text-xl sm:text-2xl font-black text-[var(--text-primary)]">
                   {metric.value}
                 </div>
                 <div className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">{metric.label}</div>
@@ -266,10 +266,10 @@ export default function AzinChapApp() {
         <section id="services" className="section-space bg-[var(--bg-main)]">
           <div className="shell">
             <div className="max-w-2xl mb-12 space-y-3">
-              <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
+              <div className="text-xs font-mono uppercase text-[var(--text-muted)]">
                 {t.services.eyebrow}
               </div>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-black">
                 {t.services.title}
               </h2>
               <p className="text-[var(--text-muted)] leading-8">{t.services.subtitle}</p>
@@ -338,10 +338,10 @@ export default function AzinChapApp() {
           <div className="shell">
             <div className="space-y-6 mb-12">
               <div className="max-w-2xl space-y-3">
-                <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
+                <div className="text-xs font-mono uppercase text-[var(--text-muted)]">
                   {t.projects.eyebrow}
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
+                <h2 className="text-3xl sm:text-4xl font-black">
                   {t.projects.title}
                 </h2>
                 <p className="text-[var(--text-muted)] leading-8">{t.projects.subtitle}</p>
@@ -419,10 +419,10 @@ export default function AzinChapApp() {
         <section id="why-us" className="section-space bg-[var(--bg-main)]">
           <div className="shell">
             <div className="max-w-2xl mb-12 space-y-3">
-              <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
+              <div className="text-xs font-mono uppercase text-[var(--text-muted)]">
                 {t.whyUs.eyebrow}
               </div>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight">{t.whyUs.title}</h2>
+              <h2 className="text-3xl sm:text-4xl font-black">{t.whyUs.title}</h2>
               <p className="text-[var(--text-muted)] leading-8">{t.whyUs.subtitle}</p>
             </div>
 
@@ -448,7 +448,7 @@ export default function AzinChapApp() {
           <div className="shell">
             <div className="catalog-banner reveal-card rounded-3xl bg-[var(--bg-ash)] p-8 sm:p-12 lg:p-16 grid lg:grid-cols-12 gap-10 items-center overflow-hidden">
               <div className="lg:col-span-7 space-y-5">
-                <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
+                <div className="text-xs font-mono uppercase text-[var(--text-muted)]">
                   {t.catalog.eyebrow}
                 </div>
                 <h2 className="text-2xl sm:text-4xl font-black leading-tight">
@@ -521,10 +521,10 @@ export default function AzinChapApp() {
         <section id="timeline" className="section-space bg-[var(--bg-main)]">
           <div className="shell">
             <div className="max-w-2xl mb-12 space-y-3">
-              <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
+              <div className="text-xs font-mono uppercase text-[var(--text-muted)]">
                 {t.timeline.eyebrow}
               </div>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight">{t.timeline.title}</h2>
+              <h2 className="text-3xl sm:text-4xl font-black">{t.timeline.title}</h2>
               <p className="text-[var(--text-muted)] leading-8">{t.timeline.subtitle}</p>
             </div>
 
@@ -563,10 +563,10 @@ export default function AzinChapApp() {
           <div className="shell">
             <div className="grid lg:grid-cols-12 gap-10 items-stretch">
               <div className="lg:col-span-5 space-y-6 flex flex-col">
-                <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
+                <div className="text-xs font-mono uppercase text-[var(--text-muted)]">
                   {t.contact.eyebrow}
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
+                <h2 className="text-3xl sm:text-4xl font-black">
                   {t.contact.title}
                 </h2>
                 <p className="text-[var(--text-muted)] leading-8">{t.contact.subtitle}</p>
@@ -671,10 +671,10 @@ export default function AzinChapApp() {
         <section id="testimonials" className="section-space bg-[var(--bg-main)]">
           <div className="shell">
             <div className="max-w-2xl mb-12 space-y-3">
-              <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
+              <div className="text-xs font-mono uppercase text-[var(--text-muted)]">
                 {t.testimonials.eyebrow}
               </div>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-black">
                 {t.testimonials.title}
               </h2>
               <p className="text-[var(--text-muted)] leading-8">{t.testimonials.subtitle}</p>
@@ -705,10 +705,10 @@ export default function AzinChapApp() {
         <section id="blog" className="section-space bg-[var(--bg-ash)]">
           <div className="shell">
             <div className="max-w-2xl mb-12 space-y-3">
-              <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
+              <div className="text-xs font-mono uppercase text-[var(--text-muted)]">
                 {t.blog.eyebrow}
               </div>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight">{t.blog.title}</h2>
+              <h2 className="text-3xl sm:text-4xl font-black">{t.blog.title}</h2>
               <p className="text-[var(--text-muted)] leading-8">{t.blog.subtitle}</p>
             </div>
 
@@ -768,10 +768,10 @@ export default function AzinChapApp() {
         <section id="certificates" className="section-space bg-[var(--bg-main)]">
           <div className="shell">
             <div className="max-w-2xl mb-12 space-y-3">
-              <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
+              <div className="text-xs font-mono uppercase text-[var(--text-muted)]">
                 {t.certificates.eyebrow}
               </div>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-black">
                 {t.certificates.title}
               </h2>
               <p className="text-[var(--text-muted)] leading-8">{t.certificates.subtitle}</p>
@@ -799,10 +799,10 @@ export default function AzinChapApp() {
           <div className="shell">
             <div className="grid lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-5 space-y-5">
-                <div className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
+                <div className="text-xs font-mono uppercase text-[var(--text-muted)]">
                   {t.faq.eyebrow}
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-black tracking-tight">{t.faq.title}</h2>
+                <h2 className="text-3xl sm:text-4xl font-black">{t.faq.title}</h2>
                 <p className="text-[var(--text-muted)] leading-8">{t.faq.subtitle}</p>
                 <button
                   type="button"
@@ -876,7 +876,7 @@ export default function AzinChapApp() {
             </div>
 
             <div className="lg:col-span-2 space-y-3">
-              <div className="text-xs font-mono uppercase tracking-wider text-[var(--on-dark)]/50">
+              <div className="text-xs font-mono uppercase text-[var(--on-dark)]/50">
                 {t.footer.quickLinksTitle}
               </div>
               <ul className="space-y-2.5 text-sm text-[var(--on-dark)]/80">
@@ -891,7 +891,7 @@ export default function AzinChapApp() {
             </div>
 
             <div className="lg:col-span-2 space-y-3">
-              <div className="text-xs font-mono uppercase tracking-wider text-[var(--on-dark)]/50">
+              <div className="text-xs font-mono uppercase text-[var(--on-dark)]/50">
                 {t.footer.productsTitle}
               </div>
               <ul className="space-y-2.5 text-sm text-[var(--on-dark)]/80">
@@ -906,7 +906,7 @@ export default function AzinChapApp() {
             </div>
 
             <div className="lg:col-span-3 space-y-3">
-              <div className="text-xs font-mono uppercase tracking-wider text-[var(--on-dark)]/50">
+              <div className="text-xs font-mono uppercase text-[var(--on-dark)]/50">
                 {t.footer.contactTitle}
               </div>
               <p className="text-sm text-[var(--on-dark)]/75 leading-7">{t.contact.addressValue}</p>
@@ -931,7 +931,7 @@ export default function AzinChapApp() {
           {/* Architectural Oversized Watermark */}
           <div
             aria-hidden="true"
-            className="mt-10 select-none text-center font-black tracking-tighter text-[var(--on-dark)]/[0.04] text-6xl sm:text-8xl lg:text-[132px] leading-none"
+            className="mt-10 select-none text-center font-black text-[var(--on-dark)]/[0.04] text-6xl sm:text-8xl lg:text-[132px] leading-none"
           >
             {t.footer.watermark}
           </div>

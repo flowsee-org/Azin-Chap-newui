@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "export DATABASE_URL=\"${PRISMA_DATABASE_URL:-${POSTGRES_URL:-${DATABASE_URL_POOLED:-${DATABASE_URL}}}}\" && prisma generate && if [ \"$VERCEL\" = \"1\" ]; then prisma migrate deploy; fi && next build",
-    "vercel-build": "export DATABASE_URL=\"${PRISMA_DATABASE_URL:-${POSTGRES_URL:-${DATABASE_URL_POOLED:-${DATABASE_URL}}}}\" && prisma generate && if [ \"$VERCEL\" = \"1\" ]; then prisma migrate deploy; fi && next build",
+    "build": "export DATABASE_URL=\"${DATABASE_URL:-${DATABASE_URL_POOLED:-${PRISMA_DATABASE_URL:-${POSTGRES_URL}}}}\" && prisma generate && if [ \"$VERCEL\" = \"1\" ]; then prisma migrate deploy; fi && next build",
+    "vercel-build": "export DATABASE_URL=\"${DATABASE_URL:-${DATABASE_URL_POOLED:-${PRISMA_DATABASE_URL:-${POSTGRES_URL}}}}\" && prisma generate && if [ \"$VERCEL\" = \"1\" ]; then prisma migrate deploy; fi && next build",
     "start": "next start",
     "lint": "next lint",
     "db:generate": "prisma generate",

@@ -13,7 +13,6 @@ export interface BreadcrumbItem {
 }
 
 export interface PageHeroProps {
-  eyebrow: string;
   title: string;
   subtitle: string;
   breadcrumbs: BreadcrumbItem[];
@@ -21,7 +20,7 @@ export interface PageHeroProps {
   image?: string;
 }
 
-export function PageHero({ eyebrow, title, subtitle, breadcrumbs, action, image }: PageHeroProps) {
+export function PageHero({ title, subtitle, breadcrumbs, action, image }: PageHeroProps) {
   const { t, siteContentReady, lang } = useSite();
   const pathname = usePathname() || '';
 
@@ -156,11 +155,6 @@ export function PageHero({ eyebrow, title, subtitle, breadcrumbs, action, image 
         )}
 
         <div className="max-w-4xl">
-          {eyebrow?.trim() && (
-            <div className="mb-3 text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--accent-on-dark)]">
-              {eyebrow}
-            </div>
-          )}
           <h1 className="hero-title-shadow text-2xl font-black leading-[1.55] text-white sm:text-4xl sm:leading-[1.4] lg:text-[54px] lg:leading-[1.3]">
             {title}
           </h1>

@@ -85,7 +85,6 @@ export default function ArticlesPage() {
       <>
         <PageHero
           image={t.blog.heroImage}
-          eyebrow={t.blog.eyebrow}
           title={t.blog.title}
           subtitle={t.blog.subtitle}
           breadcrumbs={breadcrumbs}
@@ -105,7 +104,6 @@ export default function ArticlesPage() {
     <>
       <PageHero
         image={t.blog.heroImage}
-        eyebrow={t.blog.eyebrow}
         title={t.blog.title}
         subtitle={t.blog.subtitle}
         breadcrumbs={breadcrumbs}
@@ -144,7 +142,7 @@ export default function ArticlesPage() {
                 onClick={() => setSearchQuery('')}
                 className="inline-flex min-h-[44px] items-center rounded-lg bg-[var(--accent)] px-5 py-2.5 text-xs font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)]"
               >
-                {isFa ? 'پاک‌کردن جستجو' : 'Clear search'}
+                {isFa ? 'پاک‌کردن جست‌وجو' : 'Clear search'}
               </button>
             </div>
           ) : (

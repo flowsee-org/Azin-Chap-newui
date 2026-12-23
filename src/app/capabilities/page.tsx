@@ -83,7 +83,6 @@ function CapabilitiesContent() {
       </Suspense>
       <PageHero
         image={cap.heroImage}
-        eyebrow={cap.eyebrow || (isFa ? 'CAPABILITIES // توانمندی‌های تولیدی' : 'CAPABILITIES // Production Lines')}
         title={cap.title}
         subtitle={cap.subtitle}
         breadcrumbs={[
@@ -194,7 +193,6 @@ function CapabilitiesContent() {
           <div className="shell">
             <div className="mb-9 grid items-center gap-6 lg:grid-cols-[1fr_360px]">
               <div>
-                <div className="section-eyebrow">{cap.qcEyebrow}</div>
                 <h2 className="section-title mt-3">{cap.qcTitle}</h2>
                 <p className="mt-3 max-w-2xl text-sm leading-8 text-[var(--text-muted)]">{cap.qcSubtitle}</p>
               </div>

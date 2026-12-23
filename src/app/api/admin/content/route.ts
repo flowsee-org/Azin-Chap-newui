@@ -325,7 +325,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     if (error instanceof Error && error.message === 'UNAUTHORIZED') return NextResponse.json({ error: 'برای ادامه وارد شوید.' }, { status: 401 });
     if (error instanceof Error && error.message === 'CATEGORY_REQUIRED') return NextResponse.json({ error: 'دسته‌بندی محصول را وارد کنید.' }, { status: 400 });
-    return NextResponse.json({ error: 'ذخیره اطلاعات انجام نشد. لطفاً مقادیر را بررسی کنید.' }, { status: 500 });
+    return NextResponse.json({ error: 'ذخیره اطلاعات انجام نشد. مقادیر را بررسی کنید.' }, { status: 500 });
   }
 }
 

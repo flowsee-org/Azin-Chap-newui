@@ -314,7 +314,7 @@ export default function AdminPage() {
       }
       setModalOpen(false);
       setEditing(null);
-      setNotice(editing ? 'تغییرات ذخیره شد.' : 'محتوا با موفقیت ایجاد شد.');
+      setNotice(editing ? 'تغییرات ذخیره شد.' : 'محتوا ایجاد شد.');
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'ذخیره‌سازی ناموفق بود.';
       setError(msg);
@@ -428,9 +428,9 @@ export default function AdminPage() {
       <div className="mx-auto grid max-w-[1440px] gap-7 px-4 py-7 sm:px-7 lg:grid-cols-[245px_minmax(0,1fr)] lg:px-10 lg:py-10">
         <aside className="space-y-5">
           <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
-            <p className="px-3 pb-3 pt-2 text-[10px] font-black tracking-[.16em] text-slate-400">مدیریت محتوا</p>
+            <p className="px-3 pb-3 pt-2 text-[10px] font-black text-slate-400">مدیریت محتوا</p>
             <nav className="grid grid-cols-2 gap-1 lg:grid-cols-1">
-              {nav.map(({ id, label, icon: Icon }) => <button key={id} onClick={() => { setSection(id as Section); setQuery(''); setError(''); }} className={cx('flex items-center gap-3 rounded-xl px-3 py-3 text-right text-sm font-semibold transition', section === id ? 'bg-[#e8202a]/[0.060] text-[#e8202a]' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900')}><Icon size={17} /><span>{label}</span>{section === id && <ChevronLeft size={15} className="mr-auto" />}</button>)}
+              {nav.map(({ id, label, icon: Icon }) => <button key={id} onClick={() => { setSection(id as Section); setQuery(''); setError(''); }} className={cx('flex items-center gap-3 rounded-xl px-3 py-3 text-start text-sm font-semibold transition', section === id ? 'bg-[#e8202a]/[0.060] text-[#e8202a]' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900')}><Icon size={17} /><span>{label}</span>{section === id && <ChevronLeft size={15} className="ms-auto" />}</button>)}
             </nav>
           </div>
           <div className="hidden rounded-2xl bg-[#202a35] p-5 text-white lg:block">
@@ -442,7 +442,7 @@ export default function AdminPage() {
 
         <section className="min-w-0 space-y-7">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div><div className="mb-2 flex items-center gap-2 text-[11px] font-bold text-slate-400"><span>پنل مدیریت</span><ChevronLeft size={12} /><span className="text-[#e8202a]">{nav.find((item) => item.id === section)?.label}</span></div><h1 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">{section === 'overview' ? 'سلام، خوش آمدید' : title}</h1><p className="mt-2 text-sm text-slate-500">{section === 'overview' ? 'نمای کلی محتوای وب‌سایت آذین چاپ' : description}</p></div>
+            <div><div className="mb-2 flex items-center gap-2 text-[11px] font-bold text-slate-400"><span>پنل مدیریت</span><ChevronLeft size={12} /><span className="text-[#e8202a]">{nav.find((item) => item.id === section)?.label}</span></div><h1 className="text-2xl font-black text-slate-900 sm:text-3xl">{section === 'overview' ? 'سلام، خوش آمدید' : title}</h1><p className="mt-2 text-sm text-slate-500">{section === 'overview' ? 'نمای کلی محتوای وب‌سایت آذین چاپ' : description}</p></div>
             {(section === 'products' || section === 'articles' || section === 'clients') && <button onClick={showNew} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#e8202a] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#e8202a]/[0.150] transition hover:-translate-y-0.5 hover:bg-[#e8202a]"><Plus size={17} /> افزودن {section === 'products' ? 'محصول' : section === 'articles' ? 'مقاله' : 'مشتری'}</button>}
           </div>
 
@@ -472,7 +472,7 @@ export default function AdminPage() {
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
               <div className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                 <div><h2 className="font-black">{title}</h2><p className="mt-1 text-xs text-slate-400">{filteredItems.length} مورد</p></div>
-                <div className="relative w-full sm:max-w-xs"><Search size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" /><TextInput value={query} onChange={(event) => setQuery(event.target.value)} placeholder="جستجو..." className="pr-9" /></div>
+                <div className="relative w-full sm:max-w-xs"><Search size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" /><TextInput value={query} onChange={(event) => setQuery(event.target.value)} placeholder="جست‌وجو…" className="pr-9" /></div>
               </div>
               {loading ? <div className="grid min-h-64 place-items-center"><LoaderCircle className="h-7 w-7 animate-spin text-[#e8202a]" /></div> : filteredItems.length === 0 ? <div className="grid min-h-64 place-items-center px-5 text-center"><div><div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-slate-100 text-slate-400"><FileImage size={21} /></div><p className="font-bold text-slate-700">موردی پیدا نشد</p><p className="mt-1 text-xs text-slate-400">برای شروع، اولین مورد را اضافه کنید.</p><button onClick={showNew} className="mt-4 rounded-lg bg-[#e8202a] px-4 py-2 text-xs font-bold text-white">افزودن مورد جدید</button></div></div> : (
                 <div className="divide-y divide-slate-100">
@@ -542,7 +542,7 @@ export default function AdminPage() {
                     <div className="flex flex-wrap items-center gap-3">
                       <label className={cx("inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed px-4 py-3 text-xs font-bold", uploading ? "cursor-not-allowed border-slate-200 text-slate-400" : "border-slate-300 text-slate-600 hover:border-[#e8202a]/[0.550] hover:bg-[#e8202a]/[0.060]")}>
                         {uploading ? <LoaderCircle size={16} className="animate-spin" /> : <UploadCloud size={16} />}
-                        {uploading ? 'در حال بارگذاری و بررسی...' : 'افزودن چند تصویر'}
+                        {uploading ? 'در حال بارگذاری و بررسی…' : 'افزودن چند تصویر'}
                         <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple disabled={uploading} className="hidden" onChange={(e) => { const selected = Array.from(e.currentTarget.files || []); e.currentTarget.value = ''; void handleGalleryImages(selected); }} />
                       </label>
                       <span className="text-xs text-slate-500">{form.imageIds?.length || 0} / ۱۰۰ تصویر</span>
@@ -588,7 +588,7 @@ export default function AdminPage() {
               </>}
               </>
             </div>
-            <div className="flex flex-col-reverse gap-3 border-t border-slate-100 bg-slate-50/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7"><p className="text-[11px] text-slate-400">{uploading ? 'در حال بارگذاری تصویر...' : 'اطلاعات در پایگاه داده ذخیره می‌شود.'}</p><div className="flex gap-2"><button type="button" onClick={closeModal} className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-50">انصراف</button><button disabled={saving || uploading} className="inline-flex items-center gap-2 rounded-xl bg-[#e8202a] px-6 py-2.5 text-xs font-bold text-white transition hover:bg-[#e8202a] disabled:opacity-50">{saving ? <LoaderCircle size={15} className="animate-spin" /> : <Check size={15} />}{saving ? 'در حال ذخیره...' : editing ? 'ذخیره تغییرات' : 'ثبت محتوا'}</button></div></div>
+            <div className="flex flex-col-reverse gap-3 border-t border-slate-100 bg-slate-50/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7"><p className="text-[11px] text-slate-400">{uploading ? 'در حال بارگذاری تصویر…' : 'اطلاعات در پایگاه داده ذخیره می‌شود.'}</p><div className="flex gap-2"><button type="button" onClick={closeModal} className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-50">انصراف</button><button disabled={saving || uploading} className="inline-flex items-center gap-2 rounded-xl bg-[#e8202a] px-6 py-2.5 text-xs font-bold text-white transition hover:bg-[#e8202a] disabled:opacity-50">{saving ? <LoaderCircle size={15} className="animate-spin" /> : <Check size={15} />}{saving ? 'در حال ذخیره…' : editing ? 'ذخیره تغییرات' : 'ثبت محتوا'}</button></div></div>
           </form>
         </div>
       )}

@@ -51,7 +51,6 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
     <>
       <PageHero
         image={t.projects.heroImage}
-        eyebrow={`${project.category} // ${isFa ? 'نمونه‌کار اجرایی' : 'Case Study'}`}
         title={project.title}
         subtitle={project.summary}
         breadcrumbs={[
@@ -193,7 +192,6 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
           {related.length > 0 && (
             <div className="space-y-7 border-t border-[var(--border-subtle)] pt-12">
               <div>
-                <div className="section-eyebrow">{isFa ? 'نمونه‌کارهای بیشتر' : 'More cases'}</div>
                 <h2 className="section-title section-title--sm mt-3">
                   {isFa ? 'نمونه‌کارهای مرتبط' : 'Related projects'}
                 </h2>

@@ -44,7 +44,6 @@ function PortfolioContent() {
       </Suspense>
       <PageHero
         image={t.projects.heroImage}
-        eyebrow={t.projects.eyebrow}
         title={t.projects.title}
         subtitle={t.projects.subtitle}
         breadcrumbs={[
@@ -135,7 +134,6 @@ function PortfolioContent() {
       <section className="section-space bg-[var(--bg-soft)]">
         <div className="shell">
           <div className="mb-6">
-            <div className="section-eyebrow">{t.brands.eyebrow}</div>
             <h2 className="section-title mt-3">{t.brands.title}</h2>
             <p className="mt-3 max-w-2xl text-sm leading-8 text-[var(--text-muted)]">{t.brands.subtitle}</p>
           </div>

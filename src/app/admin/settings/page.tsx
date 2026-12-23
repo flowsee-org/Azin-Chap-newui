@@ -81,7 +81,7 @@ export default function AdminAccountSettingsPage() {
             {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
             {notice && <p role="status" className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{notice}</p>}
             <div className="rounded-xl bg-amber-50 px-4 py-3 text-xs leading-6 text-amber-800">پس از ذخیره، همه نشست‌های فعال باطل می‌شوند و باید با اطلاعات جدید دوباره وارد شوید.</div>
-            <button disabled={saving} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#EF3F34] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#d22f26] disabled:opacity-60">{saving ? <LoaderCircle size={17} className="animate-spin" /> : <ShieldCheck size={17} />}{saving ? 'در حال ذخیره...' : 'ذخیره اطلاعات حساب'}</button>
+            <button disabled={saving} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#EF3F34] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#d22f26] disabled:opacity-60">{saving ? <LoaderCircle size={17} className="animate-spin" /> : <ShieldCheck size={17} />}{saving ? 'در حال ذخیره…' : 'ذخیره اطلاعات حساب'}</button>
           </form>
         </section>
       </div>

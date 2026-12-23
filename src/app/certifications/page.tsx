@@ -38,7 +38,6 @@ export default function CertificationsPage() {
     <>
       <PageHero
         image={cert.heroImage}
-        eyebrow={cert.eyebrow}
         title={cert.title || (isFa ? 'افتخارات، استانداردها و گواهینامه‌ها' : 'Honors, Standards & Certifications')}
         subtitle={cert.subtitle}
         breadcrumbs={[
@@ -51,7 +50,6 @@ export default function CertificationsPage() {
         <section className="section-space bg-[var(--bg-main)]">
           <div className="shell">
             <div className="mb-9">
-              <div className="section-eyebrow">{cert.eyebrow}</div>
               <h2 className="section-title mt-3">{isFa ? 'استانداردها و نظام‌های مدیریتی' : 'Standards & Management Systems'}</h2>
             </div>
 
@@ -133,7 +131,6 @@ export default function CertificationsPage() {
           <div className="shell">
             {cleanText(cert.auditTitle) && (
               <div className="mb-9">
-                <div className="section-eyebrow">{isFa ? 'دامنه ممیزی' : 'Audit Scope'}</div>
                 <h2 className="section-title mt-3">{cert.auditTitle}</h2>
               </div>
             )}
@@ -171,7 +168,6 @@ export default function CertificationsPage() {
           <div className="shell">
             {cleanText(cert.milestonesTitle) && (
               <div className="mb-9">
-                <div className="section-eyebrow">{cert.milestonesEyebrow}</div>
                 <h2 className="section-title mt-3">{cert.milestonesTitle}</h2>
               </div>
             )}

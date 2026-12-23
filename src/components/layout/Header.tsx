@@ -146,11 +146,16 @@ export function Header() {
             aria-label={copy.brandName}
           >
             {t.brandLogo ? (
-              <img
-                src={withBasePath(t.brandLogo)}
-                alt={copy.brandName}
-                className="header-logo"
-              />
+              <>
+                <img
+                  src={withBasePath(t.brandLogo)}
+                  alt={copy.brandName}
+                  className="header-logo"
+                />
+                <span className="brand-nastaliq-word" lang="fa" dir="rtl" aria-hidden="true">
+                  آذین چاپ
+                </span>
+              </>
             ) : (
               <span className="px-2 text-lg font-black">{copy.brandName}</span>
             )}
@@ -295,11 +300,16 @@ export function Header() {
               aria-label={copy.brandName}
             >
               {t.brandLogo ? (
-                <img
-                  src={withBasePath(t.brandLogo)}
-                  alt={copy.brandName}
-                  className="h-9 w-auto max-w-[150px] object-contain"
-                />
+                <>
+                  <img
+                    src={withBasePath(t.brandLogo)}
+                    alt={copy.brandName}
+                    className="h-9 w-auto max-w-[150px] object-contain"
+                  />
+                  <span className="brand-nastaliq-word" lang="fa" dir="rtl" aria-hidden="true">
+                    آذین چاپ
+                  </span>
+                </>
               ) : (
                 <span className="text-base font-black text-[var(--text-primary)]">{copy.brandName}</span>
               )}

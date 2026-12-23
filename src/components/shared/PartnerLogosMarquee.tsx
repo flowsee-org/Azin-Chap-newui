@@ -128,6 +128,7 @@ export function PartnerLogosMarquee({
     id: item.id,
     name: lang === 'fa' ? item.nameFa : item.nameEn,
     logoUrl: item.file,
+    websiteUrl: item.website,
   }));
 
   // Legacy client records may still exist without their media relation after a
@@ -148,21 +149,23 @@ export function PartnerLogosMarquee({
     id: item.id,
     name: lang === 'fa' ? item.nameFa : item.nameEn,
     logoUrl: item.file,
+    websiteUrl: item.website,
   }));
 
   const items: PublicClient[] =
     clients && clients.length > 0
       ? clients
           .map((client) => {
-            if (client.logoUrl) return client;
             const fallback = fallbackByKey.get(normalizeBrandName(client.name));
-            return fallback
+            const clientWithFallback: PublicClient = fallback
               ? {
                   ...client,
                   name: lang === 'fa' ? fallback.nameFa : fallback.nameEn,
-                  logoUrl: fallback.file,
+                  logoUrl: client.logoUrl || fallback.file,
+                  websiteUrl: client.websiteUrl || fallback.website,
                 }
               : client;
+            return clientWithFallback;
           })
           .concat(missingStaticItems)
       : staticItems;
