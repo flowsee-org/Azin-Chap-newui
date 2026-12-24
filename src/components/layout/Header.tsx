@@ -123,8 +123,6 @@ export function Header() {
     return item;
   });
 
-  if (pathname?.startsWith('/admin')) return null;
-
   const overlay = isHome && !scrolled;
 
   const checkActive = (href: string): boolean => {

@@ -1,6 +1,7 @@
 // Vercel serves the site from the domain root. The self-hosted server sets
 // NEXT_PUBLIC_BASE_PATH=/azinchapui at build time to serve it under that prefix.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+const adminUrl = (process.env.NEXT_PUBLIC_ADMIN_URL || 'https://azin-chap-panel.vercel.app').replace(/\/$/, '');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -10,6 +11,20 @@ const nextConfig = {
   },
   images: {
     formats: ['image/avif', 'image/webp']
+  },
+  async redirects() {
+    return [
+      {
+        source: '/admin',
+        destination: `${adminUrl}/admin`,
+        permanent: false
+      },
+      {
+        source: '/admin/:path*',
+        destination: `${adminUrl}/admin/:path*`,
+        permanent: false
+      }
+    ];
   },
   async headers() {
     return [
