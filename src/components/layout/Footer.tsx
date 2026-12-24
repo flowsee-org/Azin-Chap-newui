@@ -2,65 +2,40 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Call as Phone, Sms as Mail, Whatsapp } from 'iconsax-react';
+import { Call as Phone, Sms as Mail, Whatsapp, Location as MapPin } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
-import { FOOTER_PRODUCT_LINKS, NAV_ITEMS, SITE_COPY } from '@/data/navigation';
+import { CONTACT_INFO, NAV_ITEMS, SITE_COPY } from '@/data/navigation';
+import { CORE_SERVICES } from '@/data/services';
 import { withBasePath } from '@/lib/assets';
-import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
-
-const CATEGORY_HREFS: Record<string, string> = {
-  pouch: '/products/stand-up-zipper-pouch/',
-  sleeve: '/products/shrink-sleeve-pvc-360/',
-  roll: '/products/ffs-snack-metallized-roll/',
-  laminate: '/products/high-barrier-alu-laminate/',
-};
 
 export function Footer() {
   const { lang, t } = useSite();
-
   const copy = SITE_COPY[lang];
-  const contact = t.contact;
   const isFa = lang === 'fa';
-  const telHref = 'tel:+982832848164';
-  const mobileHref = 'tel:+989107513004';
-  const whatsappHref = 'https://wa.me/989107513004';
 
   const floatingLinks = [
     {
       key: 'email',
-      href: `mailto:${contact.emailValue}`,
+      href: `mailto:${CONTACT_INFO.email}`,
       label: isFa ? 'ارسال ایمیل' : 'Email us',
       className: 'floating-contact-email',
       icon: <Mail aria-hidden="true" />,
     },
     {
       key: 'call',
-      href: telHref,
+      href: CONTACT_INFO.factoryTel,
       label: isFa ? 'تماس مستقیم' : 'Call us',
       className: 'floating-contact-call',
       icon: <Phone aria-hidden="true" />,
     },
     {
       key: 'whatsapp',
-      href: whatsappHref,
+      href: CONTACT_INFO.whatsapp,
       label: isFa ? 'واتساپ' : 'WhatsApp',
       className: 'floating-contact-whatsapp',
       icon: <Whatsapp aria-hidden="true" />,
       external: true,
     },
-  ];
-
-  const productCategoryLinks = [
-    ...t.categories.items.map((category) => ({
-      id: `category-${category.id}`,
-      href: CATEGORY_HREFS[category.id] || '/products/#product-catalog',
-      label: category.shortLabel,
-    })),
-    ...FOOTER_PRODUCT_LINKS.map((item) => ({
-      id: item.id,
-      href: item.href,
-      label: lang === 'fa' ? item.labelFa : item.labelEn,
-    })),
   ];
 
   return (
@@ -84,84 +59,112 @@ export function Footer() {
         ))}
       </div>
 
-      <PartnerLogosMarquee lang={lang} />
-
-      <footer className="site-footer">
+      <footer className="site-footer footer-tooth-texture">
         <div className="site-footer-main">
           <div className="shell">
-            <Link href="/" aria-label={t.brandName} className="footer-brand">
-              <img
-                src={withBasePath(t.brandLogo)}
-                alt={t.brandName}
-                width={190}
-                height={50}
-                className="footer-logo"
-                loading="lazy"
-                decoding="async"
-              />
-              <span className="brand-nastaliq-word" lang="fa" dir="rtl" aria-hidden="true">
-                آذین چاپ
-              </span>
-            </Link>
+            <div className="footer-top">
+              <Link href="/" aria-label={t.brandName} className="footer-brand">
+                <img
+                  src={withBasePath(t.brandLogo)}
+                  alt={t.brandName}
+                  width={190}
+                  height={50}
+                  className="footer-logo"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="brand-nastaliq-word" lang="fa" dir="rtl" aria-hidden="true">
+                  آذین چاپ
+                </span>
+              </Link>
+              <p className="footer-tagline">{copy.brandSub}</p>
+            </div>
 
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-6">
-              <div className="md:col-span-4">
-                <div className="footer-contact">
-                  <div className="footer-contact-address">{contact.addressValue}</div>
-                  <div className="footer-contact-line">
-                    <a href={telHref} className="footer-contact-link" dir="ltr">
-                      {isFa ? '۰۲۸-۳۲۸۴۸۱۶۴-۷' : '+98 28 3284 8164-7'}
+            <div className="grid grid-cols-1 gap-9 md:grid-cols-12 md:gap-6">
+              <div className="md:col-span-5">
+                <div className="footer-menu-title">{copy.footer.contactTitle}</div>
+                <p className="footer-contact-address">{copy.contact.addressValue}</p>
+                <ul className="footer-contact-list">
+                  <li>
+                    <a href={CONTACT_INFO.factoryTel} className="footer-contact-link" dir="ltr">
+                      {isFa ? CONTACT_INFO.factoryPhoneDisplayFa : CONTACT_INFO.factoryPhoneDisplayEn}
                     </a>
-                  </div>
-                  <div className="footer-contact-line">
-                    <a href={mobileHref} className="footer-contact-link" dir="ltr">
-                      {isFa ? '۰۹۱۰۷۵۱۳۰۰۴' : '+98 910 751 3004'}
+                    <span className="footer-contact-sep" aria-hidden="true">·</span>
+                    <span className="footer-contact-static">
+                      {isFa ? CONTACT_INFO.factoryFaxDisplayFa : CONTACT_INFO.factoryFaxDisplayEn}
+                    </span>
+                  </li>
+                  <li>
+                    <a href={CONTACT_INFO.tehranTel} className="footer-contact-link" dir="ltr">
+                      {isFa
+                        ? `دفتر تهران: ${CONTACT_INFO.tehranPhoneDisplayFa}`
+                        : `Tehran office: ${CONTACT_INFO.tehranPhoneDisplayEn}`}
                     </a>
-                  </div>
-                  <div className="footer-contact-line">
-                    <a href={`mailto:${contact.emailValue}`} className="footer-contact-link" dir="ltr">
-                      {contact.emailValue}
+                  </li>
+                  <li>
+                    <a href={CONTACT_INFO.mobileTel1} className="footer-contact-link" dir="ltr">
+                      {isFa ? 'کارشناس فروش: ۰۹۱۰۷۵۱۳۰۰۴' : 'Sales: +98 910 751 3004'}
                     </a>
-                  </div>
-                  <p className="footer-contact-note">{t.footer.description}</p>
-                </div>
+                    <span className="footer-contact-sep" aria-hidden="true">·</span>
+                    <a href={CONTACT_INFO.mobileTel2} className="footer-contact-link" dir="ltr">
+                      {isFa ? '۰۹۱۰۷۵۱۲۰۰۵' : '+98 910 751 2005'}
+                    </a>
+                  </li>
+                  <li>
+                    <a href={`mailto:${CONTACT_INFO.email}`} className="footer-contact-link" dir="ltr">
+                      {CONTACT_INFO.email}
+                    </a>
+                  </li>
+                </ul>
+                <p className="footer-contact-note">{copy.footer.description}</p>
               </div>
 
-              <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 md:col-span-8">
+              <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 md:col-span-7">
                 <div>
-                  <div className="footer-menu-title">{t.footer.quickLinksTitle}</div>
+                  <div className="footer-menu-title">{copy.footer.quickLinksTitle}</div>
                   <ul className="footer-menu-list">
                     {NAV_ITEMS.map((item) => (
                       <li key={item.id}>
-                        <Link href={item.href}>{lang === 'fa' ? item.labelFa : item.labelEn}</Link>
+                        <Link href={item.href}>{isFa ? item.labelFa : item.labelEn}</Link>
                       </li>
                     ))}
                   </ul>
                 </div>
 
                 <div>
-                  <div className="footer-menu-title">
-                    {isFa ? 'خطوط تولید' : 'Production Lines'}
-                  </div>
+                  <div className="footer-menu-title">{copy.footer.productsTitle}</div>
                   <ul className="footer-menu-list">
-                    {t.capabilities.lines.slice(0, 5).map((line) => (
-                      <li key={line.id}>
-                        <Link href="/capabilities/#capability-lines">{line.title}</Link>
+                    {CORE_SERVICES.map((service) => (
+                      <li key={service.id}>
+                        <Link href={`/services/#${service.id}`}>
+                          {isFa ? service.title.fa : service.title.en}
+                        </Link>
                       </li>
                     ))}
                   </ul>
                 </div>
 
                 <div>
-                  <div className="footer-menu-title">
-                    {isFa ? 'دسته‌بندی محصولات' : 'Product Categories'}
-                  </div>
+                  <div className="footer-menu-title">{isFa ? 'مسیریابی کارخانه' : 'Factory Directions'}</div>
                   <ul className="footer-menu-list">
-                    {productCategoryLinks.map((item) => (
-                      <li key={item.id}>
-                        <Link href={item.href}>{item.label}</Link>
-                      </li>
-                    ))}
+                    <li>
+                      <a href={CONTACT_INFO.mapLinks.google} target="_blank" rel="noopener noreferrer">
+                        <MapPin className="footer-inline-icon" aria-hidden="true" />
+                        {isFa ? 'گوگل مپ' : 'Google Maps'}
+                      </a>
+                    </li>
+                    <li>
+                      <a href={CONTACT_INFO.mapLinks.balad} target="_blank" rel="noopener noreferrer">
+                        <MapPin className="footer-inline-icon" aria-hidden="true" />
+                        {isFa ? 'بلد' : 'Balad'}
+                      </a>
+                    </li>
+                    <li>
+                      <a href={CONTACT_INFO.mapLinks.neshan} target="_blank" rel="noopener noreferrer">
+                        <MapPin className="footer-inline-icon" aria-hidden="true" />
+                        {isFa ? 'نشان' : 'Neshan'}
+                      </a>
+                    </li>
                   </ul>
                 </div>
               </div>
@@ -184,7 +187,6 @@ export function Footer() {
                 {isFa ? 'استودیو فلوسی' : 'Flowsee Studio'}
               </a>
             </p>
-            <span className="footer-bottom-tag">{t.brandSub}</span>
           </div>
         </div>
       </footer>

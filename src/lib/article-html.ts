@@ -1,10 +1,15 @@
-const ALLOWED_ARTICLE_TAGS = new Set(['p', 'div', 'span', 'br', 'h2', 'h3', 'h4', 'ul', 'ol', 'li', 'blockquote', 'strong', 'b', 'em', 'i', 'u', 'a']);
+const ALLOWED_TAGS = new Set([
+  'p', 'div', 'span', 'br', 'h2', 'h3', 'h4', 'ul', 'ol', 'li', 'blockquote',
+  'strong', 'b', 'em', 'i', 'u', 's', 'a', 'img', 'figure', 'figcaption', 'hr', 'code', 'pre',
+]);
+const VOID_TAGS = new Set(['br', 'hr', 'img']);
+const BLOCK_TAGS = new Set(['p', 'div', 'h2', 'h3', 'h4', 'li', 'blockquote']);
 
-function decodeArticleEntities(input: string): string {
-  let value = input;
+function decodeEntities(input: string): string {
   const entities: Record<string, string> = {
     '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&apos;': "'", '&nbsp;': ' ', '&amp;': '&',
   };
+  let value = input;
   for (let pass = 0; pass < 3; pass += 1) {
     const decoded = value.replace(/&(?:lt|gt|quot|#39|apos|nbsp|amp);/gi, (entity) => entities[entity.toLowerCase()] ?? entity);
     if (decoded === value) break;
@@ -17,30 +22,84 @@ function escapeAttribute(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-/** Keep useful article formatting while removing scripts, unsafe attributes and unsafe links. */
+function readAttribute(attributes: string, name: string): string {
+  const match = attributes.match(new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i'));
+  return (match?.[1] ?? match?.[2] ?? match?.[3] ?? '').trim();
+}
+
+function sanitizeSafeUrl(raw: string, kind: 'link' | 'image'): string {
+  let href = raw.trim();
+  const markdownHref = href.match(/^\[(https?:\/\/[^\]]+)\]\((https?:\/\/[^)]+)\)$/i);
+  if (markdownHref) href = markdownHref[2];
+  // Strip control characters that can be used to disguise javascript: URLs.
+  href = href.replace(/[\u0000-\u001f\u007f]/g, '');
+  if (!href) return '';
+  if (kind === 'image') {
+    return /^(https?:\/\/|\/(?!\/))/i.test(href) ? href : '';
+  }
+  if (/^(https?:\/\/|mailto:|tel:|\/(?!\/)|#)/i.test(href)) return href;
+  return '';
+}
+
+function sanitizeInlineStyle(raw: string): string {
+  if (!raw) return '';
+  const kept: string[] = [];
+  for (const declaration of raw.split(';')) {
+    const match = declaration.match(/^\s*(text-align|direction)\s*:\s*(left|right|center|justify|rtl|ltr)\s*$/i);
+    if (!match) continue;
+    kept.push(`${match[1].toLowerCase()}: ${match[2].toLowerCase()}`);
+  }
+  return kept.join('; ');
+}
+
+function sanitizeAttributes(name: string, attributes: string): string {
+  if (name === 'img') {
+    const src = sanitizeSafeUrl(readAttribute(attributes, 'src'), 'image');
+    if (!src) return '';
+    const alt = readAttribute(attributes, 'alt');
+    return ` src="${escapeAttribute(src)}"${alt ? ` alt="${escapeAttribute(alt)}"` : ' alt=""'} loading="lazy" decoding="async"`;
+  }
+  if (name === 'a') {
+    const href = sanitizeSafeUrl(readAttribute(attributes, 'href'), 'link');
+    return href
+      ? ` href="${escapeAttribute(href)}" target="_blank" rel="noopener noreferrer"`
+      : '';
+  }
+  if (!BLOCK_TAGS.has(name)) return '';
+  let result = '';
+  const dir = readAttribute(attributes, 'dir').toLowerCase();
+  if (dir === 'rtl' || dir === 'ltr') result += ` dir="${dir}"`;
+  const align = readAttribute(attributes, 'align').toLowerCase();
+  if (['left', 'right', 'center', 'justify'].includes(align)) result += ` style="text-align: ${align}"`;
+  else {
+    const style = sanitizeInlineStyle(readAttribute(attributes, 'style'));
+    if (style) result += ` style="${escapeAttribute(style)}"`;
+  }
+  return result;
+}
+
+/** Keep useful editorial formatting (headings, alignment, lists, links, images) while removing unsafe markup. */
 export function sanitizeArticleHtml(input: string): string {
-  let html = decodeArticleEntities(String(input || '').trim());
-  // Some editors export escaped markup with a literal backslash before each tag.
+  let html = decodeEntities(String(input || '').trim());
+  // Some legacy editors export escaped markup with a literal backslash before each tag.
   html = html.replace(/\\(?=<\/?[a-z][^>]*>)/gi, '');
   html = html.replace(/<!--([\s\S]*?)-->/g, '');
-  html = html.replace(/<(script|style|iframe|object|embed|svg|math)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
-  html = html.replace(/<(script|style|iframe|object|embed|svg|math)\b[^>]*\/?\s*>/gi, '');
+  // Drop dangerous elements together with their contents.
+  html = html.replace(/<(script|style|iframe|object|embed|svg|math|form|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
+  html = html.replace(/<(script|style|iframe|object|embed|svg|math|form|template|noscript)\b[^>]*\/?\s*>/gi, '');
+  html = html.replace(/<!(?:doctype|\[CDATA\[)[^>]*>/gi, '');
 
-  return html.replace(/<\/?([a-z0-9]+)\b([^>]*)>/gi, (tag, rawName: string, attributes: string) => {
+  return html.replace(/<\/?([a-z][a-z0-9]*)\b([^>]*)>/gi, (tag, rawName: string, attributes: string) => {
     const name = rawName.toLowerCase();
-    if (!ALLOWED_ARTICLE_TAGS.has(name)) return '';
-    if (tag.startsWith('</')) return name === 'br' ? '' : `</${name}>`;
+    if (!ALLOWED_TAGS.has(name)) return '';
+    const isClosing = tag.startsWith('</');
+    if (isClosing) return VOID_TAGS.has(name) ? '' : `</${name}>`;
     if (name === 'br') return '<br />';
-    if (name !== 'a') return `<${name}>`;
-
-    const hrefMatch = attributes.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
-    let href = (hrefMatch?.[1] ?? hrefMatch?.[2] ?? hrefMatch?.[3] ?? '').trim();
-    // Recover links copied in Markdown form inside an HTML href attribute.
-    const markdownHref = href.match(/^\[(https?:\/\/[^\]]+)\]\((https?:\/\/[^)]+)\)$/i);
-    if (markdownHref) href = markdownHref[2];
-    const safeHref = /^(https?:\/\/|mailto:|tel:|\/|#)/i.test(href) ? href : '';
-    return safeHref
-      ? `<a href="${escapeAttribute(safeHref)}" target="_blank" rel="noopener noreferrer">`
-      : '<a>';
+    if (name === 'hr') return '<hr />';
+    if (name === 'img') {
+      const attrs = sanitizeAttributes('img', attributes);
+      return attrs ? `<img${attrs} />` : '';
+    }
+    return `<${name}${sanitizeAttributes(name, attributes)}>`;
   });
 }

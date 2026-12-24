@@ -7,14 +7,6 @@ export interface NavItem {
   labelEn: string;
   fullLabelFa: string;
   fullLabelEn: string;
-  children?: { href: string; labelFa: string; labelEn: string }[];
-}
-
-export interface FooterProductLink {
-  id: string;
-  href: string;
-  labelFa: string;
-  labelEn: string;
 }
 
 export const NAV_ITEMS: NavItem[] = [
@@ -31,88 +23,64 @@ export const NAV_ITEMS: NavItem[] = [
     href: '/about/',
     labelFa: 'درباره ما',
     labelEn: 'About',
-    fullLabelFa: 'درباره شرکت',
-    fullLabelEn: 'About Company',
+    fullLabelFa: 'درباره ما',
+    fullLabelEn: 'About Us',
   },
   {
-    id: 'capabilities',
-    href: '/capabilities/',
-    labelFa: 'توانمندی‌ها',
-    labelEn: 'Capabilities',
-    fullLabelFa: 'توانمندی‌ها',
-    fullLabelEn: 'Capabilities',
-    children: [{ href: '/capabilities/?category=printing#capability-lines', labelFa: 'چاپ', labelEn: 'Printing' }, { href: '/capabilities/?category=lamination#capability-lines', labelFa: 'لمینت', labelEn: 'Lamination' }, { href: '/capabilities/?category=shrink-sleeve#capability-lines', labelFa: 'شرینک اسلیو', labelEn: 'Shrink Sleeve' }, { href: '/capabilities/?category=slitting-pouching#capability-lines', labelFa: 'برش و پاکت‌سازی', labelEn: 'Slitting & Pouching' }],
+    id: 'services',
+    href: '/services/',
+    labelFa: 'خدمات',
+    labelEn: 'Services',
+    fullLabelFa: 'خدمات',
+    fullLabelEn: 'Services',
   },
   {
     id: 'products',
     href: '/products/',
     labelFa: 'محصولات',
     labelEn: 'Products',
-    fullLabelFa: 'کاتالوگ محصولات',
-    fullLabelEn: 'Product Catalog',
-    children: [{ href: '/products/?category=cylinder#product-catalog', labelFa: 'سیلندر', labelEn: 'Cylinder' }, { href: '/products/?category=label#product-catalog', labelFa: 'لیبل', labelEn: 'Labels' }],
-  },
-  {
-    id: 'portfolio',
-    href: '/portfolio/',
-    labelFa: 'نمونه‌کارها',
-    labelEn: 'Portfolio',
-    fullLabelFa: 'نمونه‌کارها و مشتریان',
-    fullLabelEn: 'Portfolio & Clients',
-    children: [ { href: '/portfolio/?filter=بسته‌بندی%20غذایی#portfolio-cases', labelFa: 'بسته‌بندی غذایی', labelEn: 'Food Packaging' }, { href: '/portfolio/?filter=شرینک%20اسلیو#portfolio-cases', labelFa: 'شرینک اسلیو', labelEn: 'Shrink Sleeve' }, { href: '/portfolio/?filter=پاکت%20قهوه%20و%20خشکبار#portfolio-cases', labelFa: 'پاکت قهوه و خشکبار', labelEn: 'Coffee & Nuts' }, { href: '/portfolio/?filter=شوینده%20و%20بهداشتی#portfolio-cases', labelFa: 'شوینده و بهداشتی', labelEn: 'Home & Personal Care' }],
-  },
-  {
-    id: 'certifications',
-    href: '/certifications/',
-    labelFa: 'گواهینامه‌ها',
-    labelEn: 'Certifications',
-    fullLabelFa: 'افتخارات و گواهینامه‌ها',
-    fullLabelEn: 'Honors & Certifications',
+    fullLabelFa: 'محصولات',
+    fullLabelEn: 'Products',
   },
   {
     id: 'articles',
     href: '/articles/',
     labelFa: 'مقالات',
     labelEn: 'Articles',
-    fullLabelFa: 'مقالات و اخبار',
-    fullLabelEn: 'Articles & News',
+    fullLabelFa: 'مقالات',
+    fullLabelEn: 'Articles',
   },
   {
     id: 'contact',
     href: '/contact/',
     labelFa: 'تماس با ما',
     labelEn: 'Contact',
-    fullLabelFa: 'تماس با ما و استعلام',
-    fullLabelEn: 'Contact & Inquiry',
+    fullLabelFa: 'تماس با ما',
+    fullLabelEn: 'Contact Us',
   },
 ];
 
-export const FOOTER_PRODUCT_LINKS: FooterProductLink[] = [
-  {
-    id: 'cat-1',
-    href: '/products/shrink-sleeve-pvc-360/',
-    labelFa: 'تولید فیلم و لیبل PVC شرینک',
-    labelEn: 'PVC Shrink Film & Sleeve',
+export const CONTACT_INFO = {
+  factoryPhoneDisplayFa: '۰۲۸-۳۲۸۴۸۱۶۴-۷',
+  factoryPhoneDisplayEn: '+98 28 3284 8164-7',
+  factoryTel: 'tel:+982832848164',
+  factoryFaxDisplayFa: 'فاکس: ۰۲۸-۳۲۸۴۸۱۶۷',
+  factoryFaxDisplayEn: 'Fax: +98 28 3284 8167',
+  tehranPhoneDisplayFa: '۰۲۱-۶۶۰۱۶۹۴۴',
+  tehranPhoneDisplayEn: '+98 21 6601 6944',
+  tehranTel: 'tel:+982166016944',
+  salesMobile1: '09107513004',
+  salesMobile2: '09107512005',
+  mobileTel1: 'tel:+989107513004',
+  mobileTel2: 'tel:+989107512005',
+  whatsapp: 'https://wa.me/989107513004',
+  email: 'info@azinchap.ir',
+  mapLinks: {
+    google: 'https://maps.app.goo.gl/eyqmVhkZWXWiCa399',
+    balad: 'https://balad.ir/location?latitude=36.1942&longitude=50.2802',
+    neshan: 'https://neshan.org/maps/@50.2802,36.1942,16z',
   },
-  {
-    id: 'cat-2',
-    href: '/products/ffs-snack-metallized-roll/',
-    labelFa: 'چاپ لیبل رول OPP و BOPP',
-    labelEn: 'OPP & BOPP Roll Labels',
-  },
-  {
-    id: 'cat-3',
-    href: '/products/stand-up-zipper-pouch/',
-    labelFa: 'چاپ پلی‌استر (PET) ۷۰٪ شرینک',
-    labelEn: 'PET 70% Shrink Labels',
-  },
-  {
-    id: 'cat-4',
-    href: '/products/high-barrier-alu-laminate/',
-    labelFa: 'سیلندرسازی و چاپ روتوگراور',
-    labelEn: 'Cylinder & Rotogravure',
-  },
-];
+} as const;
 
 export interface SiteCopy {
   brandName: string;
@@ -148,7 +116,7 @@ export const SITE_COPY: Record<LangMode, SiteCopy> = {
       description:
         'شرکت صنایع بسته‌بندی آذین چاپ البرز (تاسیس ۱۳۸۳) — تنها تولیدکننده فیلم PVC شرینک با عرض ۱۰۵۰ میلی‌متر در ایران، مجهز به خط کامل سیلندرسازی و چاپ روتوگراور ۷ و ۸ رنگ.',
       quickLinksTitle: 'دسترسی سریع',
-      productsTitle: 'خدمات و محصولات',
+      productsTitle: 'خدمات',
       contactTitle: 'اطلاعات تماس کارخانه و دفتر تهران',
       copyright: '© ۱۴۰۵ تمامی حقوق برای شرکت صنایع بسته‌بندی آذین چاپ البرز محفوظ است.',
       langButton: 'English Version',
@@ -156,9 +124,9 @@ export const SITE_COPY: Record<LangMode, SiteCopy> = {
     },
     contact: {
       addressLabel: 'آدرس کارخانه',
-      addressValue: 'قزوین، شهرک صنعتی کاسپین ۱، میدان دهخدا، خیابان نهم — صندوق پستی: ۳۴۱۸۵-۳۱۴۱',
+      addressValue: 'قزوین، شهرک صنعتی کاسپین ۱، میدان دهخدا، خیابان نهم — صندوق پستی: ۳۴۴۵۱-۸۱۵۶',
       phoneLabel: 'تلفن‌های تماس',
-      phoneValue: '۰۲۸-۳۲۸۴۸۱۶۴-۷  |  دفتر تهران: ۰۲۱۶۶۰۱۶۹۴۴',
+      phoneValue: 'کارخانه: ۰۲۸-۳۲۸۴۸۱۶۴-۷  |  دفتر تهران: ۰۲۱-۶۶۰۱۶۹۴۴',
       emailLabel: 'پست الکترونیک',
       emailValue: 'info@azinchap.ir',
     },
@@ -172,7 +140,7 @@ export const SITE_COPY: Record<LangMode, SiteCopy> = {
       description:
         'Azin Chap Alborz Packaging Industry (Est. 2004) — Iran’s sole producer of 1050mm PVC shrink film, equipped with an in-house European cylinder engraving line and 7 & 8 color rotogravure printing.',
       quickLinksTitle: 'Navigation',
-      productsTitle: 'Capabilities',
+      productsTitle: 'Services',
       contactTitle: 'Factory & Tehran Office',
       copyright: '© 2026 Azin Chap Alborz Packaging Industry Co. All rights reserved.',
       langButton: 'نسخه فارسی',
