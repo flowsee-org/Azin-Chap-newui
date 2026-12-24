@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { Call as Phone, Sms as Mail, Whatsapp } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { FOOTER_PRODUCT_LINKS, NAV_ITEMS, SITE_COPY } from '@/data/navigation';
@@ -18,9 +17,6 @@ const CATEGORY_HREFS: Record<string, string> = {
 
 export function Footer() {
   const { lang, t } = useSite();
-  const pathname = usePathname();
-
-  if (pathname?.startsWith('/admin')) return null;
 
   const copy = SITE_COPY[lang];
   const contact = t.contact;
