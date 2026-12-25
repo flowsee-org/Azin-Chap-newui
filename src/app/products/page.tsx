@@ -141,9 +141,6 @@ function ProductsCatalogContent() {
 
   return (
     <>
-      <Suspense fallback={null}>
-        <SearchParamsBridge onChange={handleQueryChange} />
-      </Suspense>
       <PageHero
         image={t.products.heroImage}
         title={t.products.title}
@@ -153,28 +150,6 @@ function ProductsCatalogContent() {
 
       <section id="product-catalog" className="content-enter section-space scroll-mt-24 bg-[var(--bg-main)]">
         <div className="shell space-y-8">
-          <div className="flex flex-wrap items-center gap-2" dir={isRtl ? 'rtl' : 'ltr'}>
-            <button
-              type="button"
-              onClick={() => setSelectedCategory('ALL')}
-              aria-pressed={selectedCategory === 'ALL'}
-              className="ds-chip"
-            >
-              {t.categories.allLabel}
-            </button>
-            {categoryFilters.map((category) => (
-              <button
-                key={category.value}
-                type="button"
-                onClick={() => setSelectedCategory(category.value)}
-                aria-pressed={selectedCategory === category.value}
-                className="ds-chip"
-              >
-                {category.label}
-              </button>
-            ))}
-          </div>
-
           {error && (
             <p role="alert" className="ds-alert">
               {error}
