@@ -12,8 +12,20 @@ import {
 } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
+import { SectionHead } from '@/components/shared/SectionHead';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
 import type { ProductDetailItem } from '@/data/siteData';
+
+const PRODUCT_PORTFOLIO_MAP: Record<string, string[]> = {
+  'stand-up-zipper-pouch': ['coffee-pouch'],
+  'three-side-seal-vacuum-pouch': ['frozen-dairy-wrap'],
+  'shrink-sleeve-pvc-360': ['shrink-beverage-sleeve'],
+  'shrink-sleeve-petg-high-contour': ['shrink-beverage-sleeve'],
+  'ffs-snack-metallized-roll': ['metallized-snack-film'],
+  'ffs-pearlized-cold-seal-roll': ['frozen-dairy-wrap'],
+  'high-barrier-alu-laminate': ['coffee-pouch'],
+  'high-barrier-detergent-laminate': ['detergent-laminate'],
+};
 
 export function ProductDetailClient({ slug }: { slug: string }) {
   const { lang, dir, t, buttonUrl } = useSite();
@@ -24,6 +36,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
   type LocalizedText = string | { fa?: string; en?: string };
   type PublicProductRecord = {
     slug: string;
+    specCode?: string;
     category?: string;
     categoryName?: LocalizedText;
     title?: LocalizedText;
@@ -36,11 +49,15 @@ export function ProductDetailClient({ slug }: { slug: string }) {
     minOrderQuantity?: number;
   };
   const [publicProducts, setPublicProducts] = useState<PublicProductRecord[] | null>(null);
+  const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
     setPublicProducts(null);
-    fetch(`${BASE_PATH}/api/public/content?type=products&slug=${encodeURIComponent(slug)}`, { cache: 'no-store', headers: { 'Cache-Control': 'no-cache' } })
+    fetch(`${BASE_PATH}/api/public/content?type=products&slug=${encodeURIComponent(slug)}`, {
+      cache: 'no-store',
+      headers: { 'Cache-Control': 'no-cache' },
+    })
       .then(async (response) => {
         if (!response.ok) throw new Error('Could not load published products');
         return response.json();
@@ -62,8 +79,16 @@ export function ProductDetailClient({ slug }: { slug: string }) {
         }
         if (!cancelled) setPublicProducts(items);
       })
-      .catch(() => { if (!cancelled) setPublicProducts([]); });
-    return () => { cancelled = true; };
+      .catch(() => {
+        if (!cancelled) setPublicProducts([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [slug]);
+
+  useEffect(() => {
+    setActiveGalleryIndex(0);
   }, [slug]);
 
   const localize = (value?: LocalizedText) =>
@@ -95,7 +120,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
     ...fallbackProduct,
     slug,
     categoryLabel: localize(publicProduct.categoryName) || fallbackProduct.categoryLabel,
-    specCode: fallbackProduct.specCode || (publicProduct.category || '').toUpperCase(),
+    specCode: publicProduct.specCode || fallbackProduct.specCode || (publicProduct.category || '').toUpperCase(),
     title: localize(publicProduct.title) || fallbackProduct.title,
     subtitle: localize(publicProduct.shortDescription) || fallbackProduct.subtitle,
     summary: localize(publicProduct.fullDescription) || localize(publicProduct.shortDescription) || fallbackProduct.summary,
@@ -123,6 +148,8 @@ export function ProductDetailClient({ slug }: { slug: string }) {
     ))).map(withBasePath);
   }, [publicProduct?.coverImage, product.image, product.gallery]);
 
+  const activeGalleryImage = galleryImages[Math.min(activeGalleryIndex, Math.max(galleryImages.length - 1, 0))];
+
   const related = publicProducts
     ? publicProducts.filter((item) => item.slug !== slug).slice(0, 3).map((item) => ({
       slug: item.slug,
@@ -132,6 +159,24 @@ export function ProductDetailClient({ slug }: { slug: string }) {
       thickness: (item.specifications || []).map((spec) => ({ label: localize(spec.label), value: localize(spec.value) })).find((spec) => /thickness|ضخامت/i.test(spec.label))?.value || '',
     }))
     : t.products.items.filter((item) => item.slug !== slug).slice(0, 3);
+
+  const relatedProjects = useMemo(() => {
+    const mappedSlugs = PRODUCT_PORTFOLIO_MAP[slug] || [];
+    const bySlug = mappedSlugs
+      .map((projectSlug) => t.projects.items.find((project) => project.slug === projectSlug))
+      .filter((project): project is (typeof t.projects.items)[number] => Boolean(project));
+    if (bySlug.length > 0) return bySlug;
+    const categoryHints: Record<string, string[]> = {
+      sleeve: ['shrink-beverage-sleeve'],
+      pouch: ['coffee-pouch', 'metallized-snack-film'],
+      roll: ['metallized-snack-film', 'frozen-dairy-wrap'],
+      laminate: ['detergent-laminate', 'coffee-pouch'],
+    };
+    const hintSlugs = categoryHints[product.category] || [];
+    return hintSlugs
+      .map((projectSlug) => t.projects.items.find((project) => project.slug === projectSlug))
+      .filter((project): project is (typeof t.projects.items)[number] => Boolean(project));
+  }, [slug, product.category, t]);
 
   return (
     <>
@@ -148,14 +193,14 @@ export function ProductDetailClient({ slug }: { slug: string }) {
           <div className="flex flex-wrap gap-3">
             <Link
               href={`${buttonUrl('productQuote', '/contact/')}?product=${encodeURIComponent(product.slug)}`}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)]"
+              className="ds-btn ds-btn--lg ds-btn--primary"
             >
               <span>{t.products.requestQuoteLabel}</span>
               {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
             </Link>
             <Link
               href={buttonUrl('productBack', '/products/')}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-white/70 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white hover:text-[var(--text-primary)]"
+              className="ds-btn ds-btn--lg ds-btn--on-dark"
             >
               {isRtl ? <ArrowRight className="h-4 w-4" aria-hidden="true" /> : <ArrowLeft className="h-4 w-4" aria-hidden="true" />}
               <span>{t.products.backToCatalogLabel}</span>
@@ -170,46 +215,71 @@ export function ProductDetailClient({ slug }: { slug: string }) {
             <div className="min-w-0 space-y-4 lg:col-span-5">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="section-title section-title--sm">{isFa ? 'گالری تصاویر' : 'Product Gallery'}</h2>
-                <span className="text-xs font-bold text-[var(--text-muted)]" dir="ltr">
-                  {galleryImages.length} {isFa ? 'تصویر' : 'images'}
+                <span className="text-xs font-bold text-[var(--text-muted)]">
+                  {isFa
+                    ? `${galleryImages.length.toLocaleString('fa-IR')} تصویر`
+                    : `${galleryImages.length} images`}
                 </span>
               </div>
-              <div
-                aria-label={isFa ? 'گالری تصاویر محصول؛ برای دیدن تصاویر بیشتر پیمایش کنید' : 'Product image gallery; scroll to view more images'}
-                className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2"
-              >
-                {galleryImages.length > 0 ? galleryImages.map((src, index) => (
-                  <figure
-                    key={`${src}-${index}`}
-                    className="w-[88%] shrink-0 snap-center overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-white shadow-[var(--shadow-card)] sm:w-[92%]"
-                  >
-                    <div className="flex aspect-[4/3] items-center justify-center p-4">
+
+              {galleryImages.length > 0 ? (
+                <>
+                  <figure className="ds-media-frame bg-white shadow-[var(--shadow-card)]">
+                    <div className="flex aspect-[4/3] items-center justify-center p-4 sm:p-6">
                       <img
-                        src={src}
-                        alt={`${product.title} — ${index + 1}`}
+                        src={activeGalleryImage}
+                        alt={`${product.title} — ${activeGalleryIndex + 1}`}
                         className="h-full w-full object-contain"
                         loading="eager"
                       />
                     </div>
                     <figcaption className="border-t border-[var(--border-subtle)] px-4 py-2 text-center text-xs text-[var(--text-muted)]" dir="ltr">
-                      {index + 1} / {galleryImages.length}
+                      {activeGalleryIndex + 1} / {galleryImages.length}
                     </figcaption>
                   </figure>
-                )) : (
-                  <div className="flex min-h-64 w-full items-center justify-center rounded-lg border border-dashed border-[var(--border-subtle)] bg-[var(--bg-ash)] px-6 text-center text-sm text-[var(--text-muted)]">
-                    {isFa ? 'تصویری برای این محصول ثبت نشده است.' : 'No product images have been added yet.'}
-                  </div>
-                )}
-              </div>
-              <p className="text-xs leading-6 text-[var(--text-muted)]">
-                {isFa ? 'برای مشاهده تصاویر دیگر، گالری را به چپ یا راست بکشید.' : 'Scroll horizontally to view every product image.'}
-              </p>
+
+                  {galleryImages.length > 1 && (
+                    <div
+                      role="group"
+                      aria-label={isFa ? 'تصاویر کوچک گالری محصول' : 'Product gallery thumbnails'}
+                      className="grid grid-cols-4 gap-2.5 sm:gap-3"
+                    >
+                      {galleryImages.map((src, index) => (
+                        <button
+                          key={`${src}-${index}`}
+                          type="button"
+                          onClick={() => setActiveGalleryIndex(index)}
+                          aria-label={isFa ? `نمایش تصویر ${index + 1}` : `Show image ${index + 1}`}
+                          aria-pressed={activeGalleryIndex === index}
+                          className={`aspect-square overflow-hidden rounded-[var(--radius-control)] border-2 bg-white p-1.5 transition ${
+                            activeGalleryIndex === index
+                              ? 'border-[var(--accent)] shadow-md'
+                              : 'border-[var(--border-subtle)] opacity-75 hover:border-[var(--accent)]/50 hover:opacity-100'
+                          }`}
+                        >
+                          <img
+                            src={src}
+                            alt={`${product.title} — ${isFa ? 'تصویر' : 'image'} ${index + 1}`}
+                            className="h-full w-full object-contain"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div className="ds-empty flex min-h-64 w-full items-center justify-center border-dashed px-6">
+                  {isFa ? 'تصویری برای این محصول ثبت نشده است.' : 'No product images have been added yet.'}
+                </div>
+              )}
             </div>
 
             <div className="min-w-0 space-y-6 lg:col-span-7">
-              <div className="space-y-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)] sm:p-9">
+              <div className="ds-card ds-card--panel space-y-6 p-6 sm:p-9">
                 {product.specCode && (
-                  <div className="inline-flex items-center gap-2 rounded-md bg-[var(--accent-soft)] px-3.5 py-1.5 text-xs font-bold text-[var(--accent)]">
+                  <div className="ds-badge ds-badge--accent">
                     <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{product.specCode}</span>
                   </div>
@@ -221,20 +291,20 @@ export function ProductDetailClient({ slug }: { slug: string }) {
 
                 {(product.layerStructure || product.thickness || product.barrierSpec || product.minOrder) && (
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="space-y-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-5">
-                      <div className="text-xs text-[var(--text-muted)]">{t.products.structureLabel}</div>
+                    <div className="ds-spec space-y-1 !p-5">
+                      <div className="ds-spec-label">{t.products.structureLabel}</div>
                       <div className="text-sm font-bold" dir="ltr">{product.layerStructure}</div>
                     </div>
-                    <div className="space-y-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-5">
-                      <div className="text-xs text-[var(--text-muted)]">{t.products.thicknessLabel}</div>
+                    <div className="ds-spec space-y-1 !p-5">
+                      <div className="ds-spec-label">{t.products.thicknessLabel}</div>
                       <div className="text-sm font-bold">{product.thickness}</div>
                     </div>
-                    <div className="space-y-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-5">
-                      <div className="text-xs text-[var(--text-muted)]">{t.products.barrierLabel}</div>
+                    <div className="ds-spec space-y-1 !p-5">
+                      <div className="ds-spec-label">{t.products.barrierLabel}</div>
                       <div className="text-sm font-bold">{product.barrierSpec}</div>
                     </div>
-                    <div className="space-y-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-5">
-                      <div className="text-xs text-[var(--text-muted)]">{t.products.minOrderLabel}</div>
+                    <div className="ds-spec space-y-1 !p-5">
+                      <div className="ds-spec-label">{t.products.minOrderLabel}</div>
                       <div className="text-sm font-bold">{product.minOrder}</div>
                     </div>
                   </div>
@@ -268,18 +338,89 @@ export function ProductDetailClient({ slug }: { slug: string }) {
             </div>
           </div>
 
+          {relatedProjects.length > 0 && (
+            <section aria-labelledby="product-portfolio-title" className="space-y-7 pt-2">
+              <SectionHead
+                id="product-portfolio-title"
+                title={isFa ? 'نمونه‌کارهای مرتبط' : 'Related Projects'}
+                subtitle={
+                  isFa
+                    ? 'نمونه‌هایی از چاپ و بسته‌بندی اجراشده در این دسته از محصولات.'
+                    : 'Examples of print and packaging work delivered in this product category.'
+                }
+                action={
+                  <Link href="/portfolio/" className="ds-link-inline">
+                    <span>{isFa ? 'مشاهده همه نمونه‌کارها' : 'View all projects'}</span>
+                    {isRtl ? (
+                      <ArrowUpLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    ) : (
+                      <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    )}
+                  </Link>
+                }
+                small
+                className="mb-0"
+              />
+
+              <div className="columns-2 gap-4 md:columns-3 lg:gap-5">
+                {relatedProjects.flatMap((project, projectIndex) => {
+                  const projectImages = Array.from(
+                    new Set([project.image, ...(project.gallery || [])].filter(Boolean)),
+                  );
+                  return projectImages.slice(0, 3).map((img, imageIndex) => (
+                    <Link
+                      key={`${project.slug}-${img}-${imageIndex}`}
+                      href={`/portfolio/${project.slug}/`}
+                      className="ds-card ds-card--interactive reveal-card group relative mb-4 block break-inside-avoid overflow-hidden lg:mb-5"
+                      aria-label={`${project.title} — ${isFa ? 'مشاهده نمونه‌کار' : 'View project'}`}
+                    >
+                      <img
+                        src={withBasePath(img)}
+                        alt={project.title}
+                        className={`w-full object-cover transition duration-700 group-hover:scale-105 ${
+                          (projectIndex + imageIndex) % 3 === 1 ? 'aspect-[3/4]' : 'aspect-[4/3]'
+                        }`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div
+                        className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
+                        aria-hidden="true"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 p-3.5 text-white sm:p-4">
+                        <span className="ds-badge ds-badge--solid mb-1">
+                          {project.category}
+                        </span>
+                        <div className="text-xs font-extrabold leading-6 sm:text-sm">{project.title}</div>
+                        {imageIndex === 0 && (
+                          <div className="mt-1 text-[10px] text-white/80 sm:text-[11px]" dir="ltr">
+                            {project.client} · {project.material}
+                          </div>
+                        )}
+                      </div>
+                    </Link>
+                  ));
+                })}
+              </div>
+            </section>
+          )}
+
           {related.length > 0 && (
             <div className="space-y-7 pt-4">
-              <h2 className="section-title section-title--sm">{isFa ? 'سایر محصولات مرتبط' : 'Related Packaging Products'}</h2>
+              <SectionHead
+                title={isFa ? 'سایر محصولات مرتبط' : 'Related Packaging Products'}
+                small
+                className="mb-0"
+              />
               <div className="grid gap-5 md:grid-cols-3">
                 {related.map((item) => (
                   <Link
                     key={item.slug}
                     href={`/products/${item.slug}/`}
-                    className="group space-y-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:border-[var(--accent)]/50 hover:shadow-[var(--shadow-card-hover)]"
+                    className="ds-card ds-card--interactive reveal-card group space-y-2 p-6 text-inherit no-underline"
                   >
                     <div className="text-xs font-bold text-[var(--accent)]">{item.specCode} · {item.categoryLabel}</div>
-                    <div className="text-base font-extrabold leading-relaxed transition-colors group-hover:text-[var(--accent)]">{item.title}</div>
+                    <div className="ds-card-title text-base font-extrabold leading-relaxed">{item.title}</div>
                     <div className="text-xs leading-6 text-[var(--text-muted)]">{item.thickness}</div>
                   </Link>
                 ))}

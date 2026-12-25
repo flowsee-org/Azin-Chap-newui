@@ -242,48 +242,61 @@ export const siteContent: Record<Lang, SiteDictionary> = {
       eyebrow: "SERVICES // واحدهای تولیدی",
       title: "خدمات یکپارچه چاپ و تبدیل فیلم‌های پلیمری",
       subtitle:
-        "تمامی مراحل پیش‌ازچاپ، چاپ، لمینت حلالی و بدون حلال، برش و پاکت‌سازی در مجموعه آذین چاپ البرز زیر نظر کنترل کیفیت دقیق انجام می‌شود.",
+        "خط چاپ هفت‌وهشت‌رنگ تمام‌اتوماتیک، خط کامل سیلندسازی، درزگیری و Perforation / Sleeve Shrink و تولید فیلم PVC — همه زیر یک سقف، با کنترل کیفیت دقیق در آذین چاپ البرز.",
       items: [
         {
           id: "rotogravure",
           code: "01",
-          title: "چاپ روتوگراور ۷ و ۸ رنگ",
-          subtitle: "وضوح تصویری بالا و ثبات رنگ در تیراژهای صنعتی",
+          title: "خط چاپ هفت‌وهشت‌رنگ تمام‌اتوماتیک",
+          subtitle: "دقت رجیستر اتوماتیک و دوربین بازرسی آنلاین (Web Video)",
           description:
-            "مجهز به سیستم رجیستر اتوماتیک و خشک‌کن‌های کنترل‌شده جهت چاپ روی انواع فیلم‌های BOPP، PET، PVC و فویل آلومینیوم با دقت میکرونی.",
+            "مناسب چاپ روی فیلم‌های BOPP، PET، PVC، سلفون و فویل آلومینیوم با سرعت بالا و خشک‌کن‌های دوگانه کنترل‌شده.",
           specs: [
-            { label: "تعداد رنگ", value: "۷ و ۸ رنگ هم‌زمان + لاک مات/براق" },
-            { label: "عرض چاپ", value: "تا ۱۳۰۰ میلی‌متر" },
-            { label: "سیستم کنترل", value: "Auto-Register & Web Video" },
-            { label: "کاربرد اصلی", value: "صنایع غذایی، قهوه، لبنیات و شوینده" }
+            { label: "حداکثر عرض چاپ", value: "۱۳۰۰ میلی‌متر" },
+            { label: "سرعت خط تولید", value: "تا ۳۰۰ متر بر دقیقه" },
+            { label: "ایستگاه رنگ", value: "۷ و ۸ رنگ + چاپ پشت و رو هم‌زمان" },
+            { label: "تست رنگ", value: "اسپکتروفتومتر X-Rite (ΔE < 1.5)" }
           ]
         },
         {
-          id: "lamination",
+          id: "cylinder",
           code: "02",
-          title: "لمینت چندلایه (Solventless & Solvent)",
-          subtitle: "ایجاد سد نفوذپذیری در برابر رطوبت، اکسیژن و نور",
+          title: "خط کامل سیلندسازی",
+          subtitle: "ساخت و حکاکی سیلندر با تجهیزات اروپایی",
           description:
-            "ترکیب ساختارهای ۲ تا ۴ لایه برای افزایش ماندگاری محصول، حفظ عطر و طعم و استحکام مکانیکی بالا در خطوط بسته‌بندی پرسرعت.",
+            "خط کامل ساخت و حکاکی سیلندرهای روتوگراور با تجهیزات اروپایی که حداقل ۲۰ درصد قیمت تمام‌شده سیلندر را برای مشتریان کاهش می‌دهد.",
           specs: [
-            { label: "تکنولوژی", value: "لمینت بدون حلال و حلالی" },
-            { label: "ساختار فیلم", value: "BOPP / MET-PET / PE / AL" },
-            { label: "استاندارد بهداشتی", value: "مورد تایید تماس مستقیم با مواد غذایی" },
-            { label: "استحکام باند", value: "تست کشش و پخت در اتاق کیورینگ" }
+            { label: "نوع خط", value: "ساخت و حکاکی سیلندر اروپایی" },
+            { label: "صرفه‌جویی", value: "حداقل ۲۰٪ کاهش هزینه سیلندر" },
+            { label: "خدمات مرتبط", value: "لیتوگرافی، پروف رنگ و ساخت سیلندر" },
+            { label: "کاربرد", value: "تأمین سیلندر خطوط چاپ روتوگراور" }
           ]
         },
         {
-          id: "shrink-sleeve",
+          id: "sleeve-unit",
           code: "03",
-          title: "لیبل‌های شرینک اسلیو و رول",
-          subtitle: "پوشش ۳۶۰ درجه بطری‌ها و ظروف با هندسه خاص",
+          title: "خط درزگیری و Perforation / Sleeve Shrink",
+          subtitle: "تبدیل رول چاپی PVC و PETG به لیبل اسلیو آماده نصب",
           description:
-            "تولید لیبل‌های PVC و PETG با ضریب جمع‌شوندگی کنترل‌شده، درزگیری لیزری و پرفراژ دقیق برای خطوط لیبل‌زنی اتوماتیک.",
+            "مجهز به سنسور کنترل درز و پرفراژ عمودی و افقی با دقت زیر ۰.۳ میلی‌متر برای دستگاه‌های اسلیور پرسرعت.",
           specs: [
-            { label: "جنس فیلم", value: "PVC / PETG / OPS" },
-            { label: "نرخ شرینک", value: "تا ۷۸٪ در جهت عرضی" },
-            { label: "تکمیل", value: "Seaming + Perforation" },
-            { label: "کاربرد", value: "نوشیدنی، لبنیات، آرایشی و بهداشتی" }
+            { label: "محدوده لی‌فلت (Layflat)", value: "۳۰ تا ۲۸۰ میلی‌متر" },
+            { label: "سرعت درزگیری", value: "تا ۴۰۰ متر بر دقیقه" },
+            { label: "پرفراژ", value: "آسان‌بازشو درب بطری + تمام‌طول" },
+            { label: "تست کنترل", value: "تونل بخار آزمایشگاهی برای هر بچ" }
+          ]
+        },
+        {
+          id: "pvc-shrink-production",
+          code: "04",
+          title: "تولید فیلم PVC",
+          subtitle: "تولید فیلم خام PVC شرینک",
+          description:
+            "تولید فیلم PVC شرینک با عرض ۱۰۵۰ میلی‌متر و ضخامت‌های صنعتی برای لیبل اسلیو بطری‌ها و ظروف.",
+          specs: [
+            { label: "عرض تولید", value: "تا ۱۰۵۰ میلی‌متر" },
+            { label: "ضخامت", value: "۳۰ تا ۵۰ میکرون" },
+            { label: "کاربرد", value: "لیبل اسلیو بطری و ظروف" }
           ]
         }
       ]
@@ -408,7 +421,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
       fileMeta: "PDF / 4.2 MB — نسخه به‌روزرسانی ۱۴۰۵"
     },
     timeline: {
-      eyebrow: "WORKFLOW // مراحل اجرای سفارش",
+      eyebrow: "",
       title: "از فایل طراحی تا تحویل رول و پاکت نهایی",
       subtitle:
         "فرآیند شفاف و مرحله‌به‌مرحله برای تضمین کیفیت چاپ و تحویل به‌موقع محموله به خط تولید شما.",
@@ -719,48 +732,61 @@ export const siteContent: Record<Lang, SiteDictionary> = {
       eyebrow: "SERVICES // PRODUCTION UNITS",
       title: "End-to-End Polymer Printing & Converting",
       subtitle:
-        "Pre-press, multi-color printing, solventless & solvent lamination, slitting, and pouch converting performed under strict in-house QC.",
+        "Fully automatic 7 & 8-color printing line, complete cylinder engraving line, seaming & perforation / sleeve shrink, and PVC film production — all under one roof with in-house quality control at Azin Chap Alborz.",
       items: [
         {
           id: "rotogravure",
           code: "01",
-          title: "7 & 8-Color Rotogravure Printing",
-          subtitle: "Photographic clarity and color consistency at high volumes",
+          title: "Fully Automatic 7 & 8-Color Printing Line",
+          subtitle: "Auto-register control and online web-video inspection",
           description:
-            "Equipped with automatic registration control and precision drying tunnels for BOPP, PET, PVC, and aluminum foil substrates.",
+            "High-speed printing on BOPP, PET, PVC, and aluminum foil with dual-zone controlled drying tunnels.",
           specs: [
-            { label: "Color Stations", value: "7 & 8 Colors + Matte/Gloss Lacquer" },
-            { label: "Max Web Width", value: "Up to 1300 mm" },
-            { label: "Inspection", value: "Auto-Register & Live Web Video" },
-            { label: "Primary Sectors", value: "Food, Coffee, Dairy & Detergents" }
+            { label: "Max Print Width", value: "1300 mm" },
+            { label: "Line Speed", value: "Up to 300 m/min" },
+            { label: "Stations", value: "7 & 8 Colors + Reverse/Surface Lacquer" },
+            { label: "Color QC", value: "X-Rite Spectrophotometer (ΔE < 1.5)" }
           ]
         },
         {
-          id: "lamination",
+          id: "cylinder",
           code: "02",
-          title: "Multi-Layer Lamination",
-          subtitle: "High-barrier protection against oxygen, moisture, and UV",
+          title: "Complete Cylinder Engraving Line",
+          subtitle: "In-house cylinder manufacturing with European machinery",
           description:
-            "2- to 4-ply film combinations engineered to extend shelf life, lock in aroma, and run smoothly on high-speed FFS machines.",
+            "Complete rotogravure cylinder manufacturing and engraving line with European equipment, reducing finished cylinder costs for customers by at least 20%.",
           specs: [
-            { label: "Technology", value: "Solventless & Solvent-Based" },
-            { label: "Structures", value: "BOPP / MET-PET / PE / AL" },
-            { label: "Compliance", value: "Food-Contact Approved Adhesives" },
-            { label: "Bond Strength", value: "Controlled Curing Room & Peel Testing" }
+            { label: "Line Type", value: "European Cylinder Manufacturing & Engraving" },
+            { label: "Savings", value: "At least 20% lower cylinder cost" },
+            { label: "Related Services", value: "Pre-press, color proof & cylinder engraving" },
+            { label: "Application", value: "Supplying rotogravure printing lines" }
           ]
         },
         {
-          id: "shrink-sleeve",
+          id: "sleeve-unit",
           code: "03",
-          title: "Shrink Sleeve & Roll Labels",
-          subtitle: "360-degree contour coverage for complex bottle geometries",
+          title: "Seaming & Perforation Line / Sleeve Shrink",
+          subtitle: "Converting printed PVC & PETG reels into applicator-ready sleeves",
           description:
-            "PVC and PETG shrink films with calibrated transverse shrinkage, precision laser seaming, and tamper-evident perforations.",
+            "Equipped with seam-width sensors and vertical/horizontal cap perforation accurate to ±0.3 mm.",
           specs: [
-            { label: "Substrates", value: "PVC / PETG / OPS" },
-            { label: "Shrink Ratio", value: "Up to 78% Transverse Shrinkage" },
-            { label: "Finishing", value: "Seaming + Perforation" },
-            { label: "Applications", value: "Beverages, Dairy & Personal Care" }
+            { label: "Layflat Range", value: "30 – 280 mm" },
+            { label: "Seaming Speed", value: "Up to 400 m/min" },
+            { label: "Perforation", value: "Tamper-evident cap & full-length" },
+            { label: "Verification", value: "In-lab steam tunnel test per batch" }
+          ]
+        },
+        {
+          id: "pvc-shrink-production",
+          code: "04",
+          title: "PVC Film Production",
+          subtitle: "Raw PVC shrink film manufacturing",
+          description:
+            "Production of PVC shrink film up to 1050 mm wide in industrial gauges for bottle and container shrink sleeve labels.",
+          specs: [
+            { label: "Production Width", value: "Up to 1050 mm" },
+            { label: "Thickness", value: "30–50 μm" },
+            { label: "Applications", value: "Bottle and container shrink sleeves" }
           ]
         }
       ]
@@ -885,7 +911,7 @@ export const siteContent: Record<Lang, SiteDictionary> = {
       fileMeta: "PDF / 4.2 MB — 2026 Edition"
     },
     timeline: {
-      eyebrow: "WORKFLOW // EXECUTION TIMELINE",
+      eyebrow: "",
       title: "From Artwork File to Finished Rolls & Pouches",
       subtitle:
         "A transparent, four-stage production workflow built for repeatable print quality and on-time delivery.",

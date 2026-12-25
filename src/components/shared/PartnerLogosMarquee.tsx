@@ -22,11 +22,6 @@ function ClientItem({
   item: PublicClient;
   lang: LangMode;
 }) {
-  const industry = item.industry?.[lang] || '';
-  const description = item.description?.[lang] || '';
-  const label = [item.name, industry, description].filter(Boolean).join(' — ');
-  const safeWebsiteUrl = /^https?:\/\//i.test(item.websiteUrl || '') ? item.websiteUrl : '';
-
   const brandSlug = resolveBrandSlug(item.name);
   const logoAlt = item.name
     ? `${item.name} logo`
@@ -51,26 +46,7 @@ function ClientItem({
     </span>
   );
 
-  if (safeWebsiteUrl) {
-    return (
-      <a
-        href={safeWebsiteUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        title={label}
-        aria-label={label}
-        className="client-strip-item"
-      >
-        {content}
-      </a>
-    );
-  }
-
-  return (
-    <div title={label} aria-label={label} className="client-strip-item">
-      {content}
-    </div>
-  );
+  return <div className="client-strip-item">{content}</div>;
 }
 
 export function PartnerLogosMarquee({ lang }: { lang: LangMode }) {

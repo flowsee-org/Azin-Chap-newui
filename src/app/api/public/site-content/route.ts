@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { fetchCms } from '@/lib/cms-proxy';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -21,6 +22,19 @@ function normalizePhoneNumbers(value: unknown): unknown {
 }
 
 export async function GET() {
+  // Prefer the headless CMS when configured; fall back to the legacy local table.
+  const cms = await fetchCms('/api/public/v1/site-content');
+  if (cms?.ok) {
+    try {
+      const payload = await cms.json();
+      return NextResponse.json(
+        { content: payload?.content ?? {}, updatedAt: payload?.updatedAt ?? null },
+        { headers: { 'Cache-Control': 'no-store, max-age=0' } },
+      );
+    } catch {
+      // fall through to local database
+    }
+  }
   try {
     const row = await prisma.siteContent.findUnique({ where: { key: SITE_CONTENT_KEY } });
     return NextResponse.json(

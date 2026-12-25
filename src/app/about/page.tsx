@@ -2,14 +2,37 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft2 as ArrowUpLeft, ArrowRight2 as ArrowUpRight, Building3 as Factory, ShieldTick as ShieldCheck } from 'iconsax-react';
+import {
+  ArrowLeft2 as ArrowUpLeft,
+  ArrowRight2 as ArrowUpRight,
+  Award,
+  Clock,
+  Eye,
+  Flag,
+} from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
+import { SectionHead } from '@/components/shared/SectionHead';
 import { withBasePath } from '@/lib/assets';
+import { findSectionData, usePageSections } from '@/lib/cms-sections';
 
 export default function AboutPage() {
   const { lang, dir, openQuote, t, buttonUrl } = useSite();
   const a = t.about;
+  const timeline = t.timeline;
+  const certificates = t.certificates;
+
+  // Structured per-page content from the CMS (ContentSection), falling back to
+  // the static dictionary when no CMS section exists for the key.
+  const aboutSections = usePageSections('about');
+  const cmsStats = findSectionData(aboutSections, 'about-stats', lang);
+  const stats: Array<{ value: string; label: string }> = Array.isArray(cmsStats)
+    ? cmsStats
+    : a.stats;
+  const cmsMissionCards = findSectionData(aboutSections, 'about-mission-cards', lang);
+  const missionCards: Array<{ title: string; description: string }> = Array.isArray(cmsMissionCards)
+    ? cmsMissionCards
+    : a.missionCards;
   const isRtl = dir === 'rtl';
   const isFa = lang === 'fa';
 
@@ -28,14 +51,18 @@ export default function AboutPage() {
             <button
               type="button"
               onClick={() => openQuote()}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)]"
+              className="ds-btn ds-btn--lg ds-btn--primary"
             >
               <span>{t.quoteCta}</span>
-              {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+              {isRtl ? (
+                <ArrowUpLeft className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              )}
             </button>
             <Link
               href={buttonUrl('aboutCapabilities', '/capabilities/')}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-white/70 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white hover:text-[var(--text-primary)]"
+              className="ds-btn ds-btn--lg ds-btn--on-dark"
             >
               <span>{isFa ? 'ماشین‌آلات و توانمندی‌ها' : 'Capabilities & Machinery'}</span>
             </Link>
@@ -44,7 +71,7 @@ export default function AboutPage() {
       />
 
       <section className="section-space bg-[var(--bg-main)]">
-        <div className="shell space-y-12">
+        <div className="shell space-y-10">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="space-y-5 lg:col-span-6">
               <h2 className="section-title">{a.storyTitle}</h2>
@@ -55,7 +82,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-lg border border-[var(--border-subtle)] shadow-[var(--shadow-card)] lg:col-span-6">
+            <div className="ds-media-frame lg:col-span-6">
               <img
                 src={withBasePath(a.facilityImage)}
                 alt={isFa ? 'نمای کارخانه آذین چاپ البرز' : 'Azin Chap Alborz factory'}
@@ -66,38 +93,116 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
-            {a.stats.map((st, idx) => (
-              <div
-                key={idx}
-                className="hover-lift-card reveal-card space-y-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-card)] sm:p-7"
-              >
-                <div className="text-xl font-black text-[var(--accent)] sm:text-3xl">{st.value}</div>
-                <div className="text-xs leading-6 text-[var(--text-muted)] sm:text-sm">{st.label}</div>
+          <div className="ds-stats">
+            {stats.map((st, idx) => (
+              <div key={idx} className="ds-stat">
+                <div className="text-xl font-black leading-tight text-[var(--accent)] sm:text-3xl">
+                  {st.value}
+                </div>
+                <div className="ds-stat-label">{st.label}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section-space bg-[var(--bg-ash)]">
+      <section className="section-space bg-[var(--bg-soft)]" aria-labelledby="about-mission-title">
         <div className="shell">
-          <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <div className="space-y-3">
-              <h2 className="section-title">{isFa ? 'نگاهی به خطوط تولید و زیرساخت‌های آذین چاپ البرز' : 'A Look Inside Azin Chap Alborz'}</h2>
-            </div>
-            <p className="max-w-xl text-sm leading-8 text-[var(--text-muted)]">
-              {isFa
-                ? 'از ماشین‌آلات چاپ روتوگراور ۷ و ۸ رنگ و سیلندرسازی اروپایی تا آزمایشگاه کنترل کیفیت و تندیس‌های کشوری؛ همه در یک مجموعه یکپارچه در قزوین.'
-                : 'From 7 & 8-color rotogravure presses and European cylinder engraving to our QC lab and national awards — all under one roof in Qazvin.'}
-            </p>
+          <SectionHead
+            id="about-mission-title"
+            eyebrow={a.missionEyebrow}
+            title={a.missionTitle}
+          />
+
+          <div className="home-vision-grid">
+            {missionCards.map((card, index) => {
+              const Icon = index === 0 ? Flag : Eye;
+              return (
+                <article
+                  key={card.title}
+                  className={`vision-card reveal-card ${
+                    index % 2 === 0 ? 'vision-card--primary' : 'vision-card--secondary'
+                  }`}
+                >
+                  <div className="vision-card-head">
+                    <span className="vision-card-icon">
+                      <Icon className="h-7 w-7" aria-hidden="true" />
+                    </span>
+                    <span className="vision-card-index" aria-hidden="true">
+                      {isFa ? ['۰۱', '۰۲', '۰۳', '۰۴'][index] : ['01', '02', '03', '04'][index]}
+                    </span>
+                  </div>
+                  <h3 className="vision-card-title">{card.title}</h3>
+                  <p className="vision-card-text">{card.description}</p>
+                </article>
+              );
+            })}
           </div>
+        </div>
+      </section>
+
+      <section className="section-space bg-[var(--bg-main)]" aria-labelledby="about-timeline-title">
+        <div className="shell">
+          <SectionHead
+            id="about-timeline-title"
+            title={timeline.title}
+            subtitle={timeline.subtitle}
+          />
+
+          <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {timeline.steps.map((step, idx) => (
+              <li
+                key={step.step}
+                className="ds-card ds-card--interactive reveal-card relative flex h-full flex-col space-y-3 p-6 sm:p-7"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="ds-badge ds-badge--solid">{step.step}</span>
+                  <span
+                    className="text-2xl font-black leading-none text-[var(--border-subtle)]"
+                    aria-hidden="true"
+                  >
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                </div>
+                <h3 className="ds-card-title text-base font-extrabold leading-relaxed">{step.title}</h3>
+                <p className="text-sm leading-7 text-[var(--text-muted)]">{step.description}</p>
+                <div className="mt-auto inline-flex w-fit items-center gap-1.5 pt-2 text-xs font-bold text-[var(--accent)]">
+                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{step.duration}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section-space bg-[var(--bg-soft)]" aria-labelledby="about-gallery-title">
+        <div className="shell">
+          <SectionHead
+            id="about-gallery-title"
+            title={
+              isFa
+                ? 'نگاهی به خطوط تولید و زیرساخت‌های آذین چاپ البرز'
+                : 'A Look Inside Azin Chap Alborz'
+            }
+            subtitle={
+              isFa
+                ? 'از ماشین‌آلات چاپ روتوگراور ۷ و ۸ رنگ و سیلندرسازی اروپایی تا آزمایشگاه کنترل کیفیت و تندیس‌های کشوری؛ همه در یک مجموعه یکپارچه در قزوین.'
+                : 'From 7 & 8-color rotogravure presses and European cylinder engraving to our QC lab and national awards — all under one roof in Qazvin.'
+            }
+          />
 
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {a.gallery.map((item, idx) => (
               <figure
                 key={item.image}
-                className={`group reveal-card relative overflow-hidden rounded-lg border border-[var(--border-subtle)] shadow-[var(--shadow-card)] ${idx === 0 ? 'md:col-span-2' : idx === a.gallery.length - 1 ? 'md:col-span-2 lg:col-span-3' : ''}`}
+                className={`group reveal-card relative overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] ${
+                  idx === 0
+                    ? 'md:col-span-2'
+                    : idx === a.gallery.length - 1
+                      ? 'md:col-span-2 lg:col-span-3'
+                      : ''
+                }`}
               >
                 <div className="relative h-64 w-full overflow-hidden sm:h-72">
                   <img
@@ -107,10 +212,15 @@ export default function AboutPage() {
                     loading="lazy"
                     decoding="async"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" aria-hidden="true" />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"
+                    aria-hidden="true"
+                  />
                   <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
-                    <span className="mb-2 inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] px-2.5 py-1 text-[10px] font-bold text-[var(--accent-ink)]">
-                      {isFa ? `تصویر ${String(idx + 1).padStart(2, '۰')}` : `Photo ${String(idx + 1).padStart(2, '0')}`}
+                    <span className="ds-badge ds-badge--solid mb-2">
+                      {isFa
+                        ? `تصویر ${String(idx + 1).padStart(2, '۰')}`
+                        : `Photo ${String(idx + 1).padStart(2, '0')}`}
                     </span>
                     <figcaption className="space-y-1.5">
                       <h3 className="text-base font-extrabold leading-7 sm:text-lg">{item.title}</h3>
@@ -124,45 +234,61 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {certificates.items.length > 0 && (
+        <section className="section-space bg-[var(--bg-main)]" aria-labelledby="about-certificates-title">
+          <div className="shell">
+            <SectionHead
+              id="about-certificates-title"
+              title={certificates.title}
+              subtitle={certificates.subtitle}
+            />
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+              {certificates.items.map((cert) => (
+                <article
+                  key={cert.code}
+                  className="ds-card ds-card--interactive reveal-card flex h-full flex-col overflow-hidden"
+                >
+                  <div className="ds-card-media relative aspect-[4/3]">
+                    <img
+                      src={withBasePath(cert.image)}
+                      alt={cert.title}
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="ds-badge ds-badge--solid absolute start-3 top-3">
+                      <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                      {cert.code}
+                    </span>
+                  </div>
+                  <div className="ds-card-pad flex flex-1 flex-col space-y-2">
+                    <h3 className="ds-card-title text-base font-extrabold leading-relaxed">{cert.title}</h3>
+                    <p className="text-xs leading-6 text-[var(--text-muted)]">{cert.issuer}</p>
+                    <div className="mt-auto space-y-1.5 pt-2 text-[11px] leading-6">
+                      <div className="font-bold text-[var(--accent)]">{cert.status}</div>
+                      <div className="text-[var(--text-muted)]">{cert.scope}</div>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="section-space bg-[var(--bg-soft)]">
         <div className="shell">
-          <div className="mb-10 space-y-3">
-            <h2 className="section-title">{a.missionTitle}</h2>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-2 lg:gap-7">
-            {a.missionCards.map((card, idx) => (
-              <div
-                key={idx}
-                className="hover-lift-card reveal-card space-y-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 shadow-[var(--shadow-card)] sm:p-9"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
-                  {idx === 0 ? <Factory className="h-6 w-6" aria-hidden="true" /> : <ShieldCheck className="h-6 w-6" aria-hidden="true" />}
-                </div>
-                <h3 className="text-xl font-extrabold leading-relaxed">{card.title}</h3>
-                <p className="text-sm leading-8 text-[var(--text-muted)] sm:text-base">{card.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-space bg-[var(--bg-main)]">
-        <div className="shell">
-          <div className="mb-10 space-y-3">
-            <h2 className="section-title">{a.valuesTitle}</h2>
-          </div>
+          <SectionHead eyebrow={a.valuesEyebrow} title={a.valuesTitle} />
 
           <div className="grid gap-5 md:grid-cols-3 lg:gap-6">
             {a.values.map((val) => (
               <div
                 key={val.num}
-                className="hover-lift-card reveal-card space-y-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-7"
+                className="ds-card ds-card--interactive reveal-card space-y-4 p-7"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[var(--accent)] text-sm font-black text-[var(--accent-ink)]">
-                  {val.num}
-                </div>
-                <h3 className="text-lg font-extrabold leading-relaxed">{val.title}</h3>
+                <div className="ds-icon-box ds-icon-box--solid text-sm font-black">{val.num}</div>
+                <h3 className="ds-card-title text-lg font-extrabold leading-relaxed">{val.title}</h3>
                 <p className="text-sm leading-7 text-[var(--text-muted)]">{val.description}</p>
               </div>
             ))}

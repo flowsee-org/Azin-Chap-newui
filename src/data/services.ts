@@ -17,15 +17,14 @@ export interface ServiceShowcase {
 
 /**
  * Four core services shown on the homepage and /services.
- * NOTE: titles for «خط درزگیری» and «پرفراژ / شرینک اسلیو» are provisional
- * and should be reconciled with the production team before final sign-off.
+ * Titles follow the four approved service lines; keep them aligned with siteData.ts.
  */
 export const CORE_SERVICES: ServiceShowcase[] = [
   {
     id: 'rotogravure',
     code: '۰۱',
     icon: 'printer',
-    title: { fa: 'چاپ روتوگراور ۷ و ۸ رنگ', en: '7 & 8-Color Rotogravure Printing' },
+    title: { fa: 'خط چاپ هفت‌وهشت‌رنگ تمام‌اتوماتیک', en: 'Fully Automatic 7 & 8-Color Printing Line' },
     subtitle: {
       fa: 'وضوح تصویری بالا و ثبات رنگ در تیراژهای صنعتی',
       en: 'High print clarity and color consistency across industrial runs',
@@ -43,10 +42,10 @@ export const CORE_SERVICES: ServiceShowcase[] = [
     ],
   },
   {
-    id: 'cylinder-making',
+    id: 'cylinder',
     code: '۰۲',
     icon: 'layers',
-    title: { fa: 'سیلندرسازی', en: 'Cylinder Making' },
+    title: { fa: 'خط کامل سیلندسازی', en: 'Complete Cylinder Engraving Line' },
     subtitle: {
       fa: 'حکاکی دقیق سیلندر با تجهیزات اروپایی در داخل مجموعه',
       en: 'Precision in-house cylinder engraving with European equipment',
@@ -64,10 +63,10 @@ export const CORE_SERVICES: ServiceShowcase[] = [
     ],
   },
   {
-    id: 'seaming-line',
+    id: 'sleeve-unit',
     code: '۰۳',
     icon: 'seam',
-    title: { fa: 'خط درزگیری', en: 'Seaming Line' },
+    title: { fa: 'خط درزگیری و Perforation / Sleeve Shrink', en: 'Seaming & Perforation Line / Sleeve Shrink' },
     subtitle: {
       fa: 'تبدیل رول چاپی به لیبل اسلیو آماده نصب',
       en: 'Converting printed rolls into ready-to-apply sleeve labels',
@@ -85,24 +84,24 @@ export const CORE_SERVICES: ServiceShowcase[] = [
     ],
   },
   {
-    id: 'perforation-shrink-sleeve',
+    id: 'pvc-shrink-production',
     code: '۰۴',
     icon: 'shrink',
-    title: { fa: 'پرفراژ / شرینک اسلیو', en: 'Perforation / Shrink Sleeve' },
+    title: { fa: 'تولید فیلم PVC', en: 'PVC Film Production' },
     subtitle: {
-      fa: 'پرفراژ آسان‌بازشو و جمع‌شوندگی کنترل‌شده روی ظروف',
-      en: 'Easy-open perforation and controlled shrink on containers',
+      fa: 'تولید فیلم خام PVC شرینک',
+      en: 'Raw PVC shrink film manufacturing',
     },
     description: {
-      fa: 'اجرای پرفراژ دقیق (آسان‌بازشو، درب بطری و تمام‌طول) همراه با کنترل جمع‌شوندگی و تست شرینک روی نمونه بطری. مناسب لیبل‌های شرینک اسلیو بدنه، درپوش و ظروف با انحنای خاص.',
-      en: 'Precision perforation (tamper-evident, cap and full-length) combined with shrink-rate control and bottle-shrink testing. Suitable for body, cap and high-contour shrink sleeve labels.',
+      fa: 'تولید فیلم PVC شرینک با عرض ۱۰۵۰ میلی‌متر و ضخامت‌های صنعتی برای لیبل اسلیو بطری‌ها و ظروف.',
+      en: 'Production of PVC shrink film up to 1050 mm wide in industrial gauges for bottle and container shrink sleeve labels.',
     },
-    image: '/images/azin-cat-pvc.jpg',
-    gallery: ['/images/azin-cat-pvc.jpg', '/images/azin-shrink-labels.webp', '/images/product-all.webp'],
+    image: '/images/azin-film-rolls.webp',
+    gallery: ['/images/azin-film-rolls.webp', '/images/azin-cat-pvc.jpg', '/images/azin-shrink-labels.webp'],
     specs: [
-      { label: { fa: 'انواع پرفراژ', en: 'Perforation' }, value: { fa: 'آسان‌بازشو، درب بطری، تمام‌طول', en: 'Easy-tear, cap, full-length' } },
-      { label: { fa: 'جمع‌شوندگی', en: 'Shrink rate' }, value: { fa: 'کنترل‌شده تا ۷۸٪ عرضی', en: 'Controlled up to 78% TD' } },
-      { label: { fa: 'کاربرد', en: 'Applications' }, value: { fa: 'نوشیدنی، لبنیات، شوینده و بهداشتی', en: 'Beverage, dairy, detergent & care' } },
+      { label: { fa: 'عرض تولید', en: 'Production width' }, value: { fa: 'تا ۱۰۵۰ میلی‌متر', en: 'Up to 1050 mm' } },
+      { label: { fa: 'ضخامت', en: 'Thickness' }, value: { fa: '۳۰ تا ۵۰ میکرون', en: '30–50 μm' } },
+      { label: { fa: 'کاربرد', en: 'Applications' }, value: { fa: 'لیبل اسلیو بطری و ظروف', en: 'Bottle and container shrink sleeves' } },
     ],
   },
 ];

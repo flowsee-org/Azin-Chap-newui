@@ -1,19 +1,38 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { fetchCms, passThrough } from '@/lib/cms-proxy';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export async function GET(request: NextRequest) {
+  const cms = await fetchCms(`/api/public/v1/articles${request.nextUrl.search}`);
+  if (cms?.ok) return passThrough(cms);
   try {
-    const requestedLocale = request.nextUrl.searchParams.get('locale');
+    const params = request.nextUrl.searchParams;
+    const requestedLocale = params.get('locale');
     const locale = requestedLocale === 'en' ? 'en' : 'fa';
+    const featuredOnly = params.get('featured') === '1' || params.get('featured') === 'true';
+    const rawLimit = Number.parseInt(params.get('limit') ?? '', 10);
+    const limit = Number.isFinite(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, 50) : undefined;
+
     const items = await prisma.article.findMany({
-      where: { status: 'PUBLISHED', publishedAt: { not: null } },
-      orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
+      where: {
+        status: 'PUBLISHED',
+        publishedAt: { not: null },
+        ...(featuredOnly ? { featured: true } : {}),
+      },
+      orderBy: [
+        { featured: 'desc' },
+        { priority: 'desc' },
+        { publishedAt: 'desc' },
+        { createdAt: 'desc' },
+      ],
+      ...(limit ? { take: limit } : {}),
       include: {
         texts: { where: { locale: { in: locale === 'fa' ? ['fa'] : ['en', 'fa'] } } },
+        category: { include: { texts: { where: { locale: { in: locale === 'fa' ? ['fa'] : ['en', 'fa'] } } } } },
         cover: true,
         tags: true,
       },
@@ -21,6 +40,10 @@ export async function GET(request: NextRequest) {
 
     const localized = items.map((item) => {
       const copy = item.texts.find((entry) => entry.locale === locale) || item.texts.find((entry) => entry.locale === 'fa');
+      const category =
+        item.category?.texts.find((entry) => entry.locale === locale)?.name ||
+        item.category?.texts.find((entry) => entry.locale === 'fa')?.name ||
+        '';
       return {
         id: item.id,
         slug: item.slug,
@@ -28,10 +51,13 @@ export async function GET(request: NextRequest) {
         excerpt: copy?.excerpt || '',
         content: copy?.content || '',
         author: copy?.authorName || '',
+        category,
         publishedAt: item.publishedAt?.toISOString() || item.createdAt.toISOString(),
         readTimeMinutes: item.readingMinutes || 3,
         tags: item.tags.map((tag) => tag.name),
         coverImage: item.cover?.publicUrl || '',
+        featured: item.featured,
+        priority: item.priority,
       };
     }).filter((item) => item.title);
 

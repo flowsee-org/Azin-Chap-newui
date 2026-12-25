@@ -41,3 +41,4 @@ prisma/migrations/*.sql
 public/uploads/
 IranSansX Pro/
 .env*
+!.env.example

@@ -1,11 +1,12 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { ArrowLeft2 as ArrowUpLeft, ArrowRight2 as ArrowUpRight, RefreshCircle as LoaderCircle, SearchNormal1 as Search } from 'iconsax-react';
+import { RefreshCircle as LoaderCircle, SearchNormal1 as Search } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
-import { BASE_PATH, withBasePath } from '@/lib/assets';
+import { SectionHead } from '@/components/shared/SectionHead';
+import { ArticleCard } from '@/components/shared/ArticleCard';
+import { BASE_PATH } from '@/lib/assets';
 import { resolveArticleCategory, resolveArticleCover } from '@/lib/articleMedia';
 
 type PublicArticle = {
@@ -20,6 +21,7 @@ type PublicArticle = {
   category: string;
   tags: string[];
   coverImage: string;
+  featured?: boolean;
 };
 
 export default function ArticlesPage() {
@@ -31,11 +33,13 @@ export default function ArticlesPage() {
   const [articles, setArticles] = useState<PublicArticle[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
     setSearchQuery('');
     setLoading(true);
+    setError('');
 
     const load = async () => {
       try {
@@ -54,7 +58,11 @@ export default function ArticlesPage() {
       } catch {
         if (!cancelled) {
           setArticles([]);
-          setError('');
+          setError(
+            lang === 'fa'
+              ? 'دریافت مقالات انجام نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.'
+              : 'Could not load articles. Check your connection and try again.',
+          );
         }
       } finally {
         if (!cancelled) setLoading(false);
@@ -62,7 +70,7 @@ export default function ArticlesPage() {
     };
     void load();
     return () => { cancelled = true; };
-  }, [lang]);
+  }, [lang, reloadKey]);
 
   const q = searchQuery.trim().toLowerCase();
 
@@ -111,76 +119,70 @@ export default function ArticlesPage() {
 
       <section className="section-space bg-[var(--bg-main)]">
         <div className="shell space-y-9">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <h2 className="section-title section-title--sm">{t.blog.allCategoriesLabel}</h2>
-            </div>
-            <div className="relative w-full sm:w-96">
-              <Search className="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" aria-hidden="true" />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={t.blog.searchPlaceholder}
-                aria-label={t.blog.searchPlaceholder}
-                className="min-h-[48px] w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] py-3 pe-4 ps-11 text-xs outline-none transition focus:border-[var(--accent)] focus:bg-[var(--bg-surface)] sm:text-sm"
-              />
-            </div>
-          </div>
+          <SectionHead
+            title={t.blog.allCategoriesLabel}
+            small
+            action={
+              <div className="relative w-full sm:w-96">
+                <Search className="pointer-events-none absolute start-4 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" aria-hidden="true" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={t.blog.searchPlaceholder}
+                  aria-label={t.blog.searchPlaceholder}
+                  className="ds-field ds-field--search min-h-[44px] py-2.5 text-xs sm:text-sm"
+                />
+              </div>
+            }
+            className="mb-8"
+          />
 
-          {error && (
-            <p className="rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 text-sm text-[var(--accent)]">
-              {error}
-            </p>
-          )}
-
-          {filtered.length === 0 ? (
-            <div className="space-y-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-10 text-center">
-              <p className="text-sm leading-8 text-[var(--text-muted)]">{t.blog.emptySearch}</p>
+          {error ? (
+            <div role="alert" className="ds-alert space-y-4 p-8 text-center">
+              <p className="text-sm font-semibold leading-8">{error}</p>
+              <button
+                type="button"
+                onClick={() => setReloadKey((value) => value + 1)}
+                className="ds-btn ds-btn--primary"
+              >
+                {isFa ? 'تلاش دوباره' : 'Try again'}
+              </button>
+            </div>
+          ) : articles.length === 0 ? (
+            <div className="ds-empty p-10">
+              <p>
+                {isFa ? 'هنوز مقاله‌ای منتشر نشده است.' : 'No articles have been published yet.'}
+              </p>
+            </div>
+          ) : filtered.length === 0 ? (
+            <div className="ds-empty space-y-4 p-10">
+              <p>{t.blog.emptySearch}</p>
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="inline-flex min-h-[44px] items-center rounded-lg bg-[var(--accent)] px-5 py-2.5 text-xs font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)]"
+                className="ds-btn ds-btn--primary"
               >
                 {isFa ? 'پاک‌کردن جست‌وجو' : 'Clear search'}
               </button>
             </div>
           ) : (
             <div className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {filtered.map((post) => (
-                <Link
+              {filtered.map((post, index) => (
+                <ArticleCard
                   key={post.id}
-                  href={`/articles/${post.slug || post.id}/`}
-                  className="reveal-card group flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/50 hover:shadow-[var(--shadow-card-hover)]"
-                >
-                  <div>
-                    <div className="aspect-[16/10] overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-ash)]">
-                      <img
-                        src={withBasePath(post.coverImage || '/images/machine-gravure.jpg')}
-                        alt={post.title}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                    <div className="space-y-3 p-6 sm:p-7">
-                      <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
-                        <span className="font-bold text-[var(--accent)]">{post.category}</span>
-                        <span>{post.date}</span>
-                      </div>
-                      <h2 className="text-xl font-extrabold leading-relaxed transition-colors group-hover:text-[var(--accent)]">
-                        {post.title}
-                      </h2>
-                      <p className="line-clamp-3 text-sm leading-7 text-[var(--text-muted)]">{post.excerpt}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between px-6 pb-6 pt-2 text-xs font-bold sm:px-7">
-                    <span className="inline-flex items-center gap-1 text-[var(--accent)]">
-                      {t.blog.readMore}
-                      {isRtl ? <ArrowUpLeft className="h-3.5 w-3.5" aria-hidden="true" /> : <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />}
-                    </span>
-                  </div>
-                </Link>
+                  index={index}
+                  article={{
+                    id: post.id,
+                    slug: post.slug,
+                    title: post.title,
+                    excerpt: post.excerpt,
+                    category: post.category,
+                    date: post.date,
+                    coverImage: post.coverImage,
+                    featured: post.featured,
+                  }}
+                />
               ))}
             </div>
           )}

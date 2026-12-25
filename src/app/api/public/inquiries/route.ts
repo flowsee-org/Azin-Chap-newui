@@ -3,6 +3,7 @@ import { mkdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { CMS_URL } from '@/lib/cms-proxy';
 import { BASE_PATH } from '@/lib/assets';
 
 export const runtime = 'nodejs';
@@ -24,6 +25,7 @@ const FILE_TYPES: Record<string, string> = {
   'image/webp': 'webp',
   'image/avif': 'avif',
 };
+const SUBJECT_CODES = new Set(['order', 'sales', 'management', 'feedback']);
 
 function validFile(type: string, bytes: Buffer) {
   if (type === 'application/pdf') return bytes.length > 5 && bytes.subarray(0, 5).toString('ascii') === '%PDF-';
@@ -38,6 +40,34 @@ function validFile(type: string, bytes: Buffer) {
 const isLikelySpam = (body: Record<string, unknown>) => Boolean(text(body.website ?? body.honeypot, 200));
 
 export async function POST(request: NextRequest) {
+  // Forward to the headless CMS when configured so the CMS panel owns intake,
+  // attachment storage and validation. Network failures fall back locally.
+  if (CMS_URL) {
+    try {
+      const contentType = request.headers.get('content-type') || '';
+      const body = contentType.includes('multipart/form-data')
+        ? await request.formData()
+        : await request.arrayBuffer();
+      const headers: Record<string, string> = {};
+      if (!contentType.includes('multipart/form-data')) {
+        headers['content-type'] = contentType || 'application/json';
+      }
+      const upstream = await fetch(`${CMS_URL}/api/public/v1/inquiries`, {
+        method: 'POST',
+        body: body as BodyInit,
+        headers,
+        cache: 'no-store',
+      });
+      const responseHeaders = new Headers();
+      const upstreamType = upstream.headers.get('content-type');
+      if (upstreamType) responseHeaders.set('content-type', upstreamType);
+      responseHeaders.set('cache-control', 'no-store, max-age=0');
+      return new Response(upstream.body, { status: upstream.status, headers: responseHeaders });
+    } catch {
+      // CMS unreachable → continue with local handling below
+    }
+  }
+
   const writtenFiles: string[] = [];
   // Vercel serverless filesystem is read-only except /tmp. Store uploads there.
   const uploadDirectory = path.resolve(process.env.UPLOAD_DIR || '/tmp/uploads');
@@ -66,7 +96,12 @@ export async function POST(request: NextRequest) {
       }
       files = form.getAll('attachments').filter((entry): entry is File => entry instanceof File);
     } else {
-      const parsed = await request.json();
+      let parsed: unknown;
+      try {
+        parsed = await request.json();
+      } catch {
+        return NextResponse.json({ error: 'اطلاعات فرم قابل خواندن نیست.' }, { status: 400 });
+      }
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
         return NextResponse.json({ error: 'درخواست نامعتبر است.' }, { status: 400 });
       }
@@ -87,7 +122,11 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'حجم هر فایل حداکثر ۵ مگابایت و مجموع فایل‌ها حداکثر ۵۰ مگابایت است.' }, { status: 413 });
     }
 
-    const fullName = text(body.name, 160);
+    const firstName = text(body.firstName ?? body.name, 80);
+    const lastName = text(body.lastName, 80);
+    const fullName = text([firstName, lastName].filter(Boolean).join(' '), 160);
+    const subject = text(body.subject, 120);
+    const subjectCode = text(body.subjectCode, 24);
     const companyName = text(body.company, 160);
     const rawPhone = normalizeDigits(text(body.phone, 40));
     const email = text(body.email, 160).toLowerCase();
@@ -97,12 +136,25 @@ export async function POST(request: NextRequest) {
     const source = text(body.source, 40) || 'CONTACT_PAGE';
     const locale = body.locale === 'en' ? 'en' : 'fa';
 
-    if (fullName.length < 2) return NextResponse.json({ error: 'نام و نام خانوادگی را وارد کنید.' }, { status: 400 });
+    if (firstName.length < 2 || fullName.length < 2) {
+      return NextResponse.json({ error: 'نام و نام خانوادگی را وارد کنید.' }, { status: 400 });
+    }
+    if (body.name === undefined && lastName.length < 2) {
+      return NextResponse.json({ error: 'نام خانوادگی را وارد کنید.' }, { status: 400 });
+    }
     const digits = (rawPhone.match(/\d/g) ?? []).length;
     if (digits < 7) return NextResponse.json({ error: 'شماره تماس معتبر وارد کنید.' }, { status: 400 });
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: 'فرمت پست الکترونیک صحیح نیست.' }, { status: 400 });
     }
+    if (!SUBJECT_CODES.has(subjectCode)) {
+      return NextResponse.json({ error: 'موضوع درخواست را انتخاب کنید.' }, { status: 400 });
+    }
+    if (!subject) {
+      return NextResponse.json({ error: 'موضوع درخواست را انتخاب کنید.' }, { status: 400 });
+    }
+
+
 
     // Validate every attachment before writing any file or creating database rows.
     const preparedFiles: Array<{ file: File; extension: string; bytes: Buffer; filename: string }> = [];
@@ -147,12 +199,18 @@ export async function POST(request: NextRequest) {
           status: 'NEW',
           source,
           fullName,
+          lastName: lastName || null,
+          subject: subject || null,
           companyName: companyName || null,
           phoneNumber: rawPhone,
           email: email || null,
           serviceSlug: product || null,
           requestedQuantity: quantity || null,
-          message: message || `درخواست استعلام${product ? ` برای ${product}` : ''}`,
+          message:
+            message ||
+            [subject ? `موضوع: ${subject}` : '', `درخواست استعلام${product ? ` برای ${product}` : ''}`]
+              .filter(Boolean)
+              .join(' — '),
           locale,
           attachments: { create: mediaRecords.map((media) => ({ mediaId: media.id })) },
         },

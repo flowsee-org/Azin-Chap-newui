@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { Call as Phone, Sms as Mail, Whatsapp, Location as MapPin } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { CONTACT_INFO, NAV_ITEMS, SITE_COPY } from '@/data/navigation';
-import { CORE_SERVICES } from '@/data/services';
 import { withBasePath } from '@/lib/assets';
+import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
 
 export function Footer() {
   const { lang, t } = useSite();
@@ -59,7 +59,9 @@ export function Footer() {
         ))}
       </div>
 
-      <footer className="site-footer footer-tooth-texture">
+      <PartnerLogosMarquee lang={lang} />
+
+      <footer className="site-footer">
         <div className="site-footer-main">
           <div className="shell">
             <div className="footer-top">
@@ -69,7 +71,7 @@ export function Footer() {
                   alt={t.brandName}
                   width={190}
                   height={50}
-                  className="footer-logo"
+                  className="footer-logo footer-logo--white"
                   loading="lazy"
                   decoding="async"
                 />
@@ -86,31 +88,37 @@ export function Footer() {
                 <p className="footer-contact-address">{copy.contact.addressValue}</p>
                 <ul className="footer-contact-list">
                   <li>
+                    <span className="footer-contact-label">{isFa ? 'تلفن کارخانه:' : 'Factory phone:'}</span>{' '}
                     <a href={CONTACT_INFO.factoryTel} className="footer-contact-link" dir="ltr">
                       {isFa ? CONTACT_INFO.factoryPhoneDisplayFa : CONTACT_INFO.factoryPhoneDisplayEn}
                     </a>
-                    <span className="footer-contact-sep" aria-hidden="true">·</span>
-                    <span className="footer-contact-static">
-                      {isFa ? CONTACT_INFO.factoryFaxDisplayFa : CONTACT_INFO.factoryFaxDisplayEn}
+                  </li>
+                  <li>
+                    <span className="footer-contact-label">{isFa ? 'فاکس:' : 'Fax:'}</span>{' '}
+                    <span className="footer-contact-static" dir="ltr">
+                      {isFa ? '۰۲۸-۳۲۸۴۸۱۶۷' : '+98 28 3284 8167'}
                     </span>
                   </li>
                   <li>
+                    <span className="footer-contact-label">{isFa ? 'دفتر تهران:' : 'Tehran office:'}</span>{' '}
                     <a href={CONTACT_INFO.tehranTel} className="footer-contact-link" dir="ltr">
-                      {isFa
-                        ? `دفتر تهران: ${CONTACT_INFO.tehranPhoneDisplayFa}`
-                        : `Tehran office: ${CONTACT_INFO.tehranPhoneDisplayEn}`}
+                      {isFa ? CONTACT_INFO.tehranPhoneDisplayFa : CONTACT_INFO.tehranPhoneDisplayEn}
                     </a>
                   </li>
                   <li>
+                    <span className="footer-contact-label">{isFa ? 'کارشناس فروش:' : 'Sales expert:'}</span>{' '}
                     <a href={CONTACT_INFO.mobileTel1} className="footer-contact-link" dir="ltr">
-                      {isFa ? 'کارشناس فروش: ۰۹۱۰۷۵۱۳۰۰۴' : 'Sales: +98 910 751 3004'}
+                      {isFa ? '۰۹۱۰۷۵۱۳۰۰۴' : '+98 910 751 3004'}
                     </a>
-                    <span className="footer-contact-sep" aria-hidden="true">·</span>
+                  </li>
+                  <li>
+                    <span className="footer-contact-label">{isFa ? 'کارشناس فروش:' : 'Sales expert:'}</span>{' '}
                     <a href={CONTACT_INFO.mobileTel2} className="footer-contact-link" dir="ltr">
                       {isFa ? '۰۹۱۰۷۵۱۲۰۰۵' : '+98 910 751 2005'}
                     </a>
                   </li>
                   <li>
+                    <span className="footer-contact-label">{isFa ? 'ایمیل:' : 'Email:'}</span>{' '}
                     <a href={`mailto:${CONTACT_INFO.email}`} className="footer-contact-link" dir="ltr">
                       {CONTACT_INFO.email}
                     </a>
@@ -134,11 +142,9 @@ export function Footer() {
                 <div>
                   <div className="footer-menu-title">{copy.footer.productsTitle}</div>
                   <ul className="footer-menu-list">
-                    {CORE_SERVICES.map((service) => (
+                    {t.services.items.map((service) => (
                       <li key={service.id}>
-                        <Link href={`/services/#${service.id}`}>
-                          {isFa ? service.title.fa : service.title.en}
-                        </Link>
+                        <Link href={`/services/#${service.id}`}>{service.title}</Link>
                       </li>
                     ))}
                   </ul>

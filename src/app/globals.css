@@ -111,7 +111,7 @@ a,
 .swatch-card {
   position: absolute;
   inset: 16px;
-  border-radius: 26px;
+  border-radius: 8px;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
   will-change: transform;
 }
@@ -342,7 +342,7 @@ img {
   inset-inline: 0;
   top: 0;
   height: 4px;
-  border-radius: 999px;
+  border-radius: 8px;
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
   opacity: 0;
   transition: opacity 300ms ease;
@@ -381,7 +381,7 @@ img {
   inset-inline: 0;
   top: 0;
   height: 4px;
-  border-radius: 999px;
+  border-radius: 8px;
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
   opacity: 0;
   transition: opacity 300ms ease;

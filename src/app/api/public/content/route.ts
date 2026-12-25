@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { fetchCms, passThrough } from '@/lib/cms-proxy';
 import { APPROVED_PRODUCT_CATEGORY_SLUGS, PRODUCT_CATEGORY_MIGRATION, slugifyProductCategory } from '@/lib/productCategories';
 
 export const runtime = 'nodejs';
@@ -12,6 +13,12 @@ const localized = <T extends { locale: 'fa' | 'en' }>(rows: T[], field: keyof T,
 });
 
 export async function GET(request: NextRequest) {
+  const cms = await fetchCms(`/api/public/v1/content${request.nextUrl.search}`);
+  if (cms?.ok) return passThrough(cms);
+  return GETLocal(request);
+}
+
+async function GETLocal(request: NextRequest) {
   const type = request.nextUrl.searchParams.get('type');
   const slug = request.nextUrl.searchParams.get('slug');
 
@@ -19,7 +26,7 @@ export async function GET(request: NextRequest) {
     if (type === 'articles') {
       const rows = await prisma.article.findMany({
         where: { status: 'PUBLISHED', publishedAt: { not: null }, ...(slug ? { slug } : {}) },
-        orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
+        orderBy: [{ featured: 'desc' }, { priority: 'desc' }, { publishedAt: 'desc' }, { createdAt: 'desc' }],
         include: { texts: true, category: { include: { texts: true } }, cover: true, tags: true },
       });
       return NextResponse.json({ items: rows.map((item) => {
@@ -35,6 +42,8 @@ export async function GET(request: NextRequest) {
           category: localized(categoryTexts, 'name', 'مقالات'),
           tags: item.tags.map((tag) => tag.name),
           coverImage: item.cover?.publicUrl ?? '',
+          featured: item.featured,
+          priority: item.priority,
         };
       }) });
     }
@@ -54,7 +63,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ items: rows.map((item) => {
         const mappedCategory = APPROVED_PRODUCT_CATEGORY_SLUGS.has(item.category.slug) ? undefined : PRODUCT_CATEGORY_MIGRATION[item.slug];
         return {
-          id: item.id, slug: item.slug,
+          id: item.id, slug: item.slug, specCode: item.specCode ?? '',
           category: mappedCategory ? slugifyProductCategory(mappedCategory.en) : item.category.slug,
           categoryName: mappedCategory ?? localized(item.category.texts, 'name'),
           title: localized(item.texts, 'title'),
@@ -89,6 +98,15 @@ export async function GET(request: NextRequest) {
         logoUrl: item.logo?.publicUrl ?? '',
         websiteUrl: item.websiteUrl ?? '',
       })) });
+    }
+
+    if (type === 'sections') {
+      const page = request.nextUrl.searchParams.get('page') ?? 'home';
+      const rows = await prisma.contentSection.findMany({
+        where: { page, active: true },
+        orderBy: [{ sortOrder: 'asc' }, { key: 'asc' }],
+      });
+      return NextResponse.json({ items: rows });
     }
 
     return NextResponse.json({ error: 'نوع محتوا نامعتبر است.' }, { status: 400 });

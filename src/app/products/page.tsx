@@ -14,6 +14,7 @@ type PublicProduct = {
   slug: string;
   category: string;
   categoryLabel?: string;
+  specCode?: string;
   categoryGroup: 'cylinder' | 'label';
   title: string;
   shortDescription: string;
@@ -48,6 +49,22 @@ function ProductsCatalogContent() {
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
+    const curatedFallback = (): PublicProduct[] =>
+      t.products.items.map((item) => ({
+        id: `curated-${item.slug}`,
+        slug: item.slug,
+        category: item.category,
+        categoryLabel: item.categoryLabel,
+        categoryGroup: 'label' as const,
+        title: item.title,
+        shortDescription: item.subtitle || item.summary,
+        fullDescription: item.summary,
+        coverImage: item.image,
+        gallery: item.gallery?.length ? item.gallery : [item.image],
+        featured: false,
+        minOrderQuantity: 0,
+      }));
+
     fetch(`${BASE_PATH}/api/public/content?type=products`, { cache: 'no-store' })
       .then(async (response) => {
         const payload = await response.json().catch(() => ({}));
@@ -57,12 +74,18 @@ function ProductsCatalogContent() {
       .then((payload) => {
         if (cancelled) return;
         const items: PublicProduct[] = (payload.items || []).map((item: any) => {
-          const categoryLabel = loc(item.categoryName, lang) || item.category;
+          // The curated catalog in siteData carries the approved Persian category
+          // labels for the eight core products; CMS data supplies the rest.
+          const curated = t.products.items.find((product) => product.slug === item.slug);
+          const categoryLabel =
+            (lang === 'fa' && curated?.categoryLabel) || loc(item.categoryName, lang) || item.category;
+          const categoryKey = curated?.category || item.category;
           return {
             id: item.id,
             slug: item.slug,
-            category: item.category,
+            category: categoryKey,
             categoryLabel,
+            specCode: item.specCode || curated?.specCode || '',
             categoryGroup: categoryLabel === 'سیلندر' || item.category === 'cylinder' ? 'cylinder' as const : 'label' as const,
             title: loc(item.title, lang),
             shortDescription: loc(item.shortDescription, lang),
@@ -73,18 +96,25 @@ function ProductsCatalogContent() {
             minOrderQuantity: item.minOrderQuantity ?? 0,
           };
         });
-        setProducts(items);
-        setError('');
-      })
-      .catch((err) => {
-        if (!cancelled) {
-          setError(err instanceof Error ? err.message : 'بارگذاری محصولات ناموفق بود.');
-          setProducts([]);
+        if (items.length > 0) {
+          setProducts(items);
+          setError('');
+        } else {
+          // Keep the curated eight-product catalog visible if the CMS is empty.
+          setProducts(curatedFallback());
+          setError('');
         }
+      })
+      .catch(() => {
+        if (cancelled) return;
+        // The CMS endpoint can be temporarily unavailable; the curated catalog keeps
+        // the page useful instead of showing an empty error state.
+        setProducts(curatedFallback());
+        setError('');
       })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [lang]);
+  }, [lang, t]);
 
   const categoryFilters = Array.from(
     products.reduce((map, item) => {
@@ -148,11 +178,7 @@ function ProductsCatalogContent() {
               type="button"
               onClick={() => setSelectedCategory('ALL')}
               aria-pressed={selectedCategory === 'ALL'}
-              className={`inline-flex min-h-[44px] items-center rounded-lg px-4 py-2.5 text-xs font-bold transition ${
-                selectedCategory === 'ALL'
-                  ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                  : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
-              }`}
+              className="ds-chip"
             >
               {t.categories.allLabel}
             </button>
@@ -162,11 +188,7 @@ function ProductsCatalogContent() {
                 type="button"
                 onClick={() => setSelectedCategory(category.value)}
                 aria-pressed={selectedCategory === category.value}
-                className={`inline-flex min-h-[44px] items-center rounded-lg px-4 py-2.5 text-xs font-bold transition ${
-                  selectedCategory === category.value
-                    ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                    : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
-                }`}
+                className="ds-chip"
               >
                 {category.label}
               </button>
@@ -174,7 +196,7 @@ function ProductsCatalogContent() {
           </div>
 
           {error && (
-            <p className="rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 text-sm text-[var(--accent)]">
+            <p role="alert" className="ds-alert">
               {error}
             </p>
           )}
@@ -189,10 +211,10 @@ function ProductsCatalogContent() {
               <Link
                 key={item.slug}
                 href={`/products/${item.slug}/`}
-                className="reveal-card group flex h-full flex-col justify-between overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-inherit no-underline shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/50 hover:shadow-[var(--shadow-card-hover)]"
+                className="ds-card ds-card--interactive reveal-card group flex h-full flex-col justify-between overflow-hidden text-inherit no-underline"
               >
                 <div>
-                  <div className="relative aspect-[4/3] overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+                  <div className="ds-card-media ds-card-media--surface relative aspect-[4/3]">
                     {cardImage ? (
                       <img
                         src={withBasePath(cardImage)}
@@ -205,7 +227,7 @@ function ProductsCatalogContent() {
                       <PackagingArtwork type={item.categoryGroup === 'cylinder' ? 'laminate' : 'sleeve'} />
                     )}
                     {item.featured && (
-                      <span className="absolute start-3 top-3 rounded-md bg-[var(--accent)] px-2.5 py-1 text-[11px] font-bold text-[var(--accent-ink)]">
+                      <span className="ds-badge ds-badge--solid absolute start-3 top-3">
                         {isFa ? 'ویژه' : 'Featured'}
                       </span>
                     )}
@@ -216,7 +238,7 @@ function ProductsCatalogContent() {
                       <span className="text-[var(--accent)]">{item.categoryLabel}</span>
                       <span>{item.minOrderQuantity ? (isFa ? `حداقل ${item.minOrderQuantity}` : `MOQ ${item.minOrderQuantity}`) : ''}</span>
                     </div>
-                    <h2 className="text-lg font-extrabold leading-relaxed transition-colors group-hover:text-[var(--accent)]">
+                    <h2 className="ds-card-title text-lg font-extrabold leading-relaxed">
                       {item.title}
                     </h2>
                     <p className="text-xs leading-7 text-[var(--text-muted)] sm:text-sm">{item.shortDescription}</p>
@@ -224,7 +246,7 @@ function ProductsCatalogContent() {
                 </div>
 
                 <div className="px-5 pb-5 pt-1 sm:px-6 sm:pb-6">
-                  <span className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 text-xs font-bold text-[var(--accent)] transition group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-ink)]">
+                  <span className="ds-btn ds-btn--sm ds-btn--soft ds-btn--block">
                     <span>{t.products.viewDetailLabel}</span>
                     {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
                   </span>
@@ -233,7 +255,7 @@ function ProductsCatalogContent() {
               );
             })}
             {displayProducts.length === 0 && (
-              <p className="col-span-full py-8 text-center text-sm text-[var(--text-muted)]">
+              <p className="ds-empty col-span-full">
                 {isFa ? 'محصولی در این دسته‌بندی پیدا نشد.' : 'No products found in this category.'}
               </p>
             )}

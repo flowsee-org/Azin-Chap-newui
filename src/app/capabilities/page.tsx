@@ -1,7 +1,7 @@
 'use client';
 
 import React, { Suspense, useCallback, useEffect, useState } from 'react';
-import { ArrowLeft2 as ArrowUpLeft, ArrowRight2 as ArrowUpRight, Layer as Layers, ShieldTick as ShieldCheck } from 'iconsax-react';
+import { ArrowLeft2 as ArrowUpLeft, ArrowRight2 as ArrowUpRight, Layer as Layers } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { SearchParamsBridge } from '@/components/shared/SearchParamsBridge';
@@ -9,7 +9,6 @@ import { withBasePath } from '@/lib/assets';
 
 const LINE_IMAGES: Record<string, { src: string; contain?: boolean }> = {
   'roto-10': { src: '/images/machine-gravure.jpg' },
-  'flexo-8': { src: '/images/machine-heliostar.jpg' },
   'lam-solventless': { src: '/images/facility-drupa.jpg' },
   'sleeve-unit': { src: '/images/azin-shrink-labels.webp', contain: true },
   'slit-pouch': { src: '/images/azin-cat-pouches.jpg', contain: true },
@@ -93,7 +92,7 @@ function CapabilitiesContent() {
           <button
             type="button"
             onClick={() => openQuote()}
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)]"
+            className="ds-btn ds-btn--lg ds-btn--primary"
           >
             <span>{t.quoteCta}</span>
             {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
@@ -108,11 +107,7 @@ function CapabilitiesContent() {
               type="button"
               onClick={() => setSelectedCategory('ALL')}
               aria-pressed={selectedCategory === 'ALL'}
-              className={`min-h-[44px] rounded-lg px-4 py-2.5 text-xs font-bold transition ${
-                selectedCategory === 'ALL'
-                  ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                  : 'bg-[var(--bg-ash)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-              }`}
+              className="ds-chip"
             >
               {cap.allLinesLabel}
             </button>
@@ -122,11 +117,7 @@ function CapabilitiesContent() {
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
                 aria-pressed={selectedCategory === cat}
-                className={`min-h-[44px] rounded-lg px-4 py-2.5 text-xs font-bold transition ${
-                  selectedCategory === cat
-                    ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                    : 'bg-[var(--bg-ash)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                }`}
+                className="ds-chip"
               >
                 {cat}
               </button>
@@ -142,19 +133,19 @@ function CapabilitiesContent() {
                   key={line.id + line.category}
                   id={anchor}
                   data-capability-category={anchor ? 'selected' : undefined}
-                  className="hover-lift-card reveal-card group flex scroll-mt-28 flex-col justify-between gap-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)] sm:p-8"
+                  className="ds-card ds-card--interactive reveal-card group flex scroll-mt-28 flex-col justify-between gap-6 p-6 sm:p-8"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-[11px] font-bold text-[var(--text-muted)]">{line.code}</span>
-                      <span className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent-soft)] px-3 py-1 text-xs font-bold text-[var(--accent)]">
+                      <span className="ds-badge ds-badge--accent">
                         <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{line.category}</span>
                       </span>
                     </div>
 
                     {LINE_IMAGES[line.id] && (
-                      <div className={`relative h-44 overflow-hidden rounded-lg border border-[var(--border-subtle)] ${LINE_IMAGES[line.id].contain ? 'bg-white p-3' : 'bg-[var(--bg-ash)]'}`}>
+                      <div className={`ds-media-frame relative h-44 ${LINE_IMAGES[line.id].contain ? 'bg-white p-3' : 'bg-[var(--bg-ash)]'}`}>
                         <img
                           src={withBasePath(LINE_IMAGES[line.id].src)}
                           alt={line.title}
@@ -167,7 +158,7 @@ function CapabilitiesContent() {
                     )}
 
                     <div className="space-y-2">
-                      <h2 className="text-xl font-black leading-relaxed sm:text-2xl">{line.title}</h2>
+                      <h2 className="ds-card-title text-xl font-black leading-relaxed sm:text-2xl">{line.title}</h2>
                       <div className="text-xs font-bold text-[var(--text-muted)] sm:text-sm">{line.subtitle}</div>
                       <p className="pt-1 text-sm leading-8 text-[var(--text-muted)]">{line.description}</p>
                     </div>
@@ -175,9 +166,9 @@ function CapabilitiesContent() {
 
                   <div className="grid gap-3.5 sm:grid-cols-2">
                     {line.specs.map((sp, i) => (
-                      <div key={i} className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-4">
-                        <div className="mb-1 text-[11px] text-[var(--text-muted)]">{sp.label}</div>
-                        <div className="text-xs font-bold leading-6 sm:text-sm">{sp.value}</div>
+                      <div key={i} className="ds-spec">
+                        <div className="ds-spec-label">{sp.label}</div>
+                        <div className="ds-spec-value">{sp.value}</div>
                       </div>
                     ))}
                   </div>
@@ -188,50 +179,6 @@ function CapabilitiesContent() {
         </div>
       </section>
 
-      {cap.qcTests?.length > 0 && (
-        <section className="section-space bg-[var(--bg-soft)]">
-          <div className="shell">
-            <div className="mb-9 grid items-center gap-6 lg:grid-cols-[1fr_360px]">
-              <div>
-                <h2 className="section-title mt-3">{cap.qcTitle}</h2>
-                <p className="mt-3 max-w-2xl text-sm leading-8 text-[var(--text-muted)]">{cap.qcSubtitle}</p>
-              </div>
-              <div className="relative hidden overflow-hidden rounded-lg border border-[var(--border-subtle)] shadow-[var(--shadow-card)] lg:block">
-                <img
-                  src={withBasePath('/images/azin-qc-lab.jpg')}
-                  alt={isFa ? 'آزمایشگاه کنترل کیفیت آذین چاپ البرز' : 'Azin Chap Alborz quality control laboratory'}
-                  className="h-44 w-full object-cover"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--accent)]/35 via-transparent to-transparent" aria-hidden="true" />
-              </div>
-            </div>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-              {cap.qcTests.map((test, idx) => (
-                <div
-                  key={test.code || idx}
-                  className="hover-lift-card reveal-card flex h-full flex-col gap-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)]"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
-                      <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span className="text-xs font-bold text-[var(--accent)]">{test.code}</span>
-                  </div>
-                  <h3 className="text-base font-extrabold leading-7">{test.title}</h3>
-                  <p className="text-xs leading-7 text-[var(--text-muted)]">{test.description}</p>
-                  {test.standard && (
-                    <span className="mt-auto inline-flex w-fit rounded-md bg-[var(--bg-ash)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-muted)]">
-                      {test.standard}
-                    </span>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
     </>
   );
 }

@@ -13,6 +13,7 @@ import {
 } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
+import { SectionHead } from '@/components/shared/SectionHead';
 import { withBasePath } from '@/lib/assets';
 
 function sanitizeRichHtml(value: string): string {
@@ -63,14 +64,14 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
             <button
               type="button"
               onClick={() => openQuote(project.title)}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 text-sm font-extrabold text-[var(--accent-ink)] shadow-lg transition hover:bg-[var(--accent-hover)] active:scale-[0.98]"
+              className="ds-btn ds-btn--lg ds-btn--primary"
             >
               <span>{t.quoteCta}</span>
               {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
             </button>
             <Link
               href="/portfolio/"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border-2 border-white/70 bg-white/10 px-6 py-3 text-sm font-extrabold text-white backdrop-blur-sm transition hover:bg-white hover:text-[var(--text-primary)]"
+              className="ds-btn ds-btn--lg ds-btn--on-dark"
             >
               {isRtl ? <ArrowRight className="h-4 w-4" aria-hidden="true" /> : <ArrowLeft className="h-4 w-4" aria-hidden="true" />}
               <span>{isFa ? 'بازگشت به نمونه‌کارها' : 'Back to portfolio'}</span>
@@ -83,7 +84,7 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
         <div className="shell space-y-12">
           <div dir={dir} className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start">
             <div className="min-w-0 space-y-4 lg:col-span-7">
-              <div className="flex aspect-[4/3] max-h-[620px] items-center justify-center overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-4 shadow-[var(--shadow-card)] sm:p-8">
+              <div className="ds-media-frame flex aspect-[4/3] max-h-[620px] items-center justify-center p-4 shadow-[var(--shadow-card)] sm:p-8">
                 <img
                   src={withBasePath(activeImage || project.image)}
                   alt={project.title}
@@ -101,7 +102,7 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
                       onClick={() => setActiveImage(src)}
                       aria-label={isFa ? `نمایش تصویر ${index + 1}` : `Show image ${index + 1}`}
                       aria-pressed={activeImage === src}
-                      className={`h-[76px] w-[76px] shrink-0 overflow-hidden rounded-lg border-2 bg-[var(--bg-surface)] p-1.5 transition ${
+                      className={`h-[76px] w-[76px] shrink-0 overflow-hidden rounded-[var(--radius-control)] border-2 bg-[var(--bg-surface)] p-1.5 transition ${
                         activeImage === src
                           ? 'border-[var(--accent)] shadow-md'
                           : 'border-[var(--border-subtle)] opacity-75 hover:border-[var(--accent)]/50 hover:opacity-100'
@@ -122,7 +123,7 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
               {videos.length > 0 && (
                 <div className="grid gap-3 sm:grid-cols-2">
                   {videos.map((src, index) => (
-                    <div key={src + index} className="aspect-video overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-overlay)]">
+                    <div key={src + index} className="ds-media-frame aspect-video bg-[var(--bg-overlay)]">
                       <video src={withBasePath(src)} controls playsInline className="h-full w-full" />
                     </div>
                   ))}
@@ -131,12 +132,12 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
             </div>
 
             <article className="min-w-0 space-y-6 lg:col-span-5">
-              <div className="space-y-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)] sm:p-8">
-                <div className="inline-flex items-center gap-2 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-extrabold text-[var(--accent)]">
+              <div className="ds-card ds-card--panel space-y-4 p-6 sm:p-8">
+                <div className="ds-badge ds-badge--accent">
                   <PackageCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{project.category}</span>
                 </div>
-                <h2 className="break-words text-xl font-black leading-[1.8] text-[var(--text-primary)] sm:text-2xl">
+                <h2 className="text-xl font-black leading-[1.8] text-[var(--text-primary)] sm:text-2xl">
                   {project.title}
                 </h2>
                 {project.summary && (
@@ -144,7 +145,7 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
                 )}
               </div>
 
-              <div className="space-y-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+              <div className="ds-card ds-card--panel space-y-4 p-6 sm:p-8">
                 <h2 className="flex items-center gap-2 text-base font-black text-[var(--text-primary)]">
                   <Layers className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                   {isFa ? 'مشخصات فنی' : 'Technical details'}
@@ -156,12 +157,9 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
                     [isFa ? 'دسته‌بندی' : 'Category', project.category],
                     [isFa ? 'شناسه پروژه' : 'Project reference', project.id],
                   ].map(([label, value], index) => (
-                    <div
-                      key={index}
-                      className="min-w-0 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-4"
-                    >
-                      <div className="mb-1 text-[11px] text-[var(--text-muted)]">{label}</div>
-                      <div className="break-words text-sm font-bold text-[var(--text-primary)]" dir="auto">
+                    <div key={index} className="ds-spec min-w-0">
+                      <div className="ds-spec-label">{label}</div>
+                      <div className="ds-spec-value break-words" dir="auto">
                         {value || '—'}
                       </div>
                     </div>
@@ -170,7 +168,7 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
               </div>
 
               {project.content && (
-                <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+                <div className="ds-card ds-card--panel p-6 sm:p-8">
                   <div
                     className="rich-content min-w-0 break-words text-sm leading-8"
                     dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(project.content) }}
@@ -178,7 +176,7 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
                 </div>
               )}
 
-              <div className="flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] px-4 py-3 text-xs text-[var(--text-muted)]">
+              <div className="ds-spec flex items-center gap-2 !py-3 text-xs text-[var(--text-muted)]">
                 <Building2 className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
                 <span>
                   {isFa
@@ -191,19 +189,19 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
 
           {related.length > 0 && (
             <div className="space-y-7 border-t border-[var(--border-subtle)] pt-12">
-              <div>
-                <h2 className="section-title section-title--sm mt-3">
-                  {isFa ? 'نمونه‌کارهای مرتبط' : 'Related projects'}
-                </h2>
-              </div>
+              <SectionHead
+                title={isFa ? 'نمونه‌کارهای مرتبط' : 'Related projects'}
+                small
+                className="mb-0"
+              />
               <div className="grid auto-rows-fr grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {related.map((item) => (
                   <Link
                     key={item.slug}
                     href={`/portfolio/${item.slug}/`}
-                    className="reveal-card group flex h-full flex-col overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/50 hover:shadow-[var(--shadow-card-hover)]"
+                    className="ds-card ds-card--interactive reveal-card group flex h-full flex-col overflow-hidden text-inherit no-underline"
                   >
-                    <div className="flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-ash)] p-4">
+                    <div className="ds-card-media flex aspect-[4/3] items-center justify-center p-4">
                       <img
                         src={withBasePath(item.image)}
                         alt={item.title}
@@ -214,7 +212,7 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
                     </div>
                     <div className="flex flex-1 flex-col gap-2 p-5">
                       <div className="text-xs font-bold text-[var(--accent)]">{item.category}</div>
-                      <h3 className="text-base font-extrabold leading-7 text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
+                      <h3 className="ds-card-title text-base font-extrabold leading-7">
                         {item.title}
                       </h3>
                       <p className="line-clamp-2 text-xs leading-6 text-[var(--text-muted)] sm:text-sm">

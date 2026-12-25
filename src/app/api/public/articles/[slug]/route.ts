@@ -1,11 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { fetchCms, passThrough } from '@/lib/cms-proxy';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export async function GET(request: NextRequest, { params }: { params: { slug: string } }) {
+  const cms = await fetchCms(`/api/public/v1/articles/${encodeURIComponent(params.slug)}${request.nextUrl.search}`);
+  if (cms) return passThrough(cms);
   try {
     const requestedLocale = request.nextUrl.searchParams.get('locale');
     const locale = requestedLocale === 'en' ? 'en' : 'fa';

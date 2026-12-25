@@ -85,7 +85,7 @@ export default function ArticleDetailPage() {
           </h1>
           <Link
             href={buttonUrl('articleBack', '/articles/')}
-            className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)]"
+            className="ds-btn ds-btn--primary mt-6"
           >
             {isRtl ? <ArrowRight className="h-4 w-4" aria-hidden="true" /> : <ArrowLeft className="h-4 w-4" aria-hidden="true" />}
             <span>{isFa ? 'بازگشت به مقالات' : 'Back to articles'}</span>
@@ -122,7 +122,7 @@ export default function ArticleDetailPage() {
       <section className="section-space bg-[var(--bg-main)]">
         <article className="shell max-w-4xl space-y-8">
           {image && (
-            <div className="overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] shadow-[var(--shadow-card)]">
+            <div className="ds-media-frame shadow-[var(--shadow-card)]">
               <img
                 src={withBasePath(image)}
                 alt={article.title}
@@ -147,7 +147,7 @@ export default function ArticleDetailPage() {
             )}
           </div>
 
-          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)] sm:p-10">
+          <div className="ds-card ds-card--panel p-6 sm:p-10">
             <div
               className="article-rich-content min-w-0 break-words text-sm leading-9 sm:text-base"
               dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(article.content || '') }}
@@ -157,10 +157,7 @@ export default function ArticleDetailPage() {
           {tags.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-6">
               {tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-ash)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-muted)]"
-                >
+                <span key={tag} className="ds-badge ds-badge--muted">
                   {tag}
                 </span>
               ))}
@@ -170,15 +167,12 @@ export default function ArticleDetailPage() {
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-6">
             <Link
               href={buttonUrl('articleBack', '/articles/')}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-bold text-[var(--text-primary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              className="ds-btn ds-btn--secondary"
             >
               {isRtl ? <ArrowRight className="h-4 w-4" aria-hidden="true" /> : <ArrowLeft className="h-4 w-4" aria-hidden="true" />}
               <span>{isFa ? 'بازگشت به مقالات' : 'Back to articles'}</span>
             </Link>
-            <Link
-              href="/contact/"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)]"
-            >
+            <Link href="/contact/" className="ds-btn ds-btn--primary">
               <span>{t.quoteCta}</span>
             </Link>
           </div>

@@ -4,6 +4,7 @@ import React from 'react';
 import { Award, TickCircle as CheckCircle2, ShieldTick as ShieldCheck } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
+import { SectionHead } from '@/components/shared/SectionHead';
 import { withBasePath } from '@/lib/assets';
 
 function cleanText(value?: string) {
@@ -49,15 +50,15 @@ export default function CertificationsPage() {
       {certificates.length > 0 && (
         <section className="section-space bg-[var(--bg-main)]">
           <div className="shell">
-            <div className="mb-9">
-              <h2 className="section-title mt-3">{isFa ? 'استانداردها و نظام‌های مدیریتی' : 'Standards & Management Systems'}</h2>
-            </div>
+            <SectionHead
+              title={isFa ? 'استانداردها و نظام‌های مدیریتی' : 'Standards & Management Systems'}
+            />
 
             <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {certificates.map((item, idx) => {
                 const hasBody = Boolean((!item.image && item.code) || item.title || item.issuer || item.scope);
                 const codeBadge = (
-                  <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 text-[11px] font-bold text-[var(--accent)] shadow-sm">
+                  <span className="ds-badge ds-badge--accent">
                     <Award className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{item.code}</span>
                   </span>
@@ -65,11 +66,11 @@ export default function CertificationsPage() {
                 return (
                   <div
                     key={`${item.code || item.title || 'certificate'}-${idx}`}
-                    className="hover-lift-card reveal-card group flex flex-col justify-between overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] transition-all duration-300"
+                    className="ds-card ds-card--interactive reveal-card group flex flex-col justify-between overflow-hidden"
                   >
                     <div>
                       {item.image && (
-                        <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-[var(--border-subtle)] bg-white p-4">
+                        <div className="ds-card-media relative flex aspect-[4/3] items-center justify-center bg-white p-4">
                           <img
                             src={withBasePath(item.image)}
                             alt={item.title || item.code || (isFa ? 'گواهینامه آذین چاپ' : 'Azin Chap certification')}
@@ -78,7 +79,7 @@ export default function CertificationsPage() {
                             decoding="async"
                           />
                           {item.code && (
-                            <span className="absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 text-[11px] font-bold text-[var(--accent)] shadow-sm">
+                            <span className="ds-badge ds-badge--accent absolute start-3 top-3">
                               <Award className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>{item.code}</span>
                             </span>
@@ -86,12 +87,12 @@ export default function CertificationsPage() {
                         </div>
                       )}
                       {hasBody && (
-                        <div className="space-y-2.5 p-5 text-center sm:p-6">
+                        <div className="ds-card-pad space-y-2.5 text-center">
                           {!item.image && item.code && <div className="flex justify-center">{codeBadge}</div>}
                           {item.title && (
                             <div className="flex items-center justify-center gap-2">
                               <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
-                              <h2 className="min-w-0 whitespace-normal break-words text-base font-extrabold leading-8 text-[var(--text-primary)] [overflow-wrap:anywhere]">
+                              <h2 className="ds-card-title min-w-0 text-base font-extrabold leading-8 text-[var(--text-primary)]">
                                 {item.title}
                               </h2>
                             </div>
@@ -112,7 +113,7 @@ export default function CertificationsPage() {
 
                     {item.status && (
                       <div className="flex justify-center px-5 pb-5 sm:px-6 sm:pb-6">
-                        <span className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 text-[11px] font-bold text-[var(--accent)]">
+                        <span className="ds-badge ds-badge--accent">
                           <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>{item.status}</span>
                         </span>
@@ -129,25 +130,21 @@ export default function CertificationsPage() {
       {auditItems.length > 0 && (
         <section className="section-space bg-[var(--bg-soft)]">
           <div className="shell">
-            {cleanText(cert.auditTitle) && (
-              <div className="mb-9">
-                <h2 className="section-title mt-3">{cert.auditTitle}</h2>
-              </div>
-            )}
+            {cleanText(cert.auditTitle) && <SectionHead title={cert.auditTitle} />}
 
             <div className="grid gap-5 md:grid-cols-3 lg:gap-6">
               {auditItems.map((au, idx) => (
                 <div
                   key={idx}
-                  className="hover-lift-card reveal-card h-full min-w-0 space-y-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)] sm:p-7"
+                  className="ds-card ds-card--interactive reveal-card h-full min-w-0 space-y-3 p-6 sm:p-7"
                 >
                   {(au.title || au.detail) && (
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--accent)] text-xs font-black text-[var(--accent-ink)]">
+                    <div className="ds-icon-box ds-icon-box--solid text-xs font-black">
                       0{idx + 1}
                     </div>
                   )}
                   {au.title && (
-                    <h3 className="min-w-0 whitespace-normal break-words text-lg font-extrabold leading-8 [overflow-wrap:anywhere]">
+                    <h3 className="ds-card-title min-w-0 text-lg font-extrabold leading-8">
                       {au.title}
                     </h3>
                   )}
@@ -166,26 +163,22 @@ export default function CertificationsPage() {
       {milestones.length > 0 && (
         <section className="section-space bg-[var(--bg-main)]">
           <div className="shell">
-            {cleanText(cert.milestonesTitle) && (
-              <div className="mb-9">
-                <h2 className="section-title mt-3">{cert.milestonesTitle}</h2>
-              </div>
-            )}
+            {cleanText(cert.milestonesTitle) && <SectionHead title={cert.milestonesTitle} />}
 
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
               {milestones.map((ms, idx) => (
                 <div
                   key={`${ms.year || ms.title || 'milestone'}-${idx}`}
-                  className="hover-lift-card reveal-card h-full min-w-0 space-y-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-6 sm:p-7"
+                  className="ds-card ds-card--interactive reveal-card h-full min-w-0 space-y-3 p-6 sm:p-7"
                 >
                   {ms.year && (
                     <div className="flex items-center justify-between">
-                      <span className="rounded-md bg-[var(--accent)] px-3.5 py-1 text-xs font-bold text-[var(--accent-ink)]">{ms.year}</span>
+                      <span className="ds-badge ds-badge--solid">{ms.year}</span>
                       <Award className="h-4 w-4 text-[var(--text-muted)]" aria-hidden="true" />
                     </div>
                   )}
                   {ms.title && (
-                    <h3 className="min-w-0 whitespace-normal break-words text-base font-extrabold leading-8 [overflow-wrap:anywhere]">
+                    <h3 className="ds-card-title min-w-0 text-base font-extrabold leading-8">
                       {ms.title}
                     </h3>
                   )}

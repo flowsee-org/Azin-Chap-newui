@@ -521,9 +521,6 @@ export default function AzinChapApp() {
         <section id="timeline" className="section-space bg-[var(--bg-main)]">
           <div className="shell">
             <div className="max-w-2xl mb-12 space-y-3">
-              <div className="text-xs font-mono uppercase text-[var(--text-muted)]">
-                {t.timeline.eyebrow}
-              </div>
               <h2 className="text-3xl sm:text-4xl font-black">{t.timeline.title}</h2>
               <p className="text-[var(--text-muted)] leading-8">{t.timeline.subtitle}</p>
             </div>

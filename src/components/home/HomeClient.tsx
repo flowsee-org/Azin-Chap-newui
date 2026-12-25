@@ -7,14 +7,20 @@ import {
   ArrowRight,
   ArrowLeft2 as ArrowUpLeft,
   ArrowRight2 as ArrowUpRight,
-  Award,
-  Layer as Layers,
+  BoxTick as PackageCheck,
+  Cut as Scissors,
+  Eye,
+  Flag,
+  MagicStar as Sparkles,
+  MessageText as MessageSquareText,
   Printer,
   RecordCircle as Disc,
+  TickCircle as CheckCircle2,
 } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
-import { resolveArticleCover } from '@/lib/articleMedia';
+import { ArticleCard, type ArticleCardItem } from '@/components/shared/ArticleCard';
+import { SectionHead } from '@/components/shared/SectionHead';
 
 type PublicArticle = {
   id: string;
@@ -27,21 +33,132 @@ type PublicArticle = {
   readTimeMinutes: number;
   tags: string[];
   coverImage: string;
+  category?: string;
+  featured?: boolean;
+};
+
+type PublicProduct = {
+  slug: string;
+  title: { fa?: string; en?: string } | string;
+  coverImage?: string;
+  shortDescription?: { fa?: string; en?: string } | string;
+};
+
+type TimelineCard = {
+  step: string;
+  title: string;
+  duration: string;
+  desc: string;
+  icon: React.ReactNode;
+  pending?: boolean;
 };
 
 const HERO_FALLBACK_IMAGE = '/images/machine-gravure.jpg';
 
 const SERVICE_IMAGES: Record<string, string> = {
   rotogravure: '/images/machine-gravure.jpg',
-  lamination: '/images/facility-drupa.jpg',
-  'shrink-sleeve': '/images/product-all.webp',
+  cylinder: '/images/azin-engraving-line.jpg',
+  'sleeve-unit': '/images/azin-shrink-labels.webp',
+  'pvc-shrink-production': '/images/azin-film-rolls.webp',
 };
 
-const FEATURE_IMAGES = [
-  '/images/machine-gravure.jpg',
-  '/images/azin-shrink-labels.webp',
-  '/images/azin-labels-rolls.webp',
-];
+function TimelineTrack({
+  title,
+  badge,
+  steps,
+  dir,
+  isFa,
+}: {
+  title: string;
+  badge: string;
+  steps: TimelineCard[];
+  dir: 'rtl' | 'ltr';
+  isFa: boolean;
+}) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const isRtl = dir === 'rtl';
+
+  const scrollTrack = (direction: 1 | -1) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const amount = Math.max(240, Math.round(track.clientWidth * 0.72));
+    track.scrollBy({
+      left: isRtl ? -direction * amount : direction * amount,
+      behavior: 'smooth',
+    });
+  };
+
+  const previousIcon = isRtl ? (
+    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+  ) : (
+    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+  );
+  const nextIcon = isRtl ? (
+    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+  ) : (
+    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+  );
+
+  return (
+    <div className="timeline-phase">
+      <div className="timeline-phase-head">
+        <div className="timeline-phase-copy">
+          <span className="ds-badge ds-badge--solid">{badge}</span>
+          <h3 className="timeline-phase-title">{title}</h3>
+        </div>
+        <div className="timeline-phase-nav">
+          <button
+            type="button"
+            onClick={() => scrollTrack(-1)}
+            className="timeline-nav-btn"
+            aria-label={isFa ? 'مرحله قبلی' : 'Previous step'}
+          >
+            {previousIcon}
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollTrack(1)}
+            className="timeline-nav-btn"
+            aria-label={isFa ? 'مرحله بعدی' : 'Next step'}
+          >
+            {nextIcon}
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={trackRef}
+        className="timeline-track no-scrollbar"
+        role="list"
+        aria-label={title}
+        tabIndex={0}
+      >
+        {steps.map((step) => (
+          <article
+            key={`${step.step}-${step.title}`}
+            role="listitem"
+            className={`ds-card timeline-card ${step.pending ? 'timeline-card--pending' : ''}`}
+          >
+            <div className="timeline-card-head">
+              <span className="timeline-step-number">{step.step}</span>
+              <span className="timeline-step-icon">{step.icon}</span>
+            </div>
+            <div className="timeline-card-meta">
+              <span className="ds-badge ds-badge--accent">{step.duration}</span>
+              {step.pending ? (
+                <span className="ds-badge ds-badge--muted">
+                  {isFa ? 'نیازمند تأیید تیم' : 'Pending confirmation'}
+                </span>
+              ) : null}
+            </div>
+            <h4 className="timeline-step-title">{step.title}</h4>
+            <p className="timeline-step-desc">{step.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function HomeClient() {
   const { lang, dir, openQuote, t, buttonUrl } = useSite();
@@ -51,6 +168,7 @@ export function HomeClient() {
   const [heroSlide, setHeroSlide] = useState(0);
   const heroTouchStartX = useRef<number | null>(null);
   const [newsArticles, setNewsArticles] = useState<PublicArticle[]>([]);
+  const [apiProducts, setApiProducts] = useState<PublicProduct[] | null>(null);
 
   const cmsHeroImages = (t.hero.images || []).filter((src) => typeof src === 'string' && src.trim());
   const customHeroImage =
@@ -60,28 +178,28 @@ export function HomeClient() {
   );
   const heroSourceKey = heroSources.join('|');
 
-  const serviceItems = t.services.items.slice(0, 3);
-  const whyItems = t.whyUs.items.slice(0, 3);
-  const productCards = t.products.items.slice(0, 8);
-  const visionIcons = [Disc, Layers, Award];
+  const serviceItems = t.services.items;
+  const visionIcons = [Flag, Eye];
 
-  const divisions = [
-    {
-      title: isFa ? 'چاپ و لمینت' : 'Printing & Lamination',
-      href: '/capabilities/',
-      image: FEATURE_IMAGES[0],
-    },
-    {
-      title: isFa ? 'فیلم و لیبل شرینک' : 'Shrink Film & Labels',
-      href: '/products/',
-      image: FEATURE_IMAGES[1],
-    },
-    {
-      title: isFa ? 'نمونه‌کارها و مشتریان' : 'Portfolio & Clients',
-      href: '/portfolio/',
-      image: FEATURE_IMAGES[2],
-    },
-  ];
+  const productCards = (
+    apiProducts && apiProducts.length > 0
+      ? apiProducts.slice(0, 8).map((product) => ({
+          slug: product.slug,
+          title:
+            typeof product.title === 'string'
+              ? product.title
+              : product.title?.[lang] || product.title?.fa || '',
+          image:
+            product.coverImage ||
+            t.products.items.find((item) => item.slug === product.slug)?.image ||
+            '/images/azin-labels-rolls.webp',
+        }))
+      : t.products.items.slice(0, 8).map((product) => ({
+          slug: product.slug,
+          title: product.title,
+          image: product.image,
+        }))
+  ).filter((product) => product.slug && product.title);
 
   useEffect(() => {
     setHeroSlide(0);
@@ -90,14 +208,14 @@ export function HomeClient() {
   useEffect(() => {
     let cancelled = false;
     setNewsArticles([]);
-    fetch(`${BASE_PATH}/api/public/articles?locale=${lang}`, { cache: 'no-store' })
+    fetch(`${BASE_PATH}/api/public/articles?locale=${lang}&limit=4`, { cache: 'no-store' })
       .then(async (response) => {
         if (!response.ok) throw new Error('Articles unavailable');
         return response.json();
       })
       .then((payload) => {
         if (cancelled) return;
-        setNewsArticles(Array.isArray(payload.items) ? payload.items.slice(0, 3) : []);
+        setNewsArticles(Array.isArray(payload.items) ? payload.items.slice(0, 4) : []);
       })
       .catch(() => {
         if (!cancelled) setNewsArticles([]);
@@ -106,6 +224,25 @@ export function HomeClient() {
       cancelled = true;
     };
   }, [lang]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${BASE_PATH}/api/public/content?type=products`, { cache: 'no-store' })
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Products unavailable');
+        return response.json();
+      })
+      .then((payload) => {
+        if (cancelled) return;
+        setApiProducts(Array.isArray(payload.items) ? payload.items : []);
+      })
+      .catch(() => {
+        if (!cancelled) setApiProducts([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const onHeroTouchStart = (event: React.TouchEvent<HTMLElement>) => {
     heroTouchStartX.current = event.changedTouches[0]?.clientX ?? null;
@@ -134,21 +271,26 @@ export function HomeClient() {
     }
   };
 
-  const newsItems =
+  const newsItems: ArticleCardItem[] =
     newsArticles.length > 0
-      ? newsArticles.map((article, index) => ({
-          key: article.id || article.slug || `article-${index}`,
+      ? newsArticles.map((article) => ({
+          id: article.id,
+          slug: article.slug,
           title: article.title,
+          excerpt: article.excerpt,
+          category: article.category || '',
           date: formatNewsDate(article.publishedAt),
-          href: `/articles/${article.slug || article.id}/`,
-          image: article.coverImage || resolveArticleCover(article, index),
+          coverImage: article.coverImage,
+          featured: article.featured,
         }))
-      : t.blog.items.slice(0, 3).map((item, index) => ({
-          key: item.id || `blog-${index}`,
+      : t.blog.items.slice(0, 4).map((item) => ({
+          id: item.id,
           title: item.title,
+          excerpt: item.excerpt,
+          category: item.category,
           date: item.date,
-          href: '/articles/',
-          image: item.image || resolveArticleCover(item, index),
+          coverImage: item.image,
+          featured: item.featured,
         }));
 
   const arrowIcon = isRtl ? (
@@ -157,9 +299,135 @@ export function HomeClient() {
     <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
   );
 
+  const timelinePhaseOne: TimelineCard[] = isFa
+    ? [
+        {
+          step: '۰۱',
+          title: 'ارسال فایل و مشاوره مشتری',
+          duration: '۱ تا ۲ روز کاری',
+          desc: 'بررسی فایل طراحی توسط واحد گرافیک و تأیید ساختار فیلم (PVC / OPP / PET / CPP).',
+          icon: <MessageSquareText className="h-7 w-7" aria-hidden="true" />,
+        },
+        {
+          step: '۰۲',
+          title: 'ساخت لاشه سیلندر',
+          duration: 'مرحله آماده‌سازی',
+          desc: 'تولید و بالانس دقیق لاشه فلزی سیلندر متناسب با عرض ماشین چاپ.',
+          icon: <Disc className="h-7 w-7" aria-hidden="true" />,
+        },
+        {
+          step: '۰۳',
+          title: 'آبکاری و حکاکی سیلندر',
+          duration: '۴ تا ۱۰ روز کاری',
+          desc: 'مس‌اندازی، حکاکی لیزری/الکترومکانیکی روی خط اروپایی و روکش کروم سخت.',
+          icon: <Sparkles className="h-7 w-7" aria-hidden="true" />,
+        },
+        {
+          step: '۰۴',
+          title: 'گرفتن پروف و تحویل سیلندر چاپ',
+          duration: 'تأیید نهایی رنگ',
+          desc: 'گرفتن نمونه پروف رنگ، تأیید مشتری و ارسال سیلندر به سالن چاپ روتوگراور.',
+          icon: <CheckCircle2 className="h-7 w-7" aria-hidden="true" />,
+        },
+      ]
+    : [
+        {
+          step: '01',
+          title: 'Artwork & Consultation',
+          duration: '1–2 Days',
+          desc: 'Pre-press review and optimal film structure selection (PVC / OPP / PET / CPP).',
+          icon: <MessageSquareText className="h-7 w-7" aria-hidden="true" />,
+        },
+        {
+          step: '02',
+          title: 'Cylinder Base Fabrication',
+          duration: 'Base Prep',
+          desc: 'Precision steel cylinder base manufacturing and dynamic balancing.',
+          icon: <Disc className="h-7 w-7" aria-hidden="true" />,
+        },
+        {
+          step: '03',
+          title: 'Plating & Engraving',
+          duration: '4–10 Days',
+          desc: 'Copper plating, European engraving, and hard chrome finishing.',
+          icon: <Sparkles className="h-7 w-7" aria-hidden="true" />,
+        },
+        {
+          step: '04',
+          title: 'Color Proof & Cylinder Delivery',
+          duration: 'Sign-off',
+          desc: 'Color proof approval and cylinder transfer to 7/8-color presses.',
+          icon: <CheckCircle2 className="h-7 w-7" aria-hidden="true" />,
+        },
+      ];
+
+  const timelinePhaseTwo: TimelineCard[] = isFa
+    ? [
+        {
+          step: '۰۵',
+          title: 'چاپ و لمینت',
+          duration: '۱۰ تا ۱۵ روز کاری',
+          desc: 'چاپ روتوگراور ۷ و ۸ رنگ و لمینت چندلایه فیلم‌های BOPP، PET، CPP، PVC و فویل آلومینیوم.',
+          icon: <Printer className="h-7 w-7" aria-hidden="true" />,
+        },
+        {
+          step: '۰۶',
+          title: 'کات و برش',
+          duration: 'کنترل رجیستر و تنش',
+          desc: 'برش دقیق رول‌ها برای لیبل‌انداز اتوماتیک یا برش‌خورده برای سیستم دستی و پرفراژ اسلیو.',
+          icon: <Scissors className="h-7 w-7" aria-hidden="true" />,
+        },
+        {
+          step: '۰۷',
+          title: 'بسته‌بندی و ارسال',
+          duration: 'پالت / کیسه پالت / کارتن',
+          desc: 'بسته‌بندی سفارش در ۳ حالت درخواستی مشتری (پالت، کیسه پالت و کارتن) و ارسال به خط تولید.',
+          icon: <PackageCheck className="h-7 w-7" aria-hidden="true" />,
+        },
+        {
+          step: '۰۸',
+          title: 'مرحله تکمیلی',
+          duration: 'در انتظار تأیید',
+          desc: 'عنوان و شرح این مرحله پس از تأیید تیم فنی تکمیل و اعلام می‌شود.',
+          icon: <Flag className="h-7 w-7" aria-hidden="true" />,
+          pending: true,
+        },
+      ]
+    : [
+        {
+          step: '05',
+          title: 'Printing & Lamination',
+          duration: '10–15 Days',
+          desc: '7/8-color rotogravure printing and multi-layer lamination.',
+          icon: <Printer className="h-7 w-7" aria-hidden="true" />,
+        },
+        {
+          step: '06',
+          title: 'Cutting & Slitting',
+          duration: 'Precision Finish',
+          desc: 'Automatic roll slitting, sleeve seaming/perforation, or manual sheet cutting.',
+          icon: <Scissors className="h-7 w-7" aria-hidden="true" />,
+        },
+        {
+          step: '07',
+          title: 'Packaging & Dispatch',
+          duration: 'Pallet / Bag / Carton',
+          desc: 'Delivered in pallet, pallet-bag, or carton format per client request.',
+          icon: <PackageCheck className="h-7 w-7" aria-hidden="true" />,
+        },
+        {
+          step: '08',
+          title: 'Additional Step',
+          duration: 'Pending',
+          desc: 'This step will be completed and announced once confirmed by the technical team.',
+          icon: <Flag className="h-7 w-7" aria-hidden="true" />,
+          pending: true,
+        },
+      ];
+
   return (
     <>
-      {/* 1. HERO — full-bleed media with red headline (Niaar hero) */}
+      {/* 1. HERO */}
       <section
         id="hero"
         onTouchStart={onHeroTouchStart}
@@ -223,15 +491,15 @@ export function HomeClient() {
         )}
 
         <div className="shell relative z-10 w-full">
-          <div className="mb-10 text-white lg:mb-36">
-            <h1 className="home-hero-title mb-6">{t.hero.title}</h1>
+          <div className="home-hero-copy text-white">
+            <h1 className="home-hero-title">{t.hero.title}</h1>
             <p className="home-hero-lede">{t.hero.subtitle}</p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <button type="button" onClick={() => openQuote()} className="hero-cta-primary">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <button type="button" onClick={() => openQuote()} className="ds-btn ds-btn--lg ds-btn--primary">
                 <span>{t.hero.primaryCta}</span>
                 {arrowIcon}
               </button>
-              <Link href={buttonUrl('heroPortfolio', '/portfolio/')} className="hero-cta-secondary">
+              <Link href={buttonUrl('heroPortfolio', '/portfolio/')} className="ds-btn ds-btn--lg ds-btn--on-dark">
                 <span>{t.hero.secondaryCta}</span>
               </Link>
             </div>
@@ -239,18 +507,18 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 3. TRENDING SERVICES + BRAND MARQUEE */}
+      {/* 2. SERVICES */}
       <section className="niaar-home-trending" aria-labelledby="home-services-title">
         <div className="shell">
           <h2 id="home-services-title" className="section-title mb-10">
             {t.services.title}
           </h2>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
             {serviceItems.map((service) => (
               <Link
                 key={service.id}
-                href="/capabilities/#capability-lines"
+                href={`/services/#${service.id}`}
                 className="trending-card group"
               >
                 <div className="trending-card-media">
@@ -275,62 +543,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 5. VISION & MISSIONS */}
-      <div className="home-vision-strip">
-        <img
-          src={withBasePath('/images/machine-heliostar.jpg')}
-          alt={isFa ? 'ماشین چاپ روتوگراور آذین چاپ البرز' : 'Azin Chap Alborz rotogravure press'}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-
-      <section className="home-vision" aria-labelledby="home-vision-title">
-        <div className="shell">
-          <div className="home-vision-head">
-            <h2 id="home-vision-title" className="section-title section-title--sm">
-              {isFa ? 'ماموریت و چشم‌انداز' : 'Vision & Missions'}
-            </h2>
-            <p className="home-vision-story">{t.about.storyParagraphs?.[0]}</p>
-          </div>
-          <div className="home-vision-grid">
-            <div className="home-vision-intro">
-              <p className="text-base font-medium leading-[2.05] text-[var(--text-primary)]">
-                {t.about.missionTitle}
-              </p>
-              <p className="mt-4 text-sm leading-8 text-[var(--text-muted)]">
-                {t.about.missionCards?.[0]?.description}
-              </p>
-
-              <div className="home-metrics">
-                {t.about.stats.map((stat) => (
-                  <div key={stat.value}>
-                    <div className="home-metric-value">{stat.value}</div>
-                    <div className="home-metric-label">{stat.label}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="home-vision-features">
-              {whyItems.map((item, index) => {
-                const Icon = visionIcons[index] || Award;
-                return (
-                  <div key={item.num || item.title} className="vision-feature">
-                    <div className="vision-feature-icon">
-                      <Icon className="h-9 w-9" aria-hidden="true" />
-                    </div>
-                    <h3 className="vision-feature-title">{item.title}</h3>
-                    <p className="vision-feature-text">{item.description}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. PRODUCT CATEGORIES / PRODUCT GRID */}
+      {/* 3. PRODUCTS */}
       <section className="home-products" aria-labelledby="home-products-title">
         <div className="shell">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
@@ -384,75 +597,105 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 7. DIVISIONS + LATEST NEWS */}
-      <div className="home-wrapper">
+      {/* 4. VISION & MISSIONS */}
+      <section className="section-space bg-[var(--bg-soft)]" aria-labelledby="home-vision-title">
         <div className="shell">
-          <section className="home-divisions" aria-labelledby="home-divisions-title">
-            <h2 id="home-divisions-title" className="section-title mb-10">
-              {isFa ? 'حوزه‌های فعالیت' : 'Our Divisions'}
-            </h2>
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
-              {divisions.map((division) => (
-                <Link key={division.href} href={division.href} className="division-card group">
-                  <img
-                    src={withBasePath(division.image)}
-                    alt={division.title}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="division-card-overlay" aria-hidden="true" />
-                  <span className="division-card-title">{division.title}</span>
-                </Link>
-              ))}
-            </div>
-          </section>
+          <SectionHead
+            id="home-vision-title"
+            title={isFa ? 'ماموریت و چشم‌انداز' : 'Mission & Vision'}
+          />
 
-          <section aria-labelledby="home-news-title">
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-              <h2 id="home-news-title" className="section-title">
-                {isFa ? 'آخرین اخبار و مقالات' : 'Latest News & Articles'}
-              </h2>
-              <Link
-                href="/articles/"
-                className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-sm font-bold text-[var(--accent)] hover:underline"
-              >
+          <div className="home-vision-grid">
+            {t.about.missionCards.map((card, index) => {
+              const Icon = visionIcons[index] || Eye;
+              return (
+                <article
+                  key={card.title}
+                  className={`vision-card ${
+                    index % 2 === 0 ? 'vision-card--primary' : 'vision-card--secondary'
+                  }`}
+                >
+                  <div className="vision-card-head">
+                    <span className="vision-card-icon">
+                      <Icon className="h-7 w-7" aria-hidden="true" />
+                    </span>
+                    <span className="vision-card-index" aria-hidden="true">
+                      {isFa ? ['۰۱', '۰۲', '۰۳', '۰۴'][index] : ['01', '02', '03', '04'][index]}
+                    </span>
+                  </div>
+                  <h3 className="vision-card-title">{card.title}</h3>
+                  <p className="vision-card-text">{card.description}</p>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="ds-stats mt-6">
+            {t.about.stats.map((stat) => (
+              <div key={stat.value} className="ds-stat">
+                <div className="ds-stat-value">{stat.value}</div>
+                <div className="ds-stat-label">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. LATEST ARTICLES */}
+      <section className="section-space bg-[var(--bg-main)]" aria-labelledby="home-news-title">
+        <div className="shell">
+          <SectionHead
+            id="home-news-title"
+            title={isFa ? 'آخرین اخبار و مقالات' : 'Latest News & Articles'}
+            subtitle={t.blog.subtitle}
+            action={
+              <Link href="/articles/" className="ds-link-inline">
                 <span>{t.blog.allCategoriesLabel}</span>
                 {arrowIcon}
               </Link>
-            </div>
+            }
+          />
 
-            <div className="grid grid-cols-12 gap-6">
-              {newsItems.map((post) => (
-                <article
-                  key={post.key}
-                  className="news-card group col-span-12 flex flex-col md:col-span-4"
-                >
-                  <Link
-                    href={post.href}
-                    tabIndex={-1}
-                    aria-hidden="true"
-                    className="block aspect-square overflow-hidden bg-[var(--bg-ash)]"
-                  >
-                    <img
-                      src={withBasePath(post.image)}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                    />
-                  </Link>
-                  <div className="news-card-box relative z-10 mx-auto flex w-full max-w-none flex-1 flex-col p-5 pt-4 lg:mt-[-40px] lg:max-w-[90%] lg:p-8 lg:pt-6">
-                    <div className="news-card-date">{post.date}</div>
-                    <Link href={post.href} className="news-card-title">
-                      {post.title}
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
+          <div className="grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {newsItems.map((post, index) => (
+              <ArticleCard key={post.id || post.slug || `article-${index}`} article={post} index={index} />
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
+
+      {/* 6. TIMELINE / ROADMAP */}
+      <section id="timeline" className="section-space scroll-mt-24 bg-[var(--bg-soft)]" aria-labelledby="home-timeline-title">
+        <div className="shell">
+          <SectionHead
+            id="home-timeline-title"
+            title={t.timeline.title}
+            subtitle={t.timeline.subtitle}
+            action={
+              <div className="ds-badge ds-badge--accent ds-badge--lg">
+                <span>{isFa ? 'جمع کل زمان‌بندی اجرا: ۲۵ تا ۴۵ روز کاری' : 'Total lead time: 25–45 business days'}</span>
+              </div>
+            }
+          />
+
+          <div className="space-y-8">
+            <TimelineTrack
+              title={isFa ? 'فاز ۱ • پیش از چاپ و سیلندرسازی' : 'Phase 1 • Pre-Press & Cylinder'}
+              badge={isFa ? 'گروه اول • ۴ مرحله' : 'Group 1 • 4 Steps'}
+              steps={timelinePhaseOne}
+              dir={dir}
+              isFa={isFa}
+            />
+            <TimelineTrack
+              title={isFa ? 'فاز ۲ • چاپ، لمینت و بسته‌بندی' : 'Phase 2 • Printing, Lamination & Finishing'}
+              badge={isFa ? 'گروه دوم • ۴ مرحله' : 'Group 2 • 4 Steps'}
+              steps={timelinePhaseTwo}
+              dir={dir}
+              isFa={isFa}
+            />
+          </div>
+        </div>
+      </section>
     </>
   );
 }

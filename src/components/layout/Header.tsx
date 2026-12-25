@@ -47,8 +47,6 @@ export function Header() {
 
   const isFa = lang === 'fa';
   const normPath = normalizePath(pathname);
-  const isHome = normPath === '/';
-  const overlay = isHome && !scrolled;
 
   const checkActive = (href: string): boolean => {
     if (href === '/') return normPath === '/';
@@ -57,9 +55,7 @@ export function Header() {
 
   return (
     <header
-      className={`site-header ${isHome ? 'is-home' : ''} ${overlay ? 'is-overlay' : ''} ${
-        scrolled ? 'is-scrolled' : ''
-      }`}
+      className={`site-header ${scrolled ? 'is-scrolled' : ''}`}
     >
       <div className="shell">
         <div className="header-bar flex items-center justify-between gap-3">
@@ -224,14 +220,14 @@ export function Header() {
                   setMobileOpen(false);
                   openQuote();
                 }}
-                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-sm bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)]"
+                className="ds-btn ds-btn--lg ds-btn--primary ds-btn--block"
               >
                 {t.quoteCta}
               </button>
               <button
                 type="button"
                 onClick={toggleLang}
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-sm border border-[var(--border-on-dark)] px-6 py-3 text-sm font-bold text-[var(--on-dark)] transition hover:border-[var(--accent)] hover:text-[var(--accent-on-dark)]"
+                className="ds-btn ds-btn--lg ds-btn--on-dark ds-btn--block"
               >
                 <Globe className="h-4 w-4" aria-hidden="true" />
                 <span>{t.langSwitchLabel}</span>

@@ -53,7 +53,7 @@ function PortfolioContent() {
           <button
             type="button"
             onClick={() => openQuote()}
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)]"
+            className="ds-btn ds-btn--lg ds-btn--primary"
           >
             <span>{t.quoteCta}</span>
             {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
@@ -67,11 +67,8 @@ function PortfolioContent() {
             <button
               type="button"
               onClick={() => setFilter('ALL')}
-              className={`min-h-[44px] rounded-lg px-4 py-2.5 text-xs font-bold transition ${
-                filter === 'ALL'
-                  ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                  : 'bg-[var(--bg-ash)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-              }`}
+              aria-pressed={filter === 'ALL'}
+              className="ds-chip"
             >
               {t.projects.filterAll}
             </button>
@@ -81,11 +78,7 @@ function PortfolioContent() {
                 type="button"
                 onClick={() => setFilter(cat)}
                 aria-pressed={filter === cat}
-                className={`min-h-[44px] rounded-lg px-4 py-2.5 text-xs font-bold transition ${
-                  filter === cat
-                    ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                    : 'bg-[var(--bg-ash)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                }`}
+                className="ds-chip"
               >
                 {cat}
               </button>
@@ -97,10 +90,10 @@ function PortfolioContent() {
               <Link
                 key={project.slug}
                 href={`/portfolio/${project.slug}/`}
-                className="reveal-card group flex h-full flex-col justify-between overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/50 hover:shadow-[var(--shadow-card-hover)]"
+                className="ds-card ds-card--interactive reveal-card group flex h-full flex-col justify-between overflow-hidden text-inherit no-underline"
               >
                 <div>
-                  <div className="relative aspect-[4/3] overflow-hidden border-b border-[var(--border-subtle)] bg-white">
+                  <div className="ds-card-media relative aspect-[4/3] bg-white">
                     <img
                       src={withBasePath(project.image)}
                       alt={project.title}
@@ -108,21 +101,23 @@ function PortfolioContent() {
                       loading="lazy"
                       decoding="async"
                     />
-                    <span className="absolute start-3 top-3 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-3 py-1 text-[11px] font-bold text-[var(--text-primary)] shadow-sm backdrop-blur-sm">
+                    <span className="ds-badge ds-badge--overlay absolute start-3 top-3">
                       {project.category}
                     </span>
                   </div>
                   <div className="space-y-2.5 p-6 pb-3">
                     <div className="text-[11px] font-bold text-[var(--text-muted)]">{project.material}</div>
-                    <h2 className="text-lg font-extrabold leading-relaxed transition-colors group-hover:text-[var(--accent)]">
+                    <h2 className="ds-card-title text-lg font-extrabold leading-relaxed">
                       {project.title}
                     </h2>
                     <p className="text-sm leading-7 text-[var(--text-muted)]">{project.summary}</p>
                   </div>
                 </div>
-                <div className="inline-flex items-center gap-1.5 px-6 pb-6 pt-3 text-xs font-bold text-[var(--accent)]">
-                  <span>{t.projects.inspectLabel}</span>
-                  {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+                <div className="px-6 pb-4 pt-1">
+                  <span className="ds-link-inline">
+                    <span>{t.projects.inspectLabel}</span>
+                    {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+                  </span>
                 </div>
               </Link>
             ))}

@@ -86,10 +86,11 @@ export function Dock({
     if (el && restWidth == null) setRestWidth(el.scrollWidth);
   }, [restWidth, items.length, baseSize]);
 
+  const itemCount = items.length;
   React.useEffect(() => {
-    sizesRef.current = items.map(() => baseSize);
+    sizesRef.current = Array.from({ length: itemCount }, () => baseSize);
     setRestWidth(undefined);
-  }, [items.length, baseSize]);
+  }, [itemCount, baseSize]);
 
   // Icon centers are measured at rest (before magnification shifts layout).
   const measureCenters = React.useCallback(() => {
@@ -202,7 +203,7 @@ export function Dock({
           'data-dock-index': index,
           onClick: item.onClick,
           className: cn(
-            'group/dock-item relative flex items-end justify-center rounded-[28%] text-foreground',
+            'group/dock-item relative flex items-end justify-center rounded-[8px] text-foreground',
             'transition-colors duration-200 motion-reduce:transition-none',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40',
           ),

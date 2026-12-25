@@ -1,19 +1,39 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   ArrowLeft2 as ArrowUpLeft,
   ArrowRight2 as ArrowUpRight,
+  Paperclip,
   TickCircle as CheckCircle2,
+  Trash as Trash2,
 } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { BASE_PATH } from '@/lib/assets';
 
 type InquiryErrors = {
-  name?: string;
+  firstName?: string;
+  lastName?: string;
   phone?: string;
+  subject?: string;
   email?: string;
+  attachments?: string;
 };
+
+const MAX_FILES = 5;
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const MAX_TOTAL_BYTES = 50 * 1024 * 1024;
+const ALLOWED_FILE_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/avif'];
+const ALLOWED_FILE_EXTENSIONS = '.pdf,.jpg,.jpeg,.png,.webp,.avif';
+
+const SUBJECT_OPTIONS = [
+  { value: 'order', labelFa: 'ثبت سفارش', labelEn: 'Place an order' },
+  { value: 'sales', labelFa: 'ارتباط با کارشناس فروش', labelEn: 'Talk to a sales expert' },
+  { value: 'management', labelFa: 'ارتباط با مدیریت', labelEn: 'Contact management' },
+  { value: 'feedback', labelFa: 'انتقاد و پیشنهاد', labelEn: 'Feedback & suggestions' },
+] as const;
+
+type SubjectValue = (typeof SUBJECT_OPTIONS)[number]['value'] | '';
 
 function normalizeDigits(input: string): string {
   return input
@@ -21,24 +41,40 @@ function normalizeDigits(input: string): string {
     .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
 }
 
+function formatFileSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
 export interface ContactInquiryFormProps {
   /** Product slug/title the user arrived from; sent with the request, not shown as a field. */
   initialProduct?: string;
   /** Kept for backwards compatibility; the simple form is the same everywhere now. */
   extended?: boolean;
+  /** Origin recorded on the inquiry (e.g. CONTACT_PAGE or QUOTE_MODAL). */
+  source?: string;
 }
 
 export function ContactInquiryForm({
   initialProduct = '',
+  source = 'CONTACT_PAGE',
 }: ContactInquiryFormProps) {
   const { lang, dir, t: site } = useSite();
   const t = site.contact;
   const isRtl = dir === 'rtl';
+  const isFa = lang === 'fa';
 
-  const [name, setName] = useState('');
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [phone, setPhone] = useState('');
+  const [subject, setSubject] = useState<SubjectValue>('');
   const [email, setEmail] = useState('');
+  const [website, setWebsite] = useState('');
   const [message, setMessage] = useState('');
+  const [files, setFiles] = useState<File[]>([]);
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const [trackingCode, setTrackingCode] = useState('');
@@ -52,15 +88,71 @@ export function ContactInquiryForm({
     initialProduct ||
     '';
 
+  const handleFilesChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const picked = Array.from(event.target.files || []);
+    event.target.value = '';
+    if (picked.length === 0) return;
+
+    const nextErrors: InquiryErrors = {};
+    const next = [...files];
+
+    for (const file of picked) {
+      if (!ALLOWED_FILE_TYPES.includes(file.type)) {
+        nextErrors.attachments = isFa
+          ? 'فرمت مجاز فایل‌ها PDF، JPG، PNG، WebP و AVIF است.'
+          : 'Allowed file types are PDF, JPG, PNG, WebP and AVIF.';
+        continue;
+      }
+      if (file.size <= 0 || file.size > MAX_FILE_BYTES) {
+        nextErrors.attachments = isFa
+          ? 'حجم هر فایل حداکثر ۵ مگابایت است.'
+          : 'Each file must be no larger than 5 MB.';
+        continue;
+      }
+      if (next.length >= MAX_FILES) {
+        nextErrors.attachments = isFa
+          ? 'حداکثر ۵ فایل می‌توانید ضمیمه کنید.'
+          : 'You can attach up to 5 files.';
+        break;
+      }
+      next.push(file);
+    }
+
+    const total = next.reduce((sum, file) => sum + file.size, 0);
+    if (total > MAX_TOTAL_BYTES) {
+      nextErrors.attachments = isFa
+        ? 'حجم مجموع فایل‌ها حداکثر ۵۰ مگابایت است.'
+        : 'Total attachment size must not exceed 50 MB.';
+    }
+
+    setFiles(total > MAX_TOTAL_BYTES ? files : next);
+    setErrors((prev) => ({ ...prev, attachments: nextErrors.attachments }));
+  };
+
+  const removeFile = (index: number) => {
+    setFiles((prev) => prev.filter((_, idx) => idx !== index));
+    setErrors((prev) => ({ ...prev, attachments: undefined }));
+  };
+
   const validate = (): InquiryErrors => {
     const next: InquiryErrors = {};
-    if (name.trim().length < 2) {
-      next.name = t.errors.name;
+    if (firstName.trim().length < 2) {
+      next.firstName = isFa
+        ? 'نام خود را وارد کنید (حداقل ۲ کاراکتر).'
+        : 'Please enter your first name (at least 2 characters).';
+    }
+    if (lastName.trim().length < 2) {
+      next.lastName = isFa
+        ? 'نام خانوادگی خود را وارد کنید (حداقل ۲ کاراکتر).'
+        : 'Please enter your last name (at least 2 characters).';
     }
     const normalizedPhone = normalizeDigits(phone).trim();
     const digitsCount = (normalizedPhone.match(/\d/g) ?? []).length;
     if (!/^[0-9+\-\s()]{7,20}$/.test(normalizedPhone) || digitsCount < 7) {
       next.phone = t.errors.phone;
+    }
+    if (!subject) {
+      next.subject = isFa ? 'موضوع درخواست را انتخاب کنید.' : 'Please choose a subject.';
     }
     const trimmedEmail = email.trim();
     if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
@@ -80,38 +172,48 @@ export function ContactInquiryForm({
     setSubmitError('');
     setSubmitting(true);
     try {
+      const selectedSubject = SUBJECT_OPTIONS.find((option) => option.value === subject);
+      const payload = {
+        firstName: firstName.trim(),
+        lastName: lastName.trim(),
+        phone: normalizeDigits(phone).trim(),
+        email: email.trim(),
+        subject: selectedSubject ? (isFa ? selectedSubject.labelFa : selectedSubject.labelEn) : '',
+        subjectCode: subject,
+        website,
+        product: productTitle,
+        message: message.trim(),
+        source,
+        locale: lang,
+      };
+
+      const formData = new FormData();
+      formData.append('payload', JSON.stringify(payload));
+      files.forEach((file) => formData.append('attachments', file));
+
       const response = await fetch(`${BASE_PATH}/api/public/inquiries`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          phone: normalizeDigits(phone).trim(),
-          email: email.trim(),
-          product: productTitle,
-          message: message.trim(),
-          source: 'CONTACT_PAGE',
-          locale: lang,
-        }),
+        body: formData,
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
         const statusMessage =
           response.status >= 500
-            ? lang === 'fa'
+            ? isFa
               ? 'خطای سرور هنگام ثبت درخواست رخ داد. دوباره تلاش کنید.'
               : 'The server failed while saving the request. Please try again.'
             : '';
         throw new Error(
           data.error ||
             statusMessage ||
-            (lang === 'fa'
+            (isFa
               ? `ثبت درخواست انجام نشد (کد ${response.status}).`
               : `Request failed (HTTP ${response.status}).`),
         );
       }
       if (data.ok !== true || typeof data.trackingCode !== 'string' || !data.trackingCode.trim()) {
         throw new Error(
-          lang === 'fa'
+          isFa
             ? 'درخواست در سرور ثبت نشد. دوباره تلاش کنید.'
             : 'The server did not confirm that your request was saved. Please try again.',
         );
@@ -122,7 +224,7 @@ export function ContactInquiryForm({
       setSubmitError(
         error instanceof Error
           ? error.message
-          : lang === 'fa'
+          : isFa
             ? 'ثبت درخواست انجام نشد.'
             : 'Could not submit your request.',
       );
@@ -132,46 +234,54 @@ export function ContactInquiryForm({
   };
 
   const resetForm = () => {
-    setName('');
+    setFirstName('');
+    setLastName('');
     setPhone('');
+    setSubject('');
     setEmail('');
+    setWebsite('');
     setMessage('');
+    setFiles([]);
     setErrors({});
     setSubmitError('');
     setTrackingCode('');
     setSubmitted(false);
   };
 
-  const inputBase =
-    'min-h-[48px] w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-ash)] px-4 py-3.5 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:bg-[var(--bg-surface)] focus:ring-2 focus:ring-[var(--accent-border)]';
+  const inputBase = 'ds-field';
 
-  const fieldError = (message?: string) =>
+  const fieldError = (id: string, message?: string) =>
     message ? (
-      <p role="alert" className="text-xs text-[var(--accent)] font-medium">
+      <p id={id} role="alert" className="ds-field-error">
         {message}
       </p>
     ) : null;
 
   if (submitted) {
     return (
-      <div className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-ash)] p-8 text-center" role="status">
-        <CheckCircle2 className="mx-auto h-14 w-14 text-[var(--accent)]" />
+      <div
+        className="ds-card ds-card--panel space-y-4 p-8 text-center"
+        role="status"
+      >
+        <CheckCircle2 className="mx-auto h-14 w-14 text-[var(--accent)]" aria-hidden="true" />
         <p className="text-base font-black text-[var(--text-primary)]">
-          {lang === 'fa' ? 'درخواست شما با موفقیت ثبت شد' : 'Your request was submitted successfully'}
+          {isFa ? 'درخواست شما با موفقیت ثبت شد' : 'Your request was submitted successfully'}
         </p>
         <p className="text-sm leading-7 text-[var(--text-muted)]">{t.successMessage}</p>
         {trackingCode && (
           <p className="text-xs text-[var(--text-muted)]">
-            {lang === 'fa' ? 'کد پیگیری: ' : 'Tracking code: '}
-            <span dir="ltr" className="font-mono font-bold text-[var(--text-primary)]">{trackingCode}</span>
+            {isFa ? 'کد پیگیری: ' : 'Tracking code: '}
+            <span dir="ltr" className="font-mono font-bold text-[var(--text-primary)]">
+              {trackingCode}
+            </span>
           </p>
         )}
         <button
           type="button"
           onClick={resetForm}
-          className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-2.5 text-xs font-bold text-[var(--text-primary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          className="ds-btn ds-btn--secondary"
         >
-          {lang === 'fa' ? 'ثبت درخواست جدید' : 'Submit another request'}
+          {isFa ? 'ثبت درخواست جدید' : 'Submit another request'}
         </button>
       </div>
     );
@@ -179,31 +289,68 @@ export function ContactInquiryForm({
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex h-full flex-col justify-between gap-5">
+      {/* Honeypot field for bots */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="inq-website">Website</label>
+        <input
+          id="inq-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <label htmlFor="inq-name" className="block text-xs font-semibold text-[var(--text-primary)]">
-            {t.nameLabel}
+          <label htmlFor="inq-firstName" className="ds-label">
+            {isFa ? 'نام *' : 'First name *'}
           </label>
           <input
-            id="inq-name"
-            name="name"
+            id="inq-firstName"
+            name="firstName"
             type="text"
-            autoComplete="name"
-            value={name}
+            autoComplete="given-name"
+            value={firstName}
             onChange={(e) => {
-              setName(e.target.value);
-              if (errors.name) setErrors((p) => ({ ...p, name: undefined }));
+              setFirstName(e.target.value);
+              if (errors.firstName) setErrors((p) => ({ ...p, firstName: undefined }));
             }}
-            placeholder={t.namePlaceholder}
-            aria-invalid={Boolean(errors.name)}
-            className={`${inputBase} ${errors.name ? 'ring-1 ring-[var(--accent)]' : ''}`}
+            placeholder={isFa ? 'مثلاً: علی' : 'e.g. Ali'}
+            aria-invalid={Boolean(errors.firstName)}
+            aria-describedby={errors.firstName ? 'inq-firstName-error' : undefined}
+            className={`${inputBase} ${errors.firstName ? 'ring-1 ring-[var(--accent)]' : ''}`}
           />
-          {fieldError(errors.name)}
+          {fieldError('inq-firstName-error', errors.firstName)}
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="inq-phone" className="block text-xs font-semibold text-[var(--text-primary)]">
-            {t.phoneInputLabel}
+          <label htmlFor="inq-lastName" className="ds-label">
+            {isFa ? 'نام خانوادگی *' : 'Last name *'}
+          </label>
+          <input
+            id="inq-lastName"
+            name="lastName"
+            type="text"
+            autoComplete="family-name"
+            value={lastName}
+            onChange={(e) => {
+              setLastName(e.target.value);
+              if (errors.lastName) setErrors((p) => ({ ...p, lastName: undefined }));
+            }}
+            placeholder={isFa ? 'مثلاً: رضایی' : 'e.g. Rezaei'}
+            aria-invalid={Boolean(errors.lastName)}
+            aria-describedby={errors.lastName ? 'inq-lastName-error' : undefined}
+            className={`${inputBase} ${errors.lastName ? 'ring-1 ring-[var(--accent)]' : ''}`}
+          />
+          {fieldError('inq-lastName-error', errors.lastName)}
+        </div>
+
+        <div className="space-y-1.5">
+          <label htmlFor="inq-phone" className="ds-label">
+            {isFa ? 'شماره تماس *' : 'Phone number *'}
           </label>
           <input
             id="inq-phone"
@@ -219,16 +366,43 @@ export function ContactInquiryForm({
             }}
             placeholder={t.phonePlaceholder}
             aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? 'inq-phone-error' : undefined}
             className={`${inputBase} ${isRtl ? 'text-end' : 'text-start'} ${
               errors.phone ? 'ring-1 ring-[var(--accent)]' : ''
             }`}
           />
-          {fieldError(errors.phone)}
+          {fieldError('inq-phone-error', errors.phone)}
+        </div>
+
+        <div className="space-y-1.5">
+          <label htmlFor="inq-subject" className="ds-label">
+            {isFa ? 'موضوع *' : 'Subject *'}
+          </label>
+          <select
+            id="inq-subject"
+            name="subject"
+            value={subject}
+            onChange={(e) => {
+              setSubject(e.target.value as SubjectValue);
+              if (errors.subject) setErrors((p) => ({ ...p, subject: undefined }));
+            }}
+            aria-invalid={Boolean(errors.subject)}
+            aria-describedby={errors.subject ? 'inq-subject-error' : undefined}
+            className={`${inputBase} ${errors.subject ? 'ring-1 ring-[var(--accent)]' : ''}`}
+          >
+            <option value="">{isFa ? 'انتخاب کنید…' : 'Select…'}</option>
+            {SUBJECT_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {isFa ? option.labelFa : option.labelEn}
+              </option>
+            ))}
+          </select>
+          {fieldError('inq-subject-error', errors.subject)}
         </div>
 
         <div className="space-y-1.5 sm:col-span-2">
-          <label htmlFor="inq-email" className="block text-xs font-semibold text-[var(--text-primary)]">
-            {t.emailInputLabel}
+          <label htmlFor="inq-email" className="ds-label">
+            {isFa ? 'پست الکترونیک (اختیاری)' : 'Email (optional)'}
           </label>
           <input
             id="inq-email"
@@ -244,15 +418,18 @@ export function ContactInquiryForm({
             }}
             placeholder={t.emailPlaceholder}
             aria-invalid={Boolean(errors.email)}
-            className={`${inputBase} ${isRtl ? 'text-end' : 'text-start'} ${errors.email ? 'ring-1 ring-[var(--accent)]' : ''}`}
+            aria-describedby={errors.email ? 'inq-email-error' : undefined}
+            className={`${inputBase} ${isRtl ? 'text-end' : 'text-start'} ${
+              errors.email ? 'ring-1 ring-[var(--accent)]' : ''
+            }`}
           />
-          {fieldError(errors.email)}
+          {fieldError('inq-email-error', errors.email)}
         </div>
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="inq-message" className="block text-xs font-semibold text-[var(--text-primary)]">
-          {lang === 'fa' ? 'توضیحات (اختیاری)' : 'Description (optional)'}
+        <label htmlFor="inq-message" className="ds-label">
+          {isFa ? 'توضیحات' : 'Description'}
         </label>
         <textarea
           id="inq-message"
@@ -265,8 +442,69 @@ export function ContactInquiryForm({
         />
       </div>
 
+      <div className="space-y-2">
+        <span className="ds-label">
+          {isFa ? 'پیوست (اختیاری)' : 'Attachment (optional)'}
+        </span>
+        <input
+          ref={fileInputRef}
+          id="inq-attachments"
+          name="attachments"
+          type="file"
+          multiple
+          accept={ALLOWED_FILE_EXTENSIONS}
+          onChange={handleFilesChange}
+          className="peer sr-only"
+        />
+        <label
+          htmlFor="inq-attachments"
+          className="ds-upload peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--accent-border)]"
+        >
+          <Paperclip className="h-4 w-4" aria-hidden="true" />
+          <span>{isFa ? 'انتخاب فایل' : 'Choose files'}</span>
+        </label>
+        <p className="text-[11px] leading-6 text-[var(--text-muted)]">
+          {isFa
+            ? 'فرمت‌های مجاز: PDF، JPG، PNG، WebP و AVIF — حداکثر ۵ فایل، هر فایل تا ۵ مگابایت (مجموعاً ۵۰ مگابایت).'
+            : 'Allowed: PDF, JPG, PNG, WebP and AVIF — up to 5 files, max 5 MB each (50 MB total).'}
+        </p>
+        {files.length > 0 && (
+          <ul className="space-y-2">
+            {files.map((file, index) => (
+              <li
+                key={`${file.name}-${index}`}
+                className="ds-spec flex items-center justify-between gap-3 !py-2.5 text-xs"
+              >
+                <span className="min-w-0 flex-1 truncate font-semibold text-[var(--text-primary)]" dir="ltr">
+                  {file.name}
+                </span>
+                <span className="shrink-0 text-[11px] text-[var(--text-muted)]" dir="ltr">
+                  {formatFileSize(file.size)}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => removeFile(index)}
+                  aria-label={isFa ? `حذف فایل ${file.name}` : `Remove ${file.name}`}
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-[var(--text-muted)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
+                >
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {errors.attachments && (
+          <p role="alert" className="ds-field-error">
+            {errors.attachments}
+          </p>
+        )}
+      </div>
+
       {submitError && (
-        <p role="alert" className="rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 text-xs font-semibold text-[var(--accent)]">
+        <p
+          role="alert"
+          className="ds-alert text-xs font-semibold"
+        >
           {submitError}
         </p>
       )}
@@ -274,18 +512,20 @@ export function ContactInquiryForm({
       <button
         type="submit"
         disabled={submitting}
-        className={`inline-flex items-center justify-center gap-2 px-8 py-4 rounded-sm text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition min-h-[44px] disabled:cursor-not-allowed disabled:opacity-60 ${
-          isRtl ? 'ms-auto' : 'me-auto'
-        }`}
+        className={`ds-btn ds-btn--lg ds-btn--primary ${isRtl ? 'ms-auto' : 'me-auto'}`}
       >
         <span>
           {submitting
-            ? lang === 'fa'
+            ? isFa
               ? 'در حال ارسال…'
               : 'Sending...'
             : t.submitButton}
         </span>
-        {isRtl ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+        {isRtl ? (
+          <ArrowUpLeft className="h-4 w-4" aria-hidden="true" />
+        ) : (
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        )}
       </button>
     </form>
   );
