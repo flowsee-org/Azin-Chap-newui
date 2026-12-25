@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { ArrowLeft2 as ChevronLeft, ArrowRight2 as ChevronRight } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { withBasePath } from '@/lib/assets';
+import { RichText } from '@/components/shared/RichText';
 
 export interface BreadcrumbItem {
   label: string;
@@ -157,9 +158,11 @@ export function PageHero({ title, subtitle, breadcrumbs, action, image }: PageHe
             {title}
           </h1>
           {subtitle?.trim() && (
-            <p className="mt-4 max-w-3xl text-sm leading-8 text-white/85 sm:text-base sm:leading-9">
-              {subtitle}
-            </p>
+            <RichText
+              value={subtitle}
+              dir={lang === 'fa' ? 'rtl' : 'ltr'}
+              className="mt-4 max-w-3xl text-sm leading-8 text-white/85 sm:text-base sm:leading-9"
+            />
           )}
           {action && <div className="mt-7 flex flex-wrap items-center gap-3">{action}</div>}
         </div>

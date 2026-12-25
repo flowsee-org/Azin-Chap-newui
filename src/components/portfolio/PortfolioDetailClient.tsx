@@ -15,7 +15,7 @@ import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { SectionHead } from '@/components/shared/SectionHead';
 import { withBasePath } from '@/lib/assets';
-import { sanitizeArticleHtml } from '@/lib/article-html';
+import { RichText } from '@/components/shared/RichText';
 
 export function PortfolioDetailClient({ slug }: { slug: string }) {
   const { lang, dir, t, openQuote } = useSite();
@@ -135,7 +135,11 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
                   {project.title}
                 </h2>
                 {project.summary && (
-                  <p className="break-words text-sm leading-8 text-[var(--text-muted)]">{project.summary}</p>
+                  <RichText
+                    value={project.summary}
+                    dir={dir}
+                    className="break-words text-sm leading-8 text-[var(--text-muted)]"
+                  />
                 )}
               </div>
 
@@ -163,9 +167,10 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
 
               {project.content && (
                 <div className="ds-card ds-card--panel p-6 sm:p-8">
-                  <div
-                    className="rich-content min-w-0 break-words text-sm leading-8"
-                    dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(project.content) }}
+                  <RichText
+                    value={project.content}
+                    dir={dir}
+                    className="min-w-0 break-words text-sm leading-8 text-[var(--text-muted)]"
                   />
                 </div>
               )}
@@ -209,9 +214,11 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
                       <h3 className="ds-card-title text-base font-extrabold leading-7">
                         {item.title}
                       </h3>
-                      <p className="line-clamp-2 text-xs leading-6 text-[var(--text-muted)] sm:text-sm">
-                        {item.summary}
-                      </p>
+                      <RichText
+                        value={item.summary}
+                        dir={dir}
+                        className="line-clamp-2 break-words text-xs leading-6 text-[var(--text-muted)] sm:text-sm"
+                      />
                       <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-xs font-bold text-[var(--accent)]">
                         {t.projects.inspectLabel}
                         {isRtl ? (

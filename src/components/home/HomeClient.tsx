@@ -12,6 +12,7 @@ import { useSite } from '@/context/SiteContext';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
 import { ArticleCard, type ArticleCardItem } from '@/components/shared/ArticleCard';
 import { SectionHead } from '@/components/shared/SectionHead';
+import { RichText } from '@/components/shared/RichText';
 import { ProcessTimeline } from '@/components/shared/ProcessTimeline';
 import { isArchivedProductSlug } from '@/data/siteData';
 
@@ -260,7 +261,11 @@ export function HomeClient() {
         <div className="shell relative z-10 w-full">
           <div className="home-hero-copy text-white">
             <h1 className="home-hero-title">{t.hero.title}</h1>
-            <p className="home-hero-lede">{t.hero.subtitle}</p>
+            <RichText
+              value={t.hero.subtitle}
+              dir={dir}
+              className="home-hero-lede"
+            />
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button type="button" onClick={() => openQuote()} className="ds-btn ds-btn--lg ds-btn--primary">
                 <span>{t.hero.primaryCta}</span>
@@ -288,7 +293,7 @@ export function HomeClient() {
               >
                 <div className="trending-card-media">
                   <img
-                    src={withBasePath(SERVICE_IMAGES[service.id] || '/images/machine-heliostar.jpg')}
+                    src={withBasePath(service.image || service.gallery?.[0] || SERVICE_IMAGES[service.id] || '/images/machine-heliostar.jpg')}
                     alt={service.title}
                     loading="lazy"
                     decoding="async"
@@ -315,7 +320,11 @@ export function HomeClient() {
               <h2 id="home-products-title" className="section-title">
                 {t.categories.title}
               </h2>
-              <p className="mt-2 max-w-2xl text-sm leading-7 text-[var(--text-muted)]">{t.categories.subtitle}</p>
+              <RichText
+                value={t.categories.subtitle}
+                dir={dir}
+                className="mt-2 max-w-2xl text-sm leading-7 text-[var(--text-muted)]"
+              />
             </div>
             <Link
               href={buttonUrl('homeProducts', '/products/')}

@@ -9,6 +9,7 @@ import { PackagingArtwork } from '@/components/shared/PackagingArtwork';
 import { LoadingDots } from '@/components/shared/LoadingDots';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
 import { isArchivedProductSlug } from '@/data/siteData';
+import { RichText } from '@/components/shared/RichText';
 
 type PublicProduct = {
   id: string;
@@ -196,7 +197,11 @@ function ProductsCatalogContent() {
                     <h2 className="ds-card-title text-lg font-extrabold leading-relaxed">
                       {item.title}
                     </h2>
-                    <p className="text-xs leading-7 text-[var(--text-muted)] sm:text-sm">{item.shortDescription}</p>
+                    <RichText
+                      value={item.shortDescription}
+                      dir={isRtl ? 'rtl' : 'ltr'}
+                      className="break-words text-xs leading-7 text-[var(--text-muted)] sm:text-sm"
+                    />
                   </div>
                 </div>
 

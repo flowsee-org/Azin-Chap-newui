@@ -6,6 +6,8 @@ export interface ServiceItem {
   title: string;
   subtitle: string;
   description: string;
+  image?: string;
+  gallery?: string[];
   specs: { label: string; value: string }[];
 }
 
@@ -96,6 +98,7 @@ export interface CertificateItem {
   issuer: string;
   status: string;
   scope: string;
+  description?: string;
 }
 
 export interface FaqItem {

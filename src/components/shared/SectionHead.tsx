@@ -1,4 +1,5 @@
 import React from 'react';
+import { RichText } from '@/components/shared/RichText';
 
 export interface SectionHeadProps {
   /** Heading id used by the parent section's aria-labelledby. */
@@ -37,7 +38,13 @@ export function SectionHead({
         <h2 id={id} className={`section-title ${small ? 'section-title--sm' : ''}`.trim()}>
           {title}
         </h2>
-        {subtitle ? <p className="ds-section-lead">{subtitle}</p> : null}
+        {subtitle ? (
+          typeof subtitle === 'string' ? (
+            <RichText value={subtitle} className="ds-section-lead" />
+          ) : (
+            <p className="ds-section-lead">{subtitle}</p>
+          )
+        ) : null}
       </div>
       {action ? <div className="ds-section-action">{action}</div> : null}
     </div>

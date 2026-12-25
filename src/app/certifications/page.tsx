@@ -6,6 +6,7 @@ import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { SectionHead } from '@/components/shared/SectionHead';
 import { withBasePath } from '@/lib/assets';
+import { RichText } from '@/components/shared/RichText';
 
 function cleanText(value?: string) {
   return typeof value === 'string' ? value.trim() : '';
@@ -24,8 +25,9 @@ export default function CertificationsPage() {
       issuer: cleanText(item.issuer),
       status: cleanText(item.status),
       scope: cleanText(item.scope),
+      description: cleanText(item.description),
     }))
-    .filter((item) => item.image || item.code || item.title || item.issuer || item.status || item.scope);
+    .filter((item) => item.image || item.code || item.title || item.issuer || item.status || item.scope || item.description);
 
   const auditItems = (Array.isArray(cert.auditItems) ? cert.auditItems : [])
     .map((item) => ({ title: cleanText(item.title), detail: cleanText(item.detail) }))
@@ -56,7 +58,7 @@ export default function CertificationsPage() {
 
             <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {certificates.map((item, idx) => {
-                const hasBody = Boolean((!item.image && item.code) || item.title || item.issuer || item.scope);
+                const hasBody = Boolean((!item.image && item.code) || item.title || item.issuer || item.scope || item.description);
                 const codeBadge = (
                   <span className="ds-badge ds-badge--accent">
                     <Award className="h-3.5 w-3.5" aria-hidden="true" />
@@ -106,6 +108,13 @@ export default function CertificationsPage() {
                             <p className="whitespace-normal break-words text-xs leading-7 text-[var(--text-primary)] [overflow-wrap:anywhere]">
                               {item.scope}
                             </p>
+                          )}
+                          {item.description && (
+                            <RichText
+                              value={item.description}
+                              dir={lang === 'fa' ? 'rtl' : 'ltr'}
+                              className="break-words text-start text-xs leading-7 text-[var(--text-muted)]"
+                            />
                           )}
                         </div>
                       )}

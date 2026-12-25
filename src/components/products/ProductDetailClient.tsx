@@ -15,7 +15,7 @@ import { PageHero } from '@/components/layout/PageHero';
 import { SectionHead } from '@/components/shared/SectionHead';
 import { PackagingArtwork } from '@/components/shared/PackagingArtwork';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
-import { sanitizeArticleHtml } from '@/lib/article-html';
+import { RichText } from '@/components/shared/RichText';
 import { isArchivedProductSlug, type ProductDetailItem } from '@/data/siteData';
 
 const PRODUCT_PORTFOLIO_MAP: Record<string, string[]> = {
@@ -326,15 +326,11 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                 )}
 
                 {product.summary && (
-                  /<\/?[a-z][\w-]*(\s[^>]*)?>/i.test(product.summary) ? (
-                    <div
-                      dir={dir}
-                      className="rich-content break-words text-sm leading-8 sm:text-base"
-                      dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(product.summary) }}
-                    />
-                  ) : (
-                    <p className="whitespace-pre-line text-sm leading-8 text-[var(--text-muted)] sm:text-base">{product.summary}</p>
-                  )
+                  <RichText
+                    value={product.summary}
+                    dir={dir}
+                    className="break-words text-sm leading-8 text-[var(--text-muted)] sm:text-base"
+                  />
                 )}
 
                 {(product.layerStructure || product.thickness || product.barrierSpec || product.minOrder) && (
@@ -500,7 +496,11 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                           </div>
                           <h2 className="ds-card-title text-lg font-extrabold leading-relaxed">{item.title}</h2>
                           {item.shortDescription && (
-                            <p className="text-xs leading-7 text-[var(--text-muted)] sm:text-sm">{item.shortDescription}</p>
+                            <RichText
+                              value={item.shortDescription}
+                              dir={dir}
+                              className="break-words text-xs leading-7 text-[var(--text-muted)] sm:text-sm"
+                            />
                           )}
                         </div>
                       </div>

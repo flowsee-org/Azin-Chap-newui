@@ -15,6 +15,7 @@ import { SectionHead } from '@/components/shared/SectionHead';
 import { ProcessTimeline } from '@/components/shared/ProcessTimeline';
 import { withBasePath } from '@/lib/assets';
 import { findSectionData, usePageSections } from '@/lib/cms-sections';
+import { RichText } from '@/components/shared/RichText';
 
 export default function AboutPage() {
   const { lang, dir, openQuote, t, buttonUrl } = useSite();
@@ -78,7 +79,7 @@ export default function AboutPage() {
               <h2 className="section-title">{a.storyTitle}</h2>
               <div className="space-y-3 text-sm leading-9 text-[var(--text-muted)] sm:text-base">
                 {a.storyParagraphs.map((p, idx) => (
-                  <p key={idx}>{p}</p>
+                  <RichText key={idx} value={p} dir={dir} />
                 ))}
               </div>
             </div>
@@ -139,7 +140,11 @@ export default function AboutPage() {
                     </span>
                   </div>
                   <h3 className="vision-card-title">{card.title}</h3>
-                  <p className="vision-card-text">{card.description}</p>
+                  <RichText
+                    value={card.description}
+                    dir={dir}
+                    className="vision-card-text"
+                  />
                 </article>
               );
             })}
@@ -251,6 +256,13 @@ export default function AboutPage() {
                     <div className="mt-auto space-y-1.5 pt-2 text-[11px] leading-6">
                       <div className="font-bold text-[var(--accent)]">{cert.status}</div>
                       <div className="text-[var(--text-muted)]">{cert.scope}</div>
+                      {cert.description && (
+                        <RichText
+                          value={cert.description}
+                          dir={dir}
+                          className="break-words text-start text-[11px] leading-6 text-[var(--text-muted)]"
+                        />
+                      )}
                     </div>
                   </div>
                 </article>
@@ -280,7 +292,11 @@ export default function AboutPage() {
                   <span className="h-1 w-12 rounded-full bg-[var(--accent-border)]" aria-hidden="true" />
                 </div>
                 <h3 className="ds-card-title text-lg font-extrabold leading-relaxed sm:text-xl">{adv.title}</h3>
-                <p className="text-sm leading-8 text-[var(--text-muted)]">{adv.description}</p>
+                <RichText
+                  value={adv.description}
+                  dir={dir}
+                  className="break-words text-sm leading-8 text-[var(--text-muted)]"
+                />
               </div>
             ))}
           </div>
@@ -302,7 +318,11 @@ export default function AboutPage() {
                   <span className="h-1 w-12 rounded-full bg-[var(--accent-border)]" aria-hidden="true" />
                 </div>
                 <h3 className="ds-card-title text-lg font-extrabold leading-relaxed sm:text-xl">{val.title}</h3>
-                <p className="text-sm leading-8 text-[var(--text-muted)]">{val.description}</p>
+                <RichText
+                  value={val.description}
+                  dir={dir}
+                  className="break-words text-sm leading-8 text-[var(--text-muted)]"
+                />
               </div>
             ))}
           </div>

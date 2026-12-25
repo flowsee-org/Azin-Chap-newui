@@ -3506,3 +3506,30 @@ html[dir="rtl"] .route-progress__bar {
     animation: none;
   }
 }
+
+/* ---------- Inline rich-text inherit variant (shared RichText component) ---------- */
+
+.rich-content--inherit {
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.rich-content--inherit h2,
+.rich-content--inherit h3,
+.rich-content--inherit h4,
+.rich-content--inherit blockquote {
+  color: inherit;
+}
+
+.rich-content--inherit > :first-child {
+  margin-top: 0;
+}
+
+.rich-content--inherit > :last-child {
+  margin-bottom: 0;
+}
+
+.rich-content--inherit p {
+  margin-block: 0.4rem;
+}
