@@ -5,6 +5,7 @@ import React from 'react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { withBasePath } from '@/lib/assets';
+import { sanitizeArticleHtml } from '@/lib/article-html';
 
 const SERVICE_IMAGES: Record<string, string> = {
   rotogravure: '/images/machine-gravure.jpg',
@@ -54,7 +55,15 @@ export default function ServicesPage() {
                 <div className="flex flex-1 flex-col gap-3 p-6 sm:p-7">
                   <h2 className="ds-card-title text-xl font-extrabold leading-relaxed">{service.title}</h2>
                   <p className="text-xs font-bold leading-6 text-[var(--accent)]">{service.subtitle}</p>
-                  <p className="text-sm leading-8 text-[var(--text-muted)]">{service.description}</p>
+                  {/<\/?[a-z][\w-]*(\s[^>]*)?>/i.test(service.description || '') ? (
+                    <div
+                      dir={isFa ? 'rtl' : 'ltr'}
+                      className="rich-content break-words text-sm leading-8 text-[var(--text-muted)]"
+                      dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(service.description || '') }}
+                    />
+                  ) : (
+                    <p className="text-sm leading-8 text-[var(--text-muted)]">{service.description}</p>
+                  )}
                   {service.specs.length > 0 && (
                     <dl className="mt-2 grid gap-2.5 border-t border-[var(--border-subtle)] pt-4 sm:grid-cols-2">
                       {service.specs.map((spec, idx) => (

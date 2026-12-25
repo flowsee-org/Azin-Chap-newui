@@ -7,6 +7,7 @@ import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { CORE_SERVICES } from '@/data/services';
 import { withBasePath } from '@/lib/assets';
+import { sanitizeArticleHtml } from '@/lib/article-html';
 
 interface ServiceDetailProps {
   params: { slug: string };
@@ -102,9 +103,17 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
               <p className="text-sm font-bold leading-6 text-[var(--accent)] uppercase tracking-wider">
                 {service.code}
               </p>
-              <p className="text-sm leading-8 text-[var(--text-muted)] sm:text-base">
-                {service.description[lang]}
-              </p>
+              {/<\/?[a-z][\w-]*(\s[^>]*)?>/i.test(service.description[lang] || '') ? (
+                <div
+                  dir={dir}
+                  className="rich-content break-words text-sm leading-8 text-[var(--text-muted)] sm:text-base"
+                  dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(service.description[lang] || '') }}
+                />
+              ) : (
+                <p className="text-sm leading-8 text-[var(--text-muted)] sm:text-base">
+                  {service.description[lang]}
+                </p>
+              )}
             </div>
 
             <div className="ds-card reveal-card p-6 sm:p-7">
