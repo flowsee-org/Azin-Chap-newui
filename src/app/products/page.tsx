@@ -1,14 +1,14 @@
 'use client';
 
-import React, { Suspense, useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft2 as ArrowUpLeft, ArrowRight2 as ArrowUpRight } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { PackagingArtwork } from '@/components/shared/PackagingArtwork';
 import { LoadingDots } from '@/components/shared/LoadingDots';
-import { SearchParamsBridge } from '@/components/shared/SearchParamsBridge';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
+import { isArchivedProductSlug } from '@/data/siteData';
 
 type PublicProduct = {
   id: string;
@@ -37,21 +37,11 @@ function ProductsCatalogContent() {
   const [products, setProducts] = useState<PublicProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('ALL');
-
-  const handleQueryChange = useCallback((params: URLSearchParams) => {
-    const parentCategory = params.get('category');
-    const subcategory = params.get('subcategory');
-    if (subcategory) setSelectedCategory(subcategory);
-    else if (parentCategory === 'cylinder' || parentCategory === 'label') setSelectedCategory(parentCategory);
-    else setSelectedCategory('ALL');
-  }, []);
-
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
     const curatedFallback = (): PublicProduct[] =>
-      t.products.items.map((item) => ({
+      t.products.items.filter((item) => !isArchivedProductSlug(item.slug)).map((item) => ({
         id: `curated-${item.slug}`,
         slug: item.slug,
         category: item.category,
@@ -74,7 +64,9 @@ function ProductsCatalogContent() {
       })
       .then((payload) => {
         if (cancelled) return;
-        const items: PublicProduct[] = (payload.items || []).map((item: any) => {
+        const items: PublicProduct[] = (payload.items || [])
+          .filter((item: any) => !isArchivedProductSlug(item.slug))
+          .map((item: any) => {
           // The curated catalog in siteData carries the approved Persian category
           // labels for the eight core products; CMS data supplies the rest.
           const curated = t.products.items.find((product) => product.slug === item.slug);
@@ -117,20 +109,7 @@ function ProductsCatalogContent() {
     return () => { cancelled = true; };
   }, [lang, t]);
 
-  const categoryFilters = Array.from(
-    products.reduce((map, item) => {
-      if (!map.has(item.category)) map.set(item.category, item.categoryLabel || item.category);
-      return map;
-    }, new Map<string, string>()),
-  ).map(([value, label]) => ({ value, label }));
-
-  const displayProducts = selectedCategory === 'ALL'
-    ? products
-    : selectedCategory === 'cylinder'
-      ? products.filter((item) => item.categoryGroup === 'cylinder')
-      : selectedCategory === 'label'
-        ? products.filter((item) => item.categoryGroup === 'label')
-        : products.filter((item) => item.category === selectedCategory);
+  const displayProducts = products;
 
   const breadcrumbs = [
     { label: isFa ? 'صفحه اصلی' : 'Home', href: '/' },
@@ -140,9 +119,6 @@ function ProductsCatalogContent() {
   if (loading) {
     return (
       <>
-        <Suspense fallback={null}>
-          <SearchParamsBridge onChange={handleQueryChange} />
-        </Suspense>
         <PageHero
           image={t.products.heroImage}
           title={t.products.title}

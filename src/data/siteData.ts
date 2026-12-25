@@ -37,6 +37,8 @@ export interface TimelineStep {
   title: string;
   duration: string;
   description: string;
+  /** Restored placeholder card (process step 08): shown as pending until the technical team confirms its final text. */
+  pending?: boolean;
 }
 
 export interface TestimonialItem {
@@ -337,6 +339,19 @@ export const PRODUCT_SLUGS = [
   'high-barrier-detergent-laminate',
 ] as const;
 
+/**
+ * Products retired from the public catalog by business decision (named in
+ * the product review meeting). Their records stay in siteData — and in the
+ * CMS/DB with status ARCHIVED — as the backup copy: never hard-delete
+ * without a backup. Every public surface (catalog list, homepage cards,
+ * detail route, related products) excludes these slugs, the detail route
+ * is not generated, and the old URLs redirect to /products/ (next.config).
+ */
+export const ARCHIVED_PRODUCT_SLUGS = ['ffs-pearlized-cold-seal-roll'] as const;
+
+export const isArchivedProductSlug = (slug: string) =>
+  (ARCHIVED_PRODUCT_SLUGS as readonly string[]).includes(slug);
+
 export const PROJECT_SLUGS = [
   'metallized-snack-film',
   'shrink-beverage-sleeve',
@@ -366,30 +381,30 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     langSwitchLabel: 'EN',
     footer: {
       description:
-        'شرکت صنایع بسته‌بندی آذین چاپ البرز (تاسیس ۱۳۸۳) — تنها تولیدکننده فیلم PVC شرینک با عرض ۱۰۵۰ میلی‌متر در ایران، مجهز به خط کامل سیلندرسازی و چاپ روتوگراور ۷ و ۸ رنگ.',
+        'شرکت صنایع بسته‌بندی آذین چاپ البرز (تاسیس ۱۳۸۸) — تنها تولیدکننده فیلم PVC شرینک با عرض ۹۰۰ میلی‌متر در ایران، مجهز به خط کامل سیلندرسازی و چاپ روتوگراور ۷ و ۸ رنگ.',
       quickLinksTitle: 'دسترسی سریع',
       productsTitle: 'خدمات و محصولات',
       contactTitle: 'اطلاعات تماس کارخانه و دفتر تهران',
       watermark: 'AZIN CHAP',
     },
     hero: {
-      eyebrow: 'AZIN CHAP ALBORZ // CASPIAN INDUSTRIAL PARK',
+      eyebrow: '',
       title: 'مهندسی چاپ و بسته‌بندی انعطاف‌پذیر برای برندهای پیشرو',
       subtitle:
-        'تنها تولیدکننده فیلم PVC شرینک ۱۰۵۰ میلی‌متر در ایران؛ چاپ روتوگراور ۷ و ۸ رنگ، لیبل شرینک اسلیو و لفاف چندلایه با استانداردهای بهداشتی و صنعتی.',
+        'تنها تولیدکننده فیلم PVC شرینک ۹۰۰ میلی‌متر در ایران؛ چاپ روتوگراور ۷ و ۸ رنگ، لیبل شرینک اسلیو و لفاف چندلایه با استانداردهای بهداشتی و صنعتی.',
       primaryCta: 'دریافت استعلام قیمت',
       secondaryCta: 'مشاهده محصولات',
       image: '/images/machine-gravure.jpg',
       images: [],
       metrics: [
-        { value: 'تاسیس ۱۳۸۳', label: 'بیش از ۲۲ سال تجربه تخصصی در صنعت چاپ و بسته‌بندی' },
-        { value: '۱۰۵۰ mm', label: 'فیلم PVC شرینک خام با پهن‌ترین عرض تولید در کشور' },
+        { value: 'تاسیس ۱۳۸۸', label: 'تجربه تخصصی در صنعت چاپ و بسته‌بندی' },
+        { value: '۹۰۰ mm', label: 'فیلم PVC شرینک خام با پهن‌ترین عرض تولید در کشور' },
         { value: '۷ و ۸ رنگ', label: 'خطوط چاپ روتوگراور تمام‌اتوماتیک و خط کامل سیلندرسازی' },
         { value: 'تندیس زرین', label: 'برترین چاپخانه منتخب جشنواره‌های صنعت چاپ ایران' },
       ],
     },
     services: {
-      eyebrow: 'SERVICES // واحدهای تولیدی',
+      eyebrow: '',
       title: 'خدمات یکپارچه چاپ و تبدیل فیلم‌های پلیمری',
       subtitle:
         'خط چاپ هفت‌وهشت‌رنگ تمام‌اتوماتیک، خط کامل سیلندسازی، درزگیری و Perforation / Sleeve Shrink و تولید فیلم PVC — همه زیر یک سقف، با کنترل کیفیت دقیق در آذین چاپ البرز.',
@@ -454,7 +469,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     projects: {
       heroImage: '/images/machine-heliostar.jpg',
       heroImages: ['/images/azin-lineup.jpg', '/images/machine-gravure.jpg'],
-      eyebrow: 'PORTFOLIO // نمونه‌کارهای منتخب',
+      eyebrow: '',
       title: 'پروژه‌های اجرا شده برای صنایع مختلف',
       subtitle:
         'دقت رنگ، استحکام لمینت و درخشش در قفسه؛ نمونه‌هایی از چاپ و بسته‌بندی انعطاف‌پذیر برای صنایع غذایی، نوشیدنی و شوینده.',
@@ -543,10 +558,10 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     whyUs: {
-      eyebrow: 'WHY US // مزیت‌های رقابتی',
-      title: 'چرا برندهای صنعتی آذین چاپ البرز را انتخاب می‌کنند؟',
+      eyebrow: '',
+      title: 'مزیت‌های رقابتی آذین چاپ',
       subtitle:
-        'ترکیب ماشین‌آلات روز اروپا و آسیا، آزمایشگاه کنترل کیفیت و تعهد دقیق به زمان‌بندی تحویل سفارش‌ها.',
+        'ترکیب ماشین‌آلات اروپایی و آسیایی، خط کامل سیلندرسازی در محل کارخانه و آزمایشگاه کنترل کیفیت؛ همه در مجموعهٔ صنعتی آذین چاپ البرز در قزوین.',
       items: [
         {
           num: '۰۱',
@@ -562,9 +577,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           num: '۰۳',
-          title: 'کیفیت یکدست از اولین تا آخرین متر تیراژ',
+          title: 'چاپ روتوگراور ۷ و ۸ رنگ و لمینت چندلایه',
           description:
-            'چاپ روتوگراور ۷ و ۸ رنگ و لمینت چندلایه؛ تحویل یکدست برای صنایع غذایی، لبنی، دارویی و شوینده.',
+            'چاپ ۷ و ۸ رنگ و لمینت چندلایهٔ فیلم برای صنایع غذایی، لبنی، دارویی و شوینده.',
         },
         {
           num: '۰۴',
@@ -580,14 +595,14 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           num: '۰۶',
-          title: 'اعتماد برندهای برتر غذایی و بهداشتی کشور',
+          title: 'برندهای مشتری آذین چاپ',
           description:
-            'تأمین‌کننده اصلی برندهای تبرک، کاله، میهن، پگاه، اویلا، فامیلا، کشت و صنعت کوروش، زر ماکارون، بیدستان، پرژک، معجزه و...',
+            'از مشتریان این مجموعه: تبرک، کاله، میهن، پگاه، زرین غزال (دایتی)، کشت و صنعت کوروش، اویلا، فامیلا، سمیرا، بینالود، بیدستان، می‌ماس، اتکا، مجید، پرژک و معجزه.',
         },
       ],
     },
     catalog: {
-      eyebrow: 'TECHNICAL SPEC BOOK // 2026',
+      eyebrow: '',
       title: 'کاتالوگ فنی ساختارهای فیلم و خدمات چاپ آذین چاپ',
       subtitle:
         'مشخصات کامل ضخامت فیلم‌ها، ساختارهای لمینت، ابعاد پاکت‌های استاندارد و راهنمای آماده‌سازی فایل‌های پیش‌ازچاپ را دریافت کنید.',
@@ -599,7 +614,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       eyebrow: '',
       title: 'از فایل طراحی تا تحویل رول و پاکت نهایی',
       subtitle:
-        'فرآیند شفاف و مرحله‌به‌مرحله برای تضمین کیفیت چاپ و تحویل به‌موقع محموله به خط تولید شما.',
+        'فرآیند مرحله‌به‌مرحلهٔ تولید، از بررسی فایل طراحی تا تحویل رول و پاکت نهایی به خط تولید شما.',
       steps: [
         {
           step: '۰۱',
@@ -643,12 +658,19 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           duration: 'پالت / کیسه پالت / کارتن',
           description: 'بسته‌بندی سفارش در ۳ حالت درخواستی مشتری (پالت، کیسه پالت و کارتن) و ارسال به خط تولید.',
         },
+        {
+          step: '۰۸',
+          title: 'مرحله تکمیلی',
+          duration: 'در انتظار تأیید',
+          description: 'عنوان و شرح این مرحله پس از تأیید تیم فنی تکمیل و اعلام می‌شود.',
+          pending: true,
+        },
       ],
     },
     contact: {
       heroImage: '/images/machine-heliostar.jpg',
       heroImages: ['/images/facility-drupa.jpg', '/images/azin-qc-lab.jpg'],
-      eyebrow: 'CONTACT US // ارتباط مستقیم',
+      eyebrow: '',
       title: 'ثبت درخواست استعلام قیمت و مشاوره فنی',
       subtitle:
         'کارشناسان فنی و فروش آذین چاپ البرز آماده بررسی مشخصات بسته‌بندی شما و ارائه پیش‌فاکتور دقیق هستند.',
@@ -686,7 +708,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       },
     },
     testimonials: {
-      eyebrow: 'TESTIMONIALS // دیدگاه مشتریان',
+      eyebrow: '',
       title: 'اعتماد مدیران تولید و خرید صنایع کشور',
       subtitle:
         'تجربه همکاری برندهای غذایی، لبنی و بهداشتی با واحدهای چاپ و کنترل کیفیت آذین چاپ البرز.',
@@ -718,7 +740,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     categories: {
-      eyebrow: 'PRODUCT CATEGORIES // دسته‌بندی محصولات',
+      eyebrow: '',
       title: 'راهکارهای تخصصی برای هر نوع بسته‌بندی',
       subtitle:
         'طراحی ساختار فیلم بر اساس ویژگی‌های فیزیکی، شیمیایی و شرایط ماندگاری محصول شما.',
@@ -769,7 +791,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     products: {
       heroImage: '/images/machine-gravure.jpg',
       heroImages: ['/images/azin-lineup.jpg', '/images/azin-film-rolls.webp'],
-      eyebrow: 'PRODUCT CATALOG // کاتالوگ محصولات',
+      eyebrow: '',
       title: 'محصولات و ساختارهای مهندسی بسته‌بندی',
       subtitle:
         'انتخاب و بررسی مشخصات فنی پاکت‌ها، لیبل‌های شرینک اسلیو، رول‌های FFS و لفاف‌های چندلایه با مانعیت بالا.',
@@ -969,7 +991,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     brands: {
-      eyebrow: 'TRUSTED BY // همکاران صنعتی',
+      eyebrow: '',
       title: 'برندهایی که به کیفیت چاپ ما اعتماد کرده‌اند',
       subtitle:
         'همکاری مستمر با بیش از ۲۴۰ واحد تولیدی در حوزه‌های صنایع غذایی، نوشیدنی، لبنیات، دارویی و شوینده.',
@@ -987,7 +1009,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     blog: {
       heroImage: '/images/machine-gravure.jpg',
       heroImages: ['/images/azin-lineup.jpg', '/images/facility-drupa.jpg'],
-      eyebrow: 'JOURNAL // دانشنامه چاپ و بسته‌بندی',
+      eyebrow: '',
       title: 'مقالات تخصصی مهندسی چاپ و فیلم‌های پلیمری',
       subtitle:
         'بررسی فنی تکنولوژی‌های چاپ، انتخاب ساختار فیلم و استانداردهای روز صنعت بسته‌بندی انعطاف‌پذیر.',
@@ -1050,45 +1072,16 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     certificates: {
       heroImage: '/images/award-1.jpg',
       heroImages: ['/images/award-2.jpg', '/images/award-3.jpg'],
-      eyebrow: 'CERTIFICATIONS // گواهینامه‌ها و استانداردها',
-      title: 'تضمین کیفیت و انطباق با استانداردهای بین‌المللی',
+      eyebrow: '',
+      title: 'گواهی‌ها و استانداردهای موجود',
       subtitle:
-        'نظام مدیریت کیفیت و ایمنی بهداشتی در تمامی مراحل تأمین مواد اولیه، چاپ، لمینت و انبارش.',
+        'گواهی‌ها و استانداردهایی در این بخش نمایش داده می‌شوند که مدرک معتبر آن‌ها در دسترس باشد.',
       note: '',
-      items: [
-        {
-          image: '/images/awards/trophy-1.jpg',
-          code: 'ISO 9001:2015',
-          title: 'سیستم مدیریت کیفیت',
-          issuer: 'کنترل فرآیندهای تولید و رضایت مشتری',
-          status: 'گواهی معتبر',
-          scope: 'شامل پیش‌ازچاپ، چاپ روتوگراور، لمینت و برش رول‌های پلیمری',
-        },
-        {
-          image: '/images/awards/trophy-2.jpg',
-          code: 'ISO 22000:2018',
-          title: 'مدیریت ایمنی مواد غذایی',
-          issuer: 'استاندارد بهداشتی بسته‌بندی صنایع غذایی',
-          status: 'گواهی معتبر',
-          scope: 'رعایت زنجیره بهداشتی مواد اولیه، مرکب و چسب‌های تماس غذایی',
-        },
-        {
-          image: '/images/awards/trophy-3.jpg',
-          code: 'HACCP',
-          title: 'تحلیل خطر و نقاط کنترل بحرانی',
-          issuer: 'پایش بهداشتی خطوط چاپ و لمینت',
-          status: 'انطباق کامل',
-          scope: 'پایش مداوم حلال باقیمانده، دما و رطوبت سالن‌های تولید',
-        },
-        {
-          image: '/images/awards/trophy-4.jpg',
-          code: 'GMP',
-          title: 'اصول بهینه‌سازی تولید',
-          issuer: 'استاندارد محیطی و نظافت سالن‌های تولید',
-          status: 'انطباق کامل',
-          scope: 'فشار مثبت سالن، کنترل حشرات، ردیابی بچ تولید (Traceability)',
-        },
-      ],
+      // No certificate item is listed: the project holds no valid certificate
+      // document for ISO 9001, ISO 22000, HACCP, or GMP (the previously used
+      // images are festival trophies, not certificates). Sections guarded by
+      // items.length stay hidden until a real document is added here.
+      items: [],
       auditTitle: 'پروتکل‌های کنترل و ممیزی سالانه کارخانه',
       auditItems: [
         {
@@ -1104,7 +1097,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           detail: 'تطبیق دلتا-ای (ΔE < 1.5) رنگ‌ها و کالیبراسیون دوره‌ای دستگاه‌های تست کشش، دوخت و ضخامت‌سنج.',
         },
       ],
-      milestonesEyebrow: 'MILESTONES // افتخارات و دستاوردها',
+      milestonesEyebrow: '',
       milestonesTitle: 'مسیر رشد و استانداردسازی آذین چاپ البرز',
       milestones: [
         { year: '۱۳۸۳', title: 'تأسیس شرکت صنایع بسته‌بندی آذین چاپ البرز', desc: 'تأسیس کامل‌ترین مجموعه تخصصی تولید فیلم PVC شرینک با عرض ۱۰۵۰ میلی‌متر (به‌عنوان تنها تولیدکننده در ایران).' },
@@ -1114,7 +1107,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     faq: {
-      eyebrow: 'FAQ // پرسش‌های متداول',
+      eyebrow: '',
       title: 'پاسخ به سؤالات رایج مشتریان و مدیران خرید',
       subtitle:
         'اطلاعات کاربردی درباره حداقل تیراژ سفارش، ساخت سیلندر، زمان تحویل و نحوه ارسال فایل‌های طراحی.',
@@ -1143,15 +1136,15 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     about: {
       heroImage: '/images/machine-heliostar.jpg',
       heroImages: ['/images/azin-lineup.jpg', '/images/facility-drupa.jpg'],
-      eyebrow: 'ABOUT COMPANY // درباره شرکت',
+      eyebrow: '',
       title: 'درباره مجتمع چاپ و بسته‌بندی آذین چاپ البرز',
       subtitle:
-        'بیش از ۲۲ سال تجربه تخصصی در مهندسی چاپ و تولید لفاف‌های بسته‌بندی انعطاف‌پذیر در شهرک صنعتی کاسپین قزوین.',
-      storyEyebrow: 'OUR STORY // پیشینه و زیرساخت صنعتی',
-      storyTitle: 'پیشینه و افتخارات شرکت صنایع بسته‌بندی آذین چاپ البرز (تأسیس ۱۳۸۳)',
+        'تجربه تخصصی در مهندسی چاپ و تولید لفاف‌های بسته‌بندی انعطاف‌پذیر در شهرک صنعتی کاسپین قزوین.',
+      storyEyebrow: '',
+      storyTitle: 'پیشینه و افتخارات شرکت صنایع بسته‌بندی آذین چاپ البرز (تأسیس ۱۳۸۸)',
       storyParagraphs: [
-        'شرکت صنایع بسته‌بندی آذین چاپ البرز در سال ۱۳۸۳ با هدف برآورده نمودن نیاز کشور به فیلم PVC شرینک، لیبل‌های PVC و PET شرینک (اسلیو)، لیبل‌های رول BOPP، درپوش انواع ظروف (کپ‌سیل) و چاپ انواع فیلم‌های BOPP، PET، PE، PP، PVC و فویل آلومینیوم تأسیس گردید.',
-        'این مجموعه به‌عنوان تنها تولیدکننده فیلم خام PVC شرینک با عرض ۱۰۵۰ میلی‌متر در ایران و با بهره‌مندی از ماشین‌آلات چاپ روتوگراور ۷ و ۸ رنگ، خط کامل سیلندرسازی اروپایی و واحد گرافیک تخصصی، توانسته در جشنواره‌های صنعت چاپ ایران به‌عنوان برترین چاپخانه انتخاب و برنده تندیس‌های زرین شود. برندهای معتبری همچون تبرک، کاله، میهن، پگاه، زرین غزال (دایتی)، کشت و صنعت کوروش، اویلا، فامیلا، سمیرا، بینالود، بیدستان، می‌ماس، اتکا، مجید، پرژک و معجزه از مشتریان این مجموعه هستند.',
+        'شرکت صنایع بسته‌بندی آذین چاپ البرز در سال ۱۳۸۸ با هدف برآورده نمودن نیاز کشور به فیلم PVC شرینک، لیبل‌های PVC و PET شرینک (اسلیو)، لیبل‌های رول BOPP، درپوش انواع ظروف (کپ‌سیل) و چاپ انواع فیلم‌های BOPP، PET، PE، PP، PVC و فویل آلومینیوم تأسیس گردید.',
+        'این مجموعه به‌عنوان تنها تولیدکننده فیلم خام PVC شرینک با عرض ۹۰۰ میلی‌متر در ایران و با بهره‌مندی از ماشین‌آلات چاپ روتوگراور ۷ و ۸ رنگ، خط کامل سیلندرسازی اروپایی و واحد گرافیک تخصصی، توانسته در جشنواره‌های صنعت چاپ ایران به‌عنوان برترین چاپخانه انتخاب و برنده تندیس‌های زرین شود. برندهای معتبری همچون تبرک، کاله، میهن، پگاه، زرین غزال (دایتی)، کشت و صنعت کوروش، اویلا، فامیلا، سمیرا، بینالود، بیدستان، می‌ماس، اتکا، مجید، پرژک و معجزه از مشتریان این مجموعه هستند.',
       ],
       facilityImage: '/images/facility-drupa.jpg',
       gallery: [
@@ -1187,12 +1180,12 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
       ],
       stats: [
-        { value: 'تاسیس ۱۳۸۳', label: 'بیش از ۲۲ سال سابقه تخصصی چاپ و بسته‌بندی' },
-        { value: '۱۰۵۰ mm', label: 'تنها تولیدکننده فیلم PVC شرینک ۱۰۵۰ میلی‌متر در ایران' },
+        { value: 'تاسیس ۱۳۸۸', label: 'تجربه تخصصی چاپ و بسته‌بندی' },
+        { value: '۹۰۰ mm', label: 'تنها تولیدکننده فیلم PVC شرینک ۹۰۰ میلی‌متر در ایران' },
         { value: '۲۰٪ کاهش', label: 'صرفه‌جویی در هزینه سیلندرسازی اختصاصی' },
         { value: 'تندیس زرین', label: 'برترین چاپخانه جشنواره صنعت چاپ ایران' },
       ],
-      missionEyebrow: 'MISSION & VISION // ماموریت و چشم‌انداز',
+      missionEyebrow: '',
       missionTitle: 'ماموریت و چشم‌انداز',
       missionCards: [
         {
@@ -1206,7 +1199,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
             'تبدیل شدن به مرجع نخست تولید لفاف‌های چندلایه با مانعیت بالا و پاکت‌های صادراتی در منطقه با تکیه بر فناوری‌های سبز و لمینت بدون حلال.',
         },
       ],
-      valuesEyebrow: 'CORE VALUES // ارزش‌های محوری',
+      valuesEyebrow: '',
       valuesTitle: 'اصول حرفه‌ای در همکاری با برندها',
       values: [
         {
@@ -1216,8 +1209,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           num: '۰۲',
-          title: 'ایمنی و بهداشت بی‌قیدوشرط',
-          description: 'استفاده انحصاری از مرکب‌ها، چسب‌ها و فیلم‌های گرید غذایی دارای تاییدیه معتبر.',
+          title: 'ایمنی و بهداشت مواد تماس غذایی',
+          description: 'استفاده از مرکب‌ها، چسب‌ها و فیلم‌های گرید غذایی در مراحل چاپ و لمینت.',
         },
         {
           num: '۰۳',
@@ -1310,7 +1303,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           ],
         },
       ],
-      qcEyebrow: 'QC LABORATORY // آزمایشگاه کنترل کیفیت',
+      qcEyebrow: '',
       qcTitle: 'پایش آزمایشگاهی در تمامی مراحل تولید',
       qcSubtitle:
         'هیچ محموله‌ای بدون تایید برگه آنالیز آزمایشگاهی (COA) شامل تست‌های مکانیکی و بهداشتی از کارخانه خارج نمی‌شود.',
@@ -1363,30 +1356,30 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     langSwitchLabel: 'FA',
     footer: {
       description:
-        'Azin Chap Alborz Packaging Industry (Est. 2004) — Iran’s sole producer of 1050mm PVC shrink film, equipped with an in-house European cylinder engraving line and 7 & 8 color rotogravure printing.',
+        'Azin Chap Alborz Packaging Industry (Est. 2009) — Iran’s sole producer of 900mm PVC shrink film, equipped with an in-house European cylinder engraving line and 7 & 8 color rotogravure printing.',
       quickLinksTitle: 'Navigation',
       productsTitle: 'Capabilities',
       contactTitle: 'Factory & Tehran Office',
       watermark: 'AZIN CHAP',
     },
     hero: {
-      eyebrow: 'AZIN CHAP ALBORZ // CASPIAN INDUSTRIAL PARK',
+      eyebrow: '',
       title: 'Precision Flexible Packaging & Commercial Printing for Leading Brands',
       subtitle:
-        'Iran’s sole producer of 1050mm PVC shrink film — 7 & 8-color rotogravure, shrink sleeves and multi-layer laminates to food-grade standards.',
+        'Iran’s sole producer of 900mm PVC shrink film — 7 & 8-color rotogravure, shrink sleeves and multi-layer laminates to food-grade standards.',
       primaryCta: 'Request a Quote',
       secondaryCta: 'View Products',
       image: '/images/machine-gravure.jpg',
       images: [],
       metrics: [
-        { value: 'Est. 2004', label: '22+ Years of Industrial Print & Packaging Expertise' },
-        { value: '1050 mm', label: 'Widest PVC shrink film produced in Iran' },
+        { value: 'Est. 2009', label: 'Specialized experience in industrial print & packaging' },
+        { value: '900 mm', label: 'Widest PVC shrink film produced in Iran' },
         { value: '7 & 8 Color', label: 'Automated Rotogravure & In-House Cylinder Line' },
         { value: 'Gold Trophy', label: 'Top Printing House at Iran Print Industry Festival' },
       ],
     },
     services: {
-      eyebrow: 'SERVICES // PRODUCTION UNITS',
+      eyebrow: '',
       title: 'End-to-End Polymer Printing & Converting',
       subtitle:
         'Fully automatic 7 & 8-color printing line, complete cylinder engraving line, seaming & perforation / sleeve shrink, and PVC film production — all under one roof with in-house quality control at Azin Chap Alborz.',
@@ -1451,7 +1444,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     projects: {
       heroImage: '/images/machine-heliostar.jpg',
       heroImages: ['/images/azin-lineup.jpg', '/images/machine-gravure.jpg'],
-      eyebrow: 'PORTFOLIO // SELECTED CASE STUDIES',
+      eyebrow: '',
       title: 'Industrial Packaging Delivered Across Key Sectors',
       subtitle:
         'A selection of flexible packaging and print runs focused on color accuracy, lamination bond strength, and shelf impact.',
@@ -1540,10 +1533,10 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     whyUs: {
-      eyebrow: 'WHY US // COMPETITIVE EDGE',
-      title: 'Why Leading Manufacturers Choose Azin Chap Alborz',
+      eyebrow: '',
+      title: 'Azin Chap Competitive Advantages',
       subtitle:
-        'Combining modern European and Asian machinery, an in-house QC laboratory, and a strict commitment to delivery schedules.',
+        'European and Asian machinery, a complete in-house cylinder engraving line, and a QC laboratory — all at the Azin Chap Alborz plant in Qazvin.',
       items: [
         {
           num: '01',
@@ -1559,9 +1552,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           num: '03',
-          title: 'Consistent Quality from the First to the Last Meter',
+          title: '7 & 8-Color Rotogravure Printing & Multi-Layer Lamination',
           description:
-            '7 & 8-color rotogravure printing and multi-layer lamination; uniform supply for the food, dairy, pharmaceutical, and detergent industries.',
+            '7 & 8-color printing and multi-layer film lamination for the food, dairy, pharmaceutical, and detergent industries.',
         },
         {
           num: '04',
@@ -1577,14 +1570,14 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           num: '06',
-          title: 'Trusted by Iran’s Leading Food & Hygiene Brands',
+          title: 'Azin Chap’s Brand Customers',
           description:
-            'Main supplier to Tabarok, Kalleh, Mihan, Pegah, Oila, Famila, Kourosh Agro-Industry, Zar Macaron, Bidestan, Porzhak, Mojezeh and more.',
+            'Customers of Azin Chap include Tabarok, Kalleh, Mihan, Pegah, Zarrin Ghazal (Daity), Kourosh Agro-Industry, Oila, Famila, Samira, Binalood, Bidestan, Mimas, Etka, Majid, Porzhak, and Mojezeh.',
         },
       ],
     },
     catalog: {
-      eyebrow: 'TECHNICAL SPEC BOOK // 2026',
+      eyebrow: '',
       title: 'Azin Chap Technical Film & Packaging Specification Book',
       subtitle:
         'Download full film thickness charts, laminate structures, standard pouch dimensions, and pre-press artwork guidelines.',
@@ -1596,7 +1589,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       eyebrow: '',
       title: 'From Artwork File to Finished Roll & Pouch Delivery',
       subtitle:
-        'A transparent multi-stage production workflow ensuring print fidelity and on-time arrival at your plant.',
+        'A step-by-step production workflow, from artwork review to finished roll and pouch delivery.',
       steps: [
         {
           step: '01',
@@ -1640,12 +1633,19 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           duration: 'Pallet / Bag / Carton',
           description: 'Delivered in pallet, pallet-bag, or carton format per client request.',
         },
+        {
+          step: '08',
+          title: 'Additional Step',
+          duration: 'Pending',
+          description: 'This step will be completed and announced once confirmed by the technical team.',
+          pending: true,
+        },
       ],
     },
     contact: {
       heroImage: '/images/machine-heliostar.jpg',
       heroImages: ['/images/facility-drupa.jpg', '/images/azin-qc-lab.jpg'],
-      eyebrow: 'CONTACT US // DIRECT INQUIRY',
+      eyebrow: '',
       title: 'Request a Packaging Quotation & Technical Consultation',
       subtitle:
         'Our technical sales engineers at Azin Chap Alborz are ready to review your packaging specs and issue a detailed quote.',
@@ -1683,7 +1683,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       },
     },
     testimonials: {
-      eyebrow: 'TESTIMONIALS // CLIENT FEEDBACK',
+      eyebrow: '',
       title: 'Trusted by Production & Procurement Leaders',
       subtitle:
         'How food, dairy, and home-care brands rate Azin Chap Alborz print quality and delivery.',
@@ -1715,7 +1715,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     categories: {
-      eyebrow: 'PRODUCT CATEGORIES // PACKAGING SOLUTIONS',
+      eyebrow: '',
       title: 'Engineered Structures for Every Product Type',
       subtitle:
         'Custom multi-layer film combinations tailored to your product chemistry and shelf-life goals.',
@@ -1766,7 +1766,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     products: {
       heroImage: '/images/machine-gravure.jpg',
       heroImages: ['/images/azin-lineup.jpg', '/images/azin-film-rolls.webp'],
-      eyebrow: 'PRODUCT CATALOG // ENGINEERED PACKAGING',
+      eyebrow: '',
       title: 'Flexible Packaging Products & Film Structures',
       subtitle:
         'Explore technical specifications for custom pouches, 55–60% shrink sleeves, FFS rolls, and high-barrier foil laminates.',
@@ -1958,7 +1958,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     brands: {
-      eyebrow: 'TRUSTED BY // INDUSTRIAL PARTNERS',
+      eyebrow: '',
       title: 'Brands That Rely on Our Print Quality',
       subtitle:
         'Ongoing partnerships with over 240 manufacturers across food, beverage, dairy, pharma, and home care.',
@@ -1976,7 +1976,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     blog: {
       heroImage: '/images/machine-gravure.jpg',
       heroImages: ['/images/azin-lineup.jpg', '/images/facility-drupa.jpg'],
-      eyebrow: 'JOURNAL // PACKAGING INSIGHTS',
+      eyebrow: '',
       title: 'Technical Articles on Printing & Polymer Engineering',
       subtitle:
         'Deep dives into rotogravure printing, laminate selection, and modern flexible packaging standards.',
@@ -2039,45 +2039,16 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     certificates: {
       heroImage: '/images/award-1.jpg',
       heroImages: ['/images/award-2.jpg', '/images/award-3.jpg'],
-      eyebrow: 'CERTIFICATIONS // QUALITY & STANDARDS',
-      title: 'Quality Assurance & International Compliance',
+      eyebrow: '',
+      title: 'Existing Certificates & Standards',
       subtitle:
-        'Certified quality management and food-safety hygiene across raw material sourcing, printing, lamination, and storage.',
-      note: '* Certification overview is displayed for structural reference; official valid copies are available during plant audits.',
-      items: [
-        {
-          image: '/images/awards/trophy-1.jpg',
-          code: 'ISO 9001:2015',
-          title: 'Quality Management System',
-          issuer: 'Process control & customer satisfaction',
-          status: 'Certified',
-          scope: 'Covers pre-press, rotogravure printing, lamination & slitting',
-        },
-        {
-          image: '/images/awards/trophy-2.jpg',
-          code: 'ISO 22000:2018',
-          title: 'Food Safety Management',
-          issuer: 'Hygienic food-contact packaging standard',
-          status: 'Certified',
-          scope: 'Full food-contact compliance for inks, films & adhesives',
-        },
-        {
-          image: '/images/awards/trophy-3.jpg',
-          code: 'HACCP',
-          title: 'Hazard Analysis & Critical Control Points',
-          issuer: 'Hygiene monitoring across print & lamination lines',
-          status: 'Full Compliance',
-          scope: 'Continuous monitoring of residual solvents, temp & humidity',
-        },
-        {
-          image: '/images/awards/trophy-4.jpg',
-          code: 'GMP',
-          title: 'Good Manufacturing Practice',
-          issuer: 'Cleanroom & production hall hygiene standards',
-          status: 'Full Compliance',
-          scope: 'Positive hall pressure, pest control & full lot traceability',
-        },
-      ],
+        'Certificates and standards are shown here only where a valid document is on file.',
+      note: '',
+      // No certificate item is listed: the project holds no valid certificate
+      // document for ISO 9001, ISO 22000, HACCP, or GMP (the previously used
+      // images are festival trophies, not certificates). Sections guarded by
+      // items.length stay hidden until a real document is added here.
+      items: [],
       auditTitle: 'Plant Audit & Quality Verification Protocols',
       auditItems: [
         {
@@ -2093,7 +2064,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           detail: 'Delta-E (ΔE < 1.5) color calibration and periodic certification of tensile, seal, and thickness gauges.',
         },
       ],
-      milestonesEyebrow: 'MILESTONES // COMPANY HERITAGE',
+      milestonesEyebrow: '',
       milestonesTitle: 'Growth & Standardization Timeline',
       milestones: [
         { year: '2004', title: 'Founding of Azin Chap Alborz (1383 SH)', desc: 'Established Iran’s sole 1050mm PVC shrink film production & flexible printing complex.' },
@@ -2103,7 +2074,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
     },
     faq: {
-      eyebrow: 'FAQ // FREQUENTLY ASKED QUESTIONS',
+      eyebrow: '',
       title: 'Common Questions from Procurement & Brand Teams',
       subtitle:
         'Key details on minimum order quantities, cylinder engraving, lead times, and artwork submission.',
@@ -2132,15 +2103,15 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     about: {
       heroImage: '/images/machine-heliostar.jpg',
       heroImages: ['/images/azin-lineup.jpg', '/images/facility-drupa.jpg'],
-      eyebrow: 'ABOUT COMPANY // AZIN CHAP ALBORZ',
+      eyebrow: '',
       title: 'About Azin Chap Alborz Flexible Packaging',
       subtitle:
-        'Over 22 years of industrial printing and multi-layer flexible packaging engineering in Caspian Industrial Park, Qazvin.',
-      storyEyebrow: 'OUR STORY // INDUSTRIAL INFRASTRUCTURE',
-      storyTitle: 'History & Achievements of Azin Chap Alborz (Est. 2004)',
+        'Industrial printing and multi-layer flexible packaging engineering in Caspian Industrial Park, Qazvin.',
+      storyEyebrow: '',
+      storyTitle: 'History & Achievements of Azin Chap Alborz (Est. 2009)',
       storyParagraphs: [
-        'Founded in 2004 (1383 SH), Azin Chap Alborz Packaging Industry Co. was established to meet national demand for PVC shrink film, PVC & PET shrink sleeve labels, BOPP roll labels, cap seals, and multi-layer flexible printing across BOPP, PET, PE, PP, PVC, and aluminum foil.',
-        'As Iran’s sole producer of 1050mm raw PVC shrink film—equipped with 7 & 8 color rotogravure presses, an in-house European cylinder engraving line (reducing cylinder cost by 20%), and a dedicated packaging graphics unit—Azin Chap Alborz has won Golden Statuettes at Iran Print Industry Festivals and supplies top brands including Tabarok, Kalleh, Mihan, Pegah, Zarrin Ghazal (Daity), Kourosh, Oila, Famila, Binalood, Bidestan, Etka, and Porzhak.',
+        'Founded in 2009 (1388 SH), Azin Chap Alborz Packaging Industry Co. was established to meet national demand for PVC shrink film, PVC & PET shrink sleeve labels, BOPP roll labels, cap seals, and multi-layer flexible printing across BOPP, PET, PE, PP, PVC, and aluminum foil.',
+        'As Iran’s sole producer of 900mm raw PVC shrink film—equipped with 7 & 8 color rotogravure presses, an in-house European cylinder engraving line (reducing cylinder cost by 20%), and a dedicated packaging graphics unit—Azin Chap Alborz has won Golden Statuettes at Iran Print Industry Festivals and supplies top brands including Tabarok, Kalleh, Mihan, Pegah, Zarrin Ghazal (Daity), Kourosh, Oila, Famila, Binalood, Bidestan, Etka, and Porzhak.',
       ],
       facilityImage: '/images/facility-drupa.jpg',
       gallery: [
@@ -2176,12 +2147,12 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
       ],
       stats: [
-        { value: 'Est. 2004', label: '22+ Years of Specialized Experience' },
-        { value: '1050 mm', label: 'Sole Iranian Producer of 1050mm PVC Shrink Film' },
+        { value: 'Est. 2009', label: 'Specialized experience in printing & packaging' },
+        { value: '900 mm', label: 'Sole Iranian Producer of 900mm PVC Shrink Film' },
         { value: '20% Saving', label: 'Lower Cylinder Cost via In-House Engraving' },
         { value: 'Gold Trophy', label: 'Iran Print Industry Festival Winner' },
       ],
-      missionEyebrow: 'MISSION & VISION // STRATEGIC DIRECTION',
+      missionEyebrow: '',
       missionTitle: 'Mission & Vision',
       missionCards: [
         {
@@ -2195,7 +2166,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
             'To be the regional benchmark for sustainable, solventless multi-layer laminates and export-grade flexible packaging.',
         },
       ],
-      valuesEyebrow: 'CORE VALUES // OPERATING PRINCIPLES',
+      valuesEyebrow: '',
       valuesTitle: 'How We Work with Industrial Brands',
       values: [
         {
@@ -2205,8 +2176,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           num: '02',
-          title: 'Uncompromising Food Safety',
-          description: 'Exclusive use of certified food-contact films, inks, and solventless adhesives.',
+          title: 'Food-Contact Safety',
+          description: 'Food-grade films, inks, and adhesives used across printing and lamination.',
         },
         {
           num: '03',
@@ -2299,7 +2270,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           ],
         },
       ],
-      qcEyebrow: 'QC LABORATORY // QUALITY VERIFICATION',
+      qcEyebrow: '',
       qcTitle: 'In-House Laboratory Testing at Every Stage',
       qcSubtitle:
         'No shipment leaves our Qazvin plant without a verified Certificate of Analysis (COA).',

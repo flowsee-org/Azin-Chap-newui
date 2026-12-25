@@ -60,6 +60,8 @@ export const NAV_ITEMS: NavItem[] = [
   },
 ];
 
+const FACTORY_COORDINATES = { latitude: 36.1942247, longitude: 50.2802217 } as const;
+
 export const CONTACT_INFO = {
   factoryPhoneDisplayFa: '۰۲۸-۳۲۸۴۸۱۶۴-۷',
   factoryPhoneDisplayEn: '+98 28 3284 8164-7',
@@ -76,12 +78,14 @@ export const CONTACT_INFO = {
   whatsapp: 'https://wa.me/989107513004',
   email: 'info@azinchap.ir',
   // Verified from the Google place "آذین چاپ البرز" (36.1942247, 50.2802217) —
-  // the printed Balad/Neshan pins use these same coordinates.
-  factoryCoordinates: { latitude: 36.1942247, longitude: 50.2802217 },
+  // single source of truth: every map link below is derived from these
+  // coordinates, so Google Maps, Balad, and Neshan always open the same pin.
+  // (Neshan's URL format is @longitude,latitude,zoom.)
+  factoryCoordinates: FACTORY_COORDINATES,
   mapLinks: {
-    google: 'https://www.google.com/maps/search/?api=1&query=36.1942247%2C50.2802217',
-    balad: 'https://balad.ir/location?latitude=36.1942247&longitude=50.2802217',
-    neshan: 'https://neshan.org/maps/@50.2802217,36.1942247,16z',
+    google: `https://www.google.com/maps/search/?api=1&query=${FACTORY_COORDINATES.latitude}%2C${FACTORY_COORDINATES.longitude}`,
+    balad: `https://balad.ir/location?latitude=${FACTORY_COORDINATES.latitude}&longitude=${FACTORY_COORDINATES.longitude}`,
+    neshan: `https://neshan.org/maps/@${FACTORY_COORDINATES.longitude},${FACTORY_COORDINATES.latitude},16z`,
   },
 } as const;
 
@@ -117,7 +121,7 @@ export const SITE_COPY: Record<LangMode, SiteCopy> = {
     langSwitchLabel: 'EN',
     footer: {
       description:
-        'شرکت صنایع بسته‌بندی آذین چاپ البرز (تاسیس ۱۳۸۳) — تنها تولیدکننده فیلم PVC شرینک با عرض ۱۰۵۰ میلی‌متر در ایران، مجهز به خط کامل سیلندرسازی و چاپ روتوگراور ۷ و ۸ رنگ.',
+        'شرکت صنایع بسته‌بندی آذین چاپ البرز (تاسیس ۱۳۸۸) — تنها تولیدکننده فیلم PVC شرینک با عرض ۹۰۰ میلی‌متر در ایران، مجهز به خط کامل سیلندرسازی و چاپ روتوگراور ۷ و ۸ رنگ.',
       quickLinksTitle: 'دسترسی سریع',
       productsTitle: 'خدمات',
       contactTitle: 'اطلاعات تماس کارخانه و دفتر تهران',
@@ -141,7 +145,7 @@ export const SITE_COPY: Record<LangMode, SiteCopy> = {
     langSwitchLabel: 'FA',
     footer: {
       description:
-        'Azin Chap Alborz Packaging Industry (Est. 2004) — Iran’s sole producer of 1050mm PVC shrink film, equipped with an in-house European cylinder engraving line and 7 & 8 color rotogravure printing.',
+        'Azin Chap Alborz Packaging Industry (Est. 2009) — Iran’s sole producer of 900mm PVC shrink film, equipped with an in-house European cylinder engraving line and 7 & 8 color rotogravure printing.',
       quickLinksTitle: 'Navigation',
       productsTitle: 'Services',
       contactTitle: 'Factory & Tehran Office',

@@ -1,5 +1,5 @@
 import { PrismaClient } from '@prisma/client';
-import { siteData } from '../src/data/siteData';
+import { isArchivedProductSlug, siteData } from '../src/data/siteData';
 import { PARTNER_LOGOS } from '../src/data/partnerLogos';
 import {
   APPROVED_PRODUCT_CATEGORY_SLUGS,
@@ -143,7 +143,9 @@ async function seedProducts() {
         data: {
           slug,
           categoryId,
-          status: 'PUBLISHED',
+          // Archived products keep their full record but stay out of the
+          // public catalog (the public API only serves PUBLISHED rows).
+          status: isArchivedProductSlug(slug) ? 'ARCHIVED' : 'PUBLISHED',
           featured: i < 4,
           sortOrder: i,
           coverId: cover.id,
@@ -157,7 +159,7 @@ async function seedProducts() {
         where: { id: existing.id },
         data: {
           categoryId,
-          status: 'PUBLISHED',
+          status: isArchivedProductSlug(slug) ? 'ARCHIVED' : 'PUBLISHED',
           featured: i < 4,
           sortOrder: i,
           coverId: cover.id,

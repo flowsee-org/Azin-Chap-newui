@@ -50,6 +50,24 @@ function normalizePhoneNumbers(value: unknown): unknown {
   return value;
 }
 
+/**
+ * Eyebrow labels above section titles (e.g. "CORE VALUES // ...") were
+ * retired site-wide. CMS/DB snapshots can still carry old eyebrow values,
+ * so every *eyebrow field is forced empty on the merged dictionary.
+ */
+function stripEyebrows(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(stripEyebrows);
+  if (isPlainObject(value)) {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, child]) => [
+        key,
+        key.toLowerCase().includes('eyebrow') ? '' : stripEyebrows(child),
+      ]),
+    );
+  }
+  return value;
+}
+
 function mergeDeep(base: unknown, override: unknown): unknown {
   if (override === undefined || override === null) return base;
   if (Array.isArray(override)) {
@@ -211,7 +229,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    return active;
+    return stripEyebrows(active) as SiteDataDictionary;
   }, [lang, siteContent]);
 
   return (

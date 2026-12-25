@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -13,9 +13,10 @@ import {
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { SectionHead } from '@/components/shared/SectionHead';
+import { PackagingArtwork } from '@/components/shared/PackagingArtwork';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
 import { sanitizeArticleHtml } from '@/lib/article-html';
-import type { ProductDetailItem } from '@/data/siteData';
+import { isArchivedProductSlug, type ProductDetailItem } from '@/data/siteData';
 
 const PRODUCT_PORTFOLIO_MAP: Record<string, string[]> = {
   'stand-up-zipper-pouch': ['coffee-pouch'],
@@ -157,14 +158,34 @@ export function ProductDetailClient({ slug }: { slug: string }) {
   const activeGalleryImage = galleryImages[Math.min(activeGalleryIndex, Math.max(galleryImages.length - 1, 0))];
 
   const related = publicProducts
-    ? publicProducts.filter((item) => item.slug !== slug).slice(0, 3).map((item) => ({
-      slug: item.slug,
-      specCode: (item.category || '').toUpperCase(),
-      title: localize(item.title),
-      categoryLabel: localize(item.categoryName),
-      thickness: (item.specifications || []).map((spec) => ({ label: localize(spec.label), value: localize(spec.value) })).find((spec) => /thickness|ضخامت/i.test(spec.label))?.value || '',
-    }))
-    : t.products.items.filter((item) => item.slug !== slug).slice(0, 3);
+    ? publicProducts
+        .filter((item) => item.slug !== slug && !isArchivedProductSlug(item.slug))
+        .slice(0, 6)
+        .map((item) => ({
+          slug: item.slug,
+          category: item.category || '',
+          specCode: (item.category || '').toUpperCase(),
+          title: localize(item.title),
+          categoryLabel: localize(item.categoryName),
+          coverImage: item.coverImage || '',
+          shortDescription: localize(item.shortDescription) || '',
+          minOrderQuantity: item.minOrderQuantity ?? 0,
+          thickness: (item.specifications || []).map((spec) => ({ label: localize(spec.label), value: localize(spec.value) })).find((spec) => /thickness|ضخامت/i.test(spec.label))?.value || '',
+        }))
+    : t.products.items
+        .filter((item) => item.slug !== slug && !isArchivedProductSlug(item.slug))
+        .slice(0, 6)
+        .map((item) => ({
+          slug: item.slug,
+          category: item.category || '',
+          specCode: item.specCode || (item.category || '').toUpperCase(),
+          title: item.title,
+          categoryLabel: item.categoryLabel,
+          coverImage: item.image || '',
+          shortDescription: item.subtitle || item.summary || '',
+          minOrderQuantity: Number(item.minOrder) || 0,
+          thickness: item.thickness || '',
+        }));
 
   const relatedProjects = useMemo(() => {
     // Primary source: samples connected to this product (CMS productSlug via
@@ -187,6 +208,15 @@ export function ProductDetailClient({ slug }: { slug: string }) {
       .map((projectSlug) => t.projects.items.find((project) => project.slug === projectSlug))
       .filter((project): project is (typeof t.projects.items)[number] => Boolean(project));
   }, [slug, product.category, t]);
+
+  const relatedTrackRef = useRef<HTMLDivElement>(null);
+
+  const scrollRelated = (direction: 1 | -1) => {
+    const track = relatedTrackRef.current;
+    if (!track) return;
+    const amount = Math.max(260, Math.round(track.clientWidth * 0.8));
+    track.scrollBy({ left: isRtl ? -direction * amount : direction * amount, behavior: 'smooth' });
+  };
 
   return (
     <>
@@ -427,19 +457,83 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                 small
                 className="mb-0"
               />
-              <div className="grid gap-5 md:grid-cols-3">
+              {/* Horizontal snap carousel: product cards identical to catalog cards,
+                  1–4 visible by viewport, arrows scroll one page at a time. */}
+              <div
+                ref={relatedTrackRef}
+                className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto pb-1"
+                role="list"
+                aria-label={isFa ? 'محصولات مشابه' : 'Related products'}
+              >
                 {related.map((item) => (
-                  <Link
+                  <div
                     key={item.slug}
-                    href={`/products/${item.slug}/`}
-                    className="ds-card ds-card--interactive reveal-card group space-y-2 p-6 text-inherit no-underline"
+                    role="listitem"
+                    className="w-[85%] shrink-0 snap-start sm:w-[46%] lg:w-[31%] xl:w-[calc(25%-1rem)]"
                   >
-                    <div className="text-xs font-bold text-[var(--accent)]">{item.specCode} · {item.categoryLabel}</div>
-                    <div className="ds-card-title text-base font-extrabold leading-relaxed">{item.title}</div>
-                    <div className="text-xs leading-6 text-[var(--text-muted)]">{item.thickness}</div>
-                  </Link>
+                    <Link
+                      href={`/products/${item.slug}/`}
+                      className="ds-card ds-card--interactive reveal-card group flex h-full flex-col justify-between overflow-hidden text-inherit no-underline"
+                    >
+                      <div>
+                        <div className="ds-card-media ds-card-media--surface relative aspect-[4/3]">
+                          {item.coverImage ? (
+                            <img
+                              src={withBasePath(item.coverImage)}
+                              alt={item.title}
+                              className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          ) : (
+                            <PackagingArtwork type={item.category === 'cylinder' ? 'laminate' : 'sleeve'} />
+                          )}
+                        </div>
+                        <div className="space-y-2.5 p-5 sm:p-6">
+                          <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[var(--text-muted)]">
+                            <span className="text-[var(--accent)]">{item.categoryLabel}</span>
+                            {item.minOrderQuantity && (
+                              <span>
+                                {isFa ? `حداقل ${item.minOrderQuantity}` : `MOQ ${item.minOrderQuantity}`}
+                              </span>
+                            )}
+                          </div>
+                          <h2 className="ds-card-title text-lg font-extrabold leading-relaxed">{item.title}</h2>
+                          {item.shortDescription && (
+                            <p className="text-xs leading-7 text-[var(--text-muted)] sm:text-sm">{item.shortDescription}</p>
+                          )}
+                        </div>
+                      </div>
+                      <div className="px-5 pb-5 pt-1 sm:px-6 sm:pb-6">
+                        <span className="ds-btn ds-btn--sm ds-btn--soft ds-btn--block">
+                          <span>{t.products.viewDetailLabel}</span>
+                          {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+                        </span>
+                      </div>
+                    </Link>
+                  </div>
                 ))}
               </div>
+              {related.length > 1 && (
+                <div className="flex items-center justify-center gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => scrollRelated(-1)}
+                    aria-label={isFa ? 'محصولات قبلی' : 'Previous products'}
+                    className="timeline-nav-btn"
+                  >
+                    {isRtl ? <ArrowRight className="h-4 w-4" aria-hidden="true" /> : <ArrowLeft className="h-4 w-4" aria-hidden="true" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollRelated(1)}
+                    aria-label={isFa ? 'محصولات بعدی' : 'Next products'}
+                    className="timeline-nav-btn"
+                  >
+                    {isRtl ? <ArrowLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowRight className="h-4 w-4" aria-hidden="true" />}
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>

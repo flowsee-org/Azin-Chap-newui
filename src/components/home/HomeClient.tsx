@@ -13,6 +13,7 @@ import { BASE_PATH, withBasePath } from '@/lib/assets';
 import { ArticleCard, type ArticleCardItem } from '@/components/shared/ArticleCard';
 import { SectionHead } from '@/components/shared/SectionHead';
 import { ProcessTimeline } from '@/components/shared/ProcessTimeline';
+import { isArchivedProductSlug } from '@/data/siteData';
 
 type PublicArticle = {
   id: string;
@@ -91,7 +92,7 @@ export function HomeClient() {
           title: product.title,
           image: product.image,
         }))
-  ).filter((product) => product.slug && product.title);
+  ).filter((product) => product.slug && product.title && !isArchivedProductSlug(product.slug));
 
   useEffect(() => {
     setHeroSlide(0);
@@ -276,12 +277,7 @@ export function HomeClient() {
       {/* 2. SERVICES */}
       <section className="niaar-home-trending" aria-labelledby="home-services-title">
         <div className="shell">
-          <SectionHead
-            id="home-services-title"
-            title={t.services.title}
-            subtitle={t.services.subtitle}
-            className="mb-10"
-          />
+          <SectionHead id="home-services-title" title={t.services.title} className="mb-10" />
 
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4 xl:gap-10">
             {serviceItems.map((service) => (
@@ -368,25 +364,34 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 4. ABOUT SUMMARY — mission, vision and company stats live on the
-          About page; the homepage only links there in one short line. */}
+      {/* 4. ABOUT SUMMARY — short preview only: the full story, mission and
+          vision, stats and competitive advantages live on the About page. */}
       <section className="section-space bg-[var(--bg-soft)]" aria-labelledby="home-about-title">
-        <div className="shell">
-          <SectionHead
-            id="home-about-title"
-            title={isFa ? 'درباره آذین چاپ البرز' : 'About Azin Chap Alborz'}
-            subtitle={
-              isFa
-                ? 'با پیشینه، زیرساخت‌ها و توانمندی‌های تولیدی ما بیشتر آشنا شوید.'
-                : 'Learn more about our background, facilities and production capabilities.'
-            }
-            action={
-              <Link href="/about/" className="ds-link-inline">
-                <span>{isFa ? 'بیشتر بدانید' : 'Learn more'}</span>
-                {arrowIcon}
-              </Link>
-            }
-          />
+        <div className="shell grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <SectionHead
+              id="home-about-title"
+              title={isFa ? 'درباره آذین چاپ البرز' : 'About Azin Chap Alborz'}
+              subtitle={
+                isFa
+                  ? 'شرکت صنایع بسته‌بندی آذین چاپ البرز (تأسیس ۱۳۸۸) در شهرک صنعتی کاسپین قزوین، تولیدکننده فیلم PVC شرینک با عرض ۹۰۰ میلی‌متر و دارای خطوط چاپ روتوگراور ۷ و ۸ رنگ است. برای آشنایی بیشتر با پیشینه، زیرساخت‌ها و توانمندی‌های تولیدی مجموعه، صفحهٔ درباره‌ما را ببینید.'
+                  : 'Azin Chap Alborz Packaging Industry (established in 1388 / 2009) in Caspian Industrial City, Qazvin, produces 900mm PVC shrink film and runs 7 & 8-color rotogravure printing lines. Visit the About page for our background, facilities and production capabilities.'
+              }
+            />
+            <Link href="/about/" className="ds-btn ds-btn--primary">
+              <span>{isFa ? 'بیشتر بدانید' : 'Learn more'}</span>
+              {arrowIcon}
+            </Link>
+          </div>
+          <div className="ds-media-frame">
+            <img
+              src={withBasePath(t.about.facilityImage)}
+              alt={isFa ? 'نمای کارخانه آذین چاپ البرز' : 'Azin Chap Alborz factory'}
+              className="h-72 w-full object-cover sm:h-96"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
       </section>
 

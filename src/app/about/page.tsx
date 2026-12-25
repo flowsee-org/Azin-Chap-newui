@@ -21,6 +21,7 @@ export default function AboutPage() {
   const a = t.about;
   const timeline = t.timeline;
   const certificates = t.certificates;
+  const advantages = t.whyUs;
 
   // Structured per-page content from the CMS (ContentSection), falling back to
   // the static dictionary when no CMS section exists for the key.
@@ -258,6 +259,33 @@ export default function AboutPage() {
           </div>
         </section>
       )}
+
+      <section className="section-space bg-[var(--bg-main)]" aria-labelledby="about-advantages-title">
+        <div className="shell">
+          <SectionHead
+            id="about-advantages-title"
+            eyebrow={advantages.eyebrow}
+            title={advantages.title}
+            subtitle={advantages.subtitle}
+          />
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {advantages.items.map((adv) => (
+              <div
+                key={adv.num}
+                className="ds-card ds-card--interactive reveal-card flex h-full flex-col space-y-4 p-7 sm:p-8"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="ds-icon-box ds-icon-box--solid text-sm font-black">{adv.num}</span>
+                  <span className="h-1 w-12 rounded-full bg-[var(--accent-border)]" aria-hidden="true" />
+                </div>
+                <h3 className="ds-card-title text-lg font-extrabold leading-relaxed sm:text-xl">{adv.title}</h3>
+                <p className="text-sm leading-8 text-[var(--text-muted)]">{adv.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="section-space bg-[var(--bg-soft)]">
         <div className="shell">

@@ -15,6 +15,18 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        // Archived product (removed from the catalog by business decision);
+        // its data is retained as ARCHIVED, only the public URL is retired.
+        source: '/products/ffs-pearlized-cold-seal-roll',
+        destination: '/products/',
+        permanent: true,
+      },
+      {
+        source: '/products/ffs-pearlized-cold-seal-roll/',
+        destination: '/products/',
+        permanent: true,
+      },
+      {
         // Samples now live on their product pages; the standalone listing is retired.
         source: '/portfolio',
         destination: '/products',

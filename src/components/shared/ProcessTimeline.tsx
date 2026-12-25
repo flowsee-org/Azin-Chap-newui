@@ -6,6 +6,7 @@ import {
   ArrowRight,
   BoxTick as PackageCheck,
   Cut as Scissors,
+  Flag,
   MagicStar as Sparkles,
   MessageText as MessageSquareText,
   Printer,
@@ -21,6 +22,7 @@ type TimelineCard = {
   duration: string;
   desc: string;
   icon: React.ReactNode;
+  pending?: boolean;
 };
 
 const STEP_ICONS = [
@@ -31,7 +33,7 @@ const STEP_ICONS = [
   Printer,
   Scissors,
   PackageCheck,
-  CheckCircle2,
+  Flag,
 ];
 
 function iconForStep(index: number) {
@@ -46,10 +48,12 @@ function hasHtmlTags(value: string) {
 /**
  * The single production process, shown on the homepage and the About page.
  * Step texts come from one CMS-editable data source (siteData.timeline, which
- * the CMS can override). The former placeholder step 08 ("مرحله تکمیلی /
- * در انتظار تأیید") had no verified content, so it is not published until
- * the technical team supplies its final text. The first four steps form
- * phase 1 and the remaining steps form phase 2.
+ * the CMS can override) and reproduce the previous site version's pattern:
+ * eight steps in two scrollable groups of four (phase 1: cylinder making
+ * through proofing; phase 2: printing, lamination, slitting, dispatch).
+ * Step 08 is the former site's placeholder card ("مرحله تکمیلی /
+ * در انتظار تأیید"), restored verbatim and rendered as pending — its final
+ * title and description still await technical-team confirmation.
  */
 function TimelineTrack({
   title,
@@ -126,7 +130,7 @@ function TimelineTrack({
           <article
             key={`${step.step}-${step.title}`}
             role="listitem"
-            className="ds-card timeline-card"
+            className={`ds-card timeline-card ${step.pending ? 'timeline-card--pending' : ''}`}
           >
             <div className="timeline-card-head">
               <span className="timeline-step-number">{step.step}</span>
@@ -134,6 +138,11 @@ function TimelineTrack({
             </div>
             <div className="timeline-card-meta">
               <span className="ds-badge ds-badge--accent">{step.duration}</span>
+              {step.pending ? (
+                <span className="ds-badge ds-badge--muted">
+                  {isFa ? 'نیازمند تأیید تیم' : 'Pending confirmation'}
+                </span>
+              ) : null}
             </div>
             <h4 className="timeline-step-title">{step.title}</h4>
             {hasHtmlTags(step.desc) ? (
@@ -170,6 +179,7 @@ export function ProcessTimeline({
     duration: item.duration,
     desc: item.description || '',
     icon: iconForStep(index),
+    pending: Boolean(item.pending),
   }));
   const phaseOne = cards.slice(0, 4);
   const phaseTwo = cards.slice(4);
