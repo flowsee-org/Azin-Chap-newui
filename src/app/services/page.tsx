@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import React from 'react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
@@ -33,10 +34,10 @@ export default function ServicesPage() {
         <div className="shell">
           <div className="grid gap-8 md:grid-cols-2">
             {services.map((service) => (
-              <article
+              <Link
                 key={service.id}
-                id={service.id}
-                className="ds-card ds-card--interactive reveal-card flex scroll-mt-28 flex-col overflow-hidden"
+                href={`/services/${service.id}`}
+                className="ds-card ds-card--interactive reveal-card flex scroll-mt-28 flex-col overflow-hidden text-inherit no-underline"
               >
                 <div className="ds-card-media relative aspect-[16/10]">
                   <img
@@ -65,7 +66,7 @@ export default function ServicesPage() {
                     </dl>
                   )}
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>
