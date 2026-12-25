@@ -129,7 +129,12 @@ export function ProductDetailClient({ slug }: { slug: string }) {
       ? (publicProduct.gallery || []).filter(Boolean)
       : fallbackProduct.gallery,
     layerStructure: findSpec(/structure|ساختار/i) || fallbackProduct.layerStructure,
-    thickness: findSpec(/thickness|ضخامت/i) || fallbackProduct.thickness,
+    // Total thickness only — a foil-layer gauge spec (ضخامت فویل / Foil Gauge)
+    // must never be shown as the whole-laminate thickness.
+    thickness:
+      publicSpecs.find(
+        (spec) => /thickness|ضخامت/i.test(spec.label) && !/foil|فویل/i.test(spec.label),
+      )?.value || fallbackProduct.thickness,
     barrierSpec: findSpec(/barrier|مانع|سدکنندگی/i) || fallbackProduct.barrierSpec,
     minOrder: publicProduct.minOrderQuantity ? String(publicProduct.minOrderQuantity) : fallbackProduct.minOrder,
     applications: (publicProduct.features?.[lang]?.length
