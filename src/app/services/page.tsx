@@ -31,7 +31,7 @@ export default function ServicesPage() {
 
       <section className="section-space bg-[var(--bg-main)]">
         <div className="shell">
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-8 md:grid-cols-2">
             {services.map((service) => (
               <article
                 key={service.id}

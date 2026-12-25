@@ -514,7 +514,7 @@ export function HomeClient() {
             {t.services.title}
           </h2>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4 xl:gap-10">
             {serviceItems.map((service) => (
               <Link
                 key={service.id}
