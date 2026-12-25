@@ -602,32 +602,46 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         'فرآیند شفاف و مرحله‌به‌مرحله برای تضمین کیفیت چاپ و تحویل به‌موقع محموله به خط تولید شما.',
       steps: [
         {
-          step: 'گام ۰۱',
-          title: 'مشاوره فنی و انتخاب ساختار فیلم',
+          step: '۰۱',
+          title: 'ارسال فایل و مشاوره مشتری',
           duration: '۱ تا ۲ روز کاری',
-          description:
-            'بررسی نوع محصول، شرایط نگهداری، سرعت دستگاه بسته‌بندی و پیشنهاد ترکیب بهینه لایه‌ها.',
+          description: 'بررسی فایل طراحی توسط واحد گرافیک و تأیید ساختار فیلم (PVC / OPP / PET / CPP).',
         },
         {
-          step: 'گام ۰۲',
-          title: 'لیتوگرافی، پروف رنگ و ساخت سیلندر',
-          duration: '۴ تا ۶ روز کاری',
-          description:
-            'تفکیک رنگ تخصصی، تهیه نمونه‌رنگ تاییدیه (Color Proof) و حکاکی دقیق سیلندرهای روتوگراور.',
+          step: '۰۲',
+          title: 'ساخت لاشه سیلندر',
+          duration: 'مرحله آماده‌سازی',
+          description: 'تولید و بالانس دقیق لاشه فلزی سیلندر متناسب با عرض ماشین چاپ.',
         },
         {
-          step: 'گام ۰۳',
-          title: 'چاپ، لمینت و پخت در اتاق کیورینگ',
-          duration: '۵ تا ۸ روز کاری',
-          description:
-            'اجرای چاپ چندرنگ، لمینت چندلایه و نگهداری رول‌ها در دمای کنترل‌شده جهت تثبیت چسبندگی.',
+          step: '۰۳',
+          title: 'آبکاری و حکاکی سیلندر',
+          duration: '۴ تا ۱۰ روز کاری',
+          description: 'مس‌اندازی، حکاکی لیزری/الکترومکانیکی روی خط اروپایی و روکش کروم سخت.',
         },
         {
-          step: 'گام ۰۴',
-          title: 'برش، پاکت‌سازی، QC و ارسال',
-          duration: '۲ تا ۴ روز کاری',
-          description:
-            'اسلیت دقیق مطابق عرض بوبین، پاکت‌سازی، کنترل کیفیت نهایی و ارسال پالت‌بندی‌شده.',
+          step: '۰۴',
+          title: 'گرفتن پروف و تحویل سیلندر چاپ',
+          duration: 'تأیید نهایی رنگ',
+          description: 'گرفتن نمونه پروف رنگ، تأیید مشتری و ارسال سیلندر به سالن چاپ روتوگراور.',
+        },
+        {
+          step: '۰۵',
+          title: 'چاپ و لمینت',
+          duration: '۱۰ تا ۱۵ روز کاری',
+          description: 'چاپ روتوگراور ۷ و ۸ رنگ و لمینت چندلایه فیلم‌های BOPP، PET، CPP، PVC و فویل آلومینیوم.',
+        },
+        {
+          step: '۰۶',
+          title: 'کات و برش',
+          duration: 'کنترل رجیستر و تنش',
+          description: 'برش دقیق رول‌ها برای لیبل‌انداز اتوماتیک یا برش‌خورده برای سیستم دستی و پرفراژ اسلیو.',
+        },
+        {
+          step: '۰۷',
+          title: 'بسته‌بندی و ارسال',
+          duration: 'پالت / کیسه پالت / کارتن',
+          description: 'بسته‌بندی سفارش در ۳ حالت درخواستی مشتری (پالت، کیسه پالت و کارتن) و ارسال به خط تولید.',
         },
       ],
     },
@@ -656,7 +670,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       emailInputLabel: 'پست الکترونیک (اختیاری)',
       emailPlaceholder: 'name@company.com',
       productLabel: 'نوع محصول یا ساختار فیلم',
-      productPlaceholder: 'مثلاً: تولید فیلم PVC شرینک، چاپ لیبل OPP / BOPP، پلی‌استر ۷۰٪ شرینک...',
+      productPlaceholder: 'مثلاً: تولید فیلم PVC شرینک، چاپ لیبل OPP / BOPP، پلی‌استر ۵۵ تا ۶۰٪ شرینک...',
       quantityLabel: 'تیراژ یا وزن تقریبی',
       quantityPlaceholder: 'مثلاً: ۵۰۰ کیلوگرم یا ۵۰٬۰۰۰ عدد',
       messageLabel: 'توضیحات فنی و ابعاد',
@@ -723,7 +737,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           id: 'sleeve',
           specCode: 'SPEC // 02',
-          title: 'لیبل‌های شرینک اسلیو (70% Shrink Sleeve)',
+          title: 'لیبل‌های شرینک اسلیو (55–60% Shrink Sleeve)',
           shortLabel: 'لیبل شرینک اسلیو',
           subtitle: 'مناسب بطری‌های لبنیات، آبمیوه، نوشابه و ظروف شوینده',
           description:
@@ -1582,35 +1596,49 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       eyebrow: '',
       title: 'From Artwork File to Finished Roll & Pouch Delivery',
       subtitle:
-        'A transparent 4-stage production workflow ensuring print fidelity and on-time arrival at your plant.',
+        'A transparent multi-stage production workflow ensuring print fidelity and on-time arrival at your plant.',
       steps: [
         {
-          step: 'STEP 01',
-          title: 'Technical Consultation & Film Spec',
-          duration: '1–2 Business Days',
-          description:
-            'Reviewing product chemistry, shelf-life targets, and packaging machine speed to specify optimal plies.',
+          step: '01',
+          title: 'Artwork & Consultation',
+          duration: '1–2 Days',
+          description: 'Pre-press review and optimal film structure selection (PVC / OPP / PET / CPP).',
         },
         {
-          step: 'STEP 02',
-          title: 'Pre-Press, Color Proof & Cylinders',
-          duration: '4–6 Business Days',
-          description:
-            'Color separation, wet/digital proofing, and precision engraving of rotogravure cylinders.',
+          step: '02',
+          title: 'Cylinder Base Fabrication',
+          duration: 'Base Prep',
+          description: 'Precision steel cylinder base manufacturing and dynamic balancing.',
         },
         {
-          step: 'STEP 03',
-          title: 'Printing, Lamination & Curing',
-          duration: '5–8 Business Days',
-          description:
-            'Multi-color printing, multi-ply lamination, and controlled curing room bonding.',
+          step: '03',
+          title: 'Plating & Engraving',
+          duration: '4–10 Days',
+          description: 'Copper plating, European engraving, and hard chrome finishing.',
         },
         {
-          step: 'STEP 04',
-          title: 'Slitting, Pouching, QC & Dispatch',
-          duration: '2–4 Business Days',
-          description:
-            'Precision slitting to reel width, pouch converting, final QC release, and palletized shipping.',
+          step: '04',
+          title: 'Color Proof & Cylinder Delivery',
+          duration: 'Sign-off',
+          description: 'Color proof approval and cylinder transfer to 7/8-color presses.',
+        },
+        {
+          step: '05',
+          title: 'Printing & Lamination',
+          duration: '10–15 Days',
+          description: '7/8-color rotogravure printing and multi-layer lamination.',
+        },
+        {
+          step: '06',
+          title: 'Cutting & Slitting',
+          duration: 'Precision Finish',
+          description: 'Automatic roll slitting, sleeve seaming/perforation, or manual sheet cutting.',
+        },
+        {
+          step: '07',
+          title: 'Packaging & Dispatch',
+          duration: 'Pallet / Bag / Carton',
+          description: 'Delivered in pallet, pallet-bag, or carton format per client request.',
         },
       ],
     },
@@ -1639,7 +1667,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       emailInputLabel: 'Email Address',
       emailPlaceholder: 'name@company.com',
       productLabel: 'Product / Film Structure',
-      productPlaceholder: 'e.g. PVC Shrink Film, OPP Roll Label, PET 70% Shrink...',
+      productPlaceholder: 'e.g. PVC Shrink Film, OPP Roll Label, PET 55–60% Shrink...',
       quantityLabel: 'Estimated Volume / Weight',
       quantityPlaceholder: 'e.g. 500 kg or 50,000 pouches',
       messageLabel: 'Technical Notes & Dimensions',
@@ -1706,7 +1734,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           id: 'sleeve',
           specCode: 'SPEC // 02',
-          title: '70% Shrink Sleeve Labels',
+          title: '55–60% Shrink Sleeve Labels',
           shortLabel: 'Shrink Sleeves',
           subtitle: 'Ideal for dairy, juice, beverage, and detergent bottles',
           description:
@@ -1741,7 +1769,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       eyebrow: 'PRODUCT CATALOG // ENGINEERED PACKAGING',
       title: 'Flexible Packaging Products & Film Structures',
       subtitle:
-        'Explore technical specifications for custom pouches, 70% shrink sleeves, FFS rolls, and high-barrier foil laminates.',
+        'Explore technical specifications for custom pouches, 55–60% shrink sleeves, FFS rolls, and high-barrier foil laminates.',
       viewDetailLabel: 'View Specifications',
       requestQuoteLabel: 'Request Quote for This Product',
       backToCatalogLabel: 'Back to Product Catalog',

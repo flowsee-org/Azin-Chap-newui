@@ -315,7 +315,7 @@ export function HomeClient() {
       <section className="home-products" aria-labelledby="home-products-title">
         <div className="shell">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div>
+            <div className="min-w-0 max-w-full">
               <h2 id="home-products-title" className="section-title">
                 {t.categories.title}
               </h2>
@@ -399,7 +399,7 @@ export function HomeClient() {
             subtitle={t.timeline.subtitle}
           />
 
-          <ProcessTimeline dir={dir} isFa={isFa} />
+          <ProcessTimeline dir={dir} isFa={isFa} steps={t.timeline.steps} />
         </div>
       </section>{/* 6. LATEST ARTICLES */}
       <section className="section-space bg-[var(--bg-main)]" aria-labelledby="home-news-title">

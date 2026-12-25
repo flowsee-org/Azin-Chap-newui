@@ -45,9 +45,16 @@ function sanitizeInlineStyle(raw: string): string {
   if (!raw) return '';
   const kept: string[] = [];
   for (const declaration of raw.split(';')) {
-    const match = declaration.match(/^\s*(text-align|direction)\s*:\s*(left|right|center|justify|rtl|ltr)\s*$/i);
-    if (!match) continue;
-    kept.push(`${match[1].toLowerCase()}: ${match[2].toLowerCase()}`);
+    const separator = declaration.indexOf(':');
+    if (separator === -1) continue;
+    const property = declaration.slice(0, separator).trim().toLowerCase();
+    const value = declaration.slice(separator + 1).trim();
+    if (!value) continue;
+    const valid =
+      (property === 'text-align' && /^(left|right|center|justify)$/i.test(value))
+      || (property === 'direction' && /^(rtl|ltr)$/i.test(value))
+      || (property === 'color' && /^(#[0-9a-f]{3,8}|rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(?:\s*,\s*(?:0|1|0?\.\d+))?\s*\)|[a-z]{3,20})$/i.test(value));
+    if (valid) kept.push(`${property}: ${value}`);
   }
   return kept.join('; ');
 }
@@ -65,16 +72,16 @@ function sanitizeAttributes(name: string, attributes: string): string {
       ? ` href="${escapeAttribute(href)}" target="_blank" rel="noopener noreferrer"`
       : '';
   }
-  if (!BLOCK_TAGS.has(name)) return '';
+  if (!ALLOWED_TAGS.has(name)) return '';
   let result = '';
   const dir = readAttribute(attributes, 'dir').toLowerCase();
   if (dir === 'rtl' || dir === 'ltr') result += ` dir="${dir}"`;
+  const styles: string[] = [];
   const align = readAttribute(attributes, 'align').toLowerCase();
-  if (['left', 'right', 'center', 'justify'].includes(align)) result += ` style="text-align: ${align}"`;
-  else {
-    const style = sanitizeInlineStyle(readAttribute(attributes, 'style'));
-    if (style) result += ` style="${escapeAttribute(style)}"`;
-  }
+  if (['left', 'right', 'center', 'justify'].includes(align)) styles.push(`text-align: ${align}`);
+  const style = sanitizeInlineStyle(readAttribute(attributes, 'style'));
+  if (style) styles.push(style);
+  if (styles.length) result += ` style="${escapeAttribute(styles.join('; '))}"`;
   return result;
 }
 

@@ -154,7 +154,7 @@ export default function AboutPage() {
             subtitle={timeline.subtitle}
           />
 
-          <ProcessTimeline dir={dir} isFa={isFa} />
+          <ProcessTimeline dir={dir} isFa={isFa} steps={timeline.steps} />
         </div>
       </section>
 

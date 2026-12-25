@@ -14,6 +14,7 @@ import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { SectionHead } from '@/components/shared/SectionHead';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
+import { sanitizeArticleHtml } from '@/lib/article-html';
 import type { ProductDetailItem } from '@/data/siteData';
 
 const PRODUCT_PORTFOLIO_MAP: Record<string, string[]> = {
@@ -295,7 +296,15 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                 )}
 
                 {product.summary && (
-                  <p className="whitespace-pre-line text-sm leading-8 text-[var(--text-muted)] sm:text-base">{product.summary}</p>
+                  /<\/?[a-z][\w-]*(\s[^>]*)?>/i.test(product.summary) ? (
+                    <div
+                      dir={dir}
+                      className="rich-content break-words text-sm leading-8 sm:text-base"
+                      dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(product.summary) }}
+                    />
+                  ) : (
+                    <p className="whitespace-pre-line text-sm leading-8 text-[var(--text-muted)] sm:text-base">{product.summary}</p>
+                  )
                 )}
 
                 {(product.layerStructure || product.thickness || product.barrierSpec || product.minOrder) && (

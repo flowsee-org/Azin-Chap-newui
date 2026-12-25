@@ -49,7 +49,7 @@ export const PackagingArtwork: React.FC<PackagingArtworkProps> = ({ type }) => {
         <line x1="96" y1="81" x2="124" y2="81" stroke="var(--bg-surface)" strokeWidth="2.2" strokeLinecap="round" />
         <line x1="101" y1="87" x2="119" y2="87" stroke="var(--border-subtle)" strokeWidth="1.4" strokeLinecap="round" />
         <text x="142" y="86" fill="var(--text-muted)" fontSize="6.5" fontFamily="monospace">
-          70% SHRINK
+          55–60% SHRINK
         </text>
       </svg>
     );

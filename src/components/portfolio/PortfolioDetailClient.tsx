@@ -15,14 +15,7 @@ import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { SectionHead } from '@/components/shared/SectionHead';
 import { withBasePath } from '@/lib/assets';
-
-function sanitizeRichHtml(value: string): string {
-  return value
-    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-    .replace(/<(iframe|object|embed|form)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
-    .replace(/\s(on\w+|srcdoc)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-    .replace(/(href|src)\s*=\s*("|')\s*javascript:[\s\S]*?\2/gi, '$1="#"');
-}
+import { sanitizeArticleHtml } from '@/lib/article-html';
 
 export function PortfolioDetailClient({ slug }: { slug: string }) {
   const { lang, dir, t, openQuote } = useSite();
@@ -172,7 +165,7 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
                 <div className="ds-card ds-card--panel p-6 sm:p-8">
                   <div
                     className="rich-content min-w-0 break-words text-sm leading-8"
-                    dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(project.content) }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(project.content) }}
                   />
                 </div>
               )}
