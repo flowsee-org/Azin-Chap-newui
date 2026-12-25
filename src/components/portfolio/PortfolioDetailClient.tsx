@@ -47,6 +47,7 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
   if (!project) return null;
 
   const videos = project.videos?.filter(Boolean) ?? [];
+  const relatedProductHref = project.productSlug ? `/products/${project.productSlug}/` : '/products/';
 
   return (
     <>
@@ -56,7 +57,7 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
         subtitle={project.summary}
         breadcrumbs={[
           { label: isFa ? 'صفحه اصلی' : 'Home', href: '/' },
-          { label: isFa ? 'نمونه‌کارها و مشتریان' : 'Portfolio & Clients', href: '/portfolio/' },
+          { label: isFa ? 'محصول مرتبط' : 'Related product', href: relatedProductHref },
           { label: project.title },
         ]}
         action={
@@ -70,11 +71,11 @@ export function PortfolioDetailClient({ slug }: { slug: string }) {
               {isRtl ? <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
             </button>
             <Link
-              href="/portfolio/"
+              href={relatedProductHref}
               className="ds-btn ds-btn--lg ds-btn--on-dark"
             >
               {isRtl ? <ArrowRight className="h-4 w-4" aria-hidden="true" /> : <ArrowLeft className="h-4 w-4" aria-hidden="true" />}
-              <span>{isFa ? 'بازگشت به نمونه‌کارها' : 'Back to portfolio'}</span>
+              <span>{isFa ? 'مشاهده محصول مرتبط' : 'View related product'}</span>
             </Link>
           </div>
         }

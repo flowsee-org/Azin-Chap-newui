@@ -75,10 +75,13 @@ export const CONTACT_INFO = {
   mobileTel2: 'tel:+989107512005',
   whatsapp: 'https://wa.me/989107513004',
   email: 'info@azinchap.ir',
+  // Verified from the Google place "آذین چاپ البرز" (36.1942247, 50.2802217) —
+  // the printed Balad/Neshan pins use these same coordinates.
+  factoryCoordinates: { latitude: 36.1942247, longitude: 50.2802217 },
   mapLinks: {
-    google: 'https://maps.app.goo.gl/eyqmVhkZWXWiCa399',
-    balad: 'https://balad.ir/location?latitude=36.1942&longitude=50.2802',
-    neshan: 'https://neshan.org/maps/@50.2802,36.1942,16z',
+    google: 'https://www.google.com/maps/search/?api=1&query=36.1942247%2C50.2802217',
+    balad: 'https://balad.ir/location?latitude=36.1942247&longitude=50.2802217',
+    neshan: 'https://neshan.org/maps/@50.2802217,36.1942247,16z',
   },
 } as const;
 

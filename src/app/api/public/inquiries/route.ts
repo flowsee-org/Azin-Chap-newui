@@ -5,6 +5,13 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { CMS_URL } from '@/lib/cms-proxy';
 import { BASE_PATH } from '@/lib/assets';
+import {
+  INQUIRY_MAX_FILE_BYTES,
+  INQUIRY_MAX_FILES,
+  INQUIRY_MAX_TOTAL_BYTES,
+  INQUIRY_SUBJECT_CODES,
+} from '@/lib/inquiry';
+import { sendInquiryNotification, type InquiryMailAttachment } from '@/lib/inquiry-mail';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -15,9 +22,6 @@ const normalizeDigits = (value: string) =>
     .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660));
 
 const text = (value: unknown, max = 5000) => String(value ?? '').trim().slice(0, max);
-const MAX_FILE_BYTES = 5 * 1024 * 1024;
-const MAX_TOTAL_BYTES = 50 * 1024 * 1024;
-const MAX_FILES = 5;
 const FILE_TYPES: Record<string, string> = {
   'application/pdf': 'pdf',
   'image/jpeg': 'jpg',
@@ -25,7 +29,6 @@ const FILE_TYPES: Record<string, string> = {
   'image/webp': 'webp',
   'image/avif': 'avif',
 };
-const SUBJECT_CODES = new Set(['order', 'sales', 'management', 'feedback']);
 
 function validFile(type: string, bytes: Buffer) {
   if (type === 'application/pdf') return bytes.length > 5 && bytes.subarray(0, 5).toString('ascii') === '%PDF-';
@@ -38,6 +41,52 @@ function validFile(type: string, bytes: Buffer) {
 
 /** Bots tend to fill every field, including this one. */
 const isLikelySpam = (body: Record<string, unknown>) => Boolean(text(body.website ?? body.honeypot, 200));
+
+/**
+ * Best-effort company-inbox notification for CMS-forwarded inquiries.
+ * The CMS record is the receipt (its response is proxied untouched); this
+ * only adds the email copy when INQUIRY_DESTINATION_EMAIL/SMTP_* are set.
+ */
+async function notifyForwardedInquiry(body: FormData | ArrayBuffer, trackingCode: string) {
+  try {
+    let payload: Record<string, unknown> = {};
+    const attachments: InquiryMailAttachment[] = [];
+
+    if (body instanceof FormData) {
+      const raw = body.get('payload');
+      if (typeof raw === 'string') payload = JSON.parse(raw) as Record<string, unknown>;
+      for (const entry of body.getAll('attachments')) {
+        if (entry instanceof File) {
+          attachments.push({
+            filename: entry.name.slice(0, 255),
+            content: Buffer.from(await entry.arrayBuffer()),
+            contentType: entry.type,
+          });
+        }
+      }
+    } else {
+      payload = JSON.parse(new TextDecoder().decode(body)) as Record<string, unknown>;
+    }
+
+    const firstName = text(payload.firstName ?? payload.name, 80);
+    const lastName = text(payload.lastName, 80);
+    await sendInquiryNotification({
+      trackingCode: trackingCode || '—',
+      firstName,
+      lastName,
+      phone: normalizeDigits(text(payload.phone, 40)),
+      email: text(payload.email, 160).toLowerCase(),
+      subject: text(payload.subject, 120),
+      product: text(payload.product ?? payload.serviceSlug, 240),
+      message: text(payload.message, 5000),
+      source: text(payload.source, 40) || 'CONTACT_PAGE',
+      locale: payload.locale === 'en' ? 'en' : 'fa',
+      attachments,
+    });
+  } catch (error) {
+    console.warn('[public/inquiries] CMS-forwarded email notification skipped:', error instanceof Error ? error.message : error);
+  }
+}
 
 export async function POST(request: NextRequest) {
   // Forward to the headless CMS when configured so the CMS panel owns intake,
@@ -58,6 +107,16 @@ export async function POST(request: NextRequest) {
         headers,
         cache: 'no-store',
       });
+      if (upstream.ok) {
+        let forwardedTrackingCode = '';
+        try {
+          const parsed = JSON.parse(await upstream.clone().text()) as Record<string, unknown>;
+          if (typeof parsed.trackingCode === 'string') forwardedTrackingCode = parsed.trackingCode;
+        } catch {
+          // Non-JSON CMS response — notification still uses the form data.
+        }
+        await notifyForwardedInquiry(body, forwardedTrackingCode);
+      }
       const responseHeaders = new Headers();
       const upstreamType = upstream.headers.get('content-type');
       if (upstreamType) responseHeaders.set('content-type', upstreamType);
@@ -113,13 +172,13 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: false, error: 'ارسال درخواست تأیید نشد. صفحه را تازه‌سازی کنید و دوباره تلاش کنید.' }, { status: 400 });
     }
 
-    if (files.length > MAX_FILES) {
+    if (files.length > INQUIRY_MAX_FILES) {
       return NextResponse.json({ error: 'حداکثر ۵ فایل می‌توانید ضمیمه کنید.' }, { status: 413 });
     }
 
     const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
-    if (totalBytes > MAX_TOTAL_BYTES || files.some((file) => file.size <= 0 || file.size > MAX_FILE_BYTES)) {
-      return NextResponse.json({ error: 'حجم هر فایل حداکثر ۵ مگابایت و مجموع فایل‌ها حداکثر ۵۰ مگابایت است.' }, { status: 413 });
+    if (totalBytes > INQUIRY_MAX_TOTAL_BYTES || files.some((file) => file.size <= 0 || file.size > INQUIRY_MAX_FILE_BYTES)) {
+      return NextResponse.json({ error: 'حجم هر فایل حداکثر ۵ مگابایت و مجموع فایل‌ها حداکثر ۲۵ مگابایت است.' }, { status: 413 });
     }
 
     const firstName = text(body.firstName ?? body.name, 80);
@@ -143,11 +202,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'نام خانوادگی را وارد کنید.' }, { status: 400 });
     }
     const digits = (rawPhone.match(/\d/g) ?? []).length;
-    if (digits < 7) return NextResponse.json({ error: 'شماره تماس معتبر وارد کنید.' }, { status: 400 });
+    // Same rule as the client form (ContactInquiryForm.validate).
+    if (!/^[0-9+\-\s()]{7,20}$/.test(rawPhone) || digits < 7) {
+      return NextResponse.json({ error: 'شماره تماس معتبر وارد کنید.' }, { status: 400 });
+    }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: 'فرمت پست الکترونیک صحیح نیست.' }, { status: 400 });
     }
-    if (!SUBJECT_CODES.has(subjectCode)) {
+    if (!INQUIRY_SUBJECT_CODES.has(subjectCode)) {
       return NextResponse.json({ error: 'موضوع درخواست را انتخاب کنید.' }, { status: 400 });
     }
     if (!subject) {
@@ -218,7 +280,30 @@ export async function POST(request: NextRequest) {
       });
     });
 
-    console.info('[public/inquiries] saved', { id: inquiry.id, trackingCode: inquiry.trackingCode, source });
+    // The database record above is already the real receipt. Emailing the
+    // company inbox is a notification step driven by environment config
+    // (INQUIRY_DESTINATION_EMAIL + SMTP_*); when it is not configured no
+    // email is claimed as sent — the status is only logged server-side.
+    const mailAttachments: InquiryMailAttachment[] = preparedFiles.map(({ file, bytes }) => ({
+      filename: file.name.slice(0, 255),
+      content: bytes,
+      contentType: file.type,
+    }));
+    const mailStatus = await sendInquiryNotification({
+      trackingCode: inquiry.trackingCode,
+      firstName,
+      lastName,
+      phone: rawPhone,
+      email,
+      subject,
+      product,
+      message,
+      source,
+      locale,
+      attachments: mailAttachments,
+    });
+
+    console.info('[public/inquiries] saved', { id: inquiry.id, trackingCode: inquiry.trackingCode, source, mailStatus });
     return NextResponse.json({ ok: true, trackingCode: inquiry.trackingCode }, { status: 201 });
   } catch (error) {
     console.error('[public/inquiries] submission failed:', error);

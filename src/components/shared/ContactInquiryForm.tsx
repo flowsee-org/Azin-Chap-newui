@@ -10,6 +10,14 @@ import {
 } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { BASE_PATH } from '@/lib/assets';
+import { LoadingDots } from '@/components/shared/LoadingDots';
+import {
+  INQUIRY_ALLOWED_FILE_EXTENSIONS,
+  INQUIRY_ALLOWED_FILE_TYPES,
+  INQUIRY_MAX_FILE_BYTES,
+  INQUIRY_MAX_FILES,
+  INQUIRY_MAX_TOTAL_BYTES,
+} from '@/lib/inquiry';
 
 type InquiryErrors = {
   firstName?: string;
@@ -20,16 +28,10 @@ type InquiryErrors = {
   attachments?: string;
 };
 
-const MAX_FILES = 5;
-const MAX_FILE_BYTES = 5 * 1024 * 1024;
-const MAX_TOTAL_BYTES = 50 * 1024 * 1024;
-const ALLOWED_FILE_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/avif'];
-const ALLOWED_FILE_EXTENSIONS = '.pdf,.jpg,.jpeg,.png,.webp,.avif';
-
 const SUBJECT_OPTIONS = [
   { value: 'order', labelFa: 'ثبت سفارش', labelEn: 'Place an order' },
   { value: 'sales', labelFa: 'ارتباط با کارشناس فروش', labelEn: 'Talk to a sales expert' },
-  { value: 'management', labelFa: 'ارتباط با مدیریت', labelEn: 'Contact management' },
+  { value: 'management', labelFa: 'ارتباط با مدیریت/مدیرعامل', labelEn: 'Contact management / CEO' },
   { value: 'feedback', labelFa: 'انتقاد و پیشنهاد', labelEn: 'Feedback & suggestions' },
 ] as const;
 
@@ -97,19 +99,19 @@ export function ContactInquiryForm({
     const next = [...files];
 
     for (const file of picked) {
-      if (!ALLOWED_FILE_TYPES.includes(file.type)) {
+      if (!INQUIRY_ALLOWED_FILE_TYPES.includes(file.type as (typeof INQUIRY_ALLOWED_FILE_TYPES)[number])) {
         nextErrors.attachments = isFa
           ? 'فرمت مجاز فایل‌ها PDF، JPG، PNG، WebP و AVIF است.'
           : 'Allowed file types are PDF, JPG, PNG, WebP and AVIF.';
         continue;
       }
-      if (file.size <= 0 || file.size > MAX_FILE_BYTES) {
+      if (file.size <= 0 || file.size > INQUIRY_MAX_FILE_BYTES) {
         nextErrors.attachments = isFa
           ? 'حجم هر فایل حداکثر ۵ مگابایت است.'
           : 'Each file must be no larger than 5 MB.';
         continue;
       }
-      if (next.length >= MAX_FILES) {
+      if (next.length >= INQUIRY_MAX_FILES) {
         nextErrors.attachments = isFa
           ? 'حداکثر ۵ فایل می‌توانید ضمیمه کنید.'
           : 'You can attach up to 5 files.';
@@ -119,13 +121,13 @@ export function ContactInquiryForm({
     }
 
     const total = next.reduce((sum, file) => sum + file.size, 0);
-    if (total > MAX_TOTAL_BYTES) {
+    if (total > INQUIRY_MAX_TOTAL_BYTES) {
       nextErrors.attachments = isFa
-        ? 'حجم مجموع فایل‌ها حداکثر ۵۰ مگابایت است.'
-        : 'Total attachment size must not exceed 50 MB.';
+        ? 'حجم مجموع فایل‌ها حداکثر ۲۵ مگابایت است.'
+        : 'Total attachment size must not exceed 25 MB.';
     }
 
-    setFiles(total > MAX_TOTAL_BYTES ? files : next);
+    setFiles(total > INQUIRY_MAX_TOTAL_BYTES ? files : next);
     setErrors((prev) => ({ ...prev, attachments: nextErrors.attachments }));
   };
 
@@ -313,6 +315,7 @@ export function ContactInquiryForm({
             name="firstName"
             type="text"
             autoComplete="given-name"
+            maxLength={80}
             value={firstName}
             onChange={(e) => {
               setFirstName(e.target.value);
@@ -335,6 +338,7 @@ export function ContactInquiryForm({
             name="lastName"
             type="text"
             autoComplete="family-name"
+            maxLength={80}
             value={lastName}
             onChange={(e) => {
               setLastName(e.target.value);
@@ -410,6 +414,7 @@ export function ContactInquiryForm({
             type="email"
             inputMode="email"
             autoComplete="email"
+            maxLength={160}
             dir="ltr"
             value={email}
             onChange={(e) => {
@@ -435,6 +440,7 @@ export function ContactInquiryForm({
           id="inq-message"
           name="message"
           rows={4}
+          maxLength={5000}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder={t.messagePlaceholder}
@@ -452,7 +458,7 @@ export function ContactInquiryForm({
           name="attachments"
           type="file"
           multiple
-          accept={ALLOWED_FILE_EXTENSIONS}
+          accept={INQUIRY_ALLOWED_FILE_EXTENSIONS}
           onChange={handleFilesChange}
           className="peer sr-only"
         />
@@ -465,8 +471,8 @@ export function ContactInquiryForm({
         </label>
         <p className="text-[11px] leading-6 text-[var(--text-muted)]">
           {isFa
-            ? 'فرمت‌های مجاز: PDF، JPG، PNG، WebP و AVIF — حداکثر ۵ فایل، هر فایل تا ۵ مگابایت (مجموعاً ۵۰ مگابایت).'
-            : 'Allowed: PDF, JPG, PNG, WebP and AVIF — up to 5 files, max 5 MB each (50 MB total).'}
+            ? 'فرمت‌های مجاز: PDF، JPG، PNG، WebP و AVIF — حداکثر ۵ فایل، هر فایل تا ۵ مگابایت (مجموعاً حداکثر ۲۵ مگابایت).'
+            : 'Allowed: PDF, JPG, PNG, WebP and AVIF — up to 5 files, max 5 MB each (25 MB total).'}
         </p>
         {files.length > 0 && (
           <ul className="space-y-2">
@@ -512,15 +518,21 @@ export function ContactInquiryForm({
       <button
         type="submit"
         disabled={submitting}
+        aria-busy={submitting}
         className={`ds-btn ds-btn--lg ds-btn--primary ${isRtl ? 'ms-auto' : 'me-auto'}`}
       >
-        <span>
-          {submitting
-            ? isFa
-              ? 'در حال ارسال…'
-              : 'Sending...'
-            : t.submitButton}
-        </span>
+        {submitting ? (
+          <span className="inline-flex items-center gap-2">
+            <LoadingDots
+              size="sm"
+              tone="inherit"
+              label={isFa ? 'در حال ارسال…' : 'Sending...'}
+            />
+            <span>{isFa ? 'در حال ارسال…' : 'Sending...'}</span>
+          </span>
+        ) : (
+          <span>{t.submitButton}</span>
+        )}
         {isRtl ? (
           <ArrowUpLeft className="h-4 w-4" aria-hidden="true" />
         ) : (

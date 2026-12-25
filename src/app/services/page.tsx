@@ -39,7 +39,7 @@ export default function ServicesPage() {
                 href={`/services/${service.id}`}
                 className="ds-card ds-card--interactive reveal-card flex scroll-mt-28 flex-col overflow-hidden text-inherit no-underline"
               >
-                <div className="ds-card-media relative aspect-[16/10]">
+                <div className="ds-card-media relative">
                   <img
                     src={withBasePath(SERVICE_IMAGES[service.id] || '/images/machine-heliostar.jpg')}
                     alt={service.title}

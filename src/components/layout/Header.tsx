@@ -67,9 +67,15 @@ export function Header() {
                   alt={t.brandName}
                   className="header-logo"
                 />
-                <span className="brand-nastaliq-word" lang="fa" dir="rtl" aria-hidden="true">
-                  آذین چاپ
-                </span>
+                {isFa ? (
+                  <span className="brand-nastaliq-word" lang="fa" dir="rtl" aria-hidden="true">
+                    آذین چاپ
+                  </span>
+                ) : (
+                  <span className="header-brand-name" lang="en" dir="ltr">
+                    {t.brandName}
+                  </span>
+                )}
               </>
             ) : (
               <span className="px-2 text-lg font-black">{t.brandName}</span>
@@ -154,9 +160,15 @@ export function Header() {
                     alt={t.brandName}
                     className="h-9 w-auto max-w-[150px] object-contain"
                   />
-                  <span className="brand-nastaliq-word" lang="fa" dir="rtl" aria-hidden="true">
-                    آذین چاپ
-                  </span>
+                  {isFa ? (
+                    <span className="brand-nastaliq-word" lang="fa" dir="rtl" aria-hidden="true">
+                      آذین چاپ
+                    </span>
+                  ) : (
+                    <span className="header-brand-name text-[var(--text-primary)]" lang="en" dir="ltr">
+                      {t.brandName}
+                    </span>
+                  )}
                 </>
               ) : (
                 <span className="text-base font-black text-[var(--text-primary)]">{t.brandName}</span>

@@ -18,16 +18,20 @@ type PublicClient = {
 function ClientItem({
   item,
   lang,
+  decorative = false,
 }: {
   item: PublicClient;
   lang: LangMode;
+  decorative?: boolean;
 }) {
   const brandSlug = resolveBrandSlug(item.name);
-  const logoAlt = item.name
-    ? `${item.name} logo`
-    : lang === 'fa'
-      ? 'نشان مشتری آذین چاپ'
-      : 'Azin Chap client logo';
+  const logoAlt = decorative
+    ? ''
+    : item.name
+      ? `${item.name} logo`
+      : lang === 'fa'
+        ? 'نشان مشتری آذین چاپ'
+        : 'Azin Chap client logo';
   const image = brandSlug ? (
     <BrandIcon name={brandSlug} alt={logoAlt} className="client-strip-logo" />
   ) : item.logoUrl ? (
@@ -46,7 +50,12 @@ function ClientItem({
     </span>
   );
 
-  return <div className="client-strip-item">{content}</div>;
+  // Client logos are intentionally display-only: no <a> wrapper and no external links.
+  return (
+    <div className="client-strip-item" aria-hidden={decorative ? 'true' : undefined}>
+      {content}
+    </div>
+  );
 }
 
 export function PartnerLogosMarquee({ lang }: { lang: LangMode }) {
@@ -119,14 +128,23 @@ export function PartnerLogosMarquee({ lang }: { lang: LangMode }) {
   const loop = [...items, ...items];
 
   return (
-    <div className="client-strip select-none" dir="ltr">
+    <section
+      className="client-strip select-none"
+      dir="ltr"
+      aria-label={lang === 'fa' ? 'لوگوی مشتریان آذین چاپ' : 'Azin Chap client logos'}
+    >
       <div className="marquee-wrap overflow-hidden">
         <div className="marquee-track">
           {loop.map((item, index) => (
-            <ClientItem key={`strip-${item.id}-${index}`} item={item} lang={lang} />
+            <ClientItem
+              key={`strip-${item.id}-${index}`}
+              item={item}
+              lang={lang}
+              decorative={index >= items.length}
+            />
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

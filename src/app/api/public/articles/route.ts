@@ -16,6 +16,8 @@ export async function GET(request: NextRequest) {
     const featuredOnly = params.get('featured') === '1' || params.get('featured') === 'true';
     const rawLimit = Number.parseInt(params.get('limit') ?? '', 10);
     const limit = Number.isFinite(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, 50) : undefined;
+    const rawOffset = Number.parseInt(params.get('offset') ?? '', 10);
+    const offset = Number.isFinite(rawOffset) && rawOffset > 0 ? rawOffset : undefined;
 
     const items = await prisma.article.findMany({
       where: {
@@ -30,6 +32,7 @@ export async function GET(request: NextRequest) {
         { createdAt: 'desc' },
       ],
       ...(limit ? { take: limit } : {}),
+      ...(offset ? { skip: offset } : {}),
       include: {
         texts: { where: { locale: { in: locale === 'fa' ? ['fa'] : ['en', 'fa'] } } },
         category: { include: { texts: { where: { locale: { in: locale === 'fa' ? ['fa'] : ['en', 'fa'] } } } } },

@@ -2,62 +2,21 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Call as Phone, Sms as Mail, Whatsapp, Location as MapPin } from 'iconsax-react';
+import { Location as MapPin } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { CONTACT_INFO, NAV_ITEMS, SITE_COPY } from '@/data/navigation';
 import { withBasePath } from '@/lib/assets';
 import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
+import { FloatingContact } from '@/components/layout/FloatingContact';
 
 export function Footer() {
   const { lang, t } = useSite();
   const copy = SITE_COPY[lang];
   const isFa = lang === 'fa';
 
-  const floatingLinks = [
-    {
-      key: 'email',
-      href: `mailto:${CONTACT_INFO.email}`,
-      label: isFa ? 'ارسال ایمیل' : 'Email us',
-      className: 'floating-contact-email',
-      icon: <Mail aria-hidden="true" />,
-    },
-    {
-      key: 'call',
-      href: CONTACT_INFO.factoryTel,
-      label: isFa ? 'تماس مستقیم' : 'Call us',
-      className: 'floating-contact-call',
-      icon: <Phone aria-hidden="true" />,
-    },
-    {
-      key: 'whatsapp',
-      href: CONTACT_INFO.whatsapp,
-      label: isFa ? 'واتساپ' : 'WhatsApp',
-      className: 'floating-contact-whatsapp',
-      icon: <Whatsapp aria-hidden="true" />,
-      external: true,
-    },
-  ];
-
   return (
     <>
-      <div
-        className="floating-contact"
-        role="complementary"
-        aria-label={isFa ? 'راه‌های ارتباط سریع' : 'Quick contact'}
-      >
-        {floatingLinks.map((item) => (
-          <a
-            key={item.key}
-            href={item.href}
-            aria-label={item.label}
-            className={`floating-contact-link ${item.className}`}
-            {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-          >
-            <span className="floating-contact-icon">{item.icon}</span>
-            <span className="floating-contact-label">{item.label}</span>
-          </a>
-        ))}
-      </div>
+      <FloatingContact />
 
       <PartnerLogosMarquee lang={lang} />
 
@@ -67,17 +26,23 @@ export function Footer() {
             <div className="footer-top">
               <Link href="/" aria-label={t.brandName} className="footer-brand">
                 <img
-                  src={withBasePath(t.brandLogo)}
+                  src={withBasePath('/images/logo-aca-white.svg')}
                   alt={t.brandName}
-                  width={190}
+                  width={81}
                   height={50}
                   className="footer-logo footer-logo--white"
                   loading="lazy"
                   decoding="async"
                 />
-                <span className="brand-nastaliq-word" lang="fa" dir="rtl" aria-hidden="true">
-                  آذین چاپ
-                </span>
+                {isFa ? (
+                  <span className="brand-nastaliq-word" lang="fa" dir="rtl" aria-hidden="true">
+                    آذین چاپ
+                  </span>
+                ) : (
+                  <span className="footer-brand-name" lang="en" dir="ltr">
+                    {t.brandName}
+                  </span>
+                )}
               </Link>
               <p className="footer-tagline">{copy.brandSub}</p>
             </div>
@@ -96,7 +61,7 @@ export function Footer() {
                   <li>
                     <span className="footer-contact-label">{isFa ? 'فاکس:' : 'Fax:'}</span>{' '}
                     <span className="footer-contact-static" dir="ltr">
-                      {isFa ? '۰۲۸-۳۲۸۴۸۱۶۷' : '+98 28 3284 8167'}
+                      {isFa ? CONTACT_INFO.factoryFaxDisplayFa : CONTACT_INFO.factoryFaxDisplayEn}
                     </span>
                   </li>
                   <li>

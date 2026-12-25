@@ -8,6 +8,7 @@ import { QuoteModal } from '@/components/layout/QuoteModal';
 import { RevealObserver } from '@/components/shared/RevealObserver';
 import { ScrollRestoration } from '@/components/shared/ScrollRestoration';
 import { SingleLineHeadings } from '@/components/shared/SingleLineHeadings';
+import { NavigationProgress } from '@/components/layout/NavigationProgress';
 
 export const metadata: Metadata = {
   title: 'آذین چاپ البرز | چاپ و بسته‌بندی انعطاف‌پذیر، روتوگراور و لیبل شرینک',
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <RevealObserver />
           <ScrollRestoration />
           <SingleLineHeadings />
+          <NavigationProgress />
           <div className="min-h-screen flex flex-col">
             <Header />
             <main className="flex-1">{children}</main>

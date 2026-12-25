@@ -28,7 +28,7 @@ function ContactContent() {
     {
       labelFa: 'فاکس کارخانه',
       labelEn: 'Factory fax',
-      display: isFa ? '۰۲۸-۳۲۸۴۸۱۶۷' : '+98 28 3284 8167',
+      display: isFa ? CONTACT_INFO.factoryFaxDisplayFa : CONTACT_INFO.factoryFaxDisplayEn,
     },
     {
       labelFa: 'دفتر تهران',
@@ -108,7 +108,7 @@ function ContactContent() {
                     {phoneLines.map((line, index) => (
                       <li
                         key={`${line.labelEn}-${index}`}
-                        className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs sm:text-sm"
+                        className="flex items-baseline gap-x-2 whitespace-nowrap text-xs sm:text-sm"
                       >
                         <span className="text-[var(--text-muted)]">{isFa ? line.labelFa : line.labelEn}:</span>
                         {line.href ? (
@@ -216,34 +216,28 @@ function ContactContent() {
                 ))}
               </div>
             </div>
-            <div className="relative h-72 w-full overflow-hidden bg-[#edf0ee] sm:h-80">
-              <img
-                src={withBasePath('/images/azin-factory-map.jpg')}
-                alt={
-                  isFa
-                    ? 'نقشه موقعیت کارخانه آذین چاپ البرز در شهرک صنعتی کاسپین ۱ قزوین'
-                    : 'Map location of Azin Chap Alborz factory in Caspian Industrial City 1, Qazvin'
-                }
-                className="h-full w-full object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-              <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"
-                aria-hidden="true"
-              />
-              <div className="ds-badge ds-badge--overlay pointer-events-none absolute bottom-3 start-3 max-w-[calc(100%-1.5rem)] py-2 text-slate-800 sm:text-xs">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
-                  <span>
-                    {isFa
-                      ? 'شهرک صنعتی کاسپین ۱، میدان دهخدا، خیابان نهم، قزوین'
-                      : 'Caspian Industrial City 1, Dehkhoda Sq., 9th St., Qazvin'}
-                  </span>
-                </span>
+            {/* Static map image only — it is not an interactive map. Directions start from the buttons above. */}
+            <figure className="m-0">
+              <div className="relative h-72 w-full overflow-hidden bg-[#edf0ee] sm:h-80">
+                <img
+                  src={withBasePath('/images/azin-factory-map.jpg')}
+                  alt={
+                    isFa
+                      ? 'تصویر ثابت نقشه موقعیت کارخانه آذین چاپ البرز در شهرک صنعتی کاسپین ۱ قزوین (غیرتعاملی)'
+                      : 'Static map image of the Azin Chap Alborz factory location in Caspian Industrial City 1, Qazvin (non-interactive)'
+                  }
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] px-4 py-2.5 text-[11px] text-[var(--text-muted)] sm:px-5">
+              <figcaption className="border-t border-[var(--border-subtle)] px-4 py-2.5 text-[11px] leading-6 text-[var(--text-muted)] sm:px-5">
+                {isFa
+                  ? 'تصویر ثابت نقشه است و تعاملی نیست؛ برای مسیریابی دقیق، یکی از دکمه‌های گوگل مپ، بلد یا نشان را انتخاب کنید.'
+                  : 'This is a static map image, not an interactive map. For directions, use Google Maps, Balad, or Neshan above.'}
+              </figcaption>
+            </figure>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-[11px] text-[var(--text-muted)] sm:px-5">
               <span>{isFa ? 'برای مسیریابی، یکی از سرویس‌های نقشه را انتخاب کنید.' : 'Choose a map service for directions.'}</span>
               <a
                 href="https://www.openstreetmap.org/copyright"

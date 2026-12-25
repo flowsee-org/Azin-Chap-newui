@@ -26,9 +26,7 @@ export function PageHero({ title, subtitle, breadcrumbs, action, image }: PageHe
 
   const section = pathname.startsWith('/about')
     ? t.about
-    : pathname.startsWith('/capabilities')
-      ? t.capabilities
-      : pathname.startsWith('/products')
+    : pathname.startsWith('/products')
         ? t.products
         : pathname.startsWith('/portfolio')
           ? t.projects
@@ -132,7 +130,7 @@ export function PageHero({ title, subtitle, breadcrumbs, action, image }: PageHe
         </>
       )}
 
-      <div className="shell relative z-10 w-full py-14 md:py-16 lg:py-20">
+      <div className="shell relative z-10 w-full py-12 md:py-14 lg:py-16">
         {breadcrumbs.length > 0 && (
           <nav aria-label={lang === 'fa' ? 'مسیر صفحه' : 'Breadcrumb'} className="mb-5">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-white/75 sm:text-sm">
@@ -155,7 +153,7 @@ export function PageHero({ title, subtitle, breadcrumbs, action, image }: PageHe
         )}
 
         <div className="max-w-4xl">
-          <h1 className="hero-title-shadow text-2xl font-black leading-[1.55] text-white sm:text-4xl sm:leading-[1.4] lg:text-[54px] lg:leading-[1.3]">
+          <h1 className="hero-title hero-title-shadow">
             {title}
           </h1>
           {subtitle?.trim() && (

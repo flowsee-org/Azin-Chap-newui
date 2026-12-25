@@ -36,7 +36,7 @@ export function ArticleCard({ article, index = 0 }: { article: ArticleCardItem; 
       className="ds-card ds-card--interactive reveal-card group flex h-full cursor-pointer flex-col justify-between overflow-hidden text-inherit no-underline"
     >
       <div>
-        <div className="ds-card-media relative aspect-[16/10]">
+        <div className="ds-card-media relative aspect-[4/3]">
           <img
             src={cover}
             alt={article.title}

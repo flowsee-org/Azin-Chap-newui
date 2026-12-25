@@ -15,6 +15,19 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        // Samples now live on their product pages; the standalone listing is retired.
+        source: '/portfolio',
+        destination: '/products',
+        permanent: true
+      },
+      {
+        // Services are the single reference for the four core services;
+        // the old five-line capabilities page is retired into it.
+        source: '/capabilities',
+        destination: '/services',
+        permanent: true
+      },
+      {
         source: '/admin',
         destination: `${adminUrl}/admin`,
         permanent: false

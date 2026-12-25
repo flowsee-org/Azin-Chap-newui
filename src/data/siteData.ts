@@ -12,6 +12,8 @@ export interface ServiceItem {
 export interface ProjectItem {
   id: string;
   slug: string;
+  /** Product this sample belongs to; shown on that product page. */
+  productSlug?: string;
   title: string;
   category: string;
   client: string;
@@ -352,14 +354,14 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     quoteCtaLink: 'modal',
     buttonLinks: {
       homeSecondaryHero: '#projects',
-      homeCapabilities: '/capabilities/',
-      homePortfolio: '/portfolio/',
+      homeCapabilities: '/services/',
+      homePortfolio: '/products/',
       homeProducts: '/products/',
-      aboutCapabilities: '/capabilities/',
+      aboutCapabilities: '/services/',
       productQuote: '/contact/',
       productBack: '/products/',
       articleBack: '/articles/',
-      contactMap: 'https://maps.app.goo.gl/eyqmVhkZWXWiCa399',
+      contactMap: 'https://www.google.com/maps/search/?api=1&query=36.1942247%2C50.2802217',
     },
     langSwitchLabel: 'EN',
     footer: {
@@ -376,7 +378,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       subtitle:
         'تنها تولیدکننده فیلم PVC شرینک ۱۰۵۰ میلی‌متر در ایران؛ چاپ روتوگراور ۷ و ۸ رنگ، لیبل شرینک اسلیو و لفاف چندلایه با استانداردهای بهداشتی و صنعتی.',
       primaryCta: 'دریافت استعلام قیمت',
-      secondaryCta: 'مشاهده نمونه‌کارها',
+      secondaryCta: 'مشاهده محصولات',
       image: '/images/machine-gravure.jpg',
       images: [],
       metrics: [
@@ -465,11 +467,12 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           id: 'proj-1',
           slug: 'metallized-snack-film',
+          productSlug: 'ffs-snack-metallized-roll',
           title: 'لفاف سه‌لایه متالایز اسنک و چیپس',
           category: 'بسته‌بندی غذایی',
           client: 'مزمز',
           material: 'BOPP 20μ + MET-BOPP 20μ + PE',
-          image: '/images/machine-gravure.jpg',
+          image: '/images/azin-film-rolls.webp',
           content: '',
           gallery: ['/images/machine-gravure.jpg', '/images/azin-cat-snacks.jpg', '/images/azin-film-closeup.jpg', '/images/azin-qc-lab.jpg'],
           videos: [],
@@ -480,6 +483,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           id: 'proj-2',
           slug: 'shrink-beverage-sleeve',
+          productSlug: 'shrink-sleeve-pvc-360',
           title: 'لیبل شرینک اسلیو ۷۰٪ برای بطری نوشیدنی',
           category: 'شرینک اسلیو',
           client: 'زمزم',
@@ -494,11 +498,12 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           id: 'proj-3',
           slug: 'coffee-pouch',
+          productSlug: 'stand-up-zipper-pouch',
           title: 'چاپ لفاف چندلایه پلی‌استر و آلومینیوم',
           category: 'پاکت قهوه و خشکبار',
           client: 'هاراز',
           material: 'Matte BOPP + Aluminum Foil + LLDPE',
-          image: '/images/facility-drupa.jpg',
+          image: '/images/product-pvc.webp',
           content: '',
           gallery: ['/images/facility-drupa.jpg', '/images/azin-cat-pouches.jpg', '/images/azin-cat-biscuits.jpg', '/images/azin-engraving-line.jpg'],
           videos: [],
@@ -508,6 +513,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           id: 'proj-4',
           slug: 'detergent-laminate',
+          productSlug: 'high-barrier-detergent-laminate',
           title: 'لفاف بسته‌بندی پودر شوینده و کپسول لباسشویی',
           category: 'شوینده و بهداشتی',
           client: 'پاک‌نام',
@@ -522,11 +528,12 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           id: 'proj-5',
           slug: 'frozen-dairy-wrap',
+          productSlug: 'ffs-pearlized-cold-seal-roll',
           title: 'لفاف بسته‌بندی بستنی و لبنیات سردخانه‌ای',
           category: 'بسته‌بندی غذایی',
           client: 'میهن',
           material: 'Pearlized BOPP 35μ + Cold-Seal',
-          image: '/images/azin-film-rolls.webp',
+          image: '/images/azin-labels-rolls.webp',
           content: '',
           gallery: ['/images/azin-film-rolls.webp', '/images/azin-film-closeup.jpg', '/images/azin-cat-biscuits.jpg', '/images/azin-qc-lab.jpg'],
           videos: [],
@@ -632,9 +639,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       subtitle:
         'کارشناسان فنی و فروش آذین چاپ البرز آماده بررسی مشخصات بسته‌بندی شما و ارائه پیش‌فاکتور دقیق هستند.',
       addressLabel: 'آدرس کارخانه',
-      addressValue: 'قزوین، شهرک صنعتی کاسپین ۱ — صندوق پستی: ۳۴۴۵۱-۸۱۵۶',
+      addressValue: 'قزوین، شهرک صنعتی کاسپین ۱، میدان دهخدا، خیابان نهم — صندوق پستی: ۳۴۴۵۱-۸۱۵۶',
       phoneLabel: 'شماره تماس شرکت',
-      phoneValue: 'کارخانه: ۰۲۸-۳۲۸۴۸۱۶۴-۷ (فاکس: ۳۲۸۴۸۱۶۷)  |  دفتر تهران: ۰۲۱۶۶۰۱۶۹۴۴ / ۶۶۰۴۶۸۵۰',
+      phoneValue: 'کارخانه: ۰۲۸-۳۲۸۴۸۱۶۴-۷ (فاکس: ۳۲۸۴۸۱۶۷)  |  دفتر تهران: ۰۲۱۶۶۰۱۶۹۴۴',
       emailLabel: 'پست الکترونیک',
       emailValue: 'info@azinchap.ir',
       hoursLabel: 'ساعات پاسخگویی',
@@ -839,7 +846,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           subtitle: 'جمع‌شوندگی تا ۷۸٪ برای بطری‌های با فرم‌های خاص و کمر باریک',
           summary:
             'فیلم PETG دوستدار محیط زیست و قابل بازیافت با شفافیت کریستالی و تطابق کامل روی ظروف آرایشی، بهداشتی و نوشیدنی‌های لوکس.',
-          image: '/images/product-all.webp',
+          image: '/images/azin-cat-pvc.jpg',
           gallery: ['/images/product-all.webp', '/images/azin-cat-pet.jpg', '/images/azin-shrink-labels.webp', '/images/azin-film-closeup.jpg'],
           layerStructure: 'High-Shrink PETG Film (TD Shrink up to 78%)',
           thickness: '۴۵ الی ۵۰ میکرون (μ)',
@@ -931,7 +938,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           subtitle: 'مقاومت بالا در برابر مواد قلیایی، اسانس‌ها و فشار سقوط',
           summary:
             'ساختار تقویت‌شده PET/PE و BOPP/PE با ضخامت دوخت بالا برای بسته‌بندی پودرهای ماشین لباسشویی و محصولات بهداشتی سنگین.',
-          image: '/images/azin-cat-pvc.jpg',
+          image: '/images/product-all.webp',
           gallery: ['/images/azin-cat-pvc.jpg', '/images/product-pvc.webp', '/images/machine-gravure.jpg', '/images/azin-qc-lab.jpg'],
           layerStructure: 'PET 12μ + High-Tensile Co-Ex PE 90μ',
           thickness: '۱۰۰ الی ۱۳۰ میکرون (μ)',
@@ -1172,7 +1179,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         { value: 'تندیس زرین', label: 'برترین چاپخانه جشنواره صنعت چاپ ایران' },
       ],
       missionEyebrow: 'MISSION & VISION // ماموریت و چشم‌انداز',
-      missionTitle: 'تعهد به کیفیت، ماندگاری و بهره‌وری خطوط بسته‌بندی',
+      missionTitle: 'ماموریت و چشم‌انداز',
       missionCards: [
         {
           title: 'ماموریت سازمانی (Mission)',
@@ -1337,7 +1344,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     quoteCta: 'Quick Quote',
     quoteCtaLink: 'modal',
     buttonLinks: {
-      homeSecondaryHero: '#projects', homeCapabilities: '/capabilities/', homePortfolio: '/portfolio/', homeProducts: '/products/', aboutCapabilities: '/capabilities/', productQuote: '/contact/', productBack: '/products/', articleBack: '/articles/', contactMap: 'https://maps.app.goo.gl/eyqmVhkZWXWiCa399',
+      homeSecondaryHero: '#projects', homeCapabilities: '/services/', homePortfolio: '/products/', homeProducts: '/products/', aboutCapabilities: '/services/', productQuote: '/contact/', productBack: '/products/', articleBack: '/articles/', contactMap: 'https://www.google.com/maps/search/?api=1&query=36.1942247%2C50.2802217',
     },
     langSwitchLabel: 'FA',
     footer: {
@@ -1354,7 +1361,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       subtitle:
         'Iran’s sole producer of 1050mm PVC shrink film — 7 & 8-color rotogravure, shrink sleeves and multi-layer laminates to food-grade standards.',
       primaryCta: 'Request a Quote',
-      secondaryCta: 'Explore Projects',
+      secondaryCta: 'View Products',
       image: '/images/machine-gravure.jpg',
       images: [],
       metrics: [
@@ -1443,11 +1450,12 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           id: 'proj-1',
           slug: 'metallized-snack-film',
+          productSlug: 'ffs-snack-metallized-roll',
           title: '3-Layer Metallized Snack & Chips Film',
           category: 'Food Packaging',
           client: 'MazMaz',
           material: 'BOPP 20μ + MET-BOPP 20μ + PE',
-          image: '/images/machine-gravure.jpg',
+          image: '/images/azin-film-rolls.webp',
           content: '',
           gallery: ['/images/machine-gravure.jpg', '/images/azin-cat-snacks.jpg', '/images/azin-film-closeup.jpg', '/images/azin-qc-lab.jpg'],
           videos: [],
@@ -1458,6 +1466,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           id: 'proj-2',
           slug: 'shrink-beverage-sleeve',
+          productSlug: 'shrink-sleeve-pvc-360',
           title: '70% Shrink Beverage Bottle Sleeve',
           category: 'Shrink Sleeve',
           client: 'Zamzam',
@@ -1472,11 +1481,12 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           id: 'proj-3',
           slug: 'coffee-pouch',
+          productSlug: 'stand-up-zipper-pouch',
           title: 'Zippered & Valved Specialty Coffee Pouch',
           category: 'Coffee & Nuts',
           client: 'Haraz',
           material: 'Matte BOPP + Aluminum Foil + LLDPE',
-          image: '/images/facility-drupa.jpg',
+          image: '/images/product-pvc.webp',
           content: '',
           gallery: ['/images/facility-drupa.jpg', '/images/azin-cat-pouches.jpg', '/images/azin-cat-biscuits.jpg', '/images/azin-engraving-line.jpg'],
           videos: [],
@@ -1486,6 +1496,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           id: 'proj-4',
           slug: 'detergent-laminate',
+          productSlug: 'high-barrier-detergent-laminate',
           title: 'Heavy-Duty Detergent & Pod Laminate',
           category: 'Home & Personal Care',
           client: 'Paknam',
@@ -1500,11 +1511,12 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           id: 'proj-5',
           slug: 'frozen-dairy-wrap',
+          productSlug: 'ffs-pearlized-cold-seal-roll',
           title: 'Cold-Seal Ice Cream & Frozen Dairy Wrap',
           category: 'Food Packaging',
           client: 'Mihan',
           material: 'Pearlized BOPP 35μ + Cold-Seal',
-          image: '/images/azin-film-rolls.webp',
+          image: '/images/azin-labels-rolls.webp',
           content: '',
           gallery: ['/images/azin-film-rolls.webp', '/images/azin-film-closeup.jpg', '/images/azin-cat-biscuits.jpg', '/images/azin-qc-lab.jpg'],
           videos: [],
@@ -1610,9 +1622,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       subtitle:
         'Our technical sales engineers at Azin Chap Alborz are ready to review your packaging specs and issue a detailed quote.',
       addressLabel: 'Factory Address',
-      addressValue: 'Caspian Industrial City 1, Qazvin, Iran — P.O.Box: 34451-8156',
+      addressValue: '9th St., Dehkhoda Sq., Caspian Industrial City 1, Qazvin, Iran — P.O.Box: 34451-8156',
       phoneLabel: 'Company Phone',
-      phoneValue: 'Factory: +98 28 3284 8164-7 (Fax: 32848167)  |  Tehran: +98 21 6601 6944 / 6604 6850',
+      phoneValue: 'Factory: +98 28 3284 8164-7 (Fax: 32848167)  |  Tehran: +98 21 6601 6944',
       emailLabel: 'Email Address',
       emailValue: 'info@azinchap.ir',
       hoursLabel: 'Working Hours',
@@ -1814,7 +1826,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           subtitle: 'Up to 78% shrinkage for complex asymmetric bottle geometries',
           summary:
             'Recyclable crystal-clear PETG sleeve engineered for waisted cosmetic, personal care, and premium glass beverage bottles.',
-          image: '/images/product-all.webp',
+          image: '/images/azin-cat-pvc.jpg',
           layerStructure: 'High-Shrink PETG Film (TD Shrink up to 78%)',
           thickness: '45 – 50 μm',
           barrierSpec: 'High chemical resistance to alcohols and surfactants',
@@ -1880,7 +1892,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           subtitle: 'Near-zero oxygen & moisture transmission for pharma and instant powders',
           summary:
             'Pinhole-free aluminum foil laminated with PET and LLDPE for pharmaceutical sachets, 3-in-1 coffee sticks, and sports nutrition.',
-          image: '/images/facility-drupa.jpg',
+          image: '/images/azin-cat-metalized.jpg',
           layerStructure: 'PET 12μ + PE 15μ + AL Foil 9μ + LLDPE 50μ',
           thickness: '85 – 115 μm',
           barrierSpec: 'OTR ≈ 0.00 cc/m²·day | WVTR ≈ 0.00 g/m²·day',
@@ -1902,7 +1914,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           subtitle: 'Engineered against alkaline powders, fragrances, and drop impact',
           summary:
             'Heavy-gauge PET/PE laminate with anti-static sealant for laundry powder, dishwasher tablets, and granular home-care packs.',
-          image: '/images/azin-shrink-labels.webp',
+          image: '/images/product-all.webp',
           layerStructure: 'PET 12μ + High-Tensile Co-Ex PE 90μ',
           thickness: '100 – 130 μm',
           barrierSpec: 'Prevents fragrance migration & seam bursting',
@@ -2142,7 +2154,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         { value: 'Gold Trophy', label: 'Iran Print Industry Festival Winner' },
       ],
       missionEyebrow: 'MISSION & VISION // STRATEGIC DIRECTION',
-      missionTitle: 'Committed to Shelf Impact, Barrier Integrity & Line Efficiency',
+      missionTitle: 'Mission & Vision',
       missionCards: [
         {
           title: 'Our Mission',

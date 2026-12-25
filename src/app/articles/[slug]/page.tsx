@@ -3,20 +3,48 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Calendar as CalendarDays, User as UserRound } from 'iconsax-react';
+import { ArrowLeft, ArrowRight, Calendar as CalendarDays, Heart, User as UserRound } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
 import { sanitizeArticleHtml } from '@/lib/article-html';
 import { resolveArticleCategory, resolveArticleCover } from '@/lib/articleMedia';
+import { LoadingDots } from '@/components/shared/LoadingDots';
+import { ElasticCounter } from '@/components/shared/ElasticCounter';
 
 export default function ArticleDetailPage() {
   const params = useParams<{ slug: string }>();
   const { lang, dir, t, buttonUrl } = useSite();
   const [databaseArticle, setDatabaseArticle] = useState<any | null>(null);
   const [articleResolved, setArticleResolved] = useState(false);
+  const [likeCount, setLikeCount] = useState(0);
+  const [likeCountLoaded, setLikeCountLoaded] = useState(false);
   const isFa = lang === 'fa';
   const isRtl = dir === 'rtl';
+
+  useEffect(() => {
+    let stored = 0;
+    try {
+      const parsed = Number(window.localStorage.getItem(`azin-article-likes:${params.slug}`) || '0');
+      if (Number.isFinite(parsed) && parsed > 0) stored = Math.floor(parsed);
+    } catch {
+      // Storage can be unavailable in private mode; the counter still works for this visit.
+    }
+    setLikeCount(stored);
+    setLikeCountLoaded(true);
+  }, [params.slug]);
+
+  const handleLikeChange = (next: number) => {
+    setLikeCount(next);
+    try {
+      window.localStorage.setItem(`azin-article-likes:${params.slug}`, String(next));
+    } catch {
+      // Ignore storage failures; keep the in-memory count.
+    }
+  };
+
+  const formatLikeCount = (count: number) =>
+    new Intl.NumberFormat(isFa ? 'fa-IR' : 'en-US').format(count);
 
   useEffect(() => {
     let cancelled = false;
@@ -67,8 +95,9 @@ export default function ArticleDetailPage() {
   if (!article && !articleResolved) {
     return (
       <section className="section-space">
-        <div className="shell grid min-h-64 place-items-center">
-          <span className="text-sm text-[var(--text-muted)]">
+        <div className="shell flex min-h-64 flex-col items-center justify-center gap-4">
+          <LoadingDots size="lg" label={isFa ? 'در حال دریافت مقاله…' : 'Loading article...'} />
+          <span className="text-sm text-[var(--text-muted)]" aria-hidden="true">
             {isFa ? 'در حال دریافت مقاله…' : 'Loading article...'}
           </span>
         </div>
@@ -107,7 +136,7 @@ export default function ArticleDetailPage() {
   const tags: string[] = Array.isArray((article as any).tags) ? (article as any).tags : [];
 
   return (
-    <>
+    <div className="content-enter">
       <PageHero
         image={t.blog.heroImage}
         title={article.title}
@@ -164,6 +193,20 @@ export default function ArticleDetailPage() {
             </div>
           )}
 
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6">
+            <span className="text-sm font-bold text-[var(--text-primary)]">
+              {isFa ? 'این مقاله را پسندیدید؟' : 'Did you like this article?'}
+            </span>
+            <ElasticCounter
+              key={likeCountLoaded ? `likes-${params.slug}` : `likes-${params.slug}-boot`}
+              initialValue={likeCount}
+              formatValue={formatLikeCount}
+              onChange={handleLikeChange}
+              ariaLabel={isFa ? 'پسندیدن این مقاله' : 'Like this article'}
+              icon={<Heart aria-hidden="true" />}
+            />
+          </div>
+
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-6">
             <Link
               href={buttonUrl('articleBack', '/articles/')}
@@ -178,6 +221,6 @@ export default function ArticleDetailPage() {
           </div>
         </article>
       </section>
-    </>
+    </div>
   );
 }

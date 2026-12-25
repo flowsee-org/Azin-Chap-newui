@@ -161,6 +161,10 @@ export function ProductDetailClient({ slug }: { slug: string }) {
     : t.products.items.filter((item) => item.slug !== slug).slice(0, 3);
 
   const relatedProjects = useMemo(() => {
+    // Primary source: samples connected to this product (CMS productSlug via
+    // site content, mirrored in the curated siteData items).
+    const connected = t.projects.items.filter((project) => project.productSlug === slug);
+    if (connected.length > 0) return connected;
     const mappedSlugs = PRODUCT_PORTFOLIO_MAP[slug] || [];
     const bySlug = mappedSlugs
       .map((projectSlug) => t.projects.items.find((project) => project.slug === projectSlug))
@@ -349,8 +353,8 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                     : 'Examples of print and packaging work delivered in this product category.'
                 }
                 action={
-                  <Link href="/portfolio/" className="ds-link-inline">
-                    <span>{isFa ? 'مشاهده همه نمونه‌کارها' : 'View all projects'}</span>
+                  <Link href="/products/" className="ds-link-inline">
+                    <span>{isFa ? 'مشاهده همه محصولات' : 'View all products'}</span>
                     {isRtl ? (
                       <ArrowUpLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
                     ) : (
@@ -362,45 +366,42 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                 className="mb-0"
               />
 
-              <div className="columns-2 gap-4 md:columns-3 lg:gap-5">
-                {relatedProjects.flatMap((project, projectIndex) => {
-                  const projectImages = Array.from(
-                    new Set([project.image, ...(project.gallery || [])].filter(Boolean)),
-                  );
-                  return projectImages.slice(0, 3).map((img, imageIndex) => (
-                    <Link
-                      key={`${project.slug}-${img}-${imageIndex}`}
-                      href={`/portfolio/${project.slug}/`}
-                      className="ds-card ds-card--interactive reveal-card group relative mb-4 block break-inside-avoid overflow-hidden lg:mb-5"
-                      aria-label={`${project.title} — ${isFa ? 'مشاهده نمونه‌کار' : 'View project'}`}
-                    >
+              {/* Same editorial grid as the About-page gallery
+                  («نگاهی به خطوط تولید و زیرساخت‌ها»): 2/3 columns, first and
+                  last items span wider, uniform image height. The caption
+                  sits below the image so the photo itself stays uncovered. */}
+              <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {relatedProjects.map((project, projectIndex) => (
+                  <Link
+                    key={project.slug}
+                    href={`/portfolio/${project.slug}/`}
+                    className={`ds-card ds-card--interactive reveal-card group block overflow-hidden no-underline ${
+                      projectIndex === 0 ? 'md:col-span-2' : ''
+                    } ${
+                      projectIndex === relatedProjects.length - 1 && relatedProjects.length > 2
+                        ? 'md:col-span-2 lg:col-span-3'
+                        : ''
+                    }`}
+                    aria-label={`${project.title} — ${isFa ? 'مشاهده نمونه‌کار' : 'View project'}`}
+                  >
+                    <div className="relative h-64 w-full overflow-hidden sm:h-72">
                       <img
-                        src={withBasePath(img)}
+                        src={withBasePath(project.image)}
                         alt={project.title}
-                        className={`w-full object-cover transition duration-700 group-hover:scale-105 ${
-                          (projectIndex + imageIndex) % 3 === 1 ? 'aspect-[3/4]' : 'aspect-[4/3]'
-                        }`}
+                        className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                         loading="lazy"
                         decoding="async"
                       />
-                      <div
-                        className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
-                        aria-hidden="true"
-                      />
-                      <div className="absolute inset-x-0 bottom-0 p-3.5 text-white sm:p-4">
-                        <span className="ds-badge ds-badge--solid mb-1">
-                          {project.category}
-                        </span>
-                        <div className="text-xs font-extrabold leading-6 sm:text-sm">{project.title}</div>
-                        {imageIndex === 0 && (
-                          <div className="mt-1 text-[10px] text-white/80 sm:text-[11px]" dir="ltr">
-                            {project.client} · {project.material}
-                          </div>
-                        )}
+                    </div>
+                    <div className="space-y-2 p-5">
+                      <span className="ds-badge ds-badge--accent">{project.category}</span>
+                      <h3 className="ds-card-title text-base font-extrabold leading-7">{project.title}</h3>
+                      <div className="text-[11px] leading-6 text-[var(--text-muted)]">
+                        {project.client} · {project.material}
                       </div>
-                    </Link>
-                  ));
-                })}
+                    </div>
+                  </Link>
+                ))}
               </div>
             </section>
           )}

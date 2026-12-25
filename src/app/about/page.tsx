@@ -6,13 +6,13 @@ import {
   ArrowLeft2 as ArrowUpLeft,
   ArrowRight2 as ArrowUpRight,
   Award,
-  Clock,
   Eye,
   Flag,
 } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { SectionHead } from '@/components/shared/SectionHead';
+import { ProcessTimeline } from '@/components/shared/ProcessTimeline';
 import { withBasePath } from '@/lib/assets';
 import { findSectionData, usePageSections } from '@/lib/cms-sections';
 
@@ -61,7 +61,7 @@ export default function AboutPage() {
               )}
             </button>
             <Link
-              href={buttonUrl('aboutCapabilities', '/capabilities/')}
+              href={buttonUrl('aboutCapabilities', '/services/')}
               className="ds-btn ds-btn--lg ds-btn--on-dark"
             >
               <span>{isFa ? 'ماشین‌آلات و توانمندی‌ها' : 'Capabilities & Machinery'}</span>
@@ -93,15 +93,21 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="ds-stats">
-            {stats.map((st, idx) => (
-              <div key={idx} className="ds-stat">
-                <div className="text-xl font-black leading-tight text-[var(--accent)] sm:text-3xl">
-                  {st.value}
+          <div>
+            <h3 className="mb-4 text-base font-extrabold text-[var(--text-primary)] sm:text-lg">
+              {isFa ? 'آذین چاپ البرز در یک نگاه' : 'Azin Chap Alborz at a Glance'}
+            </h3>
+            <div className="ds-stats">
+              {stats.map((st, idx) => (
+                <div key={idx} className="ds-stat">
+                  <span className="mb-3 block h-1 w-10 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+                  <div className="text-xl font-black leading-tight text-[var(--accent)] sm:text-3xl">
+                    {st.value}
+                  </div>
+                  <div className="ds-stat-label">{st.label}</div>
                 </div>
-                <div className="ds-stat-label">{st.label}</div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -110,7 +116,6 @@ export default function AboutPage() {
         <div className="shell">
           <SectionHead
             id="about-mission-title"
-            eyebrow={a.missionEyebrow}
             title={a.missionTitle}
           />
 
@@ -149,30 +154,7 @@ export default function AboutPage() {
             subtitle={timeline.subtitle}
           />
 
-          <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            {timeline.steps.map((step, idx) => (
-              <li
-                key={step.step}
-                className="ds-card ds-card--interactive reveal-card relative flex h-full flex-col space-y-3 p-6 sm:p-7"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="ds-badge ds-badge--solid">{step.step}</span>
-                  <span
-                    className="text-2xl font-black leading-none text-[var(--border-subtle)]"
-                    aria-hidden="true"
-                  >
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                </div>
-                <h3 className="ds-card-title text-base font-extrabold leading-relaxed">{step.title}</h3>
-                <p className="text-sm leading-7 text-[var(--text-muted)]">{step.description}</p>
-                <div className="mt-auto inline-flex w-fit items-center gap-1.5 pt-2 text-xs font-bold text-[var(--accent)]">
-                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{step.duration}</span>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <ProcessTimeline dir={dir} isFa={isFa} />
         </div>
       </section>
 
@@ -285,11 +267,14 @@ export default function AboutPage() {
             {a.values.map((val) => (
               <div
                 key={val.num}
-                className="ds-card ds-card--interactive reveal-card space-y-4 p-7"
+                className="ds-card ds-card--interactive reveal-card space-y-4 p-7 sm:p-8"
               >
-                <div className="ds-icon-box ds-icon-box--solid text-sm font-black">{val.num}</div>
-                <h3 className="ds-card-title text-lg font-extrabold leading-relaxed">{val.title}</h3>
-                <p className="text-sm leading-7 text-[var(--text-muted)]">{val.description}</p>
+                <div className="flex items-center justify-between">
+                  <span className="ds-icon-box ds-icon-box--solid text-sm font-black">{val.num}</span>
+                  <span className="h-1 w-12 rounded-full bg-[var(--accent-border)]" aria-hidden="true" />
+                </div>
+                <h3 className="ds-card-title text-lg font-extrabold leading-relaxed sm:text-xl">{val.title}</h3>
+                <p className="text-sm leading-8 text-[var(--text-muted)]">{val.description}</p>
               </div>
             ))}
           </div>

@@ -2,10 +2,11 @@
 
 import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft2 as ArrowUpLeft, ArrowRight2 as ArrowUpRight, RefreshCircle as LoaderCircle } from 'iconsax-react';
+import { ArrowLeft2 as ArrowUpLeft, ArrowRight2 as ArrowUpRight } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { PackagingArtwork } from '@/components/shared/PackagingArtwork';
+import { LoadingDots } from '@/components/shared/LoadingDots';
 import { SearchParamsBridge } from '@/components/shared/SearchParamsBridge';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
 
@@ -150,8 +151,11 @@ function ProductsCatalogContent() {
         />
         <section id="product-catalog" className="section-space bg-[var(--bg-main)]">
           <div className="shell">
-            <div className="grid min-h-64 place-items-center">
-              <LoaderCircle className="h-7 w-7 animate-spin text-[var(--accent)]" aria-hidden="true" />
+            <div className="flex min-h-64 flex-col items-center justify-center gap-4">
+              <LoadingDots size="lg" label={isFa ? 'در حال بارگذاری محصولات…' : 'Loading products…'} />
+              <span className="text-sm text-[var(--text-muted)]" aria-hidden="true">
+                {isFa ? 'در حال بارگذاری محصولات…' : 'Loading products…'}
+              </span>
             </div>
           </div>
         </section>
@@ -171,7 +175,7 @@ function ProductsCatalogContent() {
         breadcrumbs={breadcrumbs}
       />
 
-      <section id="product-catalog" className="section-space scroll-mt-24 bg-[var(--bg-main)]">
+      <section id="product-catalog" className="content-enter section-space scroll-mt-24 bg-[var(--bg-main)]">
         <div className="shell space-y-8">
           <div className="flex flex-wrap items-center gap-2" dir={isRtl ? 'rtl' : 'ltr'}>
             <button
