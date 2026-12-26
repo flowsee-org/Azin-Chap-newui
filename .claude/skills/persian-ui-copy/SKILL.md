@@ -10,7 +10,7 @@ description: >
   literal translation.
 ---
 
-# Persian UI copy (متن رابط کاربری)
+# Persian UI copy
 
 Interface strings are short, so every wrong word is loud. Models produce two
 failure types: literal translations («ارسال نمایید» for Submit) and mismatched

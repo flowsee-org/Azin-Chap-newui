@@ -1,4 +1,4 @@
-# Persian typography guide (راهنمای تایپوگرافی فارسی)
+# Persian typography guide
 
 A reference for humans and coding agents: which fonts to use and how to load
 them, sizes and spacing that read well in Persian, digits, mixed Persian and
