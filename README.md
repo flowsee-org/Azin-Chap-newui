@@ -1,4 +1,4 @@
-# Azin Chap Alborz (آذین چاپ البرز) — Next.js Website
+# Azin Chap Alborz — Next.js Website
 
 Complete bilingual (Persian RTL default + English LTR) Next.js App Router website for **Azin Chap Alborz**, featuring:
 - All 15 requested architectural sections (`Header`, `Hero`, `Services`, `Project`, `Why Us?`, `Catalog Download CTA`, `Project Timeline`, `Contact Us`, `Testimonial`, `Product Category`, `Brands We Works`, `Blog`, `Certificate`, `FAQ`, `Footer`).
