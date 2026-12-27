@@ -41,12 +41,12 @@ const nextConfig = {
       },
       {
         source: '/admin',
-        destination: `${adminUrl}/admin`,
+        destination: `${adminUrl}/login`,
         permanent: false
       },
       {
         source: '/admin/:path*',
-        destination: `${adminUrl}/admin/:path*`,
+        destination: `${adminUrl}/:path*`,
         permanent: false
       }
     ];
