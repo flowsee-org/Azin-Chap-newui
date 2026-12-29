@@ -7,6 +7,7 @@ import { useSite } from '@/context/SiteContext';
 import { CONTACT_INFO, NAV_ITEMS, SITE_COPY } from '@/data/navigation';
 import { withBasePath } from '@/lib/assets';
 import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
+import { NewsletterForm } from '@/components/shared/NewsletterForm';
 import { FloatingContact } from '@/components/layout/FloatingContact';
 
 export function Footer() {
@@ -115,7 +116,7 @@ export function Footer() {
                   </ul>
                 </div>
 
-                <div>
+                <div className="flex h-full flex-col">
                   <div className="footer-menu-title">{isFa ? 'مسیریابی کارخانه' : 'Factory Directions'}</div>
                   <ul className="footer-menu-list">
                     <li>
@@ -137,6 +138,9 @@ export function Footer() {
                       </a>
                     </li>
                   </ul>
+                  <div className="mt-auto pt-10">
+                    <NewsletterForm />
+                  </div>
                 </div>
               </div>
             </div>

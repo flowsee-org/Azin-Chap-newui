@@ -373,7 +373,47 @@ export function HomeClient() {
 
           <ProcessTimeline dir={dir} isFa={isFa} steps={t.timeline.steps} />
         </div>
-      </section>{/* 5. LATEST ARTICLES */}
+      </section>
+
+      {/* 5. CONTACT */}
+      <section id="contact" className="section-space bg-[var(--bg-soft)]" aria-labelledby="home-contact-title">
+        <div className="shell">
+          <SectionHead
+            id="home-contact-title"
+            title={t.contact.title}
+            subtitle={t.contact.subtitle}
+            action={
+              <Link href={buttonUrl('homeContact', '/contact/')} className="ds-link-inline">
+                <span>{isFa ? 'تماس با ما' : 'Contact us'}</span>
+                {arrowIcon}
+              </Link>
+            }
+          />
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="ds-card p-6">
+              <h3 className="text-base font-bold text-[var(--text-primary)]">{t.contact.addressLabel}</h3>
+              <p className="mt-1.5 text-sm leading-7 text-[var(--text-muted)]">{t.contact.addressValue}</p>
+            </div>
+            <div className="ds-card p-6">
+              <h3 className="text-base font-bold text-[var(--text-primary)]">{t.contact.phoneLabel}</h3>
+              <p className="mt-1.5 text-sm leading-7 text-[var(--text-muted)]" dir="ltr">{t.contact.phoneValue}</p>
+            </div>
+            <a
+              href={`mailto:${t.contact.emailValue}`}
+              className="ds-card ds-card--interactive block p-6"
+            >
+              <h3 className="text-base font-bold text-[var(--text-primary)]">{t.contact.emailLabel}</h3>
+              <p className="mt-1.5 text-sm leading-7 text-[var(--text-muted)]" dir="ltr">{t.contact.emailValue}</p>
+            </a>
+            <div className="ds-card p-6">
+              <h3 className="text-base font-bold text-[var(--text-primary)]">{t.contact.hoursLabel}</h3>
+              <p className="mt-1.5 text-sm leading-7 text-[var(--text-muted)]">{t.contact.hoursValue}</p>
+            </div>
+          </div>
+
+        </div>
+      </section>{/* 6. LATEST ARTICLES */}
       <section className="section-space bg-[var(--bg-main)]" aria-labelledby="home-news-title">
         <div className="shell">
           <SectionHead

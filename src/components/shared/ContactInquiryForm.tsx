@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import {
   ArrowLeft2 as ArrowUpLeft,
   ArrowRight2 as ArrowUpRight,
@@ -68,6 +68,12 @@ export function ContactInquiryForm({
   const isFa = lang === 'fa';
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Unique per-instance IDs: this form can be mounted more than once on a page
+  // (homepage section + quote modal), and hardcoded IDs made labels in the
+  // later instance resolve to the first instance's inputs.
+  const reactId = useId().replace(/:/g, '');
+  const fieldId = (name: string) => `${reactId}-${name}`;
 
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -167,7 +173,15 @@ export function ContactInquiryForm({
     e.preventDefault();
     const nextErrors = validate();
     if (Object.keys(nextErrors).length > 0) {
-      setErrors(nextErrors);
+      // Keep any attachment error visible, then move focus to the first
+      // invalid field so the error is not missed when the form is long.
+      setErrors((prev) => ({ ...prev, ...nextErrors }));
+      const firstInvalid = (['firstName', 'lastName', 'phone', 'subject', 'email'] as const).find(
+        (field) => nextErrors[field],
+      );
+      if (firstInvalid) {
+        document.getElementById(fieldId(firstInvalid))?.focus();
+      }
       return;
     }
     setErrors({});
@@ -293,9 +307,9 @@ export function ContactInquiryForm({
     <form onSubmit={handleSubmit} noValidate className="flex h-full flex-col justify-between gap-5">
       {/* Honeypot field for bots */}
       <div className="hidden" aria-hidden="true">
-        <label htmlFor="inq-website">Website</label>
+        <label htmlFor={fieldId('website')}>Website</label>
         <input
-          id="inq-website"
+          id={fieldId('website')}
           name="website"
           type="text"
           tabIndex={-1}
@@ -307,11 +321,11 @@ export function ContactInquiryForm({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <label htmlFor="inq-firstName" className="ds-label">
+          <label htmlFor={fieldId('firstName')} className="ds-label">
             {isFa ? 'نام *' : 'First name *'}
           </label>
           <input
-            id="inq-firstName"
+            id={fieldId('firstName')}
             name="firstName"
             type="text"
             autoComplete="given-name"
@@ -323,18 +337,18 @@ export function ContactInquiryForm({
             }}
             placeholder={isFa ? 'مثلاً: علی' : 'e.g. Ali'}
             aria-invalid={Boolean(errors.firstName)}
-            aria-describedby={errors.firstName ? 'inq-firstName-error' : undefined}
+            aria-describedby={errors.firstName ? `${reactId}-firstName-error` : undefined}
             className={`${inputBase} ${errors.firstName ? 'ring-1 ring-[var(--accent)]' : ''}`}
           />
-          {fieldError('inq-firstName-error', errors.firstName)}
+          {fieldError(`${reactId}-firstName-error`, errors.firstName)}
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="inq-lastName" className="ds-label">
+          <label htmlFor={fieldId('lastName')} className="ds-label">
             {isFa ? 'نام خانوادگی *' : 'Last name *'}
           </label>
           <input
-            id="inq-lastName"
+            id={fieldId('lastName')}
             name="lastName"
             type="text"
             autoComplete="family-name"
@@ -346,18 +360,18 @@ export function ContactInquiryForm({
             }}
             placeholder={isFa ? 'مثلاً: رضایی' : 'e.g. Rezaei'}
             aria-invalid={Boolean(errors.lastName)}
-            aria-describedby={errors.lastName ? 'inq-lastName-error' : undefined}
+            aria-describedby={errors.lastName ? `${reactId}-lastName-error` : undefined}
             className={`${inputBase} ${errors.lastName ? 'ring-1 ring-[var(--accent)]' : ''}`}
           />
-          {fieldError('inq-lastName-error', errors.lastName)}
+          {fieldError(`${reactId}-lastName-error`, errors.lastName)}
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="inq-phone" className="ds-label">
+          <label htmlFor={fieldId('phone')} className="ds-label">
             {isFa ? 'شماره تماس *' : 'Phone number *'}
           </label>
           <input
-            id="inq-phone"
+            id={fieldId('phone')}
             name="phone"
             type="tel"
             inputMode="tel"
@@ -370,20 +384,20 @@ export function ContactInquiryForm({
             }}
             placeholder={t.phonePlaceholder}
             aria-invalid={Boolean(errors.phone)}
-            aria-describedby={errors.phone ? 'inq-phone-error' : undefined}
+            aria-describedby={errors.phone ? `${reactId}-phone-error` : undefined}
             className={`${inputBase} ${isRtl ? 'text-end' : 'text-start'} ${
               errors.phone ? 'ring-1 ring-[var(--accent)]' : ''
             }`}
           />
-          {fieldError('inq-phone-error', errors.phone)}
+          {fieldError(`${reactId}-phone-error`, errors.phone)}
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="inq-subject" className="ds-label">
+          <label htmlFor={fieldId('subject')} className="ds-label">
             {isFa ? 'موضوع *' : 'Subject *'}
           </label>
           <select
-            id="inq-subject"
+            id={fieldId('subject')}
             name="subject"
             value={subject}
             onChange={(e) => {
@@ -391,7 +405,7 @@ export function ContactInquiryForm({
               if (errors.subject) setErrors((p) => ({ ...p, subject: undefined }));
             }}
             aria-invalid={Boolean(errors.subject)}
-            aria-describedby={errors.subject ? 'inq-subject-error' : undefined}
+            aria-describedby={errors.subject ? `${reactId}-subject-error` : undefined}
             className={`${inputBase} ${errors.subject ? 'ring-1 ring-[var(--accent)]' : ''}`}
           >
             <option value="">{isFa ? 'انتخاب کنید…' : 'Select…'}</option>
@@ -401,15 +415,15 @@ export function ContactInquiryForm({
               </option>
             ))}
           </select>
-          {fieldError('inq-subject-error', errors.subject)}
+          {fieldError(`${reactId}-subject-error`, errors.subject)}
         </div>
 
         <div className="space-y-1.5 sm:col-span-2">
-          <label htmlFor="inq-email" className="ds-label">
+          <label htmlFor={fieldId('email')} className="ds-label">
             {isFa ? 'پست الکترونیک (اختیاری)' : 'Email (optional)'}
           </label>
           <input
-            id="inq-email"
+            id={fieldId('email')}
             name="email"
             type="email"
             inputMode="email"
@@ -423,21 +437,21 @@ export function ContactInquiryForm({
             }}
             placeholder={t.emailPlaceholder}
             aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? 'inq-email-error' : undefined}
+            aria-describedby={errors.email ? `${reactId}-email-error` : undefined}
             className={`${inputBase} ${isRtl ? 'text-end' : 'text-start'} ${
               errors.email ? 'ring-1 ring-[var(--accent)]' : ''
             }`}
           />
-          {fieldError('inq-email-error', errors.email)}
+          {fieldError(`${reactId}-email-error`, errors.email)}
         </div>
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="inq-message" className="ds-label">
+        <label htmlFor={fieldId('message')} className="ds-label">
           {isFa ? 'توضیحات' : 'Description'}
         </label>
         <textarea
-          id="inq-message"
+          id={fieldId('message')}
           name="message"
           rows={4}
           maxLength={5000}
@@ -454,7 +468,7 @@ export function ContactInquiryForm({
         </span>
         <input
           ref={fileInputRef}
-          id="inq-attachments"
+          id={fieldId('attachments')}
           name="attachments"
           type="file"
           multiple
@@ -463,7 +477,7 @@ export function ContactInquiryForm({
           className="peer sr-only"
         />
         <label
-          htmlFor="inq-attachments"
+          htmlFor={fieldId('attachments')}
           className="ds-upload peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--accent-border)]"
         >
           <Paperclip className="h-4 w-4" aria-hidden="true" />
