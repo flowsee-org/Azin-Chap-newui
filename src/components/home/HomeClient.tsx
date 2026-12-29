@@ -40,13 +40,6 @@ type PublicProduct = {
 
 const HERO_FALLBACK_IMAGE = '/images/machine-gravure.jpg';
 
-const SERVICE_IMAGES: Record<string, string> = {
-  rotogravure: '/images/machine-gravure.jpg',
-  cylinder: '/images/azin-engraving-line.jpg',
-  'sleeve-unit': '/images/azin-shrink-labels.webp',
-  'pvc-shrink-production': '/images/azin-film-rolls.webp',
-};
-
 export function HomeClient() {
   const { lang, dir, openQuote, t, buttonUrl } = useSite();
   const isRtl = dir === 'rtl';
@@ -72,8 +65,6 @@ export function HomeClient() {
     new Set(cmsHeroImages.length > 0 ? cmsHeroImages : [customHeroImage || HERO_FALLBACK_IMAGE]),
   );
   const heroSourceKey = heroSources.join('|');
-
-  const serviceItems = t.services.items;
 
   const productCards = (
     apiProducts && apiProducts.length > 0
@@ -279,40 +270,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 2. SERVICES */}
-      <section className="niaar-home-trending" aria-labelledby="home-services-title">
-        <div className="shell">
-          <SectionHead id="home-services-title" title={t.services.title} className="mb-10" />
-
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4 xl:gap-10">
-            {serviceItems.map((service) => (
-              <Link
-                key={service.id}
-                href={`/services/#${service.id}`}
-                className="trending-card group"
-              >
-                <div className="trending-card-media">
-                  <img
-                    src={withBasePath(service.image || service.gallery?.[0] || SERVICE_IMAGES[service.id] || '/images/machine-heliostar.jpg')}
-                    alt={service.title}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className="trending-card-copy">
-                  <h3 className="trending-card-title">{service.title}</h3>
-                  <span className="trending-card-view">
-                    <span>{isFa ? 'مشاهده' : 'View'}</span>
-                    {arrowIcon}
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. PRODUCTS */}
+      {/* 2. PRODUCTS */}
       <section className="home-products" aria-labelledby="home-products-title">
         <div className="shell">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
@@ -373,7 +331,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 4. ABOUT SUMMARY — short preview only: the full story, mission and
+      {/* 3. ABOUT SUMMARY — short preview only: the full story, mission and
           vision, stats and competitive advantages live on the About page. */}
       <section className="section-space bg-[var(--bg-soft)]" aria-labelledby="home-about-title">
         <div className="shell grid items-center gap-10 lg:grid-cols-2">
@@ -404,7 +362,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 5. TIMELINE / ROADMAP */}
+      {/* 4. TIMELINE / ROADMAP */}
       <section id="timeline" className="section-space scroll-mt-24 bg-[var(--bg-soft)]" aria-labelledby="home-timeline-title">
         <div className="shell">
           <SectionHead
@@ -415,7 +373,7 @@ export function HomeClient() {
 
           <ProcessTimeline dir={dir} isFa={isFa} steps={t.timeline.steps} />
         </div>
-      </section>{/* 6. LATEST ARTICLES */}
+      </section>{/* 5. LATEST ARTICLES */}
       <section className="section-space bg-[var(--bg-main)]" aria-labelledby="home-news-title">
         <div className="shell">
           <SectionHead

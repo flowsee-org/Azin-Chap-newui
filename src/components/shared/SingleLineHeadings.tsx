@@ -14,7 +14,6 @@ const HEADING_SELECTOR = [
   '.section-title',
   '.ds-card-title',
   '.article-card-title',
-  '.trending-card-title',
   '.vision-card-title',
   '.news-card-title',
   '.division-card-title',
