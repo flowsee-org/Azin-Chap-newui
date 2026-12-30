@@ -21,6 +21,7 @@ import { ProcessTimeline } from '@/components/shared/ProcessTimeline';
 import { ContactInquiryForm } from '@/components/shared/ContactInquiryForm';
 import { getContactView } from '@/lib/contact';
 import { isArchivedProductSlug } from '@/data/siteData';
+import { CORE_SERVICES } from '@/data/services';
 
 type PublicArticle = {
   id: string;
@@ -367,7 +368,87 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 3. ABOUT SUMMARY — short preview only: the full story, mission and
+      {/* 3. SERVICES */}
+      <section
+        id="services"
+        className="section-space border-t border-[var(--border-subtle)] bg-[var(--bg-main)]"
+        aria-labelledby="home-services-title"
+      >
+        <div className="shell">
+          <SectionHead
+            id="home-services-title"
+            title={t.services.title}
+            subtitle={t.services.subtitle}
+            action={
+              <Link
+                href={buttonUrl('homeCapabilities', '/services/')}
+                className="ds-link-inline"
+              >
+                <span>{isFa ? 'مشاهده همه خدمات' : 'View all services'}</span>
+                {arrowIcon}
+              </Link>
+            }
+          />
+
+          <div className="grid gap-5 md:grid-cols-2">
+            {t.services.items.map((service) => {
+              const coreService = CORE_SERVICES.find((item) => item.id === service.id);
+              const serviceImage =
+                service.image ||
+                service.gallery?.[0] ||
+                coreService?.image ||
+                '/images/machine-gravure.jpg';
+              return (
+                <Link
+                  key={service.id}
+                  href={`/services/${service.id}`}
+                  className="ds-card ds-card--interactive reveal-card group flex flex-col overflow-hidden text-inherit no-underline"
+                >
+                  <div className="ds-card-media relative">
+                    <img
+                      src={withBasePath(serviceImage)}
+                      alt={service.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="ds-badge ds-badge--overlay absolute start-3 top-3">
+                      {service.code}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col gap-2.5 p-5 sm:p-6">
+                    <span className="block text-base font-extrabold leading-7 text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)] sm:text-lg">
+                      {service.title}
+                    </span>
+                    <RichText
+                      value={service.subtitle}
+                      dir={dir}
+                      className="text-xs font-bold leading-6 text-[var(--accent)]"
+                    />
+                    <RichText
+                      value={service.description}
+                      dir={dir}
+                      className="line-clamp-3 break-words text-xs leading-7 text-[var(--text-muted)] sm:text-sm"
+                    />
+                    {service.specs.length > 0 && (
+                      <dl className="mt-auto grid gap-2.5 border-t border-[var(--border-subtle)] pt-4 sm:grid-cols-2">
+                        {service.specs.slice(0, 2).map((spec, index) => (
+                          <div key={index} className="ds-spec">
+                            <dt className="ds-spec-label">{spec.label}</dt>
+                            <dd className="ds-spec-value">{spec.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. ABOUT SUMMARY — short preview only: the full story, mission and
           vision, stats and competitive advantages live on the About page. */}
       <section className="section-space bg-[var(--bg-soft)]" aria-labelledby="home-about-title">
         <div className="shell grid items-center gap-10 lg:grid-cols-2">
@@ -398,7 +479,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 4. TIMELINE / ROADMAP */}
+      {/* 5. TIMELINE / ROADMAP */}
       <section id="timeline" className="section-space scroll-mt-24 bg-[var(--bg-main)]" aria-labelledby="home-timeline-title">
         <div className="shell">
           <SectionHead
@@ -411,7 +492,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 5. CONTACT */}
+      {/* 6. CONTACT */}
       <section id="contact" className="section-space bg-[var(--bg-soft)]" aria-labelledby="home-contact-title">
         <div className="shell">
           <SectionHead
@@ -524,7 +605,7 @@ export function HomeClient() {
             </div>
           </div>
         </div>
-      </section>{/* 6. LATEST ARTICLES */}
+      </section>{/* 7. LATEST ARTICLES */}
       <section className="section-space bg-[var(--bg-main)]" aria-labelledby="home-news-title">
         <div className="shell">
           <SectionHead
