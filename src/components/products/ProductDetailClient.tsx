@@ -18,17 +18,6 @@ import { BASE_PATH, withBasePath } from '@/lib/assets';
 import { RichText } from '@/components/shared/RichText';
 import { isArchivedProductSlug, type ProductDetailItem } from '@/data/siteData';
 
-const PRODUCT_PORTFOLIO_MAP: Record<string, string[]> = {
-  'stand-up-zipper-pouch': ['coffee-pouch'],
-  'three-side-seal-vacuum-pouch': ['frozen-dairy-wrap'],
-  'shrink-sleeve-pvc-360': ['shrink-beverage-sleeve'],
-  'shrink-sleeve-petg-high-contour': ['shrink-beverage-sleeve'],
-  'ffs-snack-metallized-roll': ['metallized-snack-film'],
-  'ffs-pearlized-cold-seal-roll': ['frozen-dairy-wrap'],
-  'high-barrier-alu-laminate': ['coffee-pouch'],
-  'high-barrier-detergent-laminate': ['detergent-laminate'],
-};
-
 export function ProductDetailClient({ slug }: { slug: string }) {
   const { lang, dir, t, buttonUrl } = useSite();
   const isRtl = dir === 'rtl';
@@ -160,7 +149,6 @@ export function ProductDetailClient({ slug }: { slug: string }) {
   const related = publicProducts
     ? publicProducts
         .filter((item) => item.slug !== slug && !isArchivedProductSlug(item.slug))
-        .slice(0, 6)
         .map((item) => ({
           slug: item.slug,
           category: item.category || '',
@@ -174,7 +162,6 @@ export function ProductDetailClient({ slug }: { slug: string }) {
         }))
     : t.products.items
         .filter((item) => item.slug !== slug && !isArchivedProductSlug(item.slug))
-        .slice(0, 6)
         .map((item) => ({
           slug: item.slug,
           category: item.category || '',
@@ -186,28 +173,6 @@ export function ProductDetailClient({ slug }: { slug: string }) {
           minOrderQuantity: Number(item.minOrder) || 0,
           thickness: item.thickness || '',
         }));
-
-  const relatedProjects = useMemo(() => {
-    // Primary source: samples connected to this product (CMS productSlug via
-    // site content, mirrored in the curated siteData items).
-    const connected = t.projects.items.filter((project) => project.productSlug === slug);
-    if (connected.length > 0) return connected;
-    const mappedSlugs = PRODUCT_PORTFOLIO_MAP[slug] || [];
-    const bySlug = mappedSlugs
-      .map((projectSlug) => t.projects.items.find((project) => project.slug === projectSlug))
-      .filter((project): project is (typeof t.projects.items)[number] => Boolean(project));
-    if (bySlug.length > 0) return bySlug;
-    const categoryHints: Record<string, string[]> = {
-      sleeve: ['shrink-beverage-sleeve'],
-      pouch: ['coffee-pouch', 'metallized-snack-film'],
-      roll: ['metallized-snack-film', 'frozen-dairy-wrap'],
-      laminate: ['detergent-laminate', 'coffee-pouch'],
-    };
-    const hintSlugs = categoryHints[product.category] || [];
-    return hintSlugs
-      .map((projectSlug) => t.projects.items.find((project) => project.slug === projectSlug))
-      .filter((project): project is (typeof t.projects.items)[number] => Boolean(project));
-  }, [slug, product.category, t]);
 
   const relatedTrackRef = useRef<HTMLDivElement>(null);
 
@@ -382,15 +347,15 @@ export function ProductDetailClient({ slug }: { slug: string }) {
             </div>
           </div>
 
-          {relatedProjects.length > 0 && (
-            <section aria-labelledby="product-portfolio-title" className="space-y-7 pt-2">
+          {related.length > 0 && (
+            <section aria-labelledby="product-related-title" className="space-y-7 pt-2">
               <SectionHead
-                id="product-portfolio-title"
-                title={isFa ? 'نمونه‌کارهای مرتبط' : 'Related Projects'}
+                id="product-related-title"
+                title={isFa ? 'سایر محصولات مرتبط' : 'Related Packaging Products'}
                 subtitle={
                   isFa
-                    ? 'نمونه‌هایی از چاپ و بسته‌بندی اجراشده در این دسته از محصولات.'
-                    : 'Examples of print and packaging work delivered in this product category.'
+                    ? 'محصولات دیگر آذین چاپ البرز که متناسب با نیاز بسته‌بندی شما هستند.'
+                    : 'Other Azin Chap Alborz products that fit your packaging needs.'
                 }
                 action={
                   <Link href="/products/" className="ds-link-inline">
@@ -402,54 +367,6 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                     )}
                   </Link>
                 }
-                small
-                className="mb-0"
-              />
-
-              {/* Same editorial grid as the About-page gallery
-                  («نگاهی به خطوط تولید و زیرساخت‌ها»): 2/3 columns, first and
-                  last items span wider, uniform image height. The caption
-                  sits below the image so the photo itself stays uncovered. */}
-              <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {relatedProjects.map((project, projectIndex) => (
-                  <Link
-                    key={project.slug}
-                    href={`/portfolio/${project.slug}/`}
-                    className={`ds-card ds-card--interactive reveal-card group block overflow-hidden no-underline ${
-                      projectIndex === 0 ? 'md:col-span-2' : ''
-                    } ${
-                      projectIndex === relatedProjects.length - 1 && relatedProjects.length > 2
-                        ? 'md:col-span-2 lg:col-span-3'
-                        : ''
-                    }`}
-                    aria-label={`${project.title} — ${isFa ? 'مشاهده نمونه‌کار' : 'View project'}`}
-                  >
-                    <div className="relative h-64 w-full overflow-hidden sm:h-72">
-                      <img
-                        src={withBasePath(project.image)}
-                        alt={project.title}
-                        className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                    <div className="space-y-2 p-5">
-                      <span className="ds-badge ds-badge--accent">{project.category}</span>
-                      <h3 className="ds-card-title text-base font-extrabold leading-7">{project.title}</h3>
-                      <div className="text-[11px] leading-6 text-[var(--text-muted)]">
-                        {project.client} · {project.material}
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {related.length > 0 && (
-            <div className="space-y-7 pt-4">
-              <SectionHead
-                title={isFa ? 'سایر محصولات مرتبط' : 'Related Packaging Products'}
                 small
                 className="mb-0"
               />
@@ -534,7 +451,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                   </button>
                 </div>
               )}
-            </div>
+            </section>
           )}
         </div>
       </section>
