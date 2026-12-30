@@ -5,8 +5,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Global as Globe, Menu, CloseSquare as X, Call as Phone, Send as Mail } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
-import { CONTACT_INFO, NAV_ITEMS } from '@/data/navigation';
+import { NAV_ITEMS } from '@/data/navigation';
 import { withBasePath } from '@/lib/assets';
+import { getContactView } from '@/lib/contact';
 
 function normalizePath(path: string | null): string {
   if (!path || path === '/') return '/';
@@ -46,6 +47,7 @@ export function Header() {
   }, [mobileOpen]);
 
   const isFa = lang === 'fa';
+  const contact = getContactView(t, lang);
   const normPath = normalizePath(pathname);
 
   const checkActive = (href: string): boolean => {
@@ -209,20 +211,20 @@ export function Header() {
               <div className="space-y-2.5 text-sm leading-7 text-[var(--on-dark-muted)]">
                 <p className="max-w-md">{t.contact.addressValue}</p>
                 <a
-                  href={`mailto:${CONTACT_INFO.email}`}
+                  href={`mailto:${contact.email}`}
                   dir="ltr"
                   className="inline-flex items-center gap-2 font-bold text-[var(--on-dark)] transition hover:text-[var(--accent-on-dark)]"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
-                  <span>{CONTACT_INFO.email}</span>
+                  <span>{contact.email}</span>
                 </a>
                 <a
-                  href={CONTACT_INFO.factoryTel}
+                  href={contact.factoryPhone.href}
                   dir="ltr"
                   className="flex items-center gap-2 font-bold text-[var(--on-dark)] transition hover:text-[var(--accent-on-dark)]"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" />
-                  <span>{isFa ? CONTACT_INFO.factoryPhoneDisplayFa : CONTACT_INFO.factoryPhoneDisplayEn}</span>
+                  <span>{contact.factoryPhone.display}</span>
                 </a>
               </div>
 

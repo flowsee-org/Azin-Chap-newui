@@ -6,49 +6,20 @@ import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { ContactInquiryForm } from '@/components/shared/ContactInquiryForm';
 import { SearchParamsBridge } from '@/components/shared/SearchParamsBridge';
-import { CONTACT_INFO } from '@/data/navigation';
 import { FactoryMap } from '@/components/shared/FactoryMap';
+import { getContactView } from '@/lib/contact';
 
 function ContactContent() {
   const { lang, t } = useSite();
   const [productSlug, setProductSlug] = useState('');
   const isFa = lang === 'fa';
+  const contact = getContactView(t, lang);
 
   const handleQueryChange = useCallback((params: URLSearchParams) => {
     setProductSlug(params.get('product') ?? '');
   }, []);
 
-  const phoneLines = [
-    {
-      labelFa: 'تلفن کارخانه',
-      labelEn: 'Factory phone',
-      href: CONTACT_INFO.factoryTel,
-      display: isFa ? CONTACT_INFO.factoryPhoneDisplayFa : CONTACT_INFO.factoryPhoneDisplayEn,
-    },
-    {
-      labelFa: 'فاکس کارخانه',
-      labelEn: 'Factory fax',
-      display: isFa ? CONTACT_INFO.factoryFaxDisplayFa : CONTACT_INFO.factoryFaxDisplayEn,
-    },
-    {
-      labelFa: 'دفتر تهران',
-      labelEn: 'Tehran office',
-      href: CONTACT_INFO.tehranTel,
-      display: isFa ? CONTACT_INFO.tehranPhoneDisplayFa : CONTACT_INFO.tehranPhoneDisplayEn,
-    },
-    {
-      labelFa: 'کارشناس فروش',
-      labelEn: 'Sales expert',
-      href: CONTACT_INFO.mobileTel1,
-      display: isFa ? '۰۹۱۰۷۵۱۳۰۰۴' : '0910 751 3004',
-    },
-    {
-      labelFa: 'کارشناس فروش',
-      labelEn: 'Sales expert',
-      href: CONTACT_INFO.mobileTel2,
-      display: isFa ? '۰۹۱۰۷۵۱۲۰۰۵' : '0910 751 2005',
-    },
-  ];
+  const phoneLines = contact.phoneLines;
 
   return (
     <>
@@ -92,10 +63,10 @@ function ContactContent() {
                   <ul className="space-y-2.5">
                     {phoneLines.map((line, index) => (
                       <li
-                        key={`${line.labelEn}-${index}`}
+                        key={`${line.label}-${index}`}
                         className="flex items-baseline gap-x-2 whitespace-nowrap text-xs sm:text-sm"
                       >
-                        <span className="text-[var(--text-muted)]">{isFa ? line.labelFa : line.labelEn}:</span>
+                        <span className="text-[var(--text-muted)]">{line.label}:</span>
                         {line.href ? (
                           <a
                             href={line.href}
@@ -116,7 +87,7 @@ function ContactContent() {
               </div>
 
               <a
-                href={`mailto:${t.contact.emailValue}`}
+                href={`mailto:${contact.email}`}
                 className="ds-card ds-card--interactive reveal-card flex items-start gap-4 p-5 sm:p-6"
               >
                 <span className="ds-icon-box">
@@ -125,7 +96,7 @@ function ContactContent() {
                 <div>
                   <div className="mb-1 text-xs text-[var(--text-muted)]">{t.contact.emailLabel}</div>
                   <div className="text-sm font-bold" dir="ltr">
-                    {t.contact.emailValue}
+                    {contact.email}
                   </div>
                 </div>
               </a>
@@ -150,23 +121,21 @@ function ContactContent() {
                   </span>
                 </span>
                 <a
-                  href={CONTACT_INFO.factoryTel}
+                  href={contact.factoryPhone.href}
                   className="ds-btn ds-btn--lg border-transparent bg-white text-lg font-black text-[var(--accent)] shadow-md hover:bg-white/90"
                   dir="ltr"
                 >
                   <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>
-                    {isFa ? CONTACT_INFO.factoryPhoneDisplayFa : CONTACT_INFO.factoryPhoneDisplayEn}
-                  </span>
+                  <span>{contact.factoryPhone.display}</span>
                 </a>
                 <a
-                  href={CONTACT_INFO.whatsapp}
+                  href={contact.whatsapp.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-xs font-bold text-white/90 underline underline-offset-4 transition hover:text-white"
                   dir="ltr"
                 >
-                  {isFa ? 'واتساپ: ۰۹۱۰۷۵۱۳۰۰۴' : 'WhatsApp: +98 910 751 3004'}
+                  {contact.whatsapp.label}: {contact.whatsapp.display}
                 </a>
               </div>
             </div>

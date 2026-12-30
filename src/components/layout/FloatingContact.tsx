@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Call as Phone, Sms as Mail, Whatsapp } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
-import { CONTACT_INFO } from '@/data/navigation';
+import { getContactView } from '@/lib/contact';
 
 type PillStyle = React.CSSProperties & {
   '--fb-y': string;
@@ -16,8 +16,9 @@ const pillStyle = (level: number): PillStyle => ({
 });
 
 export function FloatingContact() {
-  const { lang } = useSite();
+  const { lang, t } = useSite();
   const isFa = lang === 'fa';
+  const contact = getContactView(t, lang);
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -26,7 +27,7 @@ export function FloatingContact() {
     {
       key: 'email',
       level: 3,
-      href: `mailto:${CONTACT_INFO.email}`,
+      href: `mailto:${contact.email}`,
       label: isFa ? 'ارسال ایمیل' : 'Email us',
       icon: <Mail aria-hidden="true" />,
       external: false,
@@ -34,7 +35,7 @@ export function FloatingContact() {
     {
       key: 'call',
       level: 2,
-      href: CONTACT_INFO.factoryTel,
+      href: contact.factoryPhone.href,
       label: isFa ? 'تماس مستقیم' : 'Call us',
       icon: <Phone aria-hidden="true" />,
       external: false,
@@ -42,8 +43,8 @@ export function FloatingContact() {
     {
       key: 'whatsapp',
       level: 1,
-      href: CONTACT_INFO.whatsapp,
-      label: isFa ? 'واتساپ' : 'WhatsApp',
+      href: contact.whatsapp.href,
+      label: contact.whatsapp.label,
       icon: <Whatsapp aria-hidden="true" />,
       external: true,
     },

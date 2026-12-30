@@ -3,8 +3,8 @@
 import React from 'react';
 import { Location as MapPin } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
-import { CONTACT_INFO } from '@/data/navigation';
 import { withBasePath } from '@/lib/assets';
+import { getContactView } from '@/lib/contact';
 
 // Half-extents of the view around the factory pin (~2.2km N-S, ~3.5km E-W).
 const LAT_DELTA = 0.01;
@@ -31,15 +31,16 @@ function latToTileY(lat: number, zoom: number) {
 /**
  * Factory location card (homepage contact section + contact page).
  *
- * Centred on CONTACT_INFO.factoryCoordinates and rendered from OpenStreetMap
- * tiles with a pin at the factory. Turn-by-turn routing is delegated to the
- * external Google Maps, Balad, and Neshan links, all derived from the same
- * coordinates.
+ * Centred on the CMS-editable factory coordinates and rendered from
+ * OpenStreetMap tiles with a pin at the factory. Turn-by-turn routing is
+ * delegated to the external Google Maps, Balad, and Neshan links, all derived
+ * from the same coordinates.
  */
 export function FactoryMap() {
-  const { lang } = useSite();
+  const { lang, t } = useSite();
   const isFa = lang === 'fa';
-  const { latitude, longitude } = CONTACT_INFO.factoryCoordinates;
+  const contact = getContactView(t, lang);
+  const { latitude, longitude } = contact.map;
 
   const west = lonToTileX(longitude - LNG_DELTA, TILE_ZOOM);
   const east = lonToTileX(longitude + LNG_DELTA, TILE_ZOOM);
@@ -63,17 +64,17 @@ export function FactoryMap() {
   const mapButtons = [
     {
       label: isFa ? 'گوگل مپ' : 'Google Maps',
-      href: CONTACT_INFO.mapLinks.google,
+      href: contact.map.links.google,
       logo: withBasePath('/images/map-services/google-maps.svg'),
     },
     {
       label: isFa ? 'بلد' : 'Balad',
-      href: CONTACT_INFO.mapLinks.balad,
+      href: contact.map.links.balad,
       logo: withBasePath('/images/map-services/balad.svg'),
     },
     {
       label: isFa ? 'نشان' : 'Neshan',
-      href: CONTACT_INFO.mapLinks.neshan,
+      href: contact.map.links.neshan,
       logo: withBasePath('/images/map-services/neshan.png'),
     },
   ];
@@ -83,11 +84,7 @@ export function FactoryMap() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-5 py-4 sm:px-6">
         <div className="flex items-center gap-2 text-sm font-extrabold">
           <MapPin className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-          <span>
-            {isFa
-              ? 'موقعیت کارخانه: شهرک صنعتی کاسپین ۱، میدان دهخدا، خیابان نهم'
-              : 'Factory Location: Caspian Industrial City 1, Dehkhoda Sq., 9th St., Qazvin'}
-          </span>
+          <span>{contact.map.title}</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {mapButtons.map((button) => (
@@ -117,11 +114,7 @@ export function FactoryMap() {
         <div
           className="relative h-72 w-full overflow-hidden bg-[#edf0ee] sm:h-80"
           role="img"
-          aria-label={
-            isFa
-              ? 'نقشه موقعیت کارخانه آذین چاپ البرز در شهرک صنعتی کاسپین ۱ قزوین'
-              : 'Map of the Azin Chap Alborz factory location in Caspian Industrial City 1, Qazvin'
-          }
+          aria-label={contact.map.title}
         >
           <div
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"

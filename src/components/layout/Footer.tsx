@@ -3,8 +3,9 @@
 import React from 'react';
 import Link from 'next/link';
 import { useSite } from '@/context/SiteContext';
-import { CONTACT_INFO, NAV_ITEMS, SITE_COPY } from '@/data/navigation';
+import { NAV_ITEMS, SITE_COPY } from '@/data/navigation';
 import { withBasePath } from '@/lib/assets';
+import { getContactView } from '@/lib/contact';
 import { PartnerLogosMarquee } from '@/components/shared/PartnerLogosMarquee';
 import { NewsletterForm } from '@/components/shared/NewsletterForm';
 import { FloatingContact } from '@/components/layout/FloatingContact';
@@ -13,6 +14,7 @@ export function Footer() {
   const { lang, t } = useSite();
   const copy = SITE_COPY[lang];
   const isFa = lang === 'fa';
+  const contact = getContactView(t, lang);
 
   return (
     <>
@@ -49,42 +51,42 @@ export function Footer() {
             <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-12">
               <div className="col-span-2 lg:col-span-4">
                 <div className="footer-menu-title">{copy.footer.contactTitle}</div>
-                <p className="footer-contact-address">{copy.contact.addressValue}</p>
+                <p className="footer-contact-address">{contact.address}</p>
                 <ul className="footer-contact-list">
                   <li>
-                    <span className="footer-contact-label">{isFa ? 'تلفن کارخانه:' : 'Factory phone:'}</span>{' '}
-                    <a href={CONTACT_INFO.factoryTel} className="footer-contact-link" dir="ltr">
-                      {isFa ? CONTACT_INFO.factoryPhoneDisplayFa : CONTACT_INFO.factoryPhoneDisplayEn}
+                    <span className="footer-contact-label">{contact.factoryPhone.label}:</span>{' '}
+                    <a href={contact.factoryPhone.href} className="footer-contact-link" dir="ltr">
+                      {contact.factoryPhone.display}
                     </a>
                   </li>
                   <li>
-                    <span className="footer-contact-label">{isFa ? 'فاکس:' : 'Fax:'}</span>{' '}
+                    <span className="footer-contact-label">{contact.factoryFax.label}:</span>{' '}
                     <span className="footer-contact-static" dir="ltr">
-                      {isFa ? CONTACT_INFO.factoryFaxDisplayFa : CONTACT_INFO.factoryFaxDisplayEn}
+                      {contact.factoryFax.display}
                     </span>
                   </li>
                   <li>
-                    <span className="footer-contact-label">{isFa ? 'دفتر تهران:' : 'Tehran office:'}</span>{' '}
-                    <a href={CONTACT_INFO.tehranTel} className="footer-contact-link" dir="ltr">
-                      {isFa ? CONTACT_INFO.tehranPhoneDisplayFa : CONTACT_INFO.tehranPhoneDisplayEn}
+                    <span className="footer-contact-label">{contact.tehranPhone.label}:</span>{' '}
+                    <a href={contact.tehranPhone.href} className="footer-contact-link" dir="ltr">
+                      {contact.tehranPhone.display}
                     </a>
                   </li>
                   <li>
-                    <span className="footer-contact-label">{isFa ? 'کارشناس فروش:' : 'Sales expert:'}</span>{' '}
-                    <a href={CONTACT_INFO.mobileTel1} className="footer-contact-link" dir="ltr">
-                      {isFa ? '۰۹۱۰۷۵۱۳۰۰۴' : '+98 910 751 3004'}
+                    <span className="footer-contact-label">{contact.salesMobiles[0]?.label}:</span>{' '}
+                    <a href={contact.salesMobiles[0]?.href} className="footer-contact-link" dir="ltr">
+                      {contact.salesMobiles[0]?.display}
                     </a>
                     <span className="footer-contact-sep" aria-hidden="true">
                       ·
                     </span>
-                    <a href={CONTACT_INFO.mobileTel2} className="footer-contact-link" dir="ltr">
-                      {isFa ? '۰۹۱۰۷۵۱۲۰۰۵' : '+98 910 751 2005'}
+                    <a href={contact.salesMobiles[1]?.href} className="footer-contact-link" dir="ltr">
+                      {contact.salesMobiles[1]?.display}
                     </a>
                   </li>
                   <li>
                     <span className="footer-contact-label">{isFa ? 'ایمیل:' : 'Email:'}</span>{' '}
-                    <a href={`mailto:${CONTACT_INFO.email}`} className="footer-contact-link" dir="ltr">
-                      {CONTACT_INFO.email}
+                    <a href={`mailto:${contact.email}`} className="footer-contact-link" dir="ltr">
+                      {contact.email}
                     </a>
                   </li>
                 </ul>

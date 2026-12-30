@@ -19,7 +19,7 @@ import { SectionHead } from '@/components/shared/SectionHead';
 import { RichText } from '@/components/shared/RichText';
 import { ProcessTimeline } from '@/components/shared/ProcessTimeline';
 import { ContactInquiryForm } from '@/components/shared/ContactInquiryForm';
-import { CONTACT_INFO } from '@/data/navigation';
+import { getContactView } from '@/lib/contact';
 import { isArchivedProductSlug } from '@/data/siteData';
 
 type PublicArticle = {
@@ -50,6 +50,7 @@ export function HomeClient() {
   const { lang, dir, openQuote, t, buttonUrl } = useSite();
   const isRtl = dir === 'rtl';
   const isFa = lang === 'fa';
+  const contact = getContactView(t, lang);
 
   const [heroSlide, setHeroSlide] = useState(0);
   const heroTouchStartX = useRef<number | null>(null);
@@ -191,43 +192,13 @@ export function HomeClient() {
           featured: item.featured,
         }));
 
-  // Same phone lines as the contact page: itemized, tap-to-call numbers.
-  const phoneLines = [
-    {
-      labelFa: 'تلفن کارخانه',
-      labelEn: 'Factory phone',
-      href: CONTACT_INFO.factoryTel,
-      display: isFa ? CONTACT_INFO.factoryPhoneDisplayFa : CONTACT_INFO.factoryPhoneDisplayEn,
-    },
-    {
-      labelFa: 'فاکس کارخانه',
-      labelEn: 'Factory fax',
-      display: isFa ? CONTACT_INFO.factoryFaxDisplayFa : CONTACT_INFO.factoryFaxDisplayEn,
-    },
-    {
-      labelFa: 'دفتر تهران',
-      labelEn: 'Tehran office',
-      href: CONTACT_INFO.tehranTel,
-      display: isFa ? CONTACT_INFO.tehranPhoneDisplayFa : CONTACT_INFO.tehranPhoneDisplayEn,
-    },
-    {
-      labelFa: 'کارشناس فروش',
-      labelEn: 'Sales expert',
-      href: CONTACT_INFO.mobileTel1,
-      display: isFa ? '۰۹۱۰۷۵۱۳۰۰۴' : '0910 751 3004',
-    },
-    {
-      labelFa: 'کارشناس فروش',
-      labelEn: 'Sales expert',
-      href: CONTACT_INFO.mobileTel2,
-      display: isFa ? '۰۹۱۰۷۵۱۲۰۰۵' : '0910 751 2005',
-    },
-  ];
+  // Same editable phone lines as the contact page: itemized, tap-to-call numbers.
+  const phoneLines = contact.phoneLines;
 
   const factoryMapLinks = [
-    { label: isFa ? 'گوگل مپ' : 'Google Maps', href: CONTACT_INFO.mapLinks.google },
-    { label: isFa ? 'بلد' : 'Balad', href: CONTACT_INFO.mapLinks.balad },
-    { label: isFa ? 'نشان' : 'Neshan', href: CONTACT_INFO.mapLinks.neshan },
+    { label: isFa ? 'گوگل مپ' : 'Google Maps', href: contact.map.links.google },
+    { label: isFa ? 'بلد' : 'Balad', href: contact.map.links.balad },
+    { label: isFa ? 'نشان' : 'Neshan', href: contact.map.links.neshan },
   ];
 
   const arrowIcon = isRtl ? (
@@ -489,11 +460,11 @@ export function HomeClient() {
                 <ul className="mt-2.5 space-y-2.5">
                   {phoneLines.map((line, index) => (
                     <li
-                      key={`${line.labelEn}-${index}`}
+                      key={`${line.label}-${index}`}
                       className="flex flex-wrap items-baseline gap-x-2 text-xs sm:text-sm"
                     >
-                      <span className="text-[var(--text-muted)]">{isFa ? line.labelFa : line.labelEn}:</span>
-                      {'href' in line && line.href ? (
+                      <span className="text-[var(--text-muted)]">{line.label}:</span>
+                      {line.href ? (
                         <a
                           href={line.href}
                           dir="ltr"
@@ -513,7 +484,7 @@ export function HomeClient() {
             </div>
 
             <a
-              href={`mailto:${t.contact.emailValue}`}
+              href={`mailto:${contact.email}`}
               className="ds-card ds-card--interactive flex items-start gap-3 p-6 sm:gap-4"
             >
               <span className="ds-icon-box">
@@ -522,7 +493,7 @@ export function HomeClient() {
               <span className="min-w-0">
                 <h3 className="text-base font-bold text-[var(--text-primary)]">{t.contact.emailLabel}</h3>
                 <span className="mt-1.5 block text-sm leading-7 text-[var(--text-muted)]" dir="ltr">
-                  {t.contact.emailValue}
+                  {contact.email}
                 </span>
               </span>
             </a>
@@ -535,13 +506,13 @@ export function HomeClient() {
                 <h3 className="text-base font-bold text-[var(--text-primary)]">{t.contact.hoursLabel}</h3>
                 <p className="mt-1.5 text-sm leading-7 text-[var(--text-muted)]">{t.contact.hoursValue}</p>
                 <a
-                  href={CONTACT_INFO.whatsapp}
+                  href={contact.whatsapp.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-3 inline-block text-xs font-bold text-[var(--accent)] transition-colors hover:underline"
                   dir="ltr"
                 >
-                  {isFa ? 'واتساپ: ۰۹۱۰۷۵۱۳۰۰۴' : 'WhatsApp: +98 910 751 3004'}
+                  {contact.whatsapp.label}: {contact.whatsapp.display}
                 </a>
               </div>
             </div>

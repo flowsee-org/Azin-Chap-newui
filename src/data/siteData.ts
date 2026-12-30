@@ -123,6 +123,32 @@ export interface QcTestItem {
   description: string;
 }
 
+export interface ContactInfoData {
+  email: string;
+  factoryPhoneLabel: string;
+  factoryPhoneDisplay: string;
+  factoryTel: string;
+  factoryFaxLabel: string;
+  factoryFaxDisplay: string;
+  tehranPhoneLabel: string;
+  tehranPhoneDisplay: string;
+  tehranTel: string;
+  salesLabel: string;
+  salesMobile1Display: string;
+  salesMobile2Display: string;
+  mobileTel1: string;
+  mobileTel2: string;
+  whatsappLabel: string;
+  whatsappDisplay: string;
+  whatsapp: string;
+  mapTitle: string;
+  mapLatitude: number;
+  mapLongitude: number;
+  salesMobile1?: string;
+  salesMobile2?: string;
+  mapLinks?: { google: string; balad: string; neshan: string };
+}
+
 export interface SiteDataDictionary {
   brandName: string;
   brandSub: string;
@@ -131,6 +157,7 @@ export interface SiteDataDictionary {
   quoteCtaLink?: string;
   buttonLinks: Record<string, string>;
   langSwitchLabel: string;
+  contactInfo: ContactInfoData;
   footer: {
     description: string;
     quickLinksTitle: string;
@@ -382,6 +409,30 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       contactMap: 'https://www.google.com/maps/search/?api=1&query=36.1942247%2C50.2802217',
     },
     langSwitchLabel: 'EN',
+    contactInfo: {
+      email: 'info@azinchap.ir',
+      factoryPhoneLabel: 'تلفن کارخانه',
+      factoryPhoneDisplay: '۰۲۸-۳۲۸۴۸۱۶۴-۷',
+      factoryTel: 'tel:+982832848164',
+      factoryFaxLabel: 'فاکس کارخانه',
+      factoryFaxDisplay: '۰۲۸-۳۲۸۴۸۱۶۷',
+      tehranPhoneLabel: 'دفتر تهران',
+      tehranPhoneDisplay: '۰۲۱-۶۶۰۱۶۹۴۴',
+      tehranTel: 'tel:+982166016944',
+      salesLabel: 'کارشناس فروش',
+      salesMobile1: '09107513004',
+      salesMobile1Display: '۰۹۱۰۷۵۱۳۰۰۴',
+      salesMobile2: '09107512005',
+      salesMobile2Display: '۰۹۱۰۷۵۱۲۰۰۵',
+      mobileTel1: 'tel:+989107513004',
+      mobileTel2: 'tel:+989107512005',
+      whatsappLabel: 'واتساپ',
+      whatsappDisplay: '۰۹۱۰۷۵۱۳۰۰۴',
+      whatsapp: 'https://wa.me/989107513004',
+      mapTitle: 'موقعیت کارخانه: شهرک صنعتی کاسپین ۱، میدان دهخدا، خیابان نهم',
+      mapLatitude: 36.1942247,
+      mapLongitude: 50.2802217,
+    },
     footer: {
       description:
         'شرکت صنایع بسته‌بندی آذین چاپ البرز (تاسیس ۱۳۸۸) — تنها تولیدکننده فیلم PVC شرینک با عرض ۹۰۰ میلی‌متر در ایران، مجهز به خط کامل سیلندرسازی و چاپ روتوگراور ۷ و ۸ رنگ.',
@@ -1357,6 +1408,30 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       homeSecondaryHero: '#projects', homeCapabilities: '/services/', homePortfolio: '/products/', homeProducts: '/products/', aboutCapabilities: '/services/', productQuote: '/contact/', productBack: '/products/', articleBack: '/articles/', contactMap: 'https://www.google.com/maps/search/?api=1&query=36.1942247%2C50.2802217',
     },
     langSwitchLabel: 'FA',
+    contactInfo: {
+      email: 'info@azinchap.ir',
+      factoryPhoneLabel: 'Factory phone',
+      factoryPhoneDisplay: '+98 28 3284 8164-7',
+      factoryTel: 'tel:+982832848164',
+      factoryFaxLabel: 'Factory fax',
+      factoryFaxDisplay: '+98 28 3284 8167',
+      tehranPhoneLabel: 'Tehran office',
+      tehranPhoneDisplay: '+98 21 6601 6944',
+      tehranTel: 'tel:+982166016944',
+      salesLabel: 'Sales expert',
+      salesMobile1: '09107513004',
+      salesMobile1Display: '+98 910 751 3004',
+      salesMobile2: '09107512005',
+      salesMobile2Display: '+98 910 751 2005',
+      mobileTel1: 'tel:+989107513004',
+      mobileTel2: 'tel:+989107512005',
+      whatsappLabel: 'WhatsApp',
+      whatsappDisplay: '+98 910 751 3004',
+      whatsapp: 'https://wa.me/989107513004',
+      mapTitle: 'Factory location: Caspian Industrial City 1, Dehkhoda Sq., 9th St., Qazvin',
+      mapLatitude: 36.1942247,
+      mapLongitude: 50.2802217,
+    },
     footer: {
       description:
         'Azin Chap Alborz Packaging Industry (Est. 2009) — Iran’s sole producer of 900mm PVC shrink film, equipped with an in-house European cylinder engraving line and 7 & 8 color rotogravure printing.',
