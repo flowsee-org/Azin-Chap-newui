@@ -19,7 +19,6 @@ const HEADING_SELECTOR = [
   '.division-card-title',
   '.timeline-phase-title',
   '.timeline-step-title',
-  '.product-mini-label',
   '.home-product-title',
   '.footer-menu-title',
 ].join(',');

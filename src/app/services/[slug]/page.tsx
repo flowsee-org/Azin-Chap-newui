@@ -94,6 +94,24 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
         value: spec.value[lang] || spec.value.fa,
       }));
 
+  // Free columns left after the last gallery tile in its final row, for
+  // the md (2 cols, first tile spans 1) and lg (3 cols, first tile spans 2)
+  // grids — computed by simulating placement so no row ends with empty cells.
+  const galleryLastRowFree = (cols: number, firstSpan: number) => {
+    let col = 0;
+    let usedInLastRow = 0;
+    gallery.forEach((_, i) => {
+      const span = i === 0 ? firstSpan : 1;
+      if (col + span > cols) col = 0;
+      col += span;
+      usedInLastRow = col;
+      if (col === cols) col = 0;
+    });
+    return cols - usedInLastRow;
+  };
+  const galleryMdFree = galleryLastRowFree(2, 1);
+  const galleryLgFree = galleryLastRowFree(3, 2);
+
   const breadcrumbs = [
     { label: isFa ? 'صفحه اصلی' : 'Home', href: '/' },
     { label: isFa ? 'خدمات' : 'Services', href: '/services/' },
@@ -129,12 +147,20 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
         <div className="shell space-y-10">
           {/* Gallery */}
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {gallery.map((src, idx) => (
+            {gallery.map((src, idx) => {
+              const isLast = idx === gallery.length - 1;
+              const lgSpan = isLast
+                ? Math.min(3, (idx === 0 ? 2 : 1) + galleryLgFree)
+                : idx === 0
+                  ? 2
+                  : 1;
+              const spanClass = `${isLast && galleryMdFree > 0 ? 'md:col-span-2 ' : ''}${
+                lgSpan === 3 ? 'lg:col-span-3' : lgSpan === 2 ? 'lg:col-span-2' : ''
+              }`;
+              return (
               <figure
                 key={src}
-                className={`group reveal-card relative overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] ${
-                  idx === 0 ? 'lg:col-span-2' : ''
-                }`}
+                className={`group reveal-card relative overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] ${spanClass}`}
               >
                 <div className="relative h-64 w-full overflow-hidden sm:h-72">
                   <img
@@ -165,7 +191,8 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
                   </div>
                 </div>
               </figure>
-            ))}
+              );
+            })}
           </div>
 
           {/* Description + Specs */}

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { withBasePath } from '@/lib/assets';
@@ -18,6 +18,16 @@ export default function ServicesPage() {
   const { lang, dir, t } = useSite();
   const isFa = lang === 'fa';
   const services = t.services.items;
+
+  // Deep links from the footer (/services#<id>) land here via client-side
+  // navigation, which does not scroll to the hash once the cards render.
+  // Scroll to the target card ourselves (scroll-mt on the card clears the
+  // sticky header); re-runs when CMS content replaces the fallback items.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    document.getElementById(id)?.scrollIntoView();
+  }, [services]);
 
   return (
     <>
@@ -37,6 +47,7 @@ export default function ServicesPage() {
             {services.map((service) => (
               <Link
                 key={service.id}
+                id={service.id}
                 href={`/services/${service.id}`}
                 className="ds-card ds-card--interactive reveal-card flex scroll-mt-28 flex-col overflow-hidden text-inherit no-underline"
               >

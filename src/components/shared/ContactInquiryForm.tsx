@@ -20,8 +20,7 @@ import {
 } from '@/lib/inquiry';
 
 type InquiryErrors = {
-  firstName?: string;
-  lastName?: string;
+  name?: string;
   phone?: string;
   subject?: string;
   email?: string;
@@ -75,8 +74,7 @@ export function ContactInquiryForm({
   const reactId = useId().replace(/:/g, '');
   const fieldId = (name: string) => `${reactId}-${name}`;
 
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
+  const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [subject, setSubject] = useState<SubjectValue>('');
   const [email, setEmail] = useState('');
@@ -144,15 +142,10 @@ export function ContactInquiryForm({
 
   const validate = (): InquiryErrors => {
     const next: InquiryErrors = {};
-    if (firstName.trim().length < 2) {
-      next.firstName = isFa
-        ? 'نام خود را وارد کنید (حداقل ۲ کاراکتر).'
-        : 'Please enter your first name (at least 2 characters).';
-    }
-    if (lastName.trim().length < 2) {
-      next.lastName = isFa
-        ? 'نام خانوادگی خود را وارد کنید (حداقل ۲ کاراکتر).'
-        : 'Please enter your last name (at least 2 characters).';
+    if (name.trim().length < 2) {
+      next.name = isFa
+        ? 'نام و نام خانوادگی خود را وارد کنید (حداقل ۲ کاراکتر).'
+        : 'Please enter your full name (at least 2 characters).';
     }
     const normalizedPhone = normalizeDigits(phone).trim();
     const digitsCount = (normalizedPhone.match(/\d/g) ?? []).length;
@@ -176,7 +169,7 @@ export function ContactInquiryForm({
       // Keep any attachment error visible, then move focus to the first
       // invalid field so the error is not missed when the form is long.
       setErrors((prev) => ({ ...prev, ...nextErrors }));
-      const firstInvalid = (['firstName', 'lastName', 'phone', 'subject', 'email'] as const).find(
+      const firstInvalid = (['name', 'phone', 'subject', 'email'] as const).find(
         (field) => nextErrors[field],
       );
       if (firstInvalid) {
@@ -190,8 +183,7 @@ export function ContactInquiryForm({
     try {
       const selectedSubject = SUBJECT_OPTIONS.find((option) => option.value === subject);
       const payload = {
-        firstName: firstName.trim(),
-        lastName: lastName.trim(),
+        name: name.trim(),
         phone: normalizeDigits(phone).trim(),
         email: email.trim(),
         subject: selectedSubject ? (isFa ? selectedSubject.labelFa : selectedSubject.labelEn) : '',
@@ -250,8 +242,7 @@ export function ContactInquiryForm({
   };
 
   const resetForm = () => {
-    setFirstName('');
-    setLastName('');
+    setName('');
     setPhone('');
     setSubject('');
     setEmail('');
@@ -320,50 +311,27 @@ export function ContactInquiryForm({
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-1.5">
-          <label htmlFor={fieldId('firstName')} className="ds-label">
-            {isFa ? 'نام *' : 'First name *'}
+        <div className="space-y-1.5 sm:col-span-2">
+          <label htmlFor={fieldId('name')} className="ds-label">
+            {isFa ? 'نام و نام خانوادگی *' : 'Full name *'}
           </label>
           <input
-            id={fieldId('firstName')}
-            name="firstName"
+            id={fieldId('name')}
+            name="name"
             type="text"
-            autoComplete="given-name"
-            maxLength={80}
-            value={firstName}
+            autoComplete="name"
+            maxLength={160}
+            value={name}
             onChange={(e) => {
-              setFirstName(e.target.value);
-              if (errors.firstName) setErrors((p) => ({ ...p, firstName: undefined }));
+              setName(e.target.value);
+              if (errors.name) setErrors((p) => ({ ...p, name: undefined }));
             }}
-            placeholder={isFa ? 'مثلاً: علی' : 'e.g. Ali'}
-            aria-invalid={Boolean(errors.firstName)}
-            aria-describedby={errors.firstName ? `${reactId}-firstName-error` : undefined}
-            className={`${inputBase} ${errors.firstName ? 'ring-1 ring-[var(--accent)]' : ''}`}
+            placeholder={isFa ? 'مثلاً: علی رضایی' : 'e.g. Ali Rezaei'}
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? `${reactId}-name-error` : undefined}
+            className={`${inputBase} ${errors.name ? 'ring-1 ring-[var(--accent)]' : ''}`}
           />
-          {fieldError(`${reactId}-firstName-error`, errors.firstName)}
-        </div>
-
-        <div className="space-y-1.5">
-          <label htmlFor={fieldId('lastName')} className="ds-label">
-            {isFa ? 'نام خانوادگی *' : 'Last name *'}
-          </label>
-          <input
-            id={fieldId('lastName')}
-            name="lastName"
-            type="text"
-            autoComplete="family-name"
-            maxLength={80}
-            value={lastName}
-            onChange={(e) => {
-              setLastName(e.target.value);
-              if (errors.lastName) setErrors((p) => ({ ...p, lastName: undefined }));
-            }}
-            placeholder={isFa ? 'مثلاً: رضایی' : 'e.g. Rezaei'}
-            aria-invalid={Boolean(errors.lastName)}
-            aria-describedby={errors.lastName ? `${reactId}-lastName-error` : undefined}
-            className={`${inputBase} ${errors.lastName ? 'ring-1 ring-[var(--accent)]' : ''}`}
-          />
-          {fieldError(`${reactId}-lastName-error`, errors.lastName)}
+          {fieldError(`${reactId}-name-error`, errors.name)}
         </div>
 
         <div className="space-y-1.5">

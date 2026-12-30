@@ -7,6 +7,10 @@ import {
   ArrowRight,
   ArrowLeft2 as ArrowUpLeft,
   ArrowRight2 as ArrowUpRight,
+  Clock,
+  Send as Mail,
+  Location as MapPin,
+  Call as Phone,
 } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
@@ -14,6 +18,8 @@ import { ArticleCard, type ArticleCardItem } from '@/components/shared/ArticleCa
 import { SectionHead } from '@/components/shared/SectionHead';
 import { RichText } from '@/components/shared/RichText';
 import { ProcessTimeline } from '@/components/shared/ProcessTimeline';
+import { ContactInquiryForm } from '@/components/shared/ContactInquiryForm';
+import { CONTACT_INFO } from '@/data/navigation';
 import { isArchivedProductSlug } from '@/data/siteData';
 
 type PublicArticle = {
@@ -68,7 +74,7 @@ export function HomeClient() {
 
   const productCards = (
     apiProducts && apiProducts.length > 0
-      ? apiProducts.slice(0, 8).map((product) => ({
+      ? apiProducts.map((product) => ({
           slug: product.slug,
           title:
             typeof product.title === 'string'
@@ -79,12 +85,19 @@ export function HomeClient() {
             t.products.items.find((item) => item.slug === product.slug)?.image ||
             '/images/azin-labels-rolls.webp',
         }))
-      : t.products.items.slice(0, 8).map((product) => ({
+      : t.products.items.map((product) => ({
           slug: product.slug,
           title: product.title,
           image: product.image,
         }))
-  ).filter((product) => product.slug && product.title && !isArchivedProductSlug(product.slug));
+  )
+    .filter((product) => product.slug && product.title && !isArchivedProductSlug(product.slug))
+    .slice(0, 8);
+
+  // The tile grid is 4 columns wide on desktop (2 on smaller screens), so
+  // top the last row up to a multiple of 4 with "all products" tiles —
+  // otherwise a live catalogue of 7 leaves an empty grid slot.
+  const productFillerCount = (4 - (productCards.length % 4)) % 4;
 
   useEffect(() => {
     setHeroSlide(0);
@@ -177,6 +190,45 @@ export function HomeClient() {
           coverImage: item.image,
           featured: item.featured,
         }));
+
+  // Same phone lines as the contact page: itemized, tap-to-call numbers.
+  const phoneLines = [
+    {
+      labelFa: 'تلفن کارخانه',
+      labelEn: 'Factory phone',
+      href: CONTACT_INFO.factoryTel,
+      display: isFa ? CONTACT_INFO.factoryPhoneDisplayFa : CONTACT_INFO.factoryPhoneDisplayEn,
+    },
+    {
+      labelFa: 'فاکس کارخانه',
+      labelEn: 'Factory fax',
+      display: isFa ? CONTACT_INFO.factoryFaxDisplayFa : CONTACT_INFO.factoryFaxDisplayEn,
+    },
+    {
+      labelFa: 'دفتر تهران',
+      labelEn: 'Tehran office',
+      href: CONTACT_INFO.tehranTel,
+      display: isFa ? CONTACT_INFO.tehranPhoneDisplayFa : CONTACT_INFO.tehranPhoneDisplayEn,
+    },
+    {
+      labelFa: 'کارشناس فروش',
+      labelEn: 'Sales expert',
+      href: CONTACT_INFO.mobileTel1,
+      display: isFa ? '۰۹۱۰۷۵۱۳۰۰۴' : '0910 751 3004',
+    },
+    {
+      labelFa: 'کارشناس فروش',
+      labelEn: 'Sales expert',
+      href: CONTACT_INFO.mobileTel2,
+      display: isFa ? '۰۹۱۰۷۵۱۲۰۰۵' : '0910 751 2005',
+    },
+  ];
+
+  const factoryMapLinks = [
+    { label: isFa ? 'گوگل مپ' : 'Google Maps', href: CONTACT_INFO.mapLinks.google },
+    { label: isFa ? 'بلد' : 'Balad', href: CONTACT_INFO.mapLinks.balad },
+    { label: isFa ? 'نشان' : 'Neshan', href: CONTACT_INFO.mapLinks.neshan },
+  ];
 
   const arrowIcon = isRtl ? (
     <ArrowUpLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -273,25 +325,20 @@ export function HomeClient() {
       {/* 2. PRODUCTS */}
       <section className="home-products" aria-labelledby="home-products-title">
         <div className="shell">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div className="min-w-0 max-w-full">
-              <h2 id="home-products-title" className="section-title">
-                {t.categories.title}
-              </h2>
-              <RichText
-                value={t.categories.subtitle}
-                dir={dir}
-                className="mt-2 max-w-2xl text-sm leading-7 text-[var(--text-muted)]"
-              />
-            </div>
-            <Link
-              href={buttonUrl('homeProducts', '/products/')}
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-sm font-bold text-[var(--accent)] hover:underline"
-            >
-              <span>{t.categories.allLabel}</span>
-              {arrowIcon}
-            </Link>
-          </div>
+          <SectionHead
+            id="home-products-title"
+            title={t.categories.title}
+            subtitle={t.categories.subtitle}
+            action={
+              <Link
+                href={buttonUrl('homeProducts', '/products/')}
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-sm font-bold text-[var(--accent)] hover:underline"
+              >
+                <span>{t.categories.allLabel}</span>
+                {arrowIcon}
+              </Link>
+            }
+          />
 
           <div className="home-products-grid">
             <Link href="/products/" className="home-products-feature group">
@@ -324,6 +371,24 @@ export function HomeClient() {
                     />
                   </span>
                   <span className="product-mini-label">{product.title}</span>
+                </Link>
+              ))}
+              {Array.from({ length: productFillerCount }).map((_, index) => (
+                <Link
+                  key={`all-products-filler-${index}`}
+                  href="/products/"
+                  title={t.categories.allLabel}
+                  className="product-mini-card group"
+                >
+                  <span className="product-mini-media">
+                    <img
+                      src={withBasePath('/images/product-all.webp')}
+                      alt={t.categories.allLabel}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <span className="product-mini-label">{t.categories.allLabel}</span>
                 </Link>
               ))}
             </div>
@@ -363,7 +428,7 @@ export function HomeClient() {
       </section>
 
       {/* 4. TIMELINE / ROADMAP */}
-      <section id="timeline" className="section-space scroll-mt-24 bg-[var(--bg-soft)]" aria-labelledby="home-timeline-title">
+      <section id="timeline" className="section-space scroll-mt-24 bg-[var(--bg-main)]" aria-labelledby="home-timeline-title">
         <div className="shell">
           <SectionHead
             id="home-timeline-title"
@@ -390,28 +455,103 @@ export function HomeClient() {
             }
           />
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="ds-card p-6">
-              <h3 className="text-base font-bold text-[var(--text-primary)]">{t.contact.addressLabel}</h3>
-              <p className="mt-1.5 text-sm leading-7 text-[var(--text-muted)]">{t.contact.addressValue}</p>
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="flex flex-col gap-4 lg:col-span-5 lg:h-full lg:justify-between">
+            <div className="ds-card flex items-start gap-3 p-6 sm:gap-4">
+              <span className="ds-icon-box">
+                <MapPin className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <h3 className="text-base font-bold text-[var(--text-primary)]">{t.contact.addressLabel}</h3>
+                <p className="mt-1.5 text-sm leading-7 text-[var(--text-muted)]">{t.contact.addressValue}</p>
+                <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs font-bold">
+                  {factoryMapLinks.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[var(--accent)] transition-colors hover:underline"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
-            <div className="ds-card p-6">
-              <h3 className="text-base font-bold text-[var(--text-primary)]">{t.contact.phoneLabel}</h3>
-              <p className="mt-1.5 text-sm leading-7 text-[var(--text-muted)]" dir="ltr">{t.contact.phoneValue}</p>
+
+            <div className="ds-card flex items-start gap-3 p-6 sm:gap-4">
+              <span className="ds-icon-box">
+                <Phone className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <h3 className="text-base font-bold text-[var(--text-primary)]">{t.contact.phoneLabel}</h3>
+                <ul className="mt-2.5 space-y-2.5">
+                  {phoneLines.map((line, index) => (
+                    <li
+                      key={`${line.labelEn}-${index}`}
+                      className="flex flex-wrap items-baseline gap-x-2 text-xs sm:text-sm"
+                    >
+                      <span className="text-[var(--text-muted)]">{isFa ? line.labelFa : line.labelEn}:</span>
+                      {'href' in line && line.href ? (
+                        <a
+                          href={line.href}
+                          dir="ltr"
+                          className="whitespace-nowrap font-bold text-[var(--text-primary)] transition-colors hover:text-[var(--accent)]"
+                        >
+                          {line.display}
+                        </a>
+                      ) : (
+                        <span dir="ltr" className="whitespace-nowrap font-bold text-[var(--text-primary)]">
+                          {line.display}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
+
             <a
               href={`mailto:${t.contact.emailValue}`}
-              className="ds-card ds-card--interactive block p-6"
+              className="ds-card ds-card--interactive flex items-start gap-3 p-6 sm:gap-4"
             >
-              <h3 className="text-base font-bold text-[var(--text-primary)]">{t.contact.emailLabel}</h3>
-              <p className="mt-1.5 text-sm leading-7 text-[var(--text-muted)]" dir="ltr">{t.contact.emailValue}</p>
+              <span className="ds-icon-box">
+                <Mail className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span className="min-w-0">
+                <h3 className="text-base font-bold text-[var(--text-primary)]">{t.contact.emailLabel}</h3>
+                <span className="mt-1.5 block text-sm leading-7 text-[var(--text-muted)]" dir="ltr">
+                  {t.contact.emailValue}
+                </span>
+              </span>
             </a>
-            <div className="ds-card p-6">
-              <h3 className="text-base font-bold text-[var(--text-primary)]">{t.contact.hoursLabel}</h3>
-              <p className="mt-1.5 text-sm leading-7 text-[var(--text-muted)]">{t.contact.hoursValue}</p>
+
+            <div className="ds-card flex items-start gap-3 p-6 sm:gap-4">
+              <span className="ds-icon-box">
+                <Clock className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <h3 className="text-base font-bold text-[var(--text-primary)]">{t.contact.hoursLabel}</h3>
+                <p className="mt-1.5 text-sm leading-7 text-[var(--text-muted)]">{t.contact.hoursValue}</p>
+                <a
+                  href={CONTACT_INFO.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-block text-xs font-bold text-[var(--accent)] transition-colors hover:underline"
+                  dir="ltr"
+                >
+                  {isFa ? 'واتساپ: ۰۹۱۰۷۵۱۳۰۰۴' : 'WhatsApp: +98 910 751 3004'}
+                </a>
+              </div>
+            </div>
+            </div>
+
+            <div className="ds-card ds-card--panel reveal-card order-[-1] p-6 sm:p-9 lg:order-none lg:col-span-7 lg:p-10">
+              <h2 className="section-title section-title--sm mb-7">{t.contact.formTitle}</h2>
+              <ContactInquiryForm source="HOME_CONTACT" />
             </div>
           </div>
-
         </div>
       </section>{/* 6. LATEST ARTICLES */}
       <section className="section-space bg-[var(--bg-main)]" aria-labelledby="home-news-title">

@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Location as MapPin } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
 import { CONTACT_INFO, NAV_ITEMS, SITE_COPY } from '@/data/navigation';
 import { withBasePath } from '@/lib/assets';
@@ -45,11 +44,10 @@ export function Footer() {
                   </span>
                 )}
               </Link>
-              <p className="footer-tagline">{copy.brandSub}</p>
             </div>
 
-            <div className="grid grid-cols-1 gap-9 md:grid-cols-12 md:gap-6">
-              <div className="md:col-span-5">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-12">
+              <div className="col-span-2 lg:col-span-4">
                 <div className="footer-menu-title">{copy.footer.contactTitle}</div>
                 <p className="footer-contact-address">{copy.contact.addressValue}</p>
                 <ul className="footer-contact-list">
@@ -76,9 +74,9 @@ export function Footer() {
                     <a href={CONTACT_INFO.mobileTel1} className="footer-contact-link" dir="ltr">
                       {isFa ? '۰۹۱۰۷۵۱۳۰۰۴' : '+98 910 751 3004'}
                     </a>
-                  </li>
-                  <li>
-                    <span className="footer-contact-label">{isFa ? 'کارشناس فروش:' : 'Sales expert:'}</span>{' '}
+                    <span className="footer-contact-sep" aria-hidden="true">
+                      ·
+                    </span>
                     <a href={CONTACT_INFO.mobileTel2} className="footer-contact-link" dir="ltr">
                       {isFa ? '۰۹۱۰۷۵۱۲۰۰۵' : '+98 910 751 2005'}
                     </a>
@@ -90,58 +88,32 @@ export function Footer() {
                     </a>
                   </li>
                 </ul>
-                <p className="footer-contact-note">{copy.footer.description}</p>
               </div>
 
-              <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 md:col-span-7">
-                <div>
-                  <div className="footer-menu-title">{copy.footer.quickLinksTitle}</div>
-                  <ul className="footer-menu-list">
-                    {NAV_ITEMS.map((item) => (
-                      <li key={item.id}>
-                        <Link href={item.href}>{isFa ? item.labelFa : item.labelEn}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              <div className="lg:col-span-2">
+                <div className="footer-menu-title">{copy.footer.quickLinksTitle}</div>
+                <ul className="footer-menu-list">
+                  {NAV_ITEMS.map((item) => (
+                    <li key={item.id}>
+                      <Link href={item.href}>{isFa ? item.labelFa : item.labelEn}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-                <div>
-                  <div className="footer-menu-title">{copy.footer.productsTitle}</div>
-                  <ul className="footer-menu-list">
-                    {t.services.items.map((service) => (
-                      <li key={service.id}>
-                        <Link href={`/services/#${service.id}`}>{service.title}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              <div className="lg:col-span-3">
+                <div className="footer-menu-title">{copy.footer.productsTitle}</div>
+                <ul className="footer-menu-list">
+                  {t.services.items.map((service) => (
+                    <li key={service.id}>
+                      <Link href={`/services/#${service.id}`}>{service.title}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-                <div className="flex h-full flex-col">
-                  <div className="footer-menu-title">{isFa ? 'مسیریابی کارخانه' : 'Factory Directions'}</div>
-                  <ul className="footer-menu-list">
-                    <li>
-                      <a href={CONTACT_INFO.mapLinks.google} target="_blank" rel="noopener noreferrer">
-                        <MapPin className="footer-inline-icon" aria-hidden="true" />
-                        {isFa ? 'گوگل مپ' : 'Google Maps'}
-                      </a>
-                    </li>
-                    <li>
-                      <a href={CONTACT_INFO.mapLinks.balad} target="_blank" rel="noopener noreferrer">
-                        <MapPin className="footer-inline-icon" aria-hidden="true" />
-                        {isFa ? 'بلد' : 'Balad'}
-                      </a>
-                    </li>
-                    <li>
-                      <a href={CONTACT_INFO.mapLinks.neshan} target="_blank" rel="noopener noreferrer">
-                        <MapPin className="footer-inline-icon" aria-hidden="true" />
-                        {isFa ? 'نشان' : 'Neshan'}
-                      </a>
-                    </li>
-                  </ul>
-                  <div className="mt-auto pt-10">
-                    <NewsletterForm />
-                  </div>
-                </div>
+              <div className="col-span-2 lg:col-span-3">
+                <NewsletterForm />
               </div>
             </div>
           </div>
