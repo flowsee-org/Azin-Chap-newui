@@ -46,6 +46,16 @@ function stripFaxPrefix(value: string): string {
   return value.replace(/^(فاکس|fax)\s*[:：]\s*/i, '').trim();
 }
 
+/**
+ * Phone numbers entered via the CMS pass through SiteContext.normalizePhoneNumbers
+ * which strips hyphens/en-dashes/spaces (e.g. ۰۲۱-۶۶۰۱۶۹۴۴ → ۰۲۱۶۶۰۱۶۹۴۴). Static
+ * fallback values keep their separators, so every display number is normalized the
+ * same way to keep CMS-edited and fallback rendering identical.
+ */
+function normalizePhoneDisplay(value: string): string {
+  return value.replace(/[-–—\s]/g, '');
+}
+
 function buildMapLinks(latitude: number, longitude: number) {
   return {
     google: `https://www.google.com/maps/search/?api=1&query=${latitude}%2C${longitude}`,
@@ -69,43 +79,55 @@ export function getContactView(t: SiteDataDictionary, lang: LangMode): ContactVi
     info?.factoryPhoneLabel,
     isFa ? 'تلفن کارخانه' : 'Factory phone',
   );
-  const factoryPhoneDisplay = pick(
-    info?.factoryPhoneDisplay,
-    isFa ? CONTACT_INFO.factoryPhoneDisplayFa : CONTACT_INFO.factoryPhoneDisplayEn,
+  const factoryPhoneDisplay = normalizePhoneDisplay(
+    pick(
+      info?.factoryPhoneDisplay,
+      isFa ? CONTACT_INFO.factoryPhoneDisplayFa : CONTACT_INFO.factoryPhoneDisplayEn,
+    ),
   );
   const factoryTel = pick(info?.factoryTel, CONTACT_INFO.factoryTel);
 
   const factoryFaxLabel = pick(info?.factoryFaxLabel, isFa ? 'فاکس کارخانه' : 'Factory fax');
-  const factoryFaxDisplay = stripFaxPrefix(
-    pick(
-      info?.factoryFaxDisplay,
-      isFa ? CONTACT_INFO.factoryFaxDisplayFa : CONTACT_INFO.factoryFaxDisplayEn,
+  const factoryFaxDisplay = normalizePhoneDisplay(
+    stripFaxPrefix(
+      pick(
+        info?.factoryFaxDisplay,
+        isFa ? CONTACT_INFO.factoryFaxDisplayFa : CONTACT_INFO.factoryFaxDisplayEn,
+      ),
     ),
   );
 
   const tehranPhoneLabel = pick(info?.tehranPhoneLabel, isFa ? 'دفتر تهران' : 'Tehran office');
-  const tehranPhoneDisplay = pick(
-    info?.tehranPhoneDisplay,
-    isFa ? CONTACT_INFO.tehranPhoneDisplayFa : CONTACT_INFO.tehranPhoneDisplayEn,
+  const tehranPhoneDisplay = normalizePhoneDisplay(
+    pick(
+      info?.tehranPhoneDisplay,
+      isFa ? CONTACT_INFO.tehranPhoneDisplayFa : CONTACT_INFO.tehranPhoneDisplayEn,
+    ),
   );
   const tehranTel = pick(info?.tehranTel, CONTACT_INFO.tehranTel);
 
   const salesLabel = pick(info?.salesLabel, isFa ? 'کارشناس فروش' : 'Sales expert');
-  const salesMobile1Display = pick(
-    info?.salesMobile1Display,
-    isFa ? '۰۹۱۰۷۵۱۳۰۰۴' : '+98 910 751 3004',
+  const salesMobile1Display = normalizePhoneDisplay(
+    pick(
+      info?.salesMobile1Display,
+      isFa ? '۰۹۱۰۷۵۱۳۰۰۴' : '+98 910 751 3004',
+    ),
   );
-  const salesMobile2Display = pick(
-    info?.salesMobile2Display,
-    isFa ? '۰۹۱۰۷۵۱۲۰۰۵' : '+98 910 751 2005',
+  const salesMobile2Display = normalizePhoneDisplay(
+    pick(
+      info?.salesMobile2Display,
+      isFa ? '۰۹۱۰۷۵۱۲۰۰۵' : '+98 910 751 2005',
+    ),
   );
   const mobileTel1 = pick(info?.mobileTel1, CONTACT_INFO.mobileTel1);
   const mobileTel2 = pick(info?.mobileTel2, CONTACT_INFO.mobileTel2);
 
   const whatsappLabel = pick(info?.whatsappLabel, isFa ? 'واتساپ' : 'WhatsApp');
-  const whatsappDisplay = pick(
-    info?.whatsappDisplay,
-    isFa ? '۰۹۱۰۷۵۱۳۰۰۴' : '+98 910 751 3004',
+  const whatsappDisplay = normalizePhoneDisplay(
+    pick(
+      info?.whatsappDisplay,
+      isFa ? '۰۹۱۰۷۵۱۳۰۰۴' : '+98 910 751 3004',
+    ),
   );
   const whatsappHref = pick(info?.whatsapp, CONTACT_INFO.whatsapp);
 
