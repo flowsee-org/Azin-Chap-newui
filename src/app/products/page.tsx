@@ -6,6 +6,7 @@ import { ArrowLeft2 as ArrowUpLeft, ArrowRight2 as ArrowUpRight } from 'iconsax-
 import { useSite } from '@/context/SiteContext';
 import { PageHero } from '@/components/layout/PageHero';
 import { PackagingArtwork } from '@/components/shared/PackagingArtwork';
+import { FilterSidebar } from '@/components/shared/FilterSidebar';
 import { LoadingDots } from '@/components/shared/LoadingDots';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
 import { isArchivedProductSlug } from '@/data/siteData';
@@ -38,8 +39,14 @@ function ProductsCatalogContent() {
   const [products, setProducts] = useState<PublicProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
+  const [featuredOnly, setFeaturedOnly] = useState(false);
   useEffect(() => {
     let cancelled = false;
+    setSearchQuery('');
+    setSelectedCategory('');
+    setFeaturedOnly(false);
     setLoading(true);
     const curatedFallback = (): PublicProduct[] =>
       t.products.items.filter((item) => !isArchivedProductSlug(item.slug)).map((item) => ({
@@ -110,7 +117,37 @@ function ProductsCatalogContent() {
     return () => { cancelled = true; };
   }, [lang, t]);
 
-  const displayProducts = products;
+  // Sidebar options + client-side filtering over the full catalog.
+  const categoryCounts = new Map<string, number>();
+  products.forEach((item) => {
+    const label = item.categoryLabel || item.category;
+    if (label) categoryCounts.set(label, (categoryCounts.get(label) || 0) + 1);
+  });
+  const categoryOptions = [...categoryCounts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([value, count]) => ({ value, label: value, count }));
+
+  const q = searchQuery.trim().toLowerCase();
+  const hasActiveFilters = q !== '' || selectedCategory !== '' || featuredOnly;
+  const clearFilters = () => {
+    setSearchQuery('');
+    setSelectedCategory('');
+    setFeaturedOnly(false);
+  };
+
+  const displayProducts = products.filter((item) => {
+    const label = item.categoryLabel || item.category;
+    const matchesCategory = !selectedCategory || label === selectedCategory;
+    const matchesFeatured = !featuredOnly || item.featured;
+    const matchesQuery =
+      !q ||
+      item.title.toLowerCase().includes(q) ||
+      item.shortDescription.toLowerCase().includes(q) ||
+      item.fullDescription.toLowerCase().includes(q) ||
+      label.toLowerCase().includes(q) ||
+      (item.specCode || '').toLowerCase().includes(q);
+    return matchesCategory && matchesFeatured && matchesQuery;
+  });
 
   const breadcrumbs = [
     { label: isFa ? 'صفحه اصلی' : 'Home', href: '/' },
@@ -150,14 +187,51 @@ function ProductsCatalogContent() {
       />
 
       <section id="product-catalog" className="content-enter section-space scroll-mt-24 bg-[var(--bg-main)]">
-        <div className="shell space-y-8">
-          {error && (
-            <p role="alert" className="ds-alert">
-              {error}
-            </p>
-          )}
+        <div className="shell">
+          <div className="grid items-start gap-8 lg:grid-cols-[300px_minmax(0,1fr)]">
+            <FilterSidebar
+              title={isFa ? 'فیلترها' : 'Filters'}
+              searchLabel={isFa ? 'جست‌وجوی محصول' : 'Search products'}
+              searchPlaceholder={isFa ? 'جست‌وجوی محصول…' : 'Search products…'}
+              searchValue={searchQuery}
+              onSearchChange={setSearchQuery}
+              categoryLabel={isFa ? 'دسته‌بندی' : 'Category'}
+              allLabel={isFa ? 'همه دسته‌بندی‌ها' : 'All categories'}
+              categories={categoryOptions}
+              selectedCategory={selectedCategory}
+              onCategoryChange={setSelectedCategory}
+              countLocale={isFa ? 'fa-IR' : 'en-US'}
+              hasActiveFilters={hasActiveFilters}
+              onClear={clearFilters}
+              clearLabel={isFa ? 'پاک‌کردن فیلترها' : 'Clear filters'}
+            >
+              <label className="mt-6 flex cursor-pointer items-center gap-2.5 text-sm font-bold text-[var(--text-primary)]">
+                <input
+                  type="checkbox"
+                  checked={featuredOnly}
+                  onChange={(e) => setFeaturedOnly(e.target.checked)}
+                  className="h-4 w-4 accent-[var(--accent)]"
+                />
+                <span>{isFa ? 'فقط محصولات ویژه' : 'Featured products only'}</span>
+              </label>
+            </FilterSidebar>
 
-          <div className="grid auto-rows-fr grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="min-w-0">
+              {error && (
+                <p role="alert" className="ds-alert mb-6">
+                  {error}
+                </p>
+              )}
+
+              {products.length > 0 ? (
+                <p className="mb-5 text-sm text-[var(--text-muted)]" role="status">
+                  {isFa
+                    ? `${displayProducts.length.toLocaleString('fa-IR')} محصول از ${products.length.toLocaleString('fa-IR')} محصول`
+                    : `${displayProducts.length} of ${products.length} products`}
+                </p>
+              ) : null}
+
+              <div className="grid auto-rows-fr grid-cols-1 items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {displayProducts.map((item) => {
               const cardImage = item.coverImage
                 || item.gallery[0]
@@ -214,11 +288,25 @@ function ProductsCatalogContent() {
               </Link>
               );
             })}
-            {displayProducts.length === 0 && (
+            {displayProducts.length === 0 && products.length === 0 && (
               <p className="ds-empty col-span-full">
                 {isFa ? 'محصولی در این دسته‌بندی پیدا نشد.' : 'No products found in this category.'}
               </p>
             )}
+            {displayProducts.length === 0 && products.length > 0 && (
+              <div className="ds-empty col-span-full space-y-4 p-10 text-center">
+                <p>
+                  {isFa
+                    ? 'محصولی با فیلترهای انتخاب‌شده پیدا نشد.'
+                    : 'No products match the selected filters.'}
+                </p>
+                <button type="button" onClick={clearFilters} className="ds-btn ds-btn--primary">
+                  {isFa ? 'پاک‌کردن فیلترها' : 'Clear filters'}
+                </button>
+              </div>
+            )}
+              </div>
+            </div>
           </div>
         </div>
       </section>
