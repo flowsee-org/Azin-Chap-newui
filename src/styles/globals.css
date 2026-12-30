@@ -2851,8 +2851,10 @@ body.font-en .brand-nastaliq-word {
 
 .rich-content h2,
 .rich-content h3,
+.rich-content h4,
 .article-rich-content h2,
-.article-rich-content h3 {
+.article-rich-content h3,
+.article-rich-content h4 {
   color: var(--text-primary);
   font-weight: 800;
   line-height: 1.7;
@@ -2867,6 +2869,16 @@ body.font-en .brand-nastaliq-word {
 .rich-content h3,
 .article-rich-content h3 {
   font-size: 1.15rem;
+}
+
+.rich-content h4,
+.article-rich-content h4 {
+  font-size: 1rem;
+}
+
+.rich-content :is(h2, h3, h4)[id],
+.article-rich-content :is(h2, h3, h4)[id] {
+  scroll-margin-top: 6rem;
 }
 
 .rich-content p,
