@@ -66,7 +66,7 @@ export const CORE_SERVICES: ServiceShowcase[] = [
     id: 'sleeve-unit',
     code: '۰۳',
     icon: 'seam',
-    title: { fa: 'خط درزگیری و Perforation / Sleeve Shrink', en: 'Seaming & Perforation Line / Sleeve Shrink' },
+    title: { fa: 'خط درزگیری و پرفراژ شرینک اسلیو', en: 'Seaming & Perforation Line / Sleeve Shrink' },
     subtitle: {
       fa: 'تبدیل رول چاپی به لیبل اسلیو آماده نصب',
       en: 'Converting printed rolls into ready-to-apply sleeve labels',

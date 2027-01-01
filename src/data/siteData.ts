@@ -461,7 +461,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       eyebrow: '',
       title: 'خدمات یکپارچه چاپ و تبدیل فیلم‌های پلیمری',
       subtitle:
-        'خط چاپ هفت‌وهشت‌رنگ تمام‌اتوماتیک، خط کامل سیلندرسازی، درزگیری و Perforation / Sleeve Shrink و تولید فیلم PVC — همه زیر یک سقف، با کنترل کیفیت دقیق در آذین چاپ البرز.',
+        'خط چاپ هفت‌وهشت‌رنگ تمام‌اتوماتیک، خط کامل سیلندرسازی، درزگیری و پرفراژ شرینک اسلیو و تولید فیلم PVC — همه زیر یک سقف، با کنترل کیفیت دقیق در آذین چاپ البرز.',
       items: [
         {
           id: 'rotogravure',
@@ -494,7 +494,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           id: 'sleeve-unit',
           code: '۰۳',
-          title: 'خط درزگیری و Perforation / Sleeve Shrink',
+          title: 'خط درزگیری و پرفراژ شرینک اسلیو',
           subtitle: 'تبدیل رول چاپی PVC و PETG به لیبل اسلیو آماده نصب',
           description:
             'مجهز به سنسور کنترل درز و پرفراژ عمودی و افقی با دقت زیر ۰٫۳ میلی‌متر برای دستگاه‌های اسلیور پرسرعت.',
