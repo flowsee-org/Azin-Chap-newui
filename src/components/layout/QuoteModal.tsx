@@ -10,13 +10,13 @@ const MODAL_COPY: Record<
   { title: string; subtitle: string; close: string }
 > = {
   fa: {
-    title: 'تماس با ما',
-    subtitle: 'فقط چند سؤال کوتاه؛ بقیه‌اش با ماست. کارشناسان آذین چاپ به‌زودی با شما تماس می‌گیرند.',
+    title: 'درخواست استعلام قیمت',
+    subtitle: 'مشخصات درخواست خود را ثبت کنید؛ کارشناسان آذین چاپ البرز در اولین فرصت با شما تماس می‌گیرند.',
     close: 'بستن',
   },
   en: {
-    title: 'Contact Us',
-    subtitle: 'Just a few quick details; our team at Azin Chap Alborz will get back to you shortly.',
+    title: 'Request a Quote',
+    subtitle: 'Share a few details and the Azin Chap Alborz team will contact you shortly.',
     close: 'Close',
   },
 };
