@@ -107,7 +107,9 @@ function ContactContent() {
                 </span>
                 <div>
                   <div className="mb-1 text-xs text-[var(--text-muted)]">{t.contact.hoursLabel}</div>
-                  <div className="text-sm font-bold leading-7">{t.contact.hoursValue}</div>
+                  <div className="text-sm font-bold leading-7">{t.contact.hoursValue.split('|').map((part) => part.trim()).filter(Boolean).map((part) => (
+                  <span key={part} className="block">{part}</span>
+                ))}</div>
                 </div>
               </div>
 
@@ -133,9 +135,8 @@ function ContactContent() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-xs font-bold text-white/90 underline underline-offset-4 transition hover:text-white"
-                  dir="ltr"
                 >
-                  {contact.whatsapp.label}: {contact.whatsapp.display}
+                  {contact.whatsapp.label}: <bdi dir="ltr">{contact.whatsapp.display}</bdi>
                 </a>
               </div>
             </div>

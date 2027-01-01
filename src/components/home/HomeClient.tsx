@@ -585,15 +585,16 @@ export function HomeClient() {
               </span>
               <div className="min-w-0">
                 <h3 className="text-base font-bold text-[var(--text-primary)]">{t.contact.hoursLabel}</h3>
-                <p className="mt-1.5 text-sm leading-7 text-[var(--text-muted)]">{t.contact.hoursValue}</p>
+                <p className="mt-1.5 text-sm leading-7 text-[var(--text-muted)]">{t.contact.hoursValue.split('|').map((part) => part.trim()).filter(Boolean).map((part) => (
+                  <span key={part} className="block">{part}</span>
+                ))}</p>
                 <a
                   href={contact.whatsapp.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-3 inline-block text-xs font-bold text-[var(--accent)] transition-colors hover:underline"
-                  dir="ltr"
                 >
-                  {contact.whatsapp.label}: {contact.whatsapp.display}
+                  {contact.whatsapp.label}: <bdi dir="ltr">{contact.whatsapp.display}</bdi>
                 </a>
               </div>
             </div>

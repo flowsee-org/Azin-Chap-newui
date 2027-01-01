@@ -53,6 +53,11 @@ function stripFaxPrefix(value: string): string {
  * same way to keep CMS-edited and fallback rendering identical.
  */
 function normalizePhoneDisplay(value: string): string {
+  // A trailing 1–2 digit suffix after a full number is a line range
+  // (e.g. ۰۲۸-۳۲۸۴۸۱۶۴-۷ = lines …164 to …167), not a separator: keep it as
+  // «–۷» instead of gluing it onto the number and producing a wrong 12-digit one.
+  const range = value.match(/^(.*[0-9۰-۹]{4})\s*[-–]\s*([0-9۰-۹]{1,2})\s*$/);
+  if (range) return `${range[1].replace(/[-–—\s]/g, '')}–${range[2]}`;
   return value.replace(/[-–—\s]/g, '');
 }
 

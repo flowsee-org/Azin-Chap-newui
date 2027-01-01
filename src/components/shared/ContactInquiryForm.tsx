@@ -30,7 +30,7 @@ type InquiryErrors = {
 const SUBJECT_OPTIONS = [
   { value: 'order', labelFa: 'ثبت سفارش', labelEn: 'Place an order' },
   { value: 'sales', labelFa: 'ارتباط با کارشناس فروش', labelEn: 'Talk to a sales expert' },
-  { value: 'management', labelFa: 'ارتباط با مدیریت/مدیرعامل', labelEn: 'Contact management / CEO' },
+  { value: 'management', labelFa: 'ارتباط با مدیریت / مدیرعامل', labelEn: 'Contact management / CEO' },
   { value: 'feedback', labelFa: 'انتقاد و پیشنهاد', labelEn: 'Feedback & suggestions' },
 ] as const;
 
