@@ -2008,7 +2008,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
             { label: 'Foil Gauge', value: '7–9 μm pinhole-free aluminum' },
             { label: 'Curing', value: '48h controlled-temp curing cycle' },
             { label: 'Acid Resistance', value: 'Optional EAA or Surlyn sealant layer' },
-            { label: 'Compliance', value: 'GMP & ISO 22000 certified' },
+            { label: 'Compliance', value: 'Compliant with GMP & ISO 22000' },
           ],
         },
         {
