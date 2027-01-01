@@ -1,18 +1,9 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  BoxTick as PackageCheck,
-  Cut as Scissors,
-  Flag,
-  MagicStar as Sparkles,
-  MessageText as MessageSquareText,
-  Printer,
-  RecordCircle as Disc,
-  TickCircle as CheckCircle2,
-} from 'iconsax-react';
 import { siteData, type TimelineStep } from '@/data/siteData';
 import { sanitizeArticleHtml } from '@/lib/article-html';
+import { withBasePath } from '@/lib/assets';
 
 type TimelineCard = {
   step: string;
@@ -23,20 +14,45 @@ type TimelineCard = {
   pending?: boolean;
 };
 
+// 3D step illustrations (public/process-icons). The color version shows once a
+// step is reached; the grayscale version shows before that (see globals.css).
 const STEP_ICONS = [
-  MessageSquareText,
-  Disc,
-  Sparkles,
-  CheckCircle2,
-  Printer,
-  Scissors,
-  PackageCheck,
-  Flag,
+  '01-file-consultation',
+  '02-cylinder-base',
+  '03-plating-engraving',
+  '04-color-proof',
+  '05-printing-lamination',
+  '06-slitting-cutting',
+  '07-packaging-shipping',
+  '08-pending-approval',
 ];
 
 function iconForStep(index: number) {
-  const Icon = STEP_ICONS[index] || PackageCheck;
-  return <Icon className="h-7 w-7" aria-hidden="true" />;
+  const name = STEP_ICONS[index] || STEP_ICONS[STEP_ICONS.length - 2];
+  return (
+    <>
+      <img
+        className="timeline-step-img timeline-step-img--color"
+        src={withBasePath(`/process-icons/color/${name}.webp`)}
+        alt=""
+        width={336}
+        height={294}
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+      />
+      <img
+        className="timeline-step-img timeline-step-img--gray"
+        src={withBasePath(`/process-icons/grayscale/${name}.webp`)}
+        alt=""
+        width={336}
+        height={294}
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+      />
+    </>
+  );
 }
 
 function hasHtmlTags(value: string) {
