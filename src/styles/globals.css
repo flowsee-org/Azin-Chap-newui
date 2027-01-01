@@ -3600,6 +3600,18 @@ h6,
   -webkit-line-clamp: 3;
 }
 
+/* Catalog card titles are product names, not section headings: wrap to two
+   lines instead of shrinking and cutting them with an ellipsis (which also
+   clipped the Latin term at the end, e.g. «(High-Barrier Foil)»). */
+.catalog-card-title {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: normal !important;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 @media (max-width: 767px) {
   .home-hero-title {
     font-size: 1.5rem;

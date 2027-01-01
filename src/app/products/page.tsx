@@ -269,7 +269,7 @@ function ProductsCatalogContent() {
                       <span className="text-[var(--accent)]">{item.categoryLabel}</span>
                       <span>{item.minOrderQuantity ? (isFa ? `حداقل ${item.minOrderQuantity}` : `MOQ ${item.minOrderQuantity}`) : ''}</span>
                     </div>
-                    <h2 className="ds-card-title text-lg font-extrabold leading-relaxed">
+                    <h2 className="ds-card-title catalog-card-title text-lg font-extrabold leading-relaxed">
                       <BidiText text={item.title} />
                     </h2>
                     <RichText

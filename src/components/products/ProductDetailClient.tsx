@@ -412,7 +412,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                               </span>
                             )}
                           </div>
-                          <h2 className="ds-card-title text-lg font-extrabold leading-relaxed"><BidiText text={item.title} /></h2>
+                          <h2 className="ds-card-title catalog-card-title text-lg font-extrabold leading-relaxed"><BidiText text={item.title} /></h2>
                           {item.shortDescription && (
                             <RichText
                               value={item.shortDescription}
