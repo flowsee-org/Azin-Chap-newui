@@ -134,7 +134,10 @@ export function PageHero({ title, subtitle, breadcrumbs, action, image }: PageHe
 
       <div className="shell relative z-10 w-full py-12 md:py-14 lg:py-16">
         {breadcrumbs.length > 0 && (
-          <nav aria-label={lang === 'fa' ? 'مسیر صفحه' : 'Breadcrumb'} className="mb-5">
+          <nav
+            aria-label={lang === 'fa' ? 'مسیر صفحه' : 'Breadcrumb'}
+            className={`mb-5${sources.length > 1 ? ' md:px-14' : ''}`}
+          >
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-white/75 sm:text-sm">
               {breadcrumbs.map((crumb, index) => (
                 <li key={`${crumb.label}-${index}`} className="inline-flex items-center gap-2">
@@ -154,7 +157,8 @@ export function PageHero({ title, subtitle, breadcrumbs, action, image }: PageHe
           </nav>
         )}
 
-        <div className="max-w-4xl">
+        {/* Keep the copy clear of the prev/next image arrows shown from md up. */}
+        <div className={`max-w-4xl${sources.length > 1 ? ' md:px-14' : ''}`}>
           <h1 className="hero-title hero-title-shadow">
             <BidiText text={title} />
           </h1>
