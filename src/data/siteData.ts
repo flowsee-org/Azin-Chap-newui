@@ -1157,7 +1157,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         { year: '۱۳۸۸', title: 'تأسیس شرکت صنایع بسته‌بندی آذین چاپ البرز', desc: 'تأسیس کامل‌ترین مجموعه تخصصی تولید فیلم PVC شرینک با عرض ۹۰۰ میلی‌متر (به‌عنوان تنها تولیدکننده در ایران).' },
         { year: '۱۳۹۰', title: 'راه‌اندازی خط کامل سیلندرسازی اروپایی', desc: 'تجهیز کارخانه به ماشین‌آلات حکاکی سیلندر و کاهش حداقل ۲۰٪ هزینه تمام‌شده سیلندر برای مشتریان.' },
         { year: '۱۳۹۷', title: 'توسعه خطوط چاپ روتوگراور ۷ و ۸ رنگ و لمینت', desc: 'گسترش چاپ و لمینت چندلایه فیلم‌های BOPP، CPP، PET، PE، کاغذ و فویل آلومینیوم.' },
-        { year: '۱۴۰۵', title: 'برنده تندیس‌های زرین و شریک برندهای پیشرو', desc: 'انتخاب به‌عنوان برترین چاپخانه در جشنواره‌های صنعت چاپ ایران و همکاری با برندهای تبرک، کاله، پگاه، اویلا، فامیلا و...' },
+        { year: '۱۴۰۵', title: 'برنده تندیس‌های زرین و شریک برندهای پیشرو', desc: 'انتخاب به‌عنوان برترین چاپخانه در جشنواره‌های صنعت چاپ ایران و همکاری با برندهای تبرک، کاله، پگاه، اویلا، فامیلا و دیگر برندهای پیشرو.' },
       ],
     },
     faq: {
@@ -2148,7 +2148,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         { year: '2009', title: 'Founding of Azin Chap Alborz (1388 SH)', desc: 'Established Iran’s sole 900mm PVC shrink film production & flexible printing complex.' },
         { year: '2011', title: 'European Cylinder Engraving Line', desc: 'Launched in-house cylinder manufacturing, cutting customer cylinder costs by 20%.' },
         { year: '2018', title: '7 & 8 Color Rotogravure & Multi-Layer Lamination', desc: 'Expanded converting across BOPP, CPP, PET, PE, PP, paper, and aluminum foil.' },
-        { year: '2026', title: 'Golden Statuettes & Leading National Brands', desc: 'Awarded Best Printing House and serving Tabarok, Kalleh, Pegah, Oila, Famila & more.' },
+        { year: '2026', title: 'Golden Statuettes & Leading National Brands', desc: 'Awarded Best Printing House and serving Tabarok, Kalleh, Pegah, Oila, Famila and other leading brands.' },
       ],
     },
     faq: {
