@@ -70,19 +70,17 @@ function hasHtmlTags(value: string) {
  * Layout is inspired by the reference "Tejarat Khane" process timeline: a
  * vertical rail with a scroll-linked progress line, a pulsing head dot and
  * alternating step cards with circular step markers. Step numbering, copy,
- * pending step 08 ("مرحله تکمیلی / در انتظار تأیید") and RTL/LTR behaviour
+ * pending step 08 ("مرحله تکمیلی / به‌زودی") and RTL/LTR behaviour
  * follow the existing design system and tokens.
  */
 function TimelineStepCard({
   item,
   index,
-  isFa,
   itemKey,
   active,
 }: {
   item: TimelineCard;
   index: number;
-  isFa: boolean;
   itemKey: string;
   active: boolean;
 }) {
@@ -100,11 +98,6 @@ function TimelineStepCard({
           <span className="timeline-step-icon">{item.icon}</span>
           <div className="timeline-card-meta">
             <span className="ds-badge ds-badge--accent">{item.duration}</span>
-            {item.pending ? (
-              <span className="ds-badge ds-badge--muted">
-                {isFa ? 'نیازمند تأیید تیم' : 'Pending confirmation'}
-              </span>
-            ) : null}
           </div>
         </div>
         <h4 className="timeline-step-title"><BidiText text={item.title} /></h4>
@@ -295,7 +288,6 @@ export function ProcessTimeline({
                 key={key}
                 item={item}
                 index={index}
-                isFa={isFa}
                 itemKey={key}
                 active={activeKeys.has(key)}
               />

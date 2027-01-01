@@ -715,8 +715,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           step: '۰۸',
           title: 'مرحله تکمیلی',
-          duration: 'در انتظار تأیید',
-          description: 'عنوان و شرح این مرحله پس از تأیید تیم فنی تکمیل و اعلام می‌شود.',
+          duration: 'به‌زودی',
+          description: 'شرح این مرحله به‌زودی در همین بخش ارائه می‌شود.',
           pending: true,
         },
       ],
@@ -1714,8 +1714,8 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           step: '08',
           title: 'Additional Step',
-          duration: 'Pending',
-          description: 'This step will be completed and announced once confirmed by the technical team.',
+          duration: 'Coming soon',
+          description: 'Details of this step will be published here shortly.',
           pending: true,
         },
       ],
