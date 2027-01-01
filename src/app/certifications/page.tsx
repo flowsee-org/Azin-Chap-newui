@@ -1,5 +1,6 @@
 'use client';
 
+import { BidiText } from '@/components/shared/BidiText';
 import React from 'react';
 import { Award, TickCircle as CheckCircle2, ShieldTick as ShieldCheck } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
@@ -153,8 +154,8 @@ export default function CertificationsPage() {
                     </div>
                   )}
                   {au.title && (
-                    <h3 className="ds-card-title min-w-0 text-lg font-extrabold leading-8">
-                      {au.title}
+                    <h3 className="ds-card-title catalog-card-title min-w-0 text-lg font-extrabold leading-8">
+                      <BidiText text={au.title} />
                     </h3>
                   )}
                   {au.detail && (
