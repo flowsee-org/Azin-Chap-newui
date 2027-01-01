@@ -148,7 +148,7 @@ export function Header() {
           aria-label={isFa ? 'منوی موبایل' : 'Mobile menu'}
           className="mobile-menu-panel fixed inset-0 z-[70] flex flex-col overflow-y-auto lg:hidden"
         >
-          <div className="shell flex h-[74px] shrink-0 items-center justify-between border-b border-[var(--border-on-dark)]">
+          <div className="shell flex h-[74px] w-full shrink-0 items-center justify-between border-b border-[var(--border-on-dark)]">
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
@@ -186,7 +186,7 @@ export function Header() {
             </button>
           </div>
 
-          <div className="shell flex flex-1 flex-col py-8">
+          <div className="shell flex w-full flex-1 flex-col py-8">
             <nav aria-label={isFa ? 'منوی موبایل' : 'Mobile navigation'}>
               <ul className="space-y-1">
                 {NAV_ITEMS.map((item) => {
@@ -221,7 +221,7 @@ export function Header() {
                 <a
                   href={contact.factoryPhone.href}
                   dir="ltr"
-                  className="flex items-center gap-2 font-bold text-[var(--on-dark)] transition hover:text-[var(--accent-on-dark)]"
+                  className="flex w-fit items-center gap-2 font-bold text-[var(--on-dark)] transition hover:text-[var(--accent-on-dark)]"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   <span>{contact.factoryPhone.display}</span>
