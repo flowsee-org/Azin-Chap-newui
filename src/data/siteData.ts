@@ -511,9 +511,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           title: 'تولید فیلم PVC',
           subtitle: 'تولید فیلم خام PVC شرینک',
           description:
-            'تولید فیلم PVC شرینک با عرض ۱۰۵۰ میلی‌متر و ضخامت‌های صنعتی برای لیبل اسلیو بطری‌ها و ظروف.',
+            'تولید فیلم PVC شرینک با عرض ۹۰۰ میلی‌متر و ضخامت‌های صنعتی برای لیبل اسلیو بطری‌ها و ظروف.',
           specs: [
-            { label: 'عرض تولید', value: 'تا ۱۰۵۰ میلی‌متر' },
+            { label: 'عرض تولید', value: 'تا ۹۰۰ میلی‌متر' },
             { label: 'ضخامت', value: '۳۰ تا ۵۰ میکرون' },
             { label: 'کاربرد', value: 'لیبل اسلیو بطری و ظروف' },
           ],
@@ -1154,7 +1154,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       milestonesEyebrow: '',
       milestonesTitle: 'مسیر رشد و استانداردسازی آذین چاپ البرز',
       milestones: [
-        { year: '۱۳۸۳', title: 'تأسیس شرکت صنایع بسته‌بندی آذین چاپ البرز', desc: 'تأسیس کامل‌ترین مجموعه تخصصی تولید فیلم PVC شرینک با عرض ۱۰۵۰ میلی‌متر (به‌عنوان تنها تولیدکننده در ایران).' },
+        { year: '۱۳۸۸', title: 'تأسیس شرکت صنایع بسته‌بندی آذین چاپ البرز', desc: 'تأسیس کامل‌ترین مجموعه تخصصی تولید فیلم PVC شرینک با عرض ۹۰۰ میلی‌متر (به‌عنوان تنها تولیدکننده در ایران).' },
         { year: '۱۳۹۰', title: 'راه‌اندازی خط کامل سیلندرسازی اروپایی', desc: 'تجهیز کارخانه به ماشین‌آلات حکاکی سیلندر و کاهش حداقل ۲۰٪ هزینه تمام‌شده سیلندر برای مشتریان.' },
         { year: '۱۳۹۷', title: 'توسعه خطوط چاپ روتوگراور ۷ و ۸ رنگ و لمینت', desc: 'گسترش چاپ و لمینت چندلایه فیلم‌های BOPP، CPP، PET، PE، کاغذ و فویل آلومینیوم.' },
         { year: '۱۴۰۵', title: 'برنده تندیس‌های زرین و شریک برندهای پیشرو', desc: 'انتخاب به‌عنوان برترین چاپخانه در جشنواره‌های صنعت چاپ ایران و همکاری با برندهای تبرک، کاله، پگاه، اویلا، فامیلا و...' },
@@ -1348,9 +1348,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           category: 'تولید فیلم و لیبل',
           title: 'تولید فیلم و لیبل PVC شرینک',
           subtitle: 'تولید فیلم خام PVC شرینک و تبدیل آن به لیبل آماده نصب',
-          description: 'تولید فیلم PVC شرینک با عرض ۱۰۵۰ میلی‌متر و ضخامت‌های صنعتی، همراه با چاپ و تبدیل به لیبل اسلیو برای بطری‌ها و ظروف.',
+          description: 'تولید فیلم PVC شرینک با عرض ۹۰۰ میلی‌متر و ضخامت‌های صنعتی، همراه با چاپ و تبدیل به لیبل اسلیو برای بطری‌ها و ظروف.',
           specs: [
-            { label: 'عرض تولید', value: 'تا ۱۰۵۰ میلی‌متر' },
+            { label: 'عرض تولید', value: 'تا ۹۰۰ میلی‌متر' },
             { label: 'ضخامت', value: '۳۰ تا ۵۰ میکرون' },
             { label: 'کاربرد', value: 'لیبل اسلیو بطری و ظروف' },
             { label: 'مراحل', value: 'تولید فیلم، چاپ و تبدیل' },
@@ -1389,7 +1389,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           code: 'PVC-05',
           title: 'تولید فیلم PVC شرینک',
-          standard: 'عرض ۱۰۵۰ میلی‌متر',
+          standard: 'عرض ۹۰۰ میلی‌متر',
           description: 'تولید فیلم خام PVC شرینک تک‌لایه و دولایه با قابلیت شرینک‌پذیری تا ۵۸٪ برای تولید لیبل و کپ‌سیل.',
         },
       ],
@@ -1510,9 +1510,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           title: 'PVC Film Production',
           subtitle: 'Raw PVC shrink film manufacturing',
           description:
-            'Production of PVC shrink film up to 1050 mm wide in industrial gauges for bottle and container shrink sleeve labels.',
+            'Production of PVC shrink film up to 900 mm wide in industrial gauges for bottle and container shrink sleeve labels.',
           specs: [
-            { label: 'Production Width', value: 'Up to 1050 mm' },
+            { label: 'Production Width', value: 'Up to 900 mm' },
             { label: 'Thickness', value: '30–50 μm' },
             { label: 'Applications', value: 'Bottle and container shrink sleeves' },
           ],
@@ -2145,7 +2145,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       milestonesEyebrow: '',
       milestonesTitle: 'Growth & Standardization Timeline',
       milestones: [
-        { year: '2004', title: 'Founding of Azin Chap Alborz (1383 SH)', desc: 'Established Iran’s sole 1050mm PVC shrink film production & flexible printing complex.' },
+        { year: '2009', title: 'Founding of Azin Chap Alborz (1388 SH)', desc: 'Established Iran’s sole 900mm PVC shrink film production & flexible printing complex.' },
         { year: '2011', title: 'European Cylinder Engraving Line', desc: 'Launched in-house cylinder manufacturing, cutting customer cylinder costs by 20%.' },
         { year: '2018', title: '7 & 8 Color Rotogravure & Multi-Layer Lamination', desc: 'Expanded converting across BOPP, CPP, PET, PE, PP, paper, and aluminum foil.' },
         { year: '2026', title: 'Golden Statuettes & Leading National Brands', desc: 'Awarded Best Printing House and serving Tabarok, Kalleh, Pegah, Oila, Famila & more.' },
@@ -2339,9 +2339,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           category: 'Film & Label Production',
           title: 'PVC Shrink Film & Sleeve Label Production',
           subtitle: 'Raw PVC shrink film manufacturing and conversion into applicator-ready sleeves',
-          description: 'Production of PVC shrink film up to 1050 mm wide in industrial gauges, with printing and conversion into shrink sleeve labels for bottles and containers.',
+          description: 'Production of PVC shrink film up to 900 mm wide in industrial gauges, with printing and conversion into shrink sleeve labels for bottles and containers.',
           specs: [
-            { label: 'Production Width', value: 'Up to 1050 mm' },
+            { label: 'Production Width', value: 'Up to 900 mm' },
             { label: 'Thickness', value: '30–50 μm' },
             { label: 'Applications', value: 'Bottle and container shrink sleeves' },
             { label: 'Process', value: 'Film production, printing and conversion' },
@@ -2380,7 +2380,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           code: 'PVC-05',
           title: 'PVC Shrink Film Production',
-          standard: '1050 mm web width',
+          standard: '900 mm web width',
           description: 'In-house single- and double-layer raw PVC shrink film production, with shrinkability up to 58% for sleeve labels and cap seals.',
         },
       ],

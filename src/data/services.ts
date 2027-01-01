@@ -93,13 +93,13 @@ export const CORE_SERVICES: ServiceShowcase[] = [
       en: 'Raw PVC shrink film manufacturing',
     },
     description: {
-      fa: 'تولید فیلم PVC شرینک با عرض ۱۰۵۰ میلی‌متر و ضخامت‌های صنعتی برای لیبل اسلیو بطری‌ها و ظروف.',
-      en: 'Production of PVC shrink film up to 1050 mm wide in industrial gauges for bottle and container shrink sleeve labels.',
+      fa: 'تولید فیلم PVC شرینک با عرض ۹۰۰ میلی‌متر و ضخامت‌های صنعتی برای لیبل اسلیو بطری‌ها و ظروف.',
+      en: 'Production of PVC shrink film up to 900 mm wide in industrial gauges for bottle and container shrink sleeve labels.',
     },
     image: '/images/azin-film-rolls.webp',
     gallery: ['/images/azin-film-rolls.webp', '/images/azin-cat-pvc.jpg', '/images/azin-shrink-labels.webp'],
     specs: [
-      { label: { fa: 'عرض تولید', en: 'Production width' }, value: { fa: 'تا ۱۰۵۰ میلی‌متر', en: 'Up to 1050 mm' } },
+      { label: { fa: 'عرض تولید', en: 'Production width' }, value: { fa: 'تا ۹۰۰ میلی‌متر', en: 'Up to 900 mm' } },
       { label: { fa: 'ضخامت', en: 'Thickness' }, value: { fa: '۳۰ تا ۵۰ میکرون', en: '30–50 μm' } },
       { label: { fa: 'کاربرد', en: 'Applications' }, value: { fa: 'لیبل اسلیو بطری و ظروف', en: 'Bottle and container shrink sleeves' } },
     ],
