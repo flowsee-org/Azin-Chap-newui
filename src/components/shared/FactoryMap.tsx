@@ -153,8 +153,7 @@ export function FactoryMap() {
             : 'OpenStreetMap view of the factory location. For turn-by-turn directions, use Google Maps, Balad, or Neshan.'}
         </figcaption>
       </figure>
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-[11px] text-[var(--text-muted)] sm:px-5">
-        <span>{isFa ? 'برای مسیریابی، یکی از سرویس‌های نقشه را انتخاب کنید.' : 'Choose a map service for directions.'}</span>
+      <div className="flex flex-wrap items-center justify-end gap-2 px-4 py-2.5 text-[11px] text-[var(--text-muted)] sm:px-5">
         <a
           href="https://www.openstreetmap.org/copyright"
           target="_blank"

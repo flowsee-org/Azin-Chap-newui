@@ -692,6 +692,13 @@ textarea:focus-visible {
   height: 34px;
 }
 
+/* `.section-title { margin: 0 }` is declared after Tailwind's utilities, so it
+   silently cancelled `mb-7` on the form titles (the first label sat right under
+   the heading). Honour the spacing utility where it is used. */
+.section-title.mb-7 {
+  margin-bottom: 1.75rem;
+}
+
 @media (min-width: 641px) {
   .section-title--sm {
     font-size: 1.625rem;
