@@ -7,6 +7,7 @@ import { ArrowLeft2 as ChevronLeft, ArrowRight2 as ChevronRight } from 'iconsax-
 import { useSite } from '@/context/SiteContext';
 import { withBasePath } from '@/lib/assets';
 import { RichText } from '@/components/shared/RichText';
+import { BidiText } from '@/components/shared/BidiText';
 
 export interface BreadcrumbItem {
   label: string;
@@ -155,7 +156,7 @@ export function PageHero({ title, subtitle, breadcrumbs, action, image }: PageHe
 
         <div className="max-w-4xl">
           <h1 className="hero-title hero-title-shadow">
-            {title}
+            <BidiText text={title} />
           </h1>
           {subtitle?.trim() && (
             <RichText

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { BidiText } from '@/components/shared/BidiText';
 import Link from 'next/link';
 import { ArrowLeft2 as ArrowUpLeft, ArrowRight2 as ArrowUpRight } from 'iconsax-react';
 import { useSite } from '@/context/SiteContext';
@@ -56,7 +57,7 @@ export function ArticleCard({ article, index = 0 }: { article: ArticleCardItem; 
             <span>{article.date}</span>
           </div>
           <h3 className="article-card-title ds-card-title text-base font-extrabold leading-7 sm:text-lg sm:leading-8">
-            {article.title}
+            <BidiText text={article.title} />
           </h3>
           {article.excerpt && (
             <p className="line-clamp-3 text-sm leading-7 text-[var(--text-muted)]">{article.excerpt}</p>

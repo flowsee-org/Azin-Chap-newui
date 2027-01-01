@@ -10,6 +10,7 @@ import { FilterSidebar } from '@/components/shared/FilterSidebar';
 import { LoadingDots } from '@/components/shared/LoadingDots';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
 import { isArchivedProductSlug } from '@/data/siteData';
+import { BidiText } from '@/components/shared/BidiText';
 import { RichText } from '@/components/shared/RichText';
 
 type PublicProduct = {
@@ -269,7 +270,7 @@ function ProductsCatalogContent() {
                       <span>{item.minOrderQuantity ? (isFa ? `حداقل ${item.minOrderQuantity}` : `MOQ ${item.minOrderQuantity}`) : ''}</span>
                     </div>
                     <h2 className="ds-card-title text-lg font-extrabold leading-relaxed">
-                      {item.title}
+                      <BidiText text={item.title} />
                     </h2>
                     <RichText
                       value={item.shortDescription}

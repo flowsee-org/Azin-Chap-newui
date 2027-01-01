@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { siteData, type TimelineStep } from '@/data/siteData';
+import { BidiText } from '@/components/shared/BidiText';
 import { sanitizeArticleHtml } from '@/lib/article-html';
 import { withBasePath } from '@/lib/assets';
 
@@ -106,14 +107,14 @@ function TimelineStepCard({
             ) : null}
           </div>
         </div>
-        <h4 className="timeline-step-title">{item.title}</h4>
+        <h4 className="timeline-step-title"><BidiText text={item.title} /></h4>
         {hasHtmlTags(item.desc) ? (
           <div
             className="timeline-step-desc rich-content"
             dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(item.desc) }}
           />
         ) : (
-          <p className="timeline-step-desc">{item.desc}</p>
+          <p className="timeline-step-desc"><BidiText text={item.desc} /></p>
         )}
       </article>
     </li>

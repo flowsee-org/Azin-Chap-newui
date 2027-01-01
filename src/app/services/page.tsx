@@ -1,5 +1,6 @@
 'use client';
 
+import { BidiText } from '@/components/shared/BidiText';
 import Link from 'next/link';
 import React, { useEffect } from 'react';
 import { useSite } from '@/context/SiteContext';
@@ -64,7 +65,7 @@ export default function ServicesPage() {
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col gap-3 p-6 sm:p-7">
-                  <h2 className="ds-card-title text-xl font-extrabold leading-relaxed">{service.title}</h2>
+                  <h2 className="ds-card-title text-xl font-extrabold leading-relaxed"><BidiText text={service.title} /></h2>
                   <RichText
                     value={service.subtitle}
                     dir={dir}

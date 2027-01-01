@@ -1,5 +1,6 @@
 import React from 'react';
 import { sanitizeArticleHtml } from '@/lib/article-html';
+import { BidiText } from '@/components/shared/BidiText';
 
 const HTML_TAG_PATTERN = /<\/?[a-z][\w-]*(\s[^>]*)?>/i;
 
@@ -29,7 +30,7 @@ export function RichText({
         dir={dir}
         className={`whitespace-pre-line ${className}`.trim()}
       >
-        {text}
+        <BidiText text={text} />
       </div>
     );
   }

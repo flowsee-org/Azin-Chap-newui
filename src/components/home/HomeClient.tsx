@@ -17,6 +17,7 @@ import { BASE_PATH, withBasePath } from '@/lib/assets';
 import { ArticleCard, type ArticleCardItem } from '@/components/shared/ArticleCard';
 import { SectionHead } from '@/components/shared/SectionHead';
 import { RichText } from '@/components/shared/RichText';
+import { BidiText } from '@/components/shared/BidiText';
 import { ProcessTimeline } from '@/components/shared/ProcessTimeline';
 import { ContactInquiryForm } from '@/components/shared/ContactInquiryForm';
 import { getContactView } from '@/lib/contact';
@@ -342,7 +343,7 @@ export function HomeClient() {
                       decoding="async"
                     />
                   </span>
-                  <span className="product-mini-label">{product.title}</span>
+                  <span className="product-mini-label"><BidiText text={product.title} /></span>
                 </Link>
               ))}
               {Array.from({ length: productFillerCount }).map((_, index) => (
@@ -412,7 +413,7 @@ export function HomeClient() {
                   </div>
                   <div className="flex flex-1 flex-col gap-2.5 p-5 sm:p-6">
                     <span className="block text-base font-extrabold leading-7 text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)] sm:text-lg">
-                      {service.title}
+                      <BidiText text={service.title} />
                     </span>
                     <RichText
                       value={service.subtitle}

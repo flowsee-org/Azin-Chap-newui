@@ -17,6 +17,7 @@ import { PackagingArtwork } from '@/components/shared/PackagingArtwork';
 import { BASE_PATH, withBasePath } from '@/lib/assets';
 import { RichText } from '@/components/shared/RichText';
 import { isArchivedProductSlug, type ProductDetailItem } from '@/data/siteData';
+import { BidiText } from '@/components/shared/BidiText';
 
 export function ProductDetailClient({ slug }: { slug: string }) {
   const { lang, dir, t, buttonUrl } = useSite();
@@ -411,7 +412,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                               </span>
                             )}
                           </div>
-                          <h2 className="ds-card-title text-lg font-extrabold leading-relaxed">{item.title}</h2>
+                          <h2 className="ds-card-title text-lg font-extrabold leading-relaxed"><BidiText text={item.title} /></h2>
                           {item.shortDescription && (
                             <RichText
                               value={item.shortDescription}
