@@ -1198,6 +1198,30 @@ body.font-en .brand-nastaliq-word {
   );
 }
 
+/* Inner-page heroes carry breadcrumbs, title and a two-line lede over light
+   machine photos; the default fade left the upper lines unreadable. */
+.hero-banner--page .hero-scrim {
+  background: linear-gradient(
+    to top,
+    rgb(var(--overlay-rgb) / 0.78) 0%,
+    rgb(var(--overlay-rgb) / 0.55) 40%,
+    rgb(var(--overlay-rgb) / 0.32) 72%,
+    rgb(var(--overlay-rgb) / 0.18) 100%
+  );
+}
+
+@media (max-width: 767px) {
+  .hero-banner--page .hero-scrim {
+    background: linear-gradient(
+      to top,
+      rgb(var(--overlay-rgb) / 0.85) 0%,
+      rgb(var(--overlay-rgb) / 0.66) 45%,
+      rgb(var(--overlay-rgb) / 0.42) 75%,
+      rgb(var(--overlay-rgb) / 0.26) 100%
+    );
+  }
+}
+
 .hero-title-shadow {
   text-shadow: 0 2px 10px rgb(0 0 0 / 0.45);
 }
