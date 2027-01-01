@@ -435,7 +435,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
     },
     footer: {
       description:
-        'شرکت صنایع بسته‌بندی آذین چاپ البرز (تاسیس ۱۳۸۸) — تنها تولیدکننده فیلم PVC شرینک با عرض ۹۰۰ میلی‌متر در ایران، مجهز به خط کامل سیلندرسازی و چاپ روتوگراور ۷ و ۸ رنگ.',
+        'شرکت صنایع بسته‌بندی آذین چاپ البرز (تأسیس ۱۳۸۸) — تنها تولیدکننده فیلم PVC شرینک با عرض ۹۰۰ میلی‌متر در ایران، مجهز به خط کامل سیلندرسازی و چاپ روتوگراور ۷ و ۸ رنگ.',
       quickLinksTitle: 'دسترسی سریع',
       productsTitle: 'خدمات و محصولات',
       contactTitle: 'اطلاعات تماس کارخانه و دفتر تهران',
@@ -451,7 +451,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       image: '/images/machine-gravure.jpg',
       images: [],
       metrics: [
-        { value: 'تاسیس ۱۳۸۸', label: 'تجربه تخصصی در صنعت چاپ و بسته‌بندی' },
+        { value: 'تأسیس ۱۳۸۸', label: 'تجربه تخصصی در صنعت چاپ و بسته‌بندی' },
         { value: '۹۰۰ mm', label: 'فیلم PVC شرینک خام با پهن‌ترین عرض تولید در کشور' },
         { value: '۷ و ۸ رنگ', label: 'خطوط چاپ روتوگراور تمام‌اتوماتیک و خط کامل سیلندرسازی' },
         { value: 'تندیس زرین', label: 'برترین چاپخانه منتخب جشنواره‌های صنعت چاپ ایران' },
@@ -461,7 +461,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       eyebrow: '',
       title: 'خدمات یکپارچه چاپ و تبدیل فیلم‌های پلیمری',
       subtitle:
-        'خط چاپ هفت‌وهشت‌رنگ تمام‌اتوماتیک، خط کامل سیلندسازی، درزگیری و Perforation / Sleeve Shrink و تولید فیلم PVC — همه زیر یک سقف، با کنترل کیفیت دقیق در آذین چاپ البرز.',
+        'خط چاپ هفت‌وهشت‌رنگ تمام‌اتوماتیک، خط کامل سیلندرسازی، درزگیری و Perforation / Sleeve Shrink و تولید فیلم PVC — همه زیر یک سقف، با کنترل کیفیت دقیق در آذین چاپ البرز.',
       items: [
         {
           id: 'rotogravure',
@@ -480,7 +480,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           id: 'cylinder',
           code: '۰۲',
-          title: 'خط کامل سیلندسازی',
+          title: 'خط کامل سیلندرسازی',
           subtitle: 'ساخت و حکاکی سیلندر با تجهیزات اروپایی',
           description:
             'خط کامل ساخت و حکاکی سیلندرهای روتوگراور با تجهیزات اروپایی که حداقل ۲۰ درصد قیمت تمام‌شده سیلندر را برای مشتریان کاهش می‌دهد.',
@@ -497,7 +497,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           title: 'خط درزگیری و Perforation / Sleeve Shrink',
           subtitle: 'تبدیل رول چاپی PVC و PETG به لیبل اسلیو آماده نصب',
           description:
-            'مجهز به سنسور کنترل درز و پرفراژ عمودی و افقی با دقت زیر ۰.۳ میلی‌متر برای دستگاه‌های اسلیور پرسرعت.',
+            'مجهز به سنسور کنترل درز و پرفراژ عمودی و افقی با دقت زیر ۰٫۳ میلی‌متر برای دستگاه‌های اسلیور پرسرعت.',
           specs: [
             { label: 'محدوده لی‌فلت (Layflat)', value: '۳۰ تا ۲۸۰ میلی‌متر' },
             { label: 'سرعت درزگیری', value: 'تا ۴۰۰ متر بر دقیقه' },
@@ -645,7 +645,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           num: '۰۵',
           title: 'بسته‌بندی و تحویل در ۳ حالت درخواستی',
           description:
-            'امکان تحویل سفارشات مطابق نوع محصول و درخواست کارفرما به سه صورت پالت، کیسه پالت و کارتن.',
+            'امکان تحویل سفارش‌ها مطابق نوع محصول و درخواست کارفرما به سه صورت پالت، کیسه پالت و کارتن.',
         },
         {
           num: '۰۶',
@@ -690,9 +690,9 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           step: '۰۴',
-          title: 'گرفتن پروف و تحویل سیلندر چاپ',
+          title: 'تهیه پروف و تحویل سیلندر چاپ',
           duration: 'تأیید نهایی رنگ',
-          description: 'گرفتن نمونه پروف رنگ، تأیید مشتری و ارسال سیلندر به سالن چاپ روتوگراور.',
+          description: 'تهیه نمونه پروف رنگ، تأیید مشتری و ارسال سیلندر به سالن چاپ روتوگراور.',
         },
         {
           step: '۰۵',
@@ -702,7 +702,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           step: '۰۶',
-          title: 'کات و برش',
+          title: 'برش و اسلیت',
           duration: 'کنترل رجیستر و تنش',
           description: 'برش دقیق رول‌ها برای لیبل‌انداز اتوماتیک یا برش‌خورده برای سیستم دستی و پرفراژ اسلیو.',
         },
@@ -781,7 +781,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           role: 'مدیر توسعه محصول و برند',
           company: 'شرکت نوشیدنی‌های طبیعی البرز',
           quote:
-            'کیفیت چاپ و جمع‌شوندگی لیبل‌های شرینک اسلیو روی بطری‌های با انحنای زیاد کاملاً بی‌نقص و مطابق نمونه تایید شده بود.',
+            'کیفیت چاپ و جمع‌شوندگی لیبل‌های شرینک اسلیو روی بطری‌های با انحنای زیاد کاملاً بی‌نقص و مطابق نمونه تأیید شده بود.',
         },
         {
           id: 't-3',
@@ -963,11 +963,11 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           gallery: ['/images/product-opp.webp', '/images/azin-cat-snacks.jpg', '/images/machine-gravure.jpg', '/images/azin-print-closeup.jpg'],
           layerStructure: 'BOPP 20μ + MET-BOPP 20μ / MET-PET 12μ + CPP 25μ',
           thickness: '۴۰ الی ۶۵ میکرون (μ)',
-          barrierSpec: 'OTR < 1.5 cc/m²·day | ممانعت ۹۹.۸٪ از نور UV',
+          barrierSpec: 'OTR < 1.5 cc/m²·day | ممانعت ۹۹٫۸٪ از نور UV',
           minOrder: '۴۰۰ کیلوگرم',
           applications: ['چیپس سیب‌زمینی و اسنک‌های حجیم', 'بیسکویت، ویفر و کیک', 'ماکارونی و حبوبات'],
           specs: [
-            { label: 'ضریب اصطکاک (COF)', value: '۰.۱۸ الی ۰.۲۵ کالیبره‌شده' },
+            { label: 'ضریب اصطکاک (COF)', value: '۰٫۱۸ الی ۰٫۲۵ کالیبره‌شده' },
             { label: 'سرعت خط سازگار', value: 'تا ۱۲۰ بسته در دقیقه' },
             { label: 'قطر بوبین', value: '۷۶ میلی‌متر یا ۱۵۲ میلی‌متر' },
             { label: 'کنترل فوتوسل', value: 'چاپ علامت چشمی با کنتراست دقیق' },
@@ -986,7 +986,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           gallery: ['/images/azin-film-rolls.webp', '/images/azin-film-closeup.jpg', '/images/azin-cat-bars.jpg', '/images/facility-drupa.jpg'],
           layerStructure: 'Pearlized BOPP 35μ + Pattern Cold-Seal Coating',
           thickness: '۳۵ الی ۴۵ میکرون (μ)',
-          barrierSpec: 'چسبندگی آنی در دمای محیط و پایداری در ۱۸- درجه سانتی‌گراد',
+          barrierSpec: 'چسبندگی آنی در دمای محیط و پایداری در دمای منفی ۱۸ درجه سانتی‌گراد',
           minOrder: '۵۰۰ کیلوگرم',
           applications: ['بستنی‌های چوبی و لیوانی', 'شکلات و تافی‌های حساس به حرارت', 'ویفرهای روکش‌دار'],
           specs: [
@@ -1016,7 +1016,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
             { label: 'ضخامت فویل', value: '۷ تا ۹ میکرون بدون پین‌هول' },
             { label: 'کیورینگ', value: '۴۸ ساعت پخت در اتاق کنترل دما' },
             { label: 'مقاومت اسیدی', value: 'قابل ارائه با لایه EAA یا Surlyn' },
-            { label: 'تاییدیه', value: 'منطبق با GMP و ISO 22000' },
+            { label: 'تأییدیه', value: 'منطبق با GMP و ISO 22000' },
           ],
         },
         {
@@ -1039,7 +1039,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
             { label: 'استحکام کششی', value: 'تحمل بار تا ۵ کیلوگرم در سقوط آزمایشگاهی' },
             { label: 'مقاومت مرکب', value: 'چاپ معکوس محافظت‌شده بین دو لایه فیلم' },
             { label: 'ضد الکتریسیته ساکن', value: 'آنتی‌استاتیک برای جلوگیری از چسبیدن پودر به دوخت' },
-            { label: 'عرض رول', value: 'تا ۱۳۰۰ میلی‌متر با دقت برش ۰.۵± میلی‌متر' },
+            { label: 'عرض رول', value: 'تا ۱۳۰۰ میلی‌متر با دقت برش ±۰٫۵ میلی‌متر' },
           ],
         },
       ],
@@ -1088,7 +1088,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           id: 'blog-2',
           category: 'تکنولوژی چاپ',
-          date: '۰۴ آبان ۱۴۰۵',
+          date: '۴ آبان ۱۴۰۵',
           readTime: '۴ دقیقه مطالعه',
           title: 'چرا چاپ روتوگراور انتخاب اول تیراژهای بالا در صنعت بسته‌بندی است؟',
           excerpt:
@@ -1118,7 +1118,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           excerpt:
             'چگونه تنظیم نادرست COF باعث چروک شدن فیلم یا گیر کردن رول روی یقه دستگاه‌های VFFS می‌شود؟',
           content:
-            'ضریب اصطکاک بین سطح داخلی لفاف و یقه فلزی دستگاه بسته‌بندی باید در بازه ۰.۱۸ تا ۰.۲۵ کالیبره شود. در آزمایشگاه کنترل کیفیت آذین چاپ البرز، تمام رول‌های تولیدی پیش از ارسال تحت تست COF دینامیک و استاتیک قرار می‌گیرند تا خطوط بسته‌بندی مشتری بدون توقف کار کنند.',
+            'ضریب اصطکاک بین سطح داخلی لفاف و یقه فلزی دستگاه بسته‌بندی باید در بازه ۰٫۱۸ تا ۰٫۲۵ کالیبره شود. در آزمایشگاه کنترل کیفیت آذین چاپ البرز، تمام رول‌های تولیدی پیش از ارسال تحت تست COF دینامیک و استاتیک قرار می‌گیرند تا خطوط بسته‌بندی مشتری بدون توقف کار کنند.',
           image: '/images/product-opp.webp',
         },
       ],
@@ -1129,7 +1129,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       eyebrow: '',
       title: 'گواهی‌ها و استانداردهای موجود',
       subtitle:
-        'گواهی‌ها و استانداردهایی در این بخش نمایش داده می‌شوند که مدرک معتبر آن‌ها در دسترس باشد.',
+        'در این بخش، گواهی‌ها و استانداردهایی معرفی می‌شوند که مدارک معتبر آن‌ها در اختیار شرکت است.',
       note: '',
       // No certificate item is listed: the project holds no valid certificate
       // document for ISO 9001, ISO 22000, HACCP, or GMP (the previously used
@@ -1179,7 +1179,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
         {
           q: 'مدت زمان ساخت سیلندرهای روتوگراور و تحویل اولین پارت چقدر است؟',
-          a: 'پس از تایید نهایی طرح و پروف رنگ، ساخت سیلندرها حدود ۵ روز کاری و فرآیند چاپ، لمینت، کیورینگ و برش بین ۷ تا ۱۰ روز کاری زمان می‌برد.',
+          a: 'پس از تأیید نهایی طرح و پروف رنگ، ساخت سیلندرها حدود ۵ روز کاری و فرآیند چاپ، لمینت، کیورینگ و برش بین ۷ تا ۱۰ روز کاری زمان می‌برد.',
         },
         {
           q: 'فایل‌های طراحی گرافیک را با چه فرمتی باید ارسال کنیم؟',
@@ -1225,7 +1225,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         {
           image: '/images/machine-heliostar.jpg',
           title: 'ناوگان ماشین‌آلات چاپ',
-          caption: 'خطوط چاپ و تبـدیل مجهز در شهرک صنعتی کاسپین ۱ قزوین برای تیراژهای صنعتی.',
+          caption: 'خطوط چاپ و تبدیل مجهز در شهرک صنعتی کاسپین ۱ قزوین برای تیراژهای صنعتی.',
         },
         {
           image: '/images/award-1.jpg',
@@ -1234,16 +1234,16 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
         },
       ],
       stats: [
-        { value: 'تاسیس ۱۳۸۸', label: 'تجربه تخصصی چاپ و بسته‌بندی' },
+        { value: 'تأسیس ۱۳۸۸', label: 'تجربه تخصصی چاپ و بسته‌بندی' },
         { value: '۹۰۰ mm', label: 'تنها تولیدکننده فیلم PVC شرینک ۹۰۰ میلی‌متر در ایران' },
         { value: '۲۰٪ کاهش', label: 'صرفه‌جویی در هزینه سیلندرسازی اختصاصی' },
         { value: 'تندیس زرین', label: 'برترین چاپخانه جشنواره صنعت چاپ ایران' },
       ],
       missionEyebrow: '',
-      missionTitle: 'ماموریت و چشم‌انداز',
+      missionTitle: 'مأموریت و چشم‌انداز',
       missionCards: [
         {
-          title: 'ماموریت سازمانی (Mission)',
+          title: 'مأموریت سازمانی (Mission)',
           description:
             'ارائه راهکارهای مهندسی‌شده چاپ و بسته‌بندی انعطاف‌پذیر که علاوه بر حفاظت حداکثری از کیفیت محصول، زیبایی بصری برند را در قفسه فروشگاه متمایز کند.',
         },
@@ -1319,7 +1319,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           title: 'خط درزگیری لیزری و پرفراژ شرینک اسلیو',
           subtitle: 'تبدیل رول چاپی PVC و PETG به لیبل اسلیو آماده نصب',
           description:
-            'مجهز به سنسور کنترل درز و پرفراژ عمودی و افقی با دقت زیر ۰.۳ میلی‌متر برای دستگاه‌های اسلیور پرسرعت.',
+            'مجهز به سنسور کنترل درز و پرفراژ عمودی و افقی با دقت زیر ۰٫۳ میلی‌متر برای دستگاه‌های اسلیور پرسرعت.',
           specs: [
             { label: 'محدوده لی‌فلت (Layflat)', value: '۳۰ تا ۲۸۰ میلی‌متر' },
             { label: 'سرعت درزگیری', value: 'تا ۴۰۰ متر بر دقیقه' },
@@ -1336,7 +1336,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
           description:
             'برش دقیق رول‌های مادر به بوبین‌های آماده بسته‌بندی و تبدیل مستقیم به انواع پاکت‌های فروشگاهی و صنعتی.',
           specs: [
-            { label: 'دقت عرض برش', value: '۰.۵± میلی‌متر با کنترل تنش دیجیتال' },
+            { label: 'دقت عرض برش', value: '±۰٫۵ میلی‌متر با کنترل تنش دیجیتال' },
             { label: 'انواع پاکت', value: 'Doypack / Box Pouch / 3-Side / Center Seal' },
             { label: 'آپشن‌ها', value: 'زیپ، اسلایدر، سوپاپ قهوه، پانچ یورو' },
             { label: 'تست نهایی', value: 'تست فشار و نشتی پاکت' },
@@ -1360,7 +1360,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       qcEyebrow: '',
       qcTitle: 'پایش آزمایشگاهی در تمامی مراحل تولید',
       qcSubtitle:
-        'هیچ محموله‌ای بدون تایید برگه آنالیز آزمایشگاهی (COA) شامل تست‌های مکانیکی و بهداشتی از کارخانه خارج نمی‌شود.',
+        'هیچ محموله‌ای بدون تأیید برگه آنالیز آزمایشگاهی (COA) شامل تست‌های مکانیکی و بهداشتی از کارخانه خارج نمی‌شود.',
       qcTests: [
         {
           code: 'COF-01',
@@ -2120,7 +2120,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       eyebrow: '',
       title: 'Existing Certificates & Standards',
       subtitle:
-        'Certificates and standards are shown here only where a valid document is on file.',
+        'This section lists the certificates and standards for which the company holds valid documentation.',
       note: '',
       // No certificate item is listed: the project holds no valid certificate
       // document for ISO 9001, ISO 22000, HACCP, or GMP (the previously used

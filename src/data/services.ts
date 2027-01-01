@@ -45,7 +45,7 @@ export const CORE_SERVICES: ServiceShowcase[] = [
     id: 'cylinder',
     code: '۰۲',
     icon: 'layers',
-    title: { fa: 'خط کامل سیلندسازی', en: 'Complete Cylinder Engraving Line' },
+    title: { fa: 'خط کامل سیلندرسازی', en: 'Complete Cylinder Engraving Line' },
     subtitle: {
       fa: 'حکاکی دقیق سیلندر با تجهیزات اروپایی در داخل مجموعه',
       en: 'Precision in-house cylinder engraving with European equipment',
