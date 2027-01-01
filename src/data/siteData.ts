@@ -452,7 +452,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       images: [],
       metrics: [
         { value: 'تأسیس ۱۳۸۸', label: 'تجربه تخصصی در صنعت چاپ و بسته‌بندی' },
-        { value: '۹۰۰ mm', label: 'فیلم PVC شرینک خام با پهن‌ترین عرض تولید در کشور' },
+        { value: '۹۰۰ میلی‌متر', label: 'فیلم PVC شرینک خام با پهن‌ترین عرض تولید در کشور' },
         { value: '۷ و ۸ رنگ', label: 'خطوط چاپ روتوگراور تمام‌اتوماتیک و خط کامل سیلندرسازی' },
         { value: 'تندیس زرین', label: 'برترین چاپخانه منتخب جشنواره‌های صنعت چاپ ایران' },
       ],
@@ -1195,7 +1195,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       subtitle:
         'تجربه تخصصی در مهندسی چاپ و تولید لفاف‌های بسته‌بندی انعطاف‌پذیر در شهرک صنعتی کاسپین قزوین.',
       storyEyebrow: '',
-      storyTitle: 'پیشینه و افتخارات شرکت صنایع بسته‌بندی آذین چاپ البرز (تأسیس ۱۳۸۸)',
+      storyTitle: 'پیشینه و افتخارات آذین چاپ البرز',
       storyParagraphs: [
         'شرکت صنایع بسته‌بندی آذین چاپ البرز در سال ۱۳۸۸ با هدف برآورده نمودن نیاز کشور به فیلم PVC شرینک، لیبل‌های PVC و PET شرینک (اسلیو)، لیبل‌های رول BOPP، درپوش انواع ظروف (کپ‌سیل) و چاپ انواع فیلم‌های BOPP، PET، PE، PP، PVC و فویل آلومینیوم تأسیس گردید.',
         'این مجموعه به‌عنوان تنها تولیدکننده فیلم خام PVC شرینک با عرض ۹۰۰ میلی‌متر در ایران و با بهره‌مندی از ماشین‌آلات چاپ روتوگراور ۷ و ۸ رنگ، خط کامل سیلندرسازی اروپایی و واحد گرافیک تخصصی، توانسته در جشنواره‌های صنعت چاپ ایران به‌عنوان برترین چاپخانه انتخاب و برنده تندیس‌های زرین شود. برندهای معتبری همچون تبرک، کاله، میهن، پگاه، زرین غزال (دایتی)، کشت و صنعت کوروش، اویلا، فامیلا، سمیرا، بینالود، بیدستان، می‌ماس، اتکا، مجید، پرژک و معجزه از مشتریان این مجموعه هستند.',
@@ -1235,7 +1235,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       ],
       stats: [
         { value: 'تأسیس ۱۳۸۸', label: 'تجربه تخصصی چاپ و بسته‌بندی' },
-        { value: '۹۰۰ mm', label: 'تنها تولیدکننده فیلم PVC شرینک ۹۰۰ میلی‌متر در ایران' },
+        { value: '۹۰۰ میلی‌متر', label: 'تنها تولیدکننده فیلم PVC شرینک ۹۰۰ میلی‌متر در ایران' },
         { value: '۲۰٪ کاهش', label: 'صرفه‌جویی در هزینه سیلندرسازی اختصاصی' },
         { value: 'تندیس زرین', label: 'برترین چاپخانه جشنواره صنعت چاپ ایران' },
       ],
@@ -2186,7 +2186,7 @@ export const siteData: Record<LangMode, SiteDataDictionary> = {
       subtitle:
         'Industrial printing and multi-layer flexible packaging engineering in Caspian Industrial Park, Qazvin.',
       storyEyebrow: '',
-      storyTitle: 'History & Achievements of Azin Chap Alborz (Est. 2009)',
+      storyTitle: 'History & Achievements of Azin Chap Alborz',
       storyParagraphs: [
         'Founded in 2009 (1388 SH), Azin Chap Alborz Packaging Industry Co. was established to meet national demand for PVC shrink film, PVC & PET shrink sleeve labels, BOPP roll labels, cap seals, and multi-layer flexible printing across BOPP, PET, PE, PP, PVC, and aluminum foil.',
         'As Iran’s sole producer of 900mm raw PVC shrink film—equipped with 7 & 8 color rotogravure presses, an in-house European cylinder engraving line (reducing cylinder cost by 20%), and a dedicated packaging graphics unit—Azin Chap Alborz has won Golden Statuettes at Iran Print Industry Festivals and supplies top brands including Tabarok, Kalleh, Mihan, Pegah, Zarrin Ghazal (Daity), Kourosh, Oila, Famila, Binalood, Bidestan, Etka, and Porzhak.',
