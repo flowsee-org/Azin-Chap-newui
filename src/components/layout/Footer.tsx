@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useSite } from '@/context/SiteContext';
+import { BidiText } from '@/components/shared/BidiText';
 import { NAV_ITEMS, SITE_COPY } from '@/data/navigation';
 import { withBasePath } from '@/lib/assets';
 import { getContactView } from '@/lib/contact';
@@ -84,7 +85,7 @@ export function Footer() {
                     </a>
                   </li>
                   <li>
-                    <span className="footer-contact-label">{isFa ? 'ایمیل:' : 'Email:'}</span>{' '}
+                    <span className="footer-contact-label">{isFa ? 'پست الکترونیک:' : 'Email:'}</span>{' '}
                     <a href={`mailto:${contact.email}`} className="footer-contact-link" dir="ltr">
                       {contact.email}
                     </a>
@@ -108,7 +109,7 @@ export function Footer() {
                 <ul className="footer-menu-list">
                   {t.services.items.map((service) => (
                     <li key={service.id}>
-                      <Link href={`/services/#${service.id}`}>{service.title}</Link>
+                      <Link href={`/services/#${service.id}`}><BidiText text={service.title} /></Link>
                     </li>
                   ))}
                 </ul>
