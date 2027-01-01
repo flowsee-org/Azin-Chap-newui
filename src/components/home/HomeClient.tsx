@@ -349,18 +349,12 @@ export function HomeClient() {
                 <Link
                   key={`all-products-filler-${index}`}
                   href="/products/"
-                  title={t.categories.allLabel}
-                  className="product-mini-card group"
+                  className="product-mini-card product-mini-card--all group"
                 >
-                  <span className="product-mini-media">
-                    <img
-                      src={withBasePath('/images/product-all.webp')}
-                      alt={t.categories.allLabel}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                  <span className="product-mini-all-icon">{arrowIcon}</span>
+                  <span className="product-mini-all-label">
+                    {isRtl ? 'مشاهده کامل فهرست محصولات' : 'View the full product range'}
                   </span>
-                  <span className="product-mini-label">{t.categories.allLabel}</span>
                 </Link>
               ))}
             </div>

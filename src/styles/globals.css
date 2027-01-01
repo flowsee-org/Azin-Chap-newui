@@ -2099,6 +2099,35 @@ body.font-en .brand-nastaliq-word {
   text-align: center;
 }
 
+/* Grid top-up tile: a quiet "view the full range" call to action instead of a
+   second photo card that repeated the big "all products" feature card. */
+.product-mini-card--all {
+  justify-content: center;
+  gap: 0.875rem;
+  min-height: 100%;
+  border-style: dashed;
+  background: var(--bg-main);
+  box-shadow: none;
+  color: var(--accent);
+  text-align: center;
+}
+
+.product-mini-all-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.product-mini-all-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
 /* ---------- Divisions + latest news wrapper ---------- */
 
 .home-wrapper {
